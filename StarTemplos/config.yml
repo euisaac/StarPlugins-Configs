@@ -40,8 +40,22 @@ Mundos:
   - 'world'
 
 Geracao:
-  # O templo e sorteado num anel em volta de um jogador online: nunca
-  # longe de todo mundo (o mapa ali nem foi gerado).
+  # Onde o sorteio procura lugar (automatico e "sortear pelo mapa"):
+  #  mapa      = qualquer ponto dentro da borda do mundo (/worldborder).
+  #              O terreno e carregado sem travar o servidor e so vale mapa
+  #              que ja foi gerado: o templo nunca cria terreno novo. Sem
+  #              lugar no mapa, tenta em volta dos jogadores.
+  #  jogadores = num anel em volta de um jogador online (so terreno que ja
+  #              esta carregado; o jeito mais leve).
+  Modo: mapa
+  # Mundo sem borda: o modo mapa sorteia ate esta distancia do spawn.
+  Raio sem borda: 3000
+  # Blocos livres entre o templo e a borda do mundo.
+  Folga da borda: 32
+  # Quantos lugares o modo mapa chega a carregar inteiros numa busca
+  # antes de desistir (cada um sao algumas chunks).
+  Lugares carregados por busca: 8
+  # Modo jogadores: o anel em volta do jogador.
   Distancia minima dos jogadores: 60
   Distancia maxima dos jogadores: 220
   # Distancia minima do spawn do mundo.
