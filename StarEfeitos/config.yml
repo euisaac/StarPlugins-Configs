@@ -1,0 +1,55 @@
+# ╔═══════════════════════════════════════╗
+# ║         StarEfeitos - Config          ║
+# ║         Autor: EuIsaac                ║
+# ╚═══════════════════════════════════════╝
+
+equipment_change:
+  # O EquipmentChangeEvent pode não ser acionado caso um plugin altere o equipamento.
+  # Uma verificação por temporizador corrige esse problema para garantir 100% de compatibilidade
+  # com outros plugins. Você pode definir quantos usuários podem ser verificados por tick e com qual frequência.
+  # Quantos equipamentos de jogadores devem ser verificados por tick no máximo
+  max_checked_players_per_tick: 3
+  # Com que frequência a verificação deve ser feita (existem 20 ticks em 1 segundo)
+  frequency_ticks: 5
+
+# Prefixo das mensagens do plugin
+prefix: '&8[&b✦ StarEfeitos&8] &r'
+
+# Habilitar/desabilitar efeitos de itens no offhand
+offhand_enabled: true
+
+# Habilitar/desabilitar efeitos de itens na armadura
+armor_enabled: true
+
+# Limite máximo de nível por efeito (1-based, igual ao que aparece no jogo).
+# Efeitos não listados aqui não têm limite.
+# Exemplo: REGENERATION: 1  →  nível máximo I, mesmo que o item tenha nível superior.
+effect_limits:
+  # SPEED: 2
+  # REGENERATION: 1
+  # STRENGTH: 1
+
+# Compatibilidade com itens criados em outros plugins.
+compatibilidade:
+  itemtag:
+    # Itens criados com o ItemTag (efeitos, ações ao clicar/consumir, permissões e
+    # flags) viram itens do StarEfeitos quando chegam ao jogador: ao entrar, ao
+    # pegar do chão, ao fechar um baú/kit e numa varredura periódica. A lore é
+    # refeita com os efeitos do StarEfeitos e os dados do ItemTag saem do item.
+    # Enquanto o ItemTag estiver ligado no servidor, nada é convertido.
+    ativar: true
+    # UUID de segurança do ItemTag (plugins/ItemTag/security.yml). É copiado
+    # sozinho na primeira subida; com ele, os comandos de console/OP dos itens
+    # antigos são reconhecidos mesmo depois de apagar a pasta do ItemTag.
+    uuid-do-servidor: ''
+    # Aceita comandos de console/OP de itens do ItemTag cujo PIN não confere
+    # (itens muito antigos ou criados em outro servidor). Só ligue se você
+    # confia em todos os itens que circulam no servidor.
+    confiar-em-comandos-sem-pin: false
+    # Guarda uma copia dos dados originais do ItemTag dentro do item convertido
+    # (chave starplugins:se_itemtag_original). Nao aparece para o jogador.
+    guardar-original: true
+
+travas:
+  # Itens com a trava "Some ao morrer" somem mesmo com keepInventory ligado.
+  sumir-ao-morrer-com-keepinventory: false

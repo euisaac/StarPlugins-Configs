@@ -1,0 +1,563 @@
+# ╔═══════════════════════════════════════╗
+# ║          StarEfeitos - Lang           ║
+# ║         Autor: EuIsaac                ║
+# ╚═══════════════════════════════════════╝
+
+plugin:
+  habilitado: 'StarEfeitos habilitado com sucesso!'
+  desabilitado: 'StarEfeitos desabilitado.'
+
+# Mensagens gerais
+geral:
+  sem-permissao: '%prefix%&cVocê não tem permissão para fazer isso.'
+  item-invalido: '%prefix%&cVocê precisa estar segurando um item para usar este comando.'
+  config-recarregada: '%prefix%&aConfigurações recarregadas com sucesso!'
+  uso-comando: '%prefix%&cUso: &e/starefeitos <editar|preset|historico|itens|todositens|recarregar>'
+  jogador-offline: '%prefix%&cJogador &f%jogador% &cnão está online.'
+  informe-jogador: '%prefix%&cInforme o jogador: &fjogador:<nick>'
+  ajuda:
+    - '&8&m          &r &b✦ StarEfeitos &8&m          '
+    - '&e/se &7- menu do item na mão (tudo num lugar só)'
+    - '&e/se editar &7- efeitos · &e/se habilidades &7- habilidades'
+    - '&e/se acoes &7- ações ao clicar · &e/se consumo &7- ações ao comer/beber'
+    - '&e/se restricoes &7- permissão para usar/vestir e travas'
+    - '&e/se acao <adicionar|remover|limpar|usos|recarga|listar> &7- ações por comando'
+    - '&e/se trava <nome> &7- liga/desliga uma trava'
+    - '&e/se info &7- tudo o que o item tem'
+    - '&e/se itemtag <status|converter [jogador|todos]> &7- itens do ItemTag'
+    - '&e/se preset|historico|itens|todositens|recarregar'
+    - '&8Comandos de ação/trava aceitam &7jogador:<nick> &8(console).'
+
+# Lore do item
+lore:
+  efeitos-cabecalho: '&aEfeitos:'
+  efeito-linha: '&7%efeito% &c%nivel%'
+  habilidades-cabecalho: '&aHabilidades:'
+  habilidade-linha: '&7%habilidade%'
+  usos-linha: '&7Usos: &f%usos%&7/&f%max%'
+
+# Menu de edição de efeitos
+menu:
+  titulo: '&8✦ &bEditar Efeitos &8✦'
+
+  # Item de efeito no menu
+  efeito:
+    nome: '&b%efeito%'
+    lore:
+      - '&7Estado: %estado%'
+      - ''
+      - '&bNível: &e%nivel% &7[Clique Esquerdo/Direito para alterar]'
+      - '&bPartículas: &e%particulas% &7[Shift + Clique Esquerdo para alternar]'
+      - '&bAmbiente: &e%ambiente% &7[Shift + Clique Direito para alternar]'
+      - ''
+      - '&cClique do Meio para remover'
+    estado-ativo: '&aAtivo'
+    estado-inativo: '&cInativo'
+    particulas-sim: '&aAtivadas'
+    particulas-nao: '&cDesativadas'
+    ambiente-sim: '&aAtivado'
+    ambiente-nao: '&cDesativado'
+
+  # Botões de ação
+  salvar-preset:
+    nome: '&6✦ Salvar Preset'
+    lore:
+      - '&7Salva a configuração atual de efeitos'
+      - '&7como um preset reutilizável.'
+      - ''
+      - '&eClique para salvar'
+
+  editar-habilidades:
+    nome: '&a✦ Editar Habilidades'
+    lore:
+      - '&7Configura habilidades especiais'
+      - '&7para este item.'
+      - ''
+      - '&eClique para abrir'
+
+  carregar-preset:
+    nome: '&d✦ Carregar Preset'
+    lore:
+      - '&7Carrega um preset salvo anteriormente'
+      - '&7nos efeitos do item atual.'
+      - ''
+      - '&eClique para ver presets'
+
+  separador:
+    nome: ' '
+
+  # Slots de equipamento — onde os efeitos do item funcionam
+  slot-ativo:
+    sufixo: '&a [ATIVO]'
+    lore-extra:
+      - ''
+      - '&7Efeitos &aativos &7neste slot.'
+      - '&cClique para desativar'
+  slot-inativo:
+    sufixo: '&c [INATIVO]'
+    lore-extra:
+      - ''
+      - '&7Efeitos &cinativos &7neste slot.'
+      - '&aClique para ativar'
+
+  slots:
+    HELMET:
+      nome: '&f⛨ Capacete'
+      lore:
+        - '&7Ativa os efeitos quando o item'
+        - '&7estiver no slot de capacete.'
+    CHESTPLATE:
+      nome: '&f⛨ Peitoral'
+      lore:
+        - '&7Ativa os efeitos quando o item'
+        - '&7estiver no slot de peitoral.'
+    LEGGINGS:
+      nome: '&f⛨ Calças'
+      lore:
+        - '&7Ativa os efeitos quando o item'
+        - '&7estiver no slot de calças.'
+    BOOTS:
+      nome: '&f⛨ Botas'
+      lore:
+        - '&7Ativa os efeitos quando o item'
+        - '&7estiver no slot de botas.'
+    MAIN_HAND:
+      nome: '&f⚔ Mão Principal'
+      lore:
+        - '&7Ativa os efeitos quando o item'
+        - '&7estiver na mão principal.'
+    OFF_HAND:
+      nome: '&f🛡 Mão Secundária'
+      lore:
+        - '&7Ativa os efeitos quando o item'
+        - '&7estiver na mão secundária.'
+
+# Menu de habilidades
+menu-habilidades:
+  titulo: '&8✦ &aHabilidades &8✦'
+
+  menu-principal:
+    nome: '&e✦ Menu do Item'
+    lore:
+      - '&7Ações, restrições, travas'
+      - '&7e o resto do item.'
+      - ''
+      - '&eClique para abrir'
+
+  editar-efeitos:
+    nome: '&b✦ Editar Efeitos'
+    lore:
+      - '&7Volta ao menu de edição'
+      - '&7de efeitos do item.'
+      - ''
+      - '&eClique para voltar'
+
+  habilidade:
+    nome: '&b%habilidade%'
+    lore:
+      - '&7Estado: %estado%'
+      - ''
+      - '&eClique para ativar/desativar'
+    estado-ativo: '&aAtivo'
+    estado-inativo: '&cInativo'
+
+# Menu de presets
+menu-preset:
+  titulo: '&8✦ &dPresets &8✦'
+
+  item:
+    nome: '&d%nome%'
+    lore:
+      - '&7Efeitos:'
+      - '%efeitos%'
+      - ''
+      - '&aClique para aplicar'
+      - '&cShift + Clique para deletar'
+
+  nenhum:
+    nome: '&cNenhum preset salvo'
+    lore:
+      - '&7Crie presets no menu de edição.'
+
+  voltar:
+    nome: '&7← Voltar'
+    lore:
+      - '&7Volta para o menu de edição'
+
+# Mensagens de preset
+preset:
+  digitar-nome: '%prefix%&eDigite o &bnome do preset &eno chat &7(ou &ccancel &7para cancelar):'
+  nome-cancelado: '%prefix%&7Operação cancelada.'
+  nome-invalido: '%prefix%&cNome inválido. Use apenas letras, números e underscore.'
+  salvo: '%prefix%&aPreset &b%nome% &asalvo com sucesso!'
+  carregado: '%prefix%&aPreset &b%nome% &aaplicado ao item com sucesso!'
+  deletado: '%prefix%&aPreset &b%nome% &adeletado com sucesso!'
+  nao-encontrado: '%prefix%&cPreset &b%nome% &cnão encontrado.'
+  ja-existe: '%prefix%&cPreset &b%nome% &cjá existe. Use outro nome.'
+  sem-efeitos: '%prefix%&cO item não possui efeitos para salvar.'
+  lista-titulo: '%prefix%&bPresets salvos:'
+  lista-item: '  &7- &e%nome%'
+  lista-vazia: '%prefix%&7Nenhum preset salvo ainda.'
+
+# Menu de histórico
+menu-historico:
+  titulo: '&8✦ &eHistórico de Itens &8✦'
+  anterior: '&7← Página Anterior'
+  proxima: '&7Próxima Página →'
+
+# Menu de itens ativos (slots equipados)
+menu-itens:
+  titulo: '&8✦ &bItens Ativos &8✦'
+  nenhum: '&cNenhum item ativo com efeitos encontrado'
+  anterior: '&7← Página Anterior'
+  proxima: '&7Próxima Página →'
+
+# Menu de todos os itens (qualquer slot)
+menu-todositens:
+  titulo: '&8✦ &eTodos os Itens &8✦'
+  nenhum: '&cNenhum item com efeitos encontrado'
+  anterior: '&7← Página Anterior'
+  proxima: '&7Próxima Página →'
+
+# Mensagens de histórico
+historico:
+  deletado: '%prefix%&7Entrada removida do histórico.'
+  aplicado: '%prefix%&aEfeitos do histórico aplicados ao item!'
+
+# Mensagens de itens
+itens:
+  dono-offline: '%prefix%&cO dono deste item está offline.'
+
+# Mensagens de efeitos
+efeito:
+  adicionado: '%prefix%&aEfeito &b%efeito% &aadicionado ao item!'
+  removido: '%prefix%&7Efeito &b%efeito% &7removido do item.'
+  nivel-alterado: '%prefix%&bNível do efeito &e%efeito% &balterado para &e%nivel%&b.'
+  nivel-maximo: '%prefix%&cNível máximo atingido &7(máx: X).'
+  nivel-minimo: '%prefix%&cNível mínimo atingido &7(mín: I).'
+
+# Nomes dos efeitos em português
+efeitos:
+  minecraft:speed: 'Velocidade'
+  minecraft:slowness: 'Lentidão'
+  minecraft:haste: 'Agilidade'
+  minecraft:mining_fatigue: 'Fadiga de Mineração'
+  minecraft:strength: 'Força'
+  minecraft:instant_health: 'Saúde Instantânea'
+  minecraft:instant_damage: 'Dano Instantâneo'
+  minecraft:jump_boost: 'Impulso de Salto'
+  minecraft:nausea: 'Náusea'
+  minecraft:regeneration: 'Regeneração'
+  minecraft:resistance: 'Resistência'
+  minecraft:fire_resistance: 'Resistência ao Fogo'
+  minecraft:water_breathing: 'Respiração Aquática'
+  minecraft:invisibility: 'Invisibilidade'
+  minecraft:blindness: 'Cegueira'
+  minecraft:night_vision: 'Visão Noturna'
+  minecraft:hunger: 'Fome'
+  minecraft:weakness: 'Fraqueza'
+  minecraft:poison: 'Veneno'
+  minecraft:wither: 'Murchamento'
+  minecraft:health_boost: 'Aumento de Saúde'
+  minecraft:absorption: 'Absorção'
+  minecraft:saturation: 'Saturação'
+  minecraft:glowing: 'Brilhante'
+  minecraft:levitation: 'Levitação'
+  minecraft:luck: 'Sorte'
+  minecraft:unluck: 'Má Sorte'
+  minecraft:slow_falling: 'Queda Lenta'
+  minecraft:conduit_power: 'Poder do Conduto'
+  minecraft:dolphins_grace: 'Graça dos Golfinhos'
+  minecraft:bad_omen: 'Mau Presságio'
+  minecraft:hero_of_the_village: 'Herói da Aldeia'
+  minecraft:darkness: 'Escuridão'
+  minecraft:trial_omen: 'Presságio de Julgamento'
+  minecraft:raid_omen: 'Presságio de Ataque'
+  minecraft:wind_charged: 'Carregado de Vento'
+  minecraft:weaving: 'Entrelaçamento'
+  minecraft:oozing: 'Exsudação'
+  minecraft:infested: 'Infestado'
+
+# ─── Ações dos itens ───────────────────────────────────────────────
+acoes:
+  sem-permissao-usar: '%prefix%&cVocê precisa da permissão &f%permissao% &cpara usar este item.'
+  uso:
+    - '&e/se acao adicionar [consumo] <tipo> <informação>'
+    - '&e/se acao remover [consumo] <número>'
+    - '&e/se acao limpar [consumo]'
+    - '&e/se acao usos <número|infinito>'
+    - '&e/se acao recarga [consumo] <segundos>'
+    - '&e/se acao listar [consumo]'
+  tipo-invalido: '%prefix%&cTipo &f%tipo% &cnão existe. Tipos: &7%tipos%'
+  adicionada: '%prefix%&aAção adicionada: &f%acao%'
+  removida: '%prefix%&7Ação removida: &f%acao%'
+  limpas: '%prefix%&7Ações removidas do item.'
+  indice-invalido: '%prefix%&cNúmero de ação inválido. Veja &f/se acao listar'
+  usos-definidos: '%prefix%&aUsos do item: &f%usos%'
+  recarga-definida: '%prefix%&aRecarga: &f%tempo%s'
+  nenhuma: '%prefix%&7O item não tem ações.'
+
+# ─── Travas ────────────────────────────────────────────────────────
+travas:
+  nao-colocar: '%prefix%&cEste item não pode ser colocado.'
+  nao-vestir: '%prefix%&cEste item não pode ser vestido.'
+  sem-permissao-vestir: '%prefix%&cVocê precisa da permissão &f%permissao% &cpara vestir este item.'
+  uso: '%prefix%&cUso: &e/se trava <nome>&c. Travas: &7%travas%'
+  ligada: '%prefix%&aTrava ligada: &f%trava%'
+  desligada: '%prefix%&7Trava desligada: &f%trava%'
+
+# ─── ItemTag ───────────────────────────────────────────────────────
+itemtag:
+  uso:
+    - '&e/se itemtag status &7- a conversão está ligada?'
+    - '&e/se itemtag converter [jogador|todos] &7- converte os itens agora'
+  status-ativo: '%prefix%&aConversão do ItemTag ligada: &7itens do ItemTag viram itens do StarEfeitos ao chegarem ao jogador.'
+  status-inativo: '%prefix%&cConversão do ItemTag desligada &7(desativada no config ou o ItemTag ainda está no servidor).'
+  desligado: '%prefix%&cA conversão do ItemTag está desligada &7(tire o ItemTag do servidor ou ligue no config).'
+  convertidos: '%prefix%&a%quantidade% &7item(ns) convertido(s) de &f%jogadores% &7jogador(es).'
+  convertido-um: '%prefix%&aItem convertido do ItemTag para o StarEfeitos!'
+
+# ─── /se info ──────────────────────────────────────────────────────
+info:
+  titulo: '&8&m          &r &b✦ Item &8&m          '
+  efeitos: '&7Efeitos: %valor%'
+  slots: '&7Slots ativos: &f%valor%'
+  habilidades: '&7Habilidades: &f%valor%'
+  acoes: '&7Ações ao clicar: &f%quantidade% &8(usos &f%usos%&8, recarga &f%recarga%&8)'
+  consumo: '&7Ações ao consumir: &f%quantidade%'
+  permissoes: '&7Permissão para usar: &f%usar% &8· &7para vestir: &f%vestir%'
+  travas: '&7Travas: &f%valor%'
+  itemtag: '&eEste item ainda tem dados do ItemTag &7(será convertido ao chegar ao jogador).'
+
+# ─── Menus novos ───────────────────────────────────────────────────
+menu-novo:
+  fechar: '&cFechar'
+  voltar: '&cVoltar'
+  sem-item: '&cO item não está mais lá'
+  ligado: '&aLigado'
+  desligado: '&cDesligado'
+  numero-invalido: '%prefix%&cNúmero inválido.'
+  cancelado: '%prefix%&7Cancelado.'
+  cancelar-dica: '&8(digite &ccancelar &8para desistir)'
+
+  principal:
+    titulo: '&8✦ &bMenu do Item &8✦'
+    efeitos:
+      nome: '&b✦ Efeitos'
+      lore:
+        - '&7Efeitos de poção enquanto o item'
+        - '&7estiver num slot ativo.'
+        - ''
+        - '&7No item: &f%quantidade%'
+        - '&eClique para editar'
+    habilidades:
+      nome: '&a✦ Habilidades e Addons'
+      lore:
+        - '&7Voar, vínculo espiritual e os'
+        - '&7addons (Poderes, Manopla...).'
+        - ''
+        - '&7No item: &f%quantidade%'
+        - '&eClique para editar'
+    acoes:
+      nome: '&6✦ Ações ao Clicar'
+      lore:
+        - '&7Comandos, mensagens, sons, efeitos,'
+        - '&7projéteis... no clique direito.'
+        - ''
+        - '&7Ações: &f%quantidade% &8· &7usos: &f%usos%'
+        - '&eClique para editar'
+    consumo:
+      nome: '&6✦ Ações ao Consumir'
+      lore:
+        - '&7O mesmo, mas ao comer ou beber'
+        - '&7o item.'
+        - ''
+        - '&7Ações: &f%quantidade%'
+        - '&eClique para editar'
+    restricoes:
+      nome: '&c✦ Permissões'
+      lore:
+        - '&7Quem pode usar e quem pode'
+        - '&7vestir o item.'
+        - ''
+        - '&7Usar: &f%usar%'
+        - '&7Vestir: &f%vestir%'
+        - '&eClique para editar'
+    travas:
+      nome: '&c✦ Travas'
+      lore:
+        - '&7Não renomear, não encantar,'
+        - '&7não colocar, some ao morrer...'
+        - ''
+        - '&7Ligadas: &f%quantidade%'
+    itemtag:
+      nome: '&e✦ Converter do ItemTag'
+      lore:
+        - '&7Este item ainda está no formato'
+        - '&7do ItemTag.'
+        - ''
+        - '&eClique para converter agora'
+    info:
+      nome: '&f✦ Informações'
+      lore:
+        - '&7Mostra no chat tudo o que'
+        - '&7o item tem.'
+    presets:
+      nome: '&d✦ Presets de Efeitos'
+      lore:
+        - '&eClique para abrir'
+    historico:
+      nome: '&e✦ Histórico'
+      lore:
+        - '&eClique para abrir'
+
+  acoes:
+    titulo-clique: '&8✦ &6Ações ao Clicar &8✦'
+    titulo-consumo: '&8✦ &6Ações ao Consumir &8✦'
+    acao:
+      nome: '&f#%numero% &e%tipo%'
+      lore:
+        - '&eEsquerdo: editar'
+        - '&eShift+Esquerdo: subir'
+        - '&cDireito: remover'
+    adicionar:
+      nome: '&a+ Adicionar Ação'
+      lore:
+        - '&7Escolha o tipo e digite a'
+        - '&7informação no chat.'
+    usos:
+      nome: '&eUsos: &f%usos%'
+      lore:
+        - '&7Quantas vezes as ações rodam.'
+        - '&eEsquerdo: +1 · Direito: -1'
+        - '&eShift+Esquerdo: infinito'
+        - '&eShift+Direito: digitar'
+    consumir:
+      nome: '&eSumir no último uso: %estado%'
+      lore:
+        - '&7Ligado: o item some quando os'
+        - '&7usos acabam. Desligado: fica,'
+        - '&7mas para de funcionar.'
+    mostrar-usos:
+      nome: '&eMostrar usos na lore: %estado%'
+      lore:
+        - '&7Mostra "Usos: x/y" no item.'
+    recarga:
+      nome: '&eRecarga: &f%tempo%'
+      lore:
+        - '&7Tempo entre um uso e outro.'
+        - '&eClique para digitar (segundos)'
+    grupo:
+      nome: '&eGrupo da recarga: &f%grupo%'
+      lore:
+        - '&7Itens no mesmo grupo dividem'
+        - '&7a mesma recarga.'
+        - '&eClique para digitar'
+    recarga-msg:
+      nome: '&eMensagem de recarga &8(%tipo%)'
+      lore:
+        - '&7Atual: &f%mensagem%'
+        - '&7Use &f%tempo% &7para o tempo restante.'
+        - '&eClique: digitar · Shift: chat/actionbar'
+    recarga-visual:
+      nome: '&eRecarga visual: %estado%'
+      lore:
+        - '&7Mostra a recarga no próprio item'
+        - '&7(a sombra branca da hotbar).'
+    permissao:
+      nome: '&ePermissão: &f%permissao%'
+      lore:
+        - '&7Quem não tiver não ativa as ações.'
+        - '&eClique para digitar (nenhum = sem)'
+    limpar:
+      nome: '&cRemover todas as ações'
+      lore:
+        - '&eShift + clique para confirmar'
+
+  tipos:
+    titulo: '&8✦ &6Tipo da Ação &8✦'
+    command:
+      nome: '&eComando do jogador'
+      lore: ['&7Roda como se o jogador digitasse.', '&8Ex.: spawn']
+      exemplo: 'spawn'
+    servercommand:
+      nome: '&eComando do console'
+      lore: ['&7Roda pelo console. %player% = jogador.', '&8Ex.: give %player% diamond 1']
+      exemplo: 'give %player% diamond 1'
+    commandasop:
+      nome: '&eComando como OP'
+      lore: ['&7Roda como o jogador, com OP só', '&7naquele instante.', '&8Ex.: gamemode creative']
+      exemplo: 'fly'
+    message:
+      nome: '&eMensagem'
+      lore: ['&7Mensagem no chat (&, &#RRGGBB,', '&7MiniMessage e PlaceholderAPI).']
+      exemplo: '&aVocê usou o item!'
+    actionbar:
+      nome: '&eBarra de ação'
+      lore: ['&7Texto acima da hotbar.']
+      exemplo: '&e+10 de força!'
+    title:
+      nome: '&eTítulo'
+      lore: ['&7Título|subtítulo na tela.']
+      exemplo: '&6Poder!|&7ativado'
+    sound:
+      nome: '&eSom'
+      lore: ['&7<SOM> [volume] [tom] [só para ele]']
+      exemplo: 'ENTITY_PLAYER_LEVELUP 1 1'
+    potion:
+      nome: '&eEfeito de poção'
+      lore: ['&7<efeito> <ticks|infinite> <nível>']
+      exemplo: 'speed 200 2'
+    delay:
+      nome: '&eAtraso'
+      lore: ['&7<ticks> <tipo> <informação>', '&7Roda outra ação depois.']
+      exemplo: '40 message &72 segundos depois...'
+    permission:
+      nome: '&eSe tiver permissão'
+      lore: ['&7<perm|-perm> <tipo> <informação>', '&7Só roda se tiver (ou não, com -).']
+      exemplo: 'vip.ouro servercommand give %player% emerald 1'
+    summon:
+      nome: '&eInvocar entidade'
+      lore: ['&7<entidade> [quantidade] [espalhar]']
+      exemplo: 'wolf 2'
+    projectile:
+      nome: '&eProjétil'
+      lore: ['&7<entidade> [velocidade] [imprecisão]', '&7[repetições] [intervalo]']
+      exemplo: 'snowball 2 0 3 5'
+    throwtnt:
+      nome: '&eArremessar TNT'
+      lore: ['&7[velocidade] [imprecisão] [pavio]', '&7[repetições] [intervalo]']
+      exemplo: '1.5 0 60'
+
+  restricoes:
+    titulo: '&8✦ &cPermissões e Travas &8✦'
+    usar:
+      nome: '&ePermissão para usar: &f%permissao%'
+      lore:
+        - '&7Sem ela o jogador não usa o item'
+        - '&7(clique, comer, ações).'
+        - '&eClique para digitar (nenhum = sem)'
+    usar-msg:
+      nome: '&eMensagem de "sem permissão para usar"'
+      lore: ['&7Atual: &f%mensagem%', '&eClique para digitar (nenhum = padrão)']
+    vestir:
+      nome: '&ePermissão para vestir: &f%permissao%'
+      lore:
+        - '&7Sem ela a armadura volta para'
+        - '&7o inventário.'
+        - '&eClique para digitar (nenhum = sem)'
+    vestir-msg:
+      nome: '&eMensagem de "sem permissão para vestir"'
+      lore: ['&7Atual: &f%mensagem%', '&eClique para digitar (nenhum = padrão)']
+    trava-ligada: '&c● Ligada &7(clique para desligar)'
+    trava-desligada: '&8○ Desligada &7(clique para ligar)'
+
+  perguntas:
+    nova-acao: '%prefix%&eDigite a informação da ação &f%tipo%&e. Exemplo: &7%exemplo% &8(- para nenhuma)'
+    editar-acao: '%prefix%&eDigite a nova informação da ação:'
+    usos: '%prefix%&eDigite quantos usos (ou &finfinito&e):'
+    recarga: '%prefix%&eDigite a recarga em segundos (0 = sem):'
+    grupo: '%prefix%&eDigite o grupo da recarga (nenhum = padrão):'
+    recarga-msg: '%prefix%&eDigite a mensagem de recarga (nenhum = sem mensagem):'
+    permissao: '%prefix%&eDigite a permissão (nenhum = sem):'
+    mensagem-permissao: '%prefix%&eDigite a mensagem (%permissao% = a permissão; nenhum = padrão):'
