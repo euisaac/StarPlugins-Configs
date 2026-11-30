@@ -1,0 +1,70 @@
+# ==========================================================================
+#  StarEmpresario - cargos
+# --------------------------------------------------------------------------
+#  Nivel                            quem tem nivel maior manda em quem tem
+#                                   nivel menor (o patrao manda em todos)
+#  Multiplicador da meta            sobre a meta do dia do ramo
+#  Multiplicador do salario minimo  o menor salario deste cargo e o salario
+#                                   minimo do config.yml vezes este numero
+#  Maximo por empresa               0 = sem limite
+#  Permissoes                       o que o cargo faz alem de trabalhar:
+#    CONTRATAR  mandar propostas e aceitar candidatos
+#    DEMITIR    demitir quem tem cargo abaixo
+#    VER_BANCO  ver saldo e extrato do banco da empresa
+#    DEPOSITAR  depositar no banco da empresa
+#    SACAR      sacar do banco da empresa
+#    SALARIOS   mudar salario e cargo de quem esta abaixo
+#    VAGAS      abrir e fechar vagas
+#    TERRENO    mudar o ponto de entrada do terreno
+# ==========================================================================
+
+Versao do modelo: 1
+
+# Cargo padrao de quem entra por uma vaga.
+Cargo inicial: 'funcionario'
+
+Cargos:
+  estagiario:
+    Nome: '&7Estagiario'
+    Icone: WOODEN_HOE
+    Nivel: 1
+    Multiplicador da meta: 0.5
+    Multiplicador do salario minimo: 0.6
+    Maximo por empresa: 0
+    Permissoes: []
+
+  funcionario:
+    Nome: '&fFuncionario'
+    Icone: IRON_HOE
+    Nivel: 2
+    Multiplicador da meta: 1.0
+    Multiplicador do salario minimo: 1.0
+    Maximo por empresa: 0
+    Permissoes: []
+
+  supervisor:
+    Nome: '&eSupervisor'
+    Icone: GOLDEN_HOE
+    Nivel: 3
+    Multiplicador da meta: 1.2
+    Multiplicador do salario minimo: 1.5
+    Maximo por empresa: 2
+    Permissoes:
+      - VER_BANCO
+      - VAGAS
+
+  gerente:
+    Nome: '&bGerente'
+    Icone: DIAMOND_HOE
+    Nivel: 4
+    Multiplicador da meta: 0.8
+    Multiplicador do salario minimo: 2.0
+    Maximo por empresa: 1
+    Permissoes:
+      - CONTRATAR
+      - DEMITIR
+      - VER_BANCO
+      - DEPOSITAR
+      - SALARIOS
+      - VAGAS
+      - TERRENO

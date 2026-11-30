@@ -1,0 +1,1406 @@
+# ==========================================================================
+#  StarEmpresario - menus
+# --------------------------------------------------------------------------
+#  Cada tela: Titulo, Linhas (1 a 6), Enfeite (vidro de fundo), Slots (onde
+#  entra o conteudo da lista, quando a tela tem lista) e Itens (botoes).
+#
+#  Botao: Material, Slot ou Slots, Nome, Lore, Brilho, Quantidade,
+#         Textura (hash/URL/base64 de cabeca) ou Dono (nick),
+#         Permissao (+ "Esconder sem permissao"), Condicao e Acoes.
+#  Condicao: nome da condicao da tela; '!' na frente nega. Ex.: '!patrao'.
+#  Acoes (uma por linha; [esquerdo] [direito] [shift] [shift_direito] [meio]
+#  [q] na frente = so nesse clique):
+#    telas: principal, abrir, vagas, propostas, carteira, tops, ajuda,
+#           funcionarios, contratar, candidatos, banco, extrato, beneficios,
+#           terreno, configurar, contrato
+#    gerais: voltar, fechar, anterior, proxima, atualizar,
+#           comando: <cmd>, console: <cmd>, mensagem: <texto>, som: <SOM>,
+#           titulo: <titulo<nl>subtitulo>, actionbar: <texto>
+#    e as proprias de cada tela (escritas acima dela).
+#
+#  Variaveis da empresa (valem nas telas da empresa): {empresa} {id} {tag}
+#  {descricao} {dono} {ramo} {ramo_icone} {estado} {fundo} {divida} {prazo}
+#  {receita} {receita_ciclo} {impostos_pagos} {salarios_pagos}
+#  {funcionarios} {max_funcionarios} {vagas} {folha} {folha_salarios}
+#  {folha_beneficios} {folha_impostos} {livre} {comissao} {comissao_maxima}
+#  {tamanho} {mundo} {coordenadas} {criada} {candidatos} {vagas_abertas}
+#  {vaga_cargo} {vaga_salario} {beneficios} {pagamentos_em_dia} {atrasos}
+#  Do contrato de quem olha: {cargo} {salario} {meta} {meta_feita}
+#  {meta_barra} {faltas} {limite_faltas} {producao_hoje} {producao}
+#  {contratado} {comissao_pendente}
+#  Sempre: {jogador} {proximo_pagamento} {propostas} {modo_terreno}
+#  {salario_minimo} {saldo_carteira} {pagina} {paginas}
+#
+#  Botao de fechar/voltar e RED_DYE (corante vermelho) em todas as telas.
+# ==========================================================================
+
+Versao do modelo: 1
+
+# --------------------------------------------------------------------------
+# /empresa de quem ainda nao tem empresa
+#  Condicoes: preso, fianca, tem_propostas
+# --------------------------------------------------------------------------
+Inicio:
+  Titulo: '&8Empresas'
+  Linhas: 5
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    Info:
+      Slot: 4
+      Material: NETHER_STAR
+      Nome: '&#F2B01E&lEMPRESAS'
+      Lore:
+        - '&7Abra a sua empresa ou trabalhe'
+        - '&7na de outro jogador.'
+        - ''
+        - ' &7Salario minimo: &f{salario_minimo}'
+        - ' &7Proximo pagamento em &f{proximo_pagamento}'
+        - ' &7Terreno: &f{modo_terreno}'
+    Abrir:
+      Slot: 20
+      Material: EMERALD
+      Nome: '&a&lAbrir uma empresa'
+      Lore:
+        - '&7Escolha o ramo (fazenda, mobtrap...),'
+        - '&7ganhe um terreno empresarial e contrate.'
+        - ''
+        - '&eClique para escolher o ramo'
+      Condicao: '!preso'
+      Acoes: [ abrir ]
+    Vagas:
+      Slot: 22
+      Material: WRITABLE_BOOK
+      Nome: '&e&lProcurar emprego'
+      Lore:
+        - '&7Empresas contratando agora.'
+        - '&7Candidate-se e espere o patrao.'
+        - ''
+        - '&eClique para ver as vagas'
+      Condicao: '!preso'
+      Acoes: [ vagas ]
+    Propostas:
+      Slot: 24
+      Material: PAPER
+      Nome: '&b&lPropostas &7({propostas})'
+      Lore:
+        - '&7Propostas de emprego que os'
+        - '&7patroes mandaram para voce.'
+        - ''
+        - '&eClique para ver'
+      Brilho: false
+      Acoes: [ propostas ]
+    Carteira:
+      Slot: 30
+      Material: BOOK
+      Nome: '&fCarteira de trabalho'
+      Lore:
+        - '&7Seus empregos, metas e producao.'
+      Acoes: [ carteira ]
+    Tops:
+      Slot: 31
+      Material: GOLDEN_HELMET
+      Nome: '&6Tops'
+      Lore:
+        - '&7As maiores empresas e os'
+        - '&7melhores trabalhadores.'
+      Acoes: [ tops ]
+    Ajuda:
+      Slot: 32
+      Material: BOOK
+      Nome: '&dComo funciona'
+      Lore:
+        - '&7Tudo explicado em poucas linhas.'
+      Acoes: [ ajuda ]
+    Preso:
+      Slot: 22
+      Material: IRON_BARS
+      Nome: '&c&lVoce esta preso'
+      Lore:
+        - '&7Sua empresa {preso_empresa}&7 faliu'
+        - '&7sem pagar os funcionarios.'
+        - '&7Preso desde &f{preso_desde}&7.'
+        - ''
+        - '&7So a staff pode soltar.'
+      Condicao: preso
+    Fianca:
+      Slot: 20
+      Material: GOLD_INGOT
+      Nome: '&6Pagar a fianca'
+      Lore:
+        - '&7Valor: &f{fianca}'
+        - ''
+        - '&eClique para pagar e sair'
+      Condicao: fianca
+      Acoes: [ fianca ]
+    Fechar:
+      Slot: 40
+      Material: RED_DYE
+      Nome: '&cFechar'
+      Acoes: [ fechar ]
+
+# --------------------------------------------------------------------------
+# /empresa de quem e da empresa (patrao ou funcionario)
+#  Acoes proprias: ir
+#  Condicoes: patrao, funcionario, atrasada, suspensa, sem_terreno,
+#  pode_banco, pode_contratar, pode_vagas, pode_terreno, vagas_abertas
+# --------------------------------------------------------------------------
+Empresa:
+  Titulo: '&8{empresa}'
+  Linhas: 6
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    Info:
+      Slot: 4
+      Material: '{ramo_icone}'
+      Nome: '{empresa} &8{tag}'
+      Lore:
+        - '&7Ramo: &f{ramo} &8| &7Situacao: {estado}'
+        - '&7Patrao: &f{dono}'
+        - '&7Equipe: &f{funcionarios}/{max_funcionarios} &8| &7Vagas {vagas_abertas}'
+        - ''
+        - ' &7Banco: &a{fundo}'
+        - ' &7Proxima folha: &f{folha} &7em &f{proximo_pagamento}'
+        - ' &7Faturado no periodo: &f{receita_ciclo}'
+        - ''
+        - ' &7Seu cargo: {cargo}'
+    Atrasada:
+      Slot: 13
+      Material: REDSTONE_BLOCK
+      Nome: '&c&lEMPRESA ATRASADA'
+      Lore:
+        - '&7Divida: &f{divida}'
+        - '&7Prazo para pagar: &f{prazo}'
+        - ''
+        - '&7Sem pagar, a empresa vai a falencia'
+        - '&7e o patrao vai preso.'
+        - ''
+        - '&eClique para abrir o banco'
+      Brilho: true
+      Condicao: atrasada
+      Acoes: [ banco ]
+    Suspensa:
+      Slot: 13
+      Material: ORANGE_DYE
+      Nome: '&6&lEMPRESA SUSPENSA'
+      Lore:
+        - '&7A staff suspendeu a empresa:'
+        - '&7ninguem produz ate ela voltar.'
+      Condicao: suspensa
+    SemTerreno:
+      Slot: 13
+      Material: BARRIER
+      Nome: '&c&lSEM TERRENO'
+      Lore:
+        - '&7O terreno do StarTerrenos sumiu'
+        - '&7ou mudou de dono. Fale com a staff.'
+      Condicao: sem_terreno
+    Funcionarios:
+      Slot: 19
+      Material: PLAYER_HEAD
+      Nome: '&eEquipe'
+      Lore:
+        - '&7{funcionarios} funcionario(s): cargo,'
+        - '&7salario, meta e faltas de cada um.'
+      Acoes: [ funcionarios ]
+    Contratar:
+      Slot: 20
+      Material: EMERALD
+      Nome: '&aContratar'
+      Lore:
+        - '&7Mande uma proposta para um'
+        - '&7jogador online.'
+        - '&7Vagas livres: &f{vagas}'
+      Condicao: pode_contratar
+      Acoes: [ contratar ]
+    Candidatos:
+      Slot: 21
+      Material: WRITABLE_BOOK
+      Nome: '&eVagas e candidatos &7({candidatos})'
+      Lore:
+        - '&7Vagas: {vagas_abertas}'
+        - '&7Cargo: &f{vaga_cargo} &7- salario &f{vaga_salario}'
+      Condicao: pode_vagas
+      Acoes: [ candidatos ]
+    Banco:
+      Slot: 22
+      Material: GOLD_INGOT
+      Nome: '&6Banco da empresa'
+      Lore:
+        - '&7Saldo: &a{fundo}'
+        - '&7Livre para sacar: &f{livre}'
+        - ''
+        - '&7Depositar, sacar e extrato.'
+      Condicao: pode_banco
+      Acoes: [ banco ]
+    Beneficios:
+      Slot: 23
+      Material: CAKE
+      Nome: '&dBeneficios'
+      Lore:
+        - '&7{beneficios}'
+      Acoes: [ beneficios ]
+    Terreno:
+      Slot: 24
+      Material: GRASS_BLOCK
+      Nome: '&2Terreno empresarial'
+      Lore:
+        - '&7{tamanho} em &f{mundo} &7({coordenadas})'
+        - '&7Ir, definir a entrada, ver a divisa.'
+      Acoes: [ terreno ]
+    Configurar:
+      Slot: 25
+      Material: COMPARATOR
+      Nome: '&fConfigurar'
+      Lore:
+        - '&7Nome, tag, descricao, comissao,'
+        - '&7vagas e fechar a empresa.'
+      Condicao: patrao
+      Acoes: [ configurar ]
+    Contrato:
+      Slot: 25
+      Material: PAPER
+      Nome: '&fMeu contrato'
+      Lore:
+        - '&7Cargo {cargo} &7- salario &f{salario}'
+        - '&7Meta de hoje: {meta_barra} &f{meta_feita}/{meta}'
+        - '&7Faltas seguidas: &f{faltas}/{limite_faltas}'
+      Condicao: funcionario
+      Acoes: [ contrato ]
+    Ir:
+      Slot: 31
+      Material: ENDER_PEARL
+      Nome: '&bIr trabalhar'
+      Lore:
+        - '&7Vai para a entrada do terreno.'
+      Acoes: [ ir ]
+    Carteira:
+      Slot: 38
+      Material: BOOK
+      Nome: '&fCarteira de trabalho'
+      Acoes: [ carteira ]
+    Tops:
+      Slot: 40
+      Material: GOLDEN_HELMET
+      Nome: '&6Tops'
+      Acoes: [ tops ]
+    Ajuda:
+      Slot: 42
+      Material: BOOK
+      Nome: '&dComo funciona'
+      Acoes: [ ajuda ]
+    Fechar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cFechar'
+      Acoes: [ fechar ]
+
+# --------------------------------------------------------------------------
+# Meu contrato (funcionario)
+#  Acoes proprias: ir, pedir_demissao
+# --------------------------------------------------------------------------
+Contrato:
+  Titulo: '&8Meu contrato'
+  Linhas: 4
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    Info:
+      Slot: 13
+      Material: PAPER
+      Nome: '&f{empresa}'
+      Lore:
+        - '&7Cargo: {cargo}'
+        - '&7Salario: &f{salario} &7por pagamento'
+        - '&7Comissao: &f{comissao}% &7do que voce produz'
+        - '&7Contratado em &f{contratado}'
+        - ''
+        - '&7Meta de hoje: {meta_barra}'
+        - '   &f{meta_feita}/{meta} &7pontos'
+        - '&7Faltas seguidas: &f{faltas}/{limite_faltas}'
+        - '&7Produzido hoje: &a{producao_hoje}'
+        - '&7Produzido nesta empresa: &a{producao}'
+        - ''
+        - '&7Beneficios: {beneficios}'
+        - '&7Proximo pagamento em &f{proximo_pagamento}'
+    Ir:
+      Slot: 11
+      Material: ENDER_PEARL
+      Nome: '&bIr trabalhar'
+      Acoes: [ ir ]
+    Beneficios:
+      Slot: 15
+      Material: CAKE
+      Nome: '&dBeneficios'
+      Acoes: [ beneficios ]
+    Demissao:
+      Slot: 27
+      Material: IRON_DOOR
+      Nome: '&cPedir demissao'
+      Lore:
+        - '&7Sai da empresa sem rescisao.'
+      Acoes: [ pedir_demissao ]
+    Voltar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# Terreno empresarial
+#  Acoes proprias: ir, definir_entrada, divisa
+# --------------------------------------------------------------------------
+Terreno:
+  Titulo: '&8Terreno da empresa'
+  Linhas: 3
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    Info:
+      Slot: 4
+      Material: GRASS_BLOCK
+      Nome: '&2Terreno de {tamanho}'
+      Lore:
+        - '&7Mundo &f{mundo} &7- centro &f{coordenadas}'
+        - '&7So a equipe entra aqui.'
+    Ir:
+      Slot: 11
+      Material: ENDER_PEARL
+      Nome: '&bIr para o terreno'
+      Acoes: [ ir ]
+    Entrada:
+      Slot: 13
+      Material: OAK_DOOR
+      Nome: '&aDefinir a entrada aqui'
+      Lore:
+        - '&7Fique dentro do terreno e clique.'
+      Condicao: pode_terreno
+      Acoes: [ definir_entrada ]
+    Divisa:
+      Slot: 15
+      Material: BLAZE_POWDER
+      Nome: '&eVer a divisa'
+      Lore:
+        - '&7Particulas na beira do terreno.'
+      Acoes: [ divisa ]
+    Voltar:
+      Slot: 22
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# Configurar (patrao)
+#  Acoes proprias: renomear, tag, descricao, comissao, vagas_alternar,
+#  fechar_empresa
+# --------------------------------------------------------------------------
+Configurar:
+  Titulo: '&8Configurar a empresa'
+  Linhas: 4
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    Nome:
+      Slot: 10
+      Material: NAME_TAG
+      Nome: '&eNome'
+      Lore:
+        - '&7Atual: {empresa}'
+      Acoes: [ renomear ]
+    Tag:
+      Slot: 11
+      Material: OAK_SIGN
+      Nome: '&eTag'
+      Lore:
+        - '&7Atual: &f{tag}'
+      Acoes: [ tag ]
+    Descricao:
+      Slot: 12
+      Material: WRITABLE_BOOK
+      Nome: '&eDescricao'
+      Lore:
+        - '&7{descricao}'
+      Acoes: [ descricao ]
+    Comissao:
+      Slot: 14
+      Material: EMERALD
+      Nome: '&aComissao da equipe'
+      Lore:
+        - '&7Atual: &f{comissao}% &7(maximo {comissao_maxima}%)'
+        - '&7Parte do que cada funcionario produz'
+        - '&7vai direto para ele.'
+      Acoes: [ comissao ]
+    Vagas:
+      Slot: 15
+      Material: LIME_DYE
+      Nome: '&aVagas: {vagas_abertas}'
+      Lore:
+        - '&7Abertas: a empresa aparece em'
+        - '&7/empresa vagas.'
+        - ''
+        - '&eClique para trocar'
+      Acoes: [ vagas_alternar ]
+    Fechar empresa:
+      Slot: 16
+      Material: TNT
+      Nome: '&4Fechar a empresa'
+      Lore:
+        - '&7Paga a rescisao a todos e devolve'
+        - '&7o que sobrar do banco para voce.'
+      Acoes: [ fechar_empresa ]
+    Voltar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# Como funciona (so texto)
+# --------------------------------------------------------------------------
+Ajuda:
+  Titulo: '&8Como funciona'
+  Linhas: 4
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    Abrir:
+      Slot: 10
+      Material: EMERALD
+      Nome: '&a1. Abrir'
+      Lore:
+        - '&7O patrao escolhe um ramo e paga'
+        - '&7a abertura. A empresa ganha um'
+        - '&7terreno onde so a equipe entra.'
+    Contratar:
+      Slot: 11
+      Material: WRITABLE_BOOK
+      Nome: '&e2. Contratar'
+      Lore:
+        - '&7Proposta direta ou vaga aberta.'
+        - '&7Cada cargo tem salario minimo e'
+        - '&7a empresa escolhe os beneficios.'
+    Trabalhar:
+      Slot: 12
+      Material: IRON_PICKAXE
+      Nome: '&b3. Trabalhar'
+      Lore:
+        - '&7Cada trabalho do ramo feito no'
+        - '&7terreno rende para o banco da'
+        - '&7empresa e conta na meta do dia.'
+    Pagar:
+      Slot: 13
+      Material: GOLD_INGOT
+      Nome: '&64. Dia do pagamento'
+      Lore:
+        - '&7Salarios, beneficios e impostos'
+        - '&7saem do banco da empresa.'
+        - '&7Proximo em &f{proximo_pagamento}&7.'
+    Meta:
+      Slot: 14
+      Material: CLOCK
+      Nome: '&c5. Metas e faltas'
+      Lore:
+        - '&7Quem nao bate a meta varios dias'
+        - '&7seguidos e desligado e punido.'
+        - '&7Quem some por muito tempo e'
+        - '&7demitido por justa causa.'
+    Divida:
+      Slot: 15
+      Material: REDSTONE_BLOCK
+      Nome: '&46. Divida e falencia'
+      Lore:
+        - '&7Sem dinheiro para a folha, a empresa'
+        - '&7atrasa. Sem pagar no prazo, quebra:'
+        - '&7o patrao vai preso e o servidor paga'
+        - '&7a rescisao da equipe.'
+    Tops:
+      Slot: 16
+      Material: GOLDEN_HELMET
+      Nome: '&67. Tops'
+      Lore:
+        - '&7As empresas mais ricas e os'
+        - '&7trabalhadores que mais produzem.'
+    Voltar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# Escolher o ramo da empresa nova
+#  Item: {ramo} {ramo_id} {icone} {tamanho} {custo} {max_funcionarios} {meta}
+#  {status} = descricao, acoes, StarTrabalhos e Status.Escolher
+# --------------------------------------------------------------------------
+Ramos:
+  Titulo: '&8Escolha o ramo'
+  Linhas: 5
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Item:
+    Material: '{icone}'
+    Nome: '{ramo}'
+    Lore:
+      - '&7Terreno: &f{tamanho} &8| &7Custo: &f{custo}'
+      - '&7Funcionarios: ate &f{max_funcionarios} &8| &7Meta: &f{meta}/dia'
+      - ''
+      - '{status}'
+  Status:
+    Escolher:
+      - ''
+      - '&eClique para abrir uma empresa deste ramo'
+    Sem permissao:
+      - ''
+      - '&cVoce nao pode abrir este ramo'
+  Vazio:
+    Slot: 22
+    Material: BARRIER
+    Nome: '&7Nenhum ramo configurado'
+  Itens:
+    Anterior:
+      Slot: 36
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Proxima:
+      Slot: 44
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+    Voltar:
+      Slot: 40
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# Lotes livres (modo LOTES)
+#  Item: {lote} {tamanho} {mundo} {coordenadas} {preco} {total}
+# --------------------------------------------------------------------------
+Lotes:
+  Titulo: '&8Lotes livres: {ramo}'
+  Linhas: 5
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Item:
+    Material: OAK_FENCE
+    Nome: '&fLote {lote}'
+    Lore:
+      - '&7Tamanho: &f{tamanho}'
+      - '&7Mundo &f{mundo} &7- centro &f{coordenadas}'
+      - '&7Preco do lote: &f{preco}'
+      - '&7Total com a abertura: &a{total}'
+      - ''
+      - '&eClique para abrir a empresa aqui'
+  Vazio:
+    Slot: 22
+    Material: BARRIER
+    Nome: '&7Nenhum lote livre desse tamanho'
+  Itens:
+    Anterior:
+      Slot: 36
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Proxima:
+      Slot: 44
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+    Voltar:
+      Slot: 40
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# A equipe
+#  Item: {jogador} {cargo} {salario} {meta} {meta_feita} {meta_barra}
+#  {faltas} {limite_faltas} {producao_hoje} {producao} {contratado}
+#  {situacao} {visto}
+# --------------------------------------------------------------------------
+Funcionarios:
+  Titulo: '&8Equipe ({funcionarios}/{max_funcionarios})'
+  Linhas: 6
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Item:
+    Material: PLAYER_HEAD
+    Dono: '{jogador}'
+    Nome: '&f{jogador} &8- {cargo}'
+    Lore:
+      - '&7Salario: &f{salario}'
+      - '&7Meta de hoje: {meta_barra} &f{meta_feita}/{meta}'
+      - '&7Faltas seguidas: &f{faltas}/{limite_faltas}'
+      - '&7Produziu hoje: &a{producao_hoje} &8| &7no total: &a{producao}'
+      - '&7Contratado em &f{contratado}'
+      - '&7Agora: {situacao} &8(visto ha {visto})'
+      - '{status}'
+  Status:
+    Gerenciar:
+      - ''
+      - '&eClique para gerenciar'
+  Vazio:
+    Slot: 22
+    Material: ARMOR_STAND
+    Nome: '&7Ninguem na equipe ainda'
+    Lore:
+      - '&7Contrate pelo /empresa ou abra vagas.'
+  Itens:
+    Anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# Um funcionario
+#  Acoes proprias: salario, cargo, bonus, perdoar, ver_carteira, demitir
+#  Condicoes: patrao, pode_salarios, pode_demitir, tem_faltas
+# --------------------------------------------------------------------------
+Funcionario:
+  Titulo: '&8{jogador}'
+  Linhas: 4
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    Info:
+      Slot: 4
+      Material: PLAYER_HEAD
+      Dono: '{jogador}'
+      Nome: '&f{jogador} &8- {cargo}'
+      Lore:
+        - '&7Salario: &f{salario} &7(minimo {minimo})'
+        - '&7Meta de hoje: {meta_barra} &f{meta_feita}/{meta}'
+        - '&7Faltas seguidas: &f{faltas}/{limite_faltas}'
+        - '&7Produziu hoje: &a{producao_hoje} &8| &7no total: &a{producao}'
+    Salario:
+      Slot: 19
+      Material: GOLD_INGOT
+      Nome: '&6Mudar o salario'
+      Lore:
+        - '&7Atual: &f{salario}'
+      Condicao: pode_salarios
+      Acoes: [ salario ]
+    Cargo:
+      Slot: 20
+      Material: GOLDEN_HELMET
+      Nome: '&bMudar o cargo'
+      Lore:
+        - '&7Atual: {cargo}'
+      Condicao: pode_salarios
+      Acoes: [ cargo ]
+    Bonus:
+      Slot: 21
+      Material: EMERALD
+      Nome: '&aDar um bonus'
+      Lore:
+        - '&7Sai do banco da empresa.'
+      Condicao: patrao
+      Acoes: [ bonus ]
+    Perdoar:
+      Slot: 23
+      Material: MILK_BUCKET
+      Nome: '&fPerdoar as faltas'
+      Lore:
+        - '&7Zera as faltas seguidas ({faltas}).'
+      Condicao: [ pode_salarios, tem_faltas ]
+      Acoes: [ perdoar ]
+    Carteira:
+      Slot: 24
+      Material: BOOK
+      Nome: '&fCarteira de trabalho'
+      Acoes: [ ver_carteira ]
+    Demitir:
+      Slot: 25
+      Material: IRON_DOOR
+      Nome: '&cDemitir'
+      Lore:
+        - '&7A empresa paga a rescisao: &f{rescisao}'
+      Condicao: pode_demitir
+      Acoes: [ demitir ]
+    Voltar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# Escolher cargo
+#  Item: {cargo} {icone} {nivel} {minimo} {meta} {maximo} {ocupados}
+#  {status} = poderes do cargo
+# --------------------------------------------------------------------------
+Cargos:
+  Titulo: '&8Escolha o cargo'
+  Linhas: 3
+  Slots: [ 10, 11, 12, 13, 14, 15, 16 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Item:
+    Material: '{icone}'
+    Nome: '{cargo}'
+    Lore:
+      - '&7Salario minimo: &f{minimo}'
+      - '&7Meta: &f{meta} &7da normal'
+      - '&7Na empresa: &f{ocupados} &7(maximo {maximo})'
+      - '&7Pode:'
+      - '{status}'
+      - ''
+      - '&eClique para escolher'
+  Itens:
+    Voltar:
+      Slot: 22
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# Contratar: jogadores online sem emprego
+#  Item: {jogador} {empregos} {justas_causas} {desligamentos}
+#  {metas_batidas} {producao_total}
+# --------------------------------------------------------------------------
+Contratar:
+  Titulo: '&8Contratar ({vagas} vagas)'
+  Linhas: 6
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Item:
+    Material: PLAYER_HEAD
+    Dono: '{jogador}'
+    Nome: '&f{jogador}'
+    Lore:
+      - '&7Empregos: &f{empregos} &8| &7Metas batidas: &f{metas_batidas}'
+      - '&7Justas causas: &c{justas_causas} &8| &7Desligado por meta: &c{desligamentos}'
+      - '&7Ja produziu: &a{producao_total}'
+      - ''
+      - '&eEsquerdo &7montar a proposta'
+      - '&eDireito &7ver a carteira'
+  Vazio:
+    Slot: 22
+    Material: ARMOR_STAND
+    Nome: '&7Ninguem sem emprego online'
+    Lore:
+      - '&7Abra vagas: quem estiver offline'
+      - '&7pode se candidatar depois.'
+  Itens:
+    Anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# Montar a proposta
+#  Acoes proprias: escolher_cargo, salario_mais, salario_menos,
+#  salario_digitar, enviar. Variaveis: {jogador} {cargo} {salario} {minimo}
+#  {passo}
+# --------------------------------------------------------------------------
+Oferta:
+  Titulo: '&8Proposta para {jogador}'
+  Linhas: 4
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    Jogador:
+      Slot: 4
+      Material: PLAYER_HEAD
+      Dono: '{jogador}'
+      Nome: '&f{jogador}'
+      Lore:
+        - '&7Cargo: {cargo}'
+        - '&7Salario: &f{salario}'
+        - '&7Beneficios: {beneficios}'
+    Cargo:
+      Slot: 11
+      Material: GOLDEN_HELMET
+      Nome: '&bCargo: {cargo}'
+      Lore:
+        - '&eClique para trocar'
+      Acoes: [ escolher_cargo ]
+    Menos:
+      Slot: 13
+      Material: RED_STAINED_GLASS_PANE
+      Nome: '&c- {passo}'
+      Lore:
+        - '&7Shift = x10. Minimo: &f{minimo}'
+      Acoes: [ salario_menos ]
+    Salario:
+      Slot: 14
+      Material: GOLD_INGOT
+      Nome: '&6Salario: &f{salario}'
+      Lore:
+        - '&eClique para digitar'
+      Acoes: [ salario_digitar ]
+    Mais:
+      Slot: 15
+      Material: LIME_STAINED_GLASS_PANE
+      Nome: '&a+ {passo}'
+      Lore:
+        - '&7Shift = x10'
+      Acoes: [ salario_mais ]
+    Enviar:
+      Slot: 22
+      Material: LIME_WOOL
+      Nome: '&a&lEnviar proposta'
+      Lore:
+        - '&7{jogador} recebe no chat e aceita'
+        - '&7com /empresa aceitar.'
+      Acoes: [ enviar ]
+    Voltar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# Propostas recebidas
+#  Item: {empresa} {dono} {ramo} {icone} {cargo} {salario} {meta}
+#  {comissao} {tempo}; {status} = beneficios e Status.Aceitar
+# --------------------------------------------------------------------------
+Propostas:
+  Titulo: '&8Propostas de emprego'
+  Linhas: 4
+  Slots: [ 10, 11, 12, 13, 14, 15, 16 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Item:
+    Material: '{icone}'
+    Nome: '{empresa}'
+    Lore:
+      - '&7Patrao: &f{dono} &8| &7Ramo: &f{ramo}'
+      - '&7Cargo: {cargo} &8| &7Salario: &f{salario}'
+      - '&7Meta: &f{meta}/dia &8| &7Comissao: &f{comissao}%'
+      - '&7Vence em &f{tempo}'
+      - '&7Beneficios:'
+      - '{status}'
+  Status:
+    Aceitar:
+      - ''
+      - '&aEsquerdo &7aceitar'
+      - '&cDireito &7recusar'
+  Vazio:
+    Slot: 13
+    Material: PAPER
+    Nome: '&7Nenhuma proposta'
+    Lore:
+      - '&7Procure vagas em /empresa vagas.'
+  Itens:
+    Voltar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# Vagas abertas
+#  Item: {empresa} {dono} {ramo} {icone} {cargo} {salario} {vagas} {meta}
+#  {comissao} {descricao} {pagamentos_em_dia} {atrasos}
+# --------------------------------------------------------------------------
+Vagas:
+  Titulo: '&8Vagas abertas'
+  Linhas: 6
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Item:
+    Material: '{icone}'
+    Nome: '{empresa}'
+    Lore:
+      - '&8{descricao}'
+      - '&7Patrao: &f{dono} &8| &7Ramo: &f{ramo}'
+      - '&7Cargo: {cargo} &8| &7Salario: &a{salario}'
+      - '&7Meta: &f{meta}/dia &8| &7Comissao: &f{comissao}%'
+      - '&7Vagas: &f{vagas}'
+      - '&7Pagou em dia &f{pagamentos_em_dia}x &8| &7atrasou &c{atrasos}x'
+      - '&7Beneficios:'
+      - '{status}'
+  Status:
+    Candidatar:
+      - ''
+      - '&eClique para se candidatar'
+    Ja candidatou:
+      - ''
+      - '&aVoce ja se candidatou'
+      - '&cDireito &7para desistir'
+  Vazio:
+    Slot: 22
+    Material: BARRIER
+    Nome: '&7Nenhuma empresa contratando agora'
+  Itens:
+    Anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# Vagas e candidatos da empresa
+#  Acoes proprias: vagas_alternar, vaga_cargo, vaga_salario
+#  Condicoes: vagas_abertas, pode_contratar
+#  Item: {jogador} {quando} {situacao} {empregos} {justas_causas}
+#  {desligamentos} {metas_batidas} {producao_total}
+# --------------------------------------------------------------------------
+Candidatos:
+  Titulo: '&8Vagas e candidatos'
+  Linhas: 6
+  Slots: [ 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Item:
+    Material: PLAYER_HEAD
+    Dono: '{jogador}'
+    Nome: '&f{jogador} &8({situacao}&8)'
+    Lore:
+      - '&7Candidatou em &f{quando}'
+      - '&7Empregos: &f{empregos} &8| &7Metas batidas: &f{metas_batidas}'
+      - '&7Justas causas: &c{justas_causas} &8| &7Desligado por meta: &c{desligamentos}'
+      - '&7Ja produziu: &a{producao_total}'
+      - ''
+      - '&aEsquerdo &7contratar'
+      - '&cDireito &7recusar'
+      - '&eShift &7ver a carteira'
+  Vazio:
+    Slot: 31
+    Material: PAPER
+    Nome: '&7Nenhum candidato'
+    Lore:
+      - '&7Com as vagas abertas, a empresa'
+      - '&7aparece em /empresa vagas.'
+  Itens:
+    Abertas:
+      Slot: 3
+      Material: LIME_DYE
+      Nome: '&aVagas: {vagas_abertas}'
+      Lore:
+        - '&eClique para trocar'
+      Acoes: [ vagas_alternar ]
+    Cargo:
+      Slot: 4
+      Material: GOLDEN_HELMET
+      Nome: '&bCargo da vaga: {vaga_cargo}'
+      Lore:
+        - '&eClique para trocar'
+      Acoes: [ vaga_cargo ]
+    Salario:
+      Slot: 5
+      Material: GOLD_INGOT
+      Nome: '&6Salario da vaga: &f{vaga_salario}'
+      Lore:
+        - '&eClique para digitar'
+      Acoes: [ vaga_salario ]
+    Anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# Banco da empresa
+#  Acoes proprias: depositar, sacar, depositar_starbanco, sacar_starbanco
+#  Condicoes: pode_depositar, pode_sacar, patrao, starbanco, atrasada
+# --------------------------------------------------------------------------
+Banco:
+  Titulo: '&8Banco: {empresa}'
+  Linhas: 4
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    Saldo:
+      Slot: 4
+      Material: GOLD_BLOCK
+      Nome: '&6Saldo: &a{fundo}'
+      Lore:
+        - '&7Livre para sacar: &f{livre}'
+        - '&7Divida: &c{divida} &7(prazo {prazo})'
+        - ''
+        - '&7Proxima folha em &f{proximo_pagamento}&7:'
+        - '  &7Salarios &f{folha_salarios}'
+        - '  &7Beneficios &f{folha_beneficios}'
+        - '  &7Impostos &f{folha_impostos}'
+        - '  &7Total &e{folha}'
+        - ''
+        - '&7Faturado no periodo: &a{receita_ciclo}'
+        - '&7Faturado desde a abertura: &a{receita}'
+    Depositar:
+      Slot: 11
+      Material: LIME_DYE
+      Nome: '&aDepositar'
+      Lore:
+        - '&7Da sua carteira para o banco.'
+      Condicao: pode_depositar
+      Acoes: [ depositar ]
+    Sacar:
+      Slot: 15
+      Material: RED_STAINED_GLASS_PANE
+      Nome: '&cSacar'
+      Lore:
+        - '&7Do banco para a sua carteira.'
+        - '&7Livre: &f{livre}'
+      Condicao: [ pode_sacar, '!atrasada' ]
+      Acoes: [ sacar ]
+    DepositarStarBanco:
+      Slot: 20
+      Material: EMERALD
+      Nome: '&aDepositar do StarBanco'
+      Lore:
+        - '&7Da sua conta do StarBanco.'
+      Condicao: [ pode_depositar, starbanco ]
+      Acoes: [ depositar_starbanco ]
+    SacarStarBanco:
+      Slot: 24
+      Material: EMERALD_BLOCK
+      Nome: '&cSacar para o StarBanco'
+      Lore:
+        - '&7Para a sua conta do StarBanco.'
+      Condicao: [ pode_sacar, starbanco, '!atrasada' ]
+      Acoes: [ sacar_starbanco ]
+    Extrato:
+      Slot: 22
+      Material: BOOK
+      Nome: '&fExtrato'
+      Lore:
+        - '&7Tudo o que entrou e saiu.'
+      Acoes: [ extrato ]
+    Voltar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# Extrato (uma linha por movimento: Entrada ou Saida)
+#  Item: {tipo} {valor} {saldo} {quando} {descricao}
+# --------------------------------------------------------------------------
+Extrato:
+  Titulo: '&8Extrato ({pagina}/{paginas})'
+  Linhas: 6
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Entrada:
+    Material: LIME_DYE
+    Nome: '{tipo} &a+{valor}'
+    Lore:
+      - '&7{descricao}'
+      - '&7{quando}'
+      - '&7Saldo depois: &f{saldo}'
+  Saida:
+    Material: RED_DYE
+    Nome: '{tipo} &c-{valor}'
+    Lore:
+      - '&7{descricao}'
+      - '&7{quando}'
+      - '&7Saldo depois: &f{saldo}'
+  Vazio:
+    Slot: 22
+    Material: PAPER
+    Nome: '&7Nada no extrato (ou carregando)'
+  Itens:
+    Anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# Beneficios (Ligado ou Desligado)
+#  Item: {beneficio} {icone} {custo} {custo_total}
+# --------------------------------------------------------------------------
+Beneficios:
+  Titulo: '&8Beneficios da empresa'
+  Linhas: 4
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Ligado:
+    Material: '{icone}'
+    Nome: '{beneficio} &a(oferecido)'
+    Lore:
+      - '&7Custo: &f{custo} &7por funcionario'
+      - '&7Hoje custa &f{custo_total} &7por pagamento'
+      - ''
+      - '{status}'
+  Desligado:
+    Material: '{icone}'
+    Nome: '{beneficio} &7(nao oferecido)'
+    Lore:
+      - '&7Custo: &f{custo} &7por funcionario'
+      - ''
+      - '{status}'
+  Status:
+    Alternar:
+      - ''
+      - '&eClique para ligar ou desligar'
+    Sem permissao:
+      - ''
+      - '&cVoce nao pode oferecer este beneficio'
+  Vazio:
+    Slot: 13
+    Material: PAPER
+    Nome: '&7Nenhum beneficio'
+  Itens:
+    Voltar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# Carteira de trabalho (Item; "Ruim" para justa causa e meta)
+#  Topo: {dono} {empresa_atual} {empregos} {justas_causas} {desligamentos}
+#  {metas_batidas} {producao_total} {salarios_total} {bloqueio}
+#  Item: {empresa} {ramo} {cargo} {entrada} {saida} {motivo} {producao}
+# --------------------------------------------------------------------------
+Carteira:
+  Titulo: '&8Carteira de {dono}'
+  Linhas: 6
+  Slots: [ 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Item:
+    Material: PAPER
+    Nome: '{empresa}'
+    Lore:
+      - '&7Ramo: &f{ramo} &8| &7Cargo: {cargo}'
+      - '&7De &f{entrada} &7a &f{saida}'
+      - '&7Saida: {motivo}'
+      - '&7Produziu: &a{producao}'
+  Ruim:
+    Material: REDSTONE
+    Nome: '{empresa}'
+    Lore:
+      - '&7Ramo: &f{ramo} &8| &7Cargo: {cargo}'
+      - '&7De &f{entrada} &7a &f{saida}'
+      - '&7Saida: {motivo}'
+      - '&7Produziu: &a{producao}'
+  Vazio:
+    Slot: 31
+    Material: PAPER
+    Nome: '&7Nenhum emprego anterior (ou carregando)'
+  Itens:
+    Resumo:
+      Slot: 4
+      Material: PLAYER_HEAD
+      Dono: '{dono}'
+      Nome: '&f{dono}'
+      Lore:
+        - '&7Agora: {empresa_atual}'
+        - '&7Empregos: &f{empregos}'
+        - '&7Metas batidas: &a{metas_batidas}'
+        - '&7Desligado por meta: &c{desligamentos}'
+        - '&7Justas causas: &4{justas_causas}'
+        - '&7Ja produziu: &a{producao_total}'
+        - '&7Ja recebeu: &a{salarios_total}'
+        - '&7Bloqueado para contratar: &f{bloqueio}'
+    Anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# Tops (Empresa ou Trabalhador)
+#  Acao propria: criterio <FUNDO|RECEITA|FUNCIONARIOS|SALARIOS_PAGOS|
+#  PRODUCAO|PONTOS|SALARIOS|METAS>. Condicao: criterio_<nome>
+#  Item: {posicao} {nome} {detalhe} {valor} {criterio}
+# --------------------------------------------------------------------------
+Tops:
+  Titulo: '&8Top: {criterio}'
+  Linhas: 6
+  Slots: [ 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Empresa:
+    Material: PLAYER_HEAD
+    Dono: '{detalhe}'
+    Nome: '&6#{posicao} &f{nome}'
+    Lore:
+      - '&7Patrao: &f{detalhe}'
+      - '&7{criterio}: &a{valor}'
+  Trabalhador:
+    Material: PLAYER_HEAD
+    Dono: '{nome}'
+    Nome: '&6#{posicao} &f{nome}'
+    Lore:
+      - '&7Empresa: &f{detalhe}'
+      - '&7{criterio}: &a{valor}'
+  Vazio:
+    Slot: 31
+    Material: PAPER
+    Nome: '&7Ninguem neste top ainda'
+  Itens:
+    Fundo:
+      Slot: 1
+      Material: GOLD_BLOCK
+      Nome: '&6Empresas: banco'
+      Acoes: [ 'criterio FUNDO' ]
+    Receita:
+      Slot: 2
+      Material: EMERALD_BLOCK
+      Nome: '&6Empresas: faturamento'
+      Acoes: [ 'criterio RECEITA' ]
+    Equipe:
+      Slot: 3
+      Material: ARMOR_STAND
+      Nome: '&6Empresas: funcionarios'
+      Acoes: [ 'criterio FUNCIONARIOS' ]
+    Folha:
+      Slot: 4
+      Material: GOLD_INGOT
+      Nome: '&6Empresas: folha paga'
+      Acoes: [ 'criterio SALARIOS_PAGOS' ]
+    Producao:
+      Slot: 5
+      Material: DIAMOND_PICKAXE
+      Nome: '&bTrabalhadores: producao'
+      Acoes: [ 'criterio PRODUCAO' ]
+    Pontos:
+      Slot: 6
+      Material: EXPERIENCE_BOTTLE
+      Nome: '&bTrabalhadores: pontos'
+      Acoes: [ 'criterio PONTOS' ]
+    Salarios:
+      Slot: 7
+      Material: EMERALD
+      Nome: '&bTrabalhadores: salarios'
+      Acoes: [ 'criterio SALARIOS' ]
+    Metas:
+      Slot: 8
+      Material: CLOCK
+      Nome: '&bTrabalhadores: metas batidas'
+      Acoes: [ 'criterio METAS' ]
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# Confirmacao. Acoes: confirmar, cancelar. {acao} = o que vai acontecer.
+# --------------------------------------------------------------------------
+Confirmar:
+  Titulo: '&8Tem certeza?'
+  Linhas: 3
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    Sim:
+      Slot: 11
+      Material: LIME_WOOL
+      Nome: '&aConfirmar'
+      Lore:
+        - '{acao}'
+      Acoes: [ confirmar ]
+    Nao:
+      Slot: 15
+      Material: RED_DYE
+      Nome: '&cCancelar'
+      Acoes: [ cancelar ]

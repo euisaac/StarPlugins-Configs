@@ -1,0 +1,288 @@
+# ==========================================================================
+#  StarEmpresario - configuracao geral
+# --------------------------------------------------------------------------
+#  Ramos de empresa (fazenda, mobtrap...): ramos.yml
+#  Cargos (estagiario, gerente...): cargos.yml
+#  Beneficios (vale-refeicao, plano de saude...): beneficios.yml
+#  Textos: mensagens.yml   Telas: menus.yml
+#  Quase tudo daqui se edita em jogo: /empresaadmin editor
+#
+#  Tempos aceitam s, m, h, d e w: 30m, 24h, 2d, 1d12h.
+# ==========================================================================
+
+Versao do modelo: 1
+
+Debug: false
+
+# --------------------------------------------------------------------------
+# Banco de dados. SQLITE (arquivo na pasta do plugin) ou MYSQL.
+# Trocar de banco exige reiniciar o servidor.
+# --------------------------------------------------------------------------
+Banco:
+  Tipo: SQLITE
+  Host: localhost
+  Porta: 3306
+  Banco: minecraft
+  Usuario: root
+  Senha: ''
+  Prefixo: 'starempresario_'
+
+# Moeda usada em tudo (abrir empresa, depositar, sacar, salarios):
+#   vault                  a economia do Vault (padrao)
+#   stareconomia           a moeda principal do StarEconomia
+#   stareconomia-<moeda>   uma moeda do StarEconomia
+Economia: vault
+
+# --------------------------------------------------------------------------
+# Salario minimo: o menor salario que um patrao pode pagar por pagamento.
+# Cada cargo multiplica esse valor (cargos.yml). Ajuste pela economia do seu
+# servidor: um bom ponto de partida e o que um jogador ganha num dia normal.
+# --------------------------------------------------------------------------
+Salario minimo: 500
+# Quando a staff sobe o salario minimo, quem ganha abaixo dele passa a ganhar
+# o minimo no proximo pagamento (o patrao e avisado).
+Corrigir salarios abaixo do minimo: true
+
+# --------------------------------------------------------------------------
+# Dia do pagamento: salarios, beneficios e impostos saem juntos, do banco da
+# empresa, para todas as empresas ao mesmo tempo.
+# --------------------------------------------------------------------------
+Pagamento:
+  # De quanto em quanto tempo. 24h = todo dia, 7d = toda semana.
+  A cada: 24h
+  # Horario de referencia (HH:mm, hora do servidor).
+  Horario: '20:00'
+  # Salario proporcional ao tempo contratado no periodo (quem entrou no
+  # meio recebe a parte dele). false = salario cheio para todos.
+  Proporcional: true
+  # Para onde vai o salario: CARTEIRA (a moeda acima) ou STARBANCO (conta do
+  # jogador no StarBanco; sem o StarBanco cai na carteira).
+  Destino do salario: CARTEIRA
+  # Moeda do StarBanco ('' = a padrao dele).
+  Moeda do StarBanco: ''
+  Anunciar: true
+
+# --------------------------------------------------------------------------
+# Impostos que toda empresa paga no dia do pagamento.
+# --------------------------------------------------------------------------
+Impostos:
+  Fixo por pagamento: 100
+  Por funcionario: 20
+  # Porcentagem do que a empresa faturou com trabalhos desde o ultimo
+  # pagamento.
+  Porcentagem da receita: 10
+  # Com o StarPresidente ligado, a porcentagem acima e trocada pela taxa do
+  # imposto escolhido (quem decide a taxa e o presidente) e tudo o que for
+  # cobrado vai para o cofre publico. Isencao: starpresidente.isento.<imposto>
+  StarPresidente:
+    Ativar: true
+    Imposto: 'comercio'
+
+# --------------------------------------------------------------------------
+# Quando o banco da empresa nao cobre o pagamento.
+# --------------------------------------------------------------------------
+Atraso:
+  # Prazo para o patrao depositar a divida. Depositou, a divida e paga na
+  # hora. Passou do prazo, a empresa vai a falencia.
+  Prazo para quitar: 24h
+  # Lembrete ao patrao enquanto houver divida (0 = so o aviso do inicio).
+  Lembrete: 30m
+
+Falencia:
+  # O patrao vai para a cadeia (sai so com a staff, ou com fianca se ligada).
+  Prender o patrao: true
+  # Rescisao que o SERVIDOR paga a cada funcionario quando a empresa quebra,
+  # em salarios do funcionario (1 = um salario).
+  Rescisao do servidor (salarios): 1.0
+  # O que sobrou no banco da empresa quebrada:
+  #   DIVIDIR    dividido entre os funcionarios
+  #   CONFISCAR  sai da economia (com o StarPresidente, vai para o cofre)
+  Sobra do banco: DIVIDIR
+  # Tempo sem poder abrir outra empresa depois de solto.
+  Bloqueio para abrir outra: 3d
+  Anunciar: true
+
+Rescisao:
+  # Demissao pelo patrao (sem justa causa): a empresa paga este numero de
+  # salarios ao funcionario. 0 = nada.
+  Demissao (salarios): 0.5
+  # Fechar a empresa: cada funcionario recebe este numero de salarios e o
+  # que sobrar no banco volta para o patrao.
+  Fechamento (salarios): 0.5
+
+# --------------------------------------------------------------------------
+# Requisitos do funcionario: a meta do dia.
+# --------------------------------------------------------------------------
+Metas:
+  # Pontos por dia (o cargo multiplica e cada ramo pode ter a sua).
+  # 0 = sem meta.
+  Pontos por dia: 100
+  # Dias SEGUIDOS sem bater a meta ate o funcionario ser desligado.
+  Faltas para desligar: 3
+  # Dia em que o funcionario nem entrou no servidor nao conta como falta (a
+  # ausencia longa e tratada em Ausencia).
+  Ignorar dias sem entrar: true
+  # Punicao de quem e desligado por nao bater a meta.
+  Punicao:
+    # Multa tirada da carteira (0 = sem).
+    Multa: 0
+    # Tempo sem poder ser contratado de novo.
+    Bloqueio: 24h
+    # Comandos de console. {jogador} {empresa}
+    Comandos: []
+
+# --------------------------------------------------------------------------
+# Quem some por muito tempo e demitido por justa causa (sem rescisao).
+# --------------------------------------------------------------------------
+Ausencia:
+  Ativar: true
+  # Tempo seguido offline ate a justa causa.
+  Tempo: 2d
+  # Tempo sem poder ser contratado de novo.
+  Bloqueio: 72h
+  # Zerar a conta de quem sai por justa causa. Pesado: vem desligado.
+  Zerar conta:
+    Ativar: false
+    # Moedas zeradas (os mesmos ids de "Economia").
+    Moedas:
+      - vault
+  # Comandos de console. {jogador} {empresa}
+  Comandos: []
+
+# --------------------------------------------------------------------------
+# Contratacao
+# --------------------------------------------------------------------------
+Contratacao:
+  # Tempo para o jogador aceitar uma proposta.
+  Validade da proposta: 5m
+  # Tempo que uma candidatura a vaga fica esperando resposta.
+  Validade da candidatura: 3d
+  # Barrar contratar alguem do mesmo IP do patrao (contas alternativas).
+  Barrar mesmo IP: true
+  # O patrao tambem produz para a empresa quando trabalha no terreno (sem
+  # meta e sem comissao).
+  Patrao produz: true
+
+Saque:
+  # O patrao so saca o que passar da proxima folha (salarios + beneficios +
+  # impostos). Evita esvaziar o banco e quebrar a empresa sem querer.
+  Manter reserva da folha: true
+  # Taxa (%) sobre cada saque. 0 = sem.
+  Taxa: 0
+
+Empresa:
+  Nome:
+    Minimo: 3
+    Maximo: 24
+  Tag:
+    Maximo: 6
+  # Comissao maxima (%) que o patrao pode dar aos funcionarios sobre o que
+  # eles produzem (sai do que entraria no banco da empresa).
+  Comissao maxima: 30
+  # De quanto em quanto tempo a comissao junta e paga (pagar a cada bloco
+  # encheria o historico da economia).
+  Comissao a cada: 1m
+
+# --------------------------------------------------------------------------
+# Terreno empresarial
+# --------------------------------------------------------------------------
+Terreno:
+  # Como a empresa ganha o terreno:
+  #   AUTO          LOTES se a staff criou algum lote; senao STARTERRENOS se
+  #                 ele estiver no servidor; senao LIVRE.
+  #   LIVRE         marca um terreno X por X em volta do patrao (X = ramo).
+  #   LOTES         so os lotes reservados pela staff (/empresaadmin lote).
+  #   STARTERRENOS  usa um terreno do patrao no StarTerrenos com pelo menos
+  #                 X por X; os funcionarios ganham confianca nele.
+  Modo: AUTO
+  Mundos bloqueados:
+    - 'world_nether'
+    - 'world_the_end'
+  # Blocos livres entre duas empresas (modo LIVRE).
+  Distancia entre empresas: 5
+  # Distancia minima do spawn do mundo (modo LIVRE).
+  Distancia do spawn: 100
+  # Confianca dos funcionarios no StarTerrenos: ACESSO, CONTAINER,
+  # CONSTRUTOR ou GERENTE.
+  Confianca no StarTerrenos: CONSTRUTOR
+  # So o patrao, os funcionarios e a staff entram no terreno.
+  So contratados entram: true
+  # Protecao propria (LIVRE e LOTES): quem nao e da empresa nao quebra,
+  # coloca nem mexe em nada. No STARTERRENOS quem protege e ele.
+  Proteger: true
+  Bloquear explosoes: true
+  # Particulas na divisa por alguns segundos (/empresa terreno e ao criar).
+  Mostrar divisa: true
+
+# --------------------------------------------------------------------------
+# Producao
+# --------------------------------------------------------------------------
+Trabalho:
+  # Bloco colocado por jogador nao conta ao ser quebrado (evita coloca e
+  # quebra). Vale ate o servidor reiniciar.
+  Ignorar blocos colocados: true
+  Ignorar modo criativo: true
+  # Aviso na barra de acao a cada trabalho feito.
+  Aviso na actionbar: true
+
+StarTrabalhos:
+  # Porcentagem do que o StarTrabalhos pagou ao funcionario DENTRO do
+  # terreno que o servidor paga, por cima, ao banco da empresa. O
+  # funcionario nao perde nada. Cada ramo pode ter a sua (ramos.yml).
+  Repasse para a empresa: 20
+
+# --------------------------------------------------------------------------
+# Cadeia do patrao que quebrou a empresa.
+# --------------------------------------------------------------------------
+Cadeia:
+  #   AUTO          StarPunicoes se ele estiver no servidor, senao INTERNO
+  #   INTERNO       cadeia propria (/empresaadmin cadeia define o local)
+  #   STARPUNICOES  pelos comandos do StarPunicoes (abaixo)
+  #   COMANDOS      comandos seus (abaixo)
+  Motor: AUTO
+  # Motor INTERNO: local (definido pelo comando), saida ('' = spawn do
+  # mundo principal), raio que o preso pode andar e comandos liberados.
+  Local: ''
+  Saida: ''
+  Raio: 8
+  Comandos liberados:
+    - 'empresa'
+    - 'tell'
+    - 'msg'
+    - 'r'
+  # {jogador} {empresa} {motivo} {cela}
+  StarPunicoes:
+    Cela: 'exemplo'
+    Prender: 'prender {jogador} {cela} perm {motivo}'
+    Soltar: 'soltar {jogador}'
+  Comandos:
+    Prender: []
+    Soltar: []
+  # Fianca: o preso paga e sai sozinho. Vem desligada (so a staff solta).
+  Fianca:
+    Ativar: false
+    # Multiplicador sobre a divida que levou a falencia.
+    Multiplicador: 1.5
+    Minimo: 1000
+
+Tops:
+  Atualizar a cada: 60s
+  # Quantos aparecem no menu e nas placeholders.
+  Tamanho: 10
+
+Extrato:
+  # Tempo que o historico do banco de cada empresa fica guardado.
+  Guardar por: 30d
+
+Sons:
+  Clique: 'UI_BUTTON_CLICK;0.6;1.2'
+  Erro: 'ENTITY_VILLAGER_NO;0.8;1'
+  Pagina: 'ITEM_BOOK_PAGE_TURN;0.8;1'
+  Sucesso: 'ENTITY_PLAYER_LEVELUP;0.7;1.4'
+  Dinheiro: 'ENTITY_EXPERIENCE_ORB_PICKUP;0.8;1'
+  Pagamento: 'BLOCK_NOTE_BLOCK_PLING;0.8;1.6'
+  Alerta: 'BLOCK_NOTE_BLOCK_BASS;1;0.6'
+
+Menus:
+  # Milissegundos minimos entre dois cliques (evita clique duplo).
+  Intervalo entre cliques: 150

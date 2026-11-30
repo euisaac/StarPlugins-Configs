@@ -1,0 +1,337 @@
+# ==========================================================================
+#  StarEmpresario - ramos de empresa
+# --------------------------------------------------------------------------
+#  Cada ramo e um nicho que o jogador escolhe ao abrir a empresa. Crie,
+#  apague e mude a vontade (ou pelo editor: /empresaadmin editor).
+#
+#  Nome / Icone / Descricao     como aparece no menu
+#  Ordem                        posicao no menu (menor primeiro)
+#  Tamanho do terreno           X do terreno X por X
+#  Custo para abrir             cobrado do patrao ao abrir
+#  Maximo de funcionarios       vagas da empresa
+#  Meta por dia                 pontos por dia (-1 = a do config.yml)
+#  Limite por funcionario por dia
+#                               teto do que um funcionario rende por dia para
+#                               o banco da empresa (0 = sem teto)
+#  Permissao                    para abrir este ramo ('' = todos)
+#  StarTrabalhos.Trabalho       trabalho do StarTrabalhos ligado ao ramo
+#                               ('' = nenhum)
+#  StarTrabalhos.Exigir para contratar
+#                               so contrata quem estiver nesse trabalho
+#  StarTrabalhos.Repasse para a empresa
+#                               % do que o StarTrabalhos pagou ao funcionario
+#                               dentro do terreno que o servidor da a empresa
+#
+#  Acoes: o que rende para o banco da empresa, por unidade.
+#    QUEBRAR, COLHER (so planta madura), PLANTAR, COLOCAR, MATAR,
+#    MORTE_NA_AREA (mob que morreu no terreno sem ninguem bater: mobtrap;
+#    conta para o funcionario mais perto dentro do terreno), PESCAR,
+#    FABRICAR, FUNDIR, TOSQUIAR, PROCRIAR, ORDENHAR
+#
+#    Valor   dinheiro que entra no banco da empresa por unidade
+#    Pontos  pontos de meta do funcionario por unidade
+#    Alvos   nomes modernos (1.13+) dos blocos/itens/mobs; aceita curinga:
+#            '*_LOG' pega todas as madeiras, '*' pega tudo. ':N' multiplica:
+#            'DIAMOND_ORE:8' rende 8x o Valor e 8x os Pontos.
+# ==========================================================================
+
+Versao do modelo: 1
+
+Ramos:
+  fazenda:
+    Nome: '&aFazenda'
+    Icone: WHEAT
+    Ordem: 1
+    Descricao:
+      - '&7Plantacoes de trigo, cenoura, batata,'
+      - '&7beterraba, cana, melancia e abobora.'
+    Tamanho do terreno: 32
+    Custo para abrir: 5000
+    Maximo de funcionarios: 8
+    Meta por dia: -1
+    Limite por funcionario por dia: 0
+    Permissao: ''
+    StarTrabalhos:
+      Trabalho: 'fazendeiro'
+      Exigir para contratar: false
+      Repasse para a empresa: 20
+    Acoes:
+      COLHER:
+        Valor: 2
+        Pontos: 1
+        Alvos:
+          - 'WHEAT'
+          - 'CARROTS'
+          - 'POTATOES'
+          - 'BEETROOTS'
+          - 'NETHER_WART:1.5'
+          - 'COCOA:1.5'
+      QUEBRAR:
+        Valor: 1.5
+        Pontos: 1
+        Alvos:
+          - 'SUGAR_CANE'
+          - 'MELON'
+          - 'PUMPKIN'
+          - 'CACTUS'
+          - 'BAMBOO:0.5'
+      PLANTAR:
+        Valor: 0.2
+        Pontos: 0.2
+        Alvos:
+          - 'WHEAT'
+          - 'CARROTS'
+          - 'POTATOES'
+          - 'BEETROOTS'
+          - 'NETHER_WART'
+
+  mobtrap:
+    Nome: '&cMobtrap'
+    Icone: ROTTEN_FLESH
+    Ordem: 2
+    Descricao:
+      - '&7Farm de mobs: cada mob morto no terreno'
+      - '&7rende para a empresa.'
+    Tamanho do terreno: 40
+    Custo para abrir: 8000
+    Maximo de funcionarios: 6
+    Meta por dia: -1
+    Limite por funcionario por dia: 0
+    Permissao: ''
+    StarTrabalhos:
+      Trabalho: 'cacador'
+      Exigir para contratar: false
+      Repasse para a empresa: 20
+    Acoes:
+      MATAR:
+        Valor: 4
+        Pontos: 1
+        Alvos:
+          - 'ZOMBIE'
+          - 'HUSK'
+          - 'DROWNED'
+          - 'SKELETON'
+          - 'STRAY'
+          - 'SPIDER'
+          - 'CAVE_SPIDER'
+          - 'CREEPER:1.5'
+          - 'ENDERMAN:2'
+          - 'BLAZE:2'
+          - 'WITCH:2'
+          - 'ZOMBIFIED_PIGLIN'
+          - 'MAGMA_CUBE'
+          - 'SLIME'
+          - 'IRON_GOLEM:3'
+      MORTE_NA_AREA:
+        Valor: 1.5
+        Pontos: 0.5
+        Alvos:
+          - 'ZOMBIE'
+          - 'SKELETON'
+          - 'SPIDER'
+          - 'CREEPER'
+          - 'ENDERMAN'
+          - 'BLAZE'
+          - 'ZOMBIFIED_PIGLIN'
+          - 'IRON_GOLEM:2'
+          - 'SLIME'
+          - 'MAGMA_CUBE'
+
+  mineracao:
+    Nome: '&7Mineradora'
+    Icone: IRON_PICKAXE
+    Ordem: 3
+    Descricao:
+      - '&7Pedreira e minerios: carvao, ferro,'
+      - '&7ouro, redstone, diamante e mais.'
+    Tamanho do terreno: 48
+    Custo para abrir: 10000
+    Maximo de funcionarios: 10
+    Meta por dia: -1
+    Limite por funcionario por dia: 0
+    Permissao: ''
+    StarTrabalhos:
+      Trabalho: 'minerador'
+      Exigir para contratar: false
+      Repasse para a empresa: 20
+    Acoes:
+      QUEBRAR:
+        Valor: 0.5
+        Pontos: 0.5
+        Alvos:
+          - 'STONE'
+          - 'COBBLESTONE'
+          - 'DEEPSLATE'
+          - 'COBBLED_DEEPSLATE'
+          - 'NETHERRACK:0.5'
+          - 'COAL_ORE:4'
+          - 'DEEPSLATE_COAL_ORE:4'
+          - 'COPPER_ORE:4'
+          - 'DEEPSLATE_COPPER_ORE:4'
+          - 'IRON_ORE:8'
+          - 'DEEPSLATE_IRON_ORE:8'
+          - 'GOLD_ORE:12'
+          - 'DEEPSLATE_GOLD_ORE:12'
+          - 'NETHER_GOLD_ORE:8'
+          - 'REDSTONE_ORE:6'
+          - 'DEEPSLATE_REDSTONE_ORE:6'
+          - 'LAPIS_ORE:8'
+          - 'DEEPSLATE_LAPIS_ORE:8'
+          - 'NETHER_QUARTZ_ORE:6'
+          - 'DIAMOND_ORE:30'
+          - 'DEEPSLATE_DIAMOND_ORE:30'
+          - 'EMERALD_ORE:30'
+          - 'DEEPSLATE_EMERALD_ORE:30'
+          - 'ANCIENT_DEBRIS:60'
+          - 'OBSIDIAN:4'
+
+  madeireira:
+    Nome: '&6Madeireira'
+    Icone: IRON_AXE
+    Ordem: 4
+    Descricao:
+      - '&7Corte de arvores e reflorestamento.'
+    Tamanho do terreno: 40
+    Custo para abrir: 5000
+    Maximo de funcionarios: 8
+    Meta por dia: -1
+    Limite por funcionario por dia: 0
+    Permissao: ''
+    StarTrabalhos:
+      Trabalho: 'lenhador'
+      Exigir para contratar: false
+      Repasse para a empresa: 20
+    Acoes:
+      QUEBRAR:
+        Valor: 2
+        Pontos: 1
+        Alvos:
+          - '*_LOG'
+          - '*_STEM'
+          - '*_WOOD'
+      PLANTAR:
+        Valor: 0.5
+        Pontos: 0.5
+        Alvos:
+          - '*_SAPLING'
+          - '*_PROPAGULE'
+
+  pescaria:
+    Nome: '&bPescaria'
+    Icone: FISHING_ROD
+    Ordem: 5
+    Descricao:
+      - '&7Pesca profissional: cada peixe fisgado'
+      - '&7no terreno rende para a empresa.'
+    Tamanho do terreno: 32
+    Custo para abrir: 4000
+    Maximo de funcionarios: 6
+    Meta por dia: 40
+    Limite por funcionario por dia: 0
+    Permissao: ''
+    StarTrabalhos:
+      Trabalho: 'pescador'
+      Exigir para contratar: false
+      Repasse para a empresa: 20
+    Acoes:
+      PESCAR:
+        Valor: 6
+        Pontos: 2
+        Alvos:
+          - 'COD'
+          - 'SALMON:1.5'
+          - 'TROPICAL_FISH:3'
+          - 'PUFFERFISH:2'
+          - '*:0.5'
+
+  fabrica:
+    Nome: '&eFabrica'
+    Icone: CRAFTING_TABLE
+    Ordem: 6
+    Descricao:
+      - '&7Ferraria e fundicao: fabricar na bancada'
+      - '&7e fundir minerios na fornalha.'
+    Tamanho do terreno: 24
+    Custo para abrir: 7000
+    Maximo de funcionarios: 6
+    Meta por dia: -1
+    Limite por funcionario por dia: 0
+    Permissao: ''
+    StarTrabalhos:
+      Trabalho: 'ferreiro'
+      Exigir para contratar: false
+      Repasse para a empresa: 20
+    Acoes:
+      FUNDIR:
+        Valor: 1.5
+        Pontos: 1
+        Alvos:
+          - 'IRON_INGOT:2'
+          - 'GOLD_INGOT:3'
+          - 'COPPER_INGOT'
+          - 'NETHERITE_SCRAP:10'
+          - 'GLASS:0.5'
+          - 'STONE:0.3'
+          - 'SMOOTH_STONE:0.3'
+          - 'BRICK:0.5'
+      FABRICAR:
+        Valor: 1
+        Pontos: 0.5
+        Alvos:
+          - '*_PICKAXE:4'
+          - '*_AXE:4'
+          - '*_SHOVEL:2'
+          - '*_SWORD:4'
+          - '*_HELMET:5'
+          - '*_CHESTPLATE:8'
+          - '*_LEGGINGS:7'
+          - '*_BOOTS:4'
+          - 'RAIL:0.5'
+          - 'BUCKET:2'
+          - 'SHIELD:3'
+
+  pecuaria:
+    Nome: '&dPecuaria'
+    Icone: LEAD
+    Ordem: 7
+    Descricao:
+      - '&7Criacao de animais: procriar, tosquiar,'
+      - '&7ordenhar e abater.'
+    Tamanho do terreno: 40
+    Custo para abrir: 6000
+    Maximo de funcionarios: 6
+    Meta por dia: 60
+    Limite por funcionario por dia: 0
+    Permissao: ''
+    StarTrabalhos:
+      Trabalho: ''
+      Exigir para contratar: false
+      Repasse para a empresa: 20
+    Acoes:
+      PROCRIAR:
+        Valor: 4
+        Pontos: 2
+        Alvos:
+          - 'COW'
+          - 'SHEEP'
+          - 'PIG'
+          - 'CHICKEN'
+          - 'RABBIT'
+          - 'GOAT'
+      TOSQUIAR:
+        Valor: 3
+        Pontos: 1
+        Alvos:
+          - 'SHEEP'
+      ORDENHAR:
+        Valor: 3
+        Pontos: 1
+      MATAR:
+        Valor: 2
+        Pontos: 0.5
+        Alvos:
+          - 'COW'
+          - 'SHEEP'
+          - 'PIG'
+          - 'CHICKEN'
+          - 'RABBIT'

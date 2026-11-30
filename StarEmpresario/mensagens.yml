@@ -1,0 +1,474 @@
+# ==========================================================================
+#  StarEmpresario - mensagens
+# --------------------------------------------------------------------------
+#  Cores: &a, &l... e hex &#RRGGBB (1.16+). {prefixo} poe o prefixo onde voce
+#  quiser; sem ele, a mensagem de uma linha ja sai com o prefixo na frente.
+#  Mensagem vazia ('') nao e enviada: e assim que se desliga um aviso.
+#  Mensagem de varias linhas: use o bloco | do YAML.
+#  Aceita placeholders do PlaceholderAPI, quando ele esta instalado.
+#
+#  Placeholders do StarEmpresario (%starempresario_<nome>%):
+#    empresa, empresa_limpa, tag, tem_empresa, patrao, e_patrao, ramo,
+#    estado, cargo, salario, meta, meta_feita, meta_porcentagem, faltas,
+#    fundo, divida, receita, funcionarios, producao, producao_hoje, pontos,
+#    salarios_recebidos, metas_batidas, empregos, justas_causas, preso,
+#    salario_minimo, proximo_pagamento, empresas
+#    top_empresas_<criterio>_<posicao>_<nome|valor|dono>
+#      criterio: fundo, receita, funcionarios, salarios_pagos
+#    top_trabalhadores_<criterio>_<posicao>_<nome|valor|empresa>
+#      criterio: producao, pontos, salarios, metas
+# ==========================================================================
+
+Versao do modelo: 1
+
+Prefixo: '&#F2B01E&lEMPRESAS &8| &7'
+
+Geral:
+  Sem permissao: '&cVoce nao tem permissao para isso.'
+  Sem permissao na empresa: '&cSeu cargo na empresa nao permite isso.'
+  So jogador: '&cSo um jogador pode usar isso.'
+  Carregando: '&eAs empresas ainda estao sendo carregadas, tente de novo em instantes.'
+  Sem economia: '&cA economia do servidor nao esta disponivel agora.'
+  Sem dinheiro: '&cVoce precisa de &f{valor}&c para isso.'
+  Valor invalido: '&cValor invalido.'
+  Jogador offline: '&cO jogador &f{jogador} &cnao esta online.'
+  Sem empresa: '&cVoce nao e de nenhuma empresa. Use &f/empresa &cpara abrir uma ou procurar vagas.'
+  Sem emprego: '&cVoce nao trabalha em nenhuma empresa.'
+  Nao e patrao: '&cVoce nao e dono de nenhuma empresa.'
+  Nao e funcionario: '&c{jogador} nao e funcionario da empresa.'
+  Nao e mais funcionario: '&c{jogador} nao e mais funcionario da empresa.'
+  Empresa nao existe: '&cNao existe empresa &f{empresa}&c.'
+  Sem carteira: '&c{jogador} ainda nao tem carteira de trabalho.'
+  Subcomando desconhecido: '&cSubcomando desconhecido. Use &f/{comando} ajuda&c.'
+  Uso: '&cUso: &f{uso}'
+
+Ajuda:
+  Cabecalho: |-
+    &8&m----------&r &#F2B01E&lEMPRESAS &8&m----------
+    &7Abra uma empresa, contrate e trabalhe. Tudo tambem pelo &f/empresa&7.
+  Linha: '&e/{comando} {sub}&7{uso} &8- &f{descricao}'
+  menu: 'abre o menu (o mesmo que /empresa sozinho)'
+  criar: 'abre uma empresa: escolha o ramo e o nome'
+  vagas: 'empresas contratando: candidate-se'
+  propostas: 'propostas de emprego que voce recebeu'
+  aceitar: 'aceita uma proposta de emprego'
+  recusar: 'recusa uma proposta de emprego'
+  contratar: 'manda uma proposta para um jogador online'
+  demitir: 'demite um funcionario (a empresa paga a rescisao)'
+  funcionarios: 'a equipe da empresa'
+  candidatos: 'as vagas da empresa e quem se candidatou'
+  banco: 'o banco da empresa'
+  depositar: 'deposita no banco da empresa'
+  sacar: 'saca do banco da empresa'
+  extrato: 'o historico do banco da empresa'
+  beneficios: 'os beneficios da empresa'
+  ir: 'vai para o terreno da empresa'
+  entrada: 'define a entrada do terreno onde voce esta'
+  terreno: 'mostra a divisa do terreno da empresa'
+  info: 'informacoes de uma empresa'
+  carteira: 'carteira de trabalho (sua ou de outro jogador)'
+  top: 'tops de empresas e de trabalhadores'
+  sair: 'pede demissao'
+  fechar: 'fecha a sua empresa (paga rescisao a todos)'
+  fianca: 'paga a fianca, se a cadeia aceitar'
+  ajuda: 'esta lista'
+
+Ajuda de admin:
+  Cabecalho: '&8&m----------&r &#F2B01E&lEMPRESAS &7(staff) &8&m----------'
+  Linha: '&c/{comando} {sub}&7{uso} &8- &f{descricao}'
+  painel: 'abre o painel da staff'
+  editor: 'abre o editor (regras, ramos, cargos, beneficios)'
+  empresas: 'lista todas as empresas'
+  info: 'gerencia uma empresa'
+  tp: 'vai para o terreno de uma empresa'
+  fundo: 'mexe no banco de uma empresa'
+  suspender: 'suspende (ou volta) uma empresa'
+  reativar: 'reativa uma empresa encerrada ou suspensa'
+  falir: 'leva uma empresa a falencia'
+  encerrar: 'fecha uma empresa sem devolver o banco'
+  pagar: 'roda o pagamento agora (de todas ou de uma)'
+  demitir: 'desliga um funcionario de qualquer empresa'
+  salariominimo: 'muda o salario minimo do servidor'
+  cadeia: 'define a cadeia (ou a saida) onde voce esta'
+  presos: 'patroes presos por falencia'
+  soltar: 'solta um patrao preso'
+  lote: 'lotes empresariais reservados (modo LOTES)'
+  recarregar: 'recarrega os arquivos'
+  ajuda: 'esta lista'
+
+Entrada:
+  Como cancelar: '&7Digite &ccancelar &7para desistir.'
+  Cancelado: '&7Cancelado.'
+  Tempo esgotado: '&7Tempo esgotado: o pedido foi cancelado.'
+  Nome da empresa: '&eDigite no chat o &fnome &eda empresa de &f{ramo}&e.'
+  Nome da empresa aqui: |-
+    &eA empresa de &f{ramo} &evai ocupar um terreno de &f{tamanho}x{tamanho} &eem volta de onde voce esta agora.
+    &eDigite no chat o &fnome &eda empresa.
+  Nome da empresa no terreno: |-
+    &eA empresa vai usar o terreno (seu) onde voce esta agora: ele precisa ter pelo menos &f{tamanho}x{tamanho}&e.
+    &eDigite no chat o &fnome &eda empresa.
+  Tag: '&eDigite a &ftag &eda empresa (so letras e numeros) ou &f- &epara tirar.'
+  Descricao: '&eDigite a &fdescricao &eda empresa (aparece nas vagas) ou &f- &epara tirar.'
+  Comissao: '&eDigite a &fcomissao &e(%) dos funcionarios sobre o que eles produzem.'
+  Salario: '&eDigite o novo &fsalario &ede &f{jogador} &e(minimo &f{minimo}&e).'
+  Salario da vaga: '&eDigite o &fsalario &eda vaga (minimo &f{minimo}&e).'
+  Bonus: '&eDigite o valor do &fbonus &epara &f{jogador} &e(livre no banco: &f{livre}&e).'
+  Depositar: '&eDigite quanto &fdepositar &eno banco da empresa (voce tem &f{saldo_carteira}&e).'
+  Sacar: '&eDigite quanto &fsacar &e(livre: &f{livre}&e) ou &ftudo&e.'
+
+Editor:
+  Digite: '&eDigite no chat o valor de &f{campo} &7(atual: &f{atual}&7). &f- &7deixa vazio.'
+  Novo id: '&eDigite o &fid &edo novo item (letras, numeros e _).'
+
+Confirmar:
+  Abrir empresa: '&aAbrir &f{empresa} &a({ramo}, terreno {tamanho}) por &f{custo}'
+  Fechar empresa: '&cFechar a empresa {empresa}&c de vez'
+  Demitir: '&cDemitir {jogador} &c(rescisao de {rescisao})'
+  Pedir demissao: '&cPedir demissao da empresa'
+
+Criar:
+  Ja tem empresa: '&cVoce ja e dono de uma empresa.'
+  E funcionario: '&cVoce trabalha numa empresa. Peca demissao antes de abrir a sua.'
+  Preso: '&cVoce esta preso e nao pode abrir empresa.'
+  Bloqueado: '&cVoce so pode abrir outra empresa daqui a &f{tempo}&c.'
+  Ramo sem permissao: '&cVoce nao tem permissao para abrir uma empresa de {ramo}&c.'
+  Nome tamanho: '&cO nome precisa ter de &f{minimo} &ca &f{maximo} &cletras.'
+  Nome letras: '&cUse so letras, numeros, espaco e & . - _ no nome.'
+  Nome em uso: '&cJa existe uma empresa com esse nome.'
+  Mundo bloqueado: '&cNao da para abrir empresa neste mundo.'
+  Perto do spawn: '&cO terreno ficaria a menos de &f{distancia} &cblocos do spawn. Afaste-se.'
+  Perto de outra: '&cO terreno encostaria na empresa {empresa} &c(minimo &f{distancia} &cblocos entre empresas).'
+  Em cima de lote: '&cAqui e um lote reservado pela staff.'
+  Terreno de outro: '&cO terreno ficaria em cima do terreno de outro jogador.'
+  Sem StarTerrenos: '&cO StarTerrenos nao esta ligado. Fale com a staff.'
+  Fique no seu terreno: '&cFique dentro de um terreno SEU de pelo menos &f{tamanho}x{tamanho} &cpara abrir a empresa nele.'
+  Terreno nao e seu: '&cEsse terreno nao e seu.'
+  Terreno pequeno: '&cSeu terreno tem &f{largura}x{comprimento}&c; o ramo precisa de &f{tamanho}x{tamanho}&c.'
+  Terreno ja e empresa: '&cEsse terreno ja e da empresa {empresa}&c.'
+  Sem lote livre: '&cNenhum lote livre de &f{tamanho}x{tamanho} &cpara esse ramo agora.'
+  Lote indisponivel: '&cO lote &f{lote} &cnao esta livre.'
+  Aberta: |-
+    &a&lEmpresa aberta! &f{empresa} &7({ramo})
+    &7Terreno de &f{tamanho} &7- custou &f{valor}&7.
+    &7Proximo passo: contrate em &f/empresa &7e deposite um fundo no banco para pagar a folha.
+  Titulo: "&#F2B01E&lEMPRESA ABERTA\n&f{empresa}"
+  Anuncio: '&f{dono} &7abriu a empresa {empresa} &7({ramo}&7). Procure vagas em &f/empresa vagas&7.'
+
+Contratar:
+  Empresa parada: '&cA empresa nao esta funcionando agora.'
+  Ja trabalha: '&c{jogador} ja e de uma empresa.'
+  Preso: '&c{jogador} esta preso.'
+  Bloqueado: '&c{jogador} so pode ser contratado daqui a &f{tempo}&c.'
+  Sem vagas: '&cA empresa nao tem mais vagas.'
+  Cargo invalido: '&cEsse cargo nao existe mais.'
+  Cargo lotado: '&cO cargo {cargo} &cja tem o maximo (&f{maximo}&c).'
+  Abaixo do minimo: '&cO salario de {cargo} &cprecisa ser de pelo menos &f{minimo}&c.'
+  Mesmo IP: '&cNao da para contratar alguem da mesma rede (IP) do patrao.'
+  Precisa do trabalho: '&c{jogador} precisa estar no trabalho {trabalho} &cdo /trabalhos.'
+  Proposta enviada: '&aProposta enviada a &f{jogador}&a: {cargo} &apor &f{salario}&a.'
+  Proposta recebida: |-
+    &8&m------------------------------
+    &#F2B01E&lPROPOSTA DE EMPREGO
+    &7Empresa: &f{empresa} &7(patrao &f{dono}&7)
+    &7Cargo: &f{cargo} &7- salario &f{salario}
+    &7Aceite em &a/empresa aceitar &7ou veja em &f/empresa propostas&7.
+    &7Vale por &f{tempo}&7.
+    &8&m------------------------------
+  Propostas esperando: '&eVoce tem &f{quantidade} &eproposta(s) de emprego: &f/empresa propostas'
+  Sem propostas: '&cVoce nao tem propostas de emprego.'
+  Sem proposta dessa: '&cVoce nao tem proposta da empresa &f{empresa}&c.'
+  Proposta vencida: '&cEssa proposta venceu ou nao existe mais.'
+  Recusou: '&7Voce recusou a proposta de {empresa}&7.'
+  Recusada: '&c{jogador} recusou a proposta da {empresa}&c.'
+  Bem-vindo: |-
+    &a&lContratado! &7Agora voce e {cargo} &7da {empresa}&7.
+    &7Salario: &f{salario} &7por pagamento. Meta do dia: &f{meta} &7pontos.
+    &7Trabalhe no terreno da empresa: &f/empresa ir&7. Tudo em &f/empresa&7.
+  Contratado na equipe: '&a{jogador} &aentrou na equipe como {cargo}&a.'
+
+Demitir:
+  Sem fundo: '&cO banco da empresa nao cobre a rescisao de &f{jogador} &c(&f{valor}&c).'
+  Demitido: '&7Voce demitiu &f{jogador}&7. Rescisao paga: &f{valor}&7.'
+  Voce foi demitido: '&cVoce foi demitido da {empresa}&c. Rescisao: &f{valor}&c.'
+  Pediu demissao: '&7Voce pediu demissao da {empresa}&7.'
+  Saiu da equipe: '&7{jogador} pediu demissao da {empresa}&7.'
+
+Vagas:
+  Fechadas: '&cA {empresa} &cnao esta contratando.'
+  Ja candidatou: '&eVoce ja se candidatou a {empresa}&e.'
+  Candidatou: '&aCandidatura enviada a {empresa}&a. O patrao responde em breve.'
+  Desistiu: '&7Voce retirou a candidatura da {empresa}&7.'
+  Novo candidato: '&e{jogador} &ese candidatou a uma vaga na {empresa}&e: &f/empresa candidatos'
+  Candidatos esperando: '&eSua empresa tem &f{quantidade} &ecandidato(s) esperando: &f/empresa candidatos'
+  Candidato recusado: '&7Voce recusou &f{jogador}&7.'
+  Candidatura recusada: '&cSua candidatura na {empresa} &cfoi recusada.'
+  Abertas: '&aVagas abertas: a empresa aparece em /empresa vagas.'
+  Fechou: '&7Vagas fechadas.'
+
+Salario:
+  Alterado: '&aSalario de &f{jogador} &aagora e &f{salario}&a.'
+  Aumento: '&aAumento! Seu salario na {empresa} &afoi de &f{antes} &apara &f{salario}&a.'
+  Reducao: '&eSeu salario na {empresa} &efoi de &f{antes} &epara &f{salario}&e.'
+  Cargo alterado: '&a{jogador} &aagora e {cargo}&a.'
+  Novo cargo: '&aVoce agora e {cargo} &ana {empresa}&a. Salario: &f{salario}&a.'
+
+Meta:
+  Batida: '&a&lMeta do dia batida! &7({meta} pontos) Continue: tudo o que produzir ainda rende para a {empresa}&7.'
+  Titulo batida: "&a&lMETA BATIDA\n&7{meta} pontos"
+  Lembrete: '&7Meta de hoje na {empresa}&7: &f{feito}/{meta} &7pontos. Faltas seguidas: &f{faltas}/{limite}&7.'
+  Falta: '&cVoce nao bateu a meta de ontem (&f{meta}&c). Faltas seguidas: &f{faltas}/{limite}&c. Na ultima voce e desligado.'
+  Falta para o patrao: '&e{jogador} &enao bateu a meta de ontem (&f{faltas}/{limite}&e).'
+  Desligado: '&cVoce foi desligado da {empresa} &cpor nao bater a meta. Multa: &f{multa}&c. Sem emprego por &f{bloqueio}&c.'
+  Desligado para o patrao: '&e{jogador} &efoi desligado por nao bater a meta.'
+  Faltas perdoadas: '&aFaltas de &f{jogador} &azeradas.'
+  Faltas perdoadas para o funcionario: '&aO patrao da {empresa} &azerou as suas faltas.'
+
+Ausencia:
+  Para o patrao: '&e{jogador} &esumiu por mais de &f{tempo} &ee foi demitido por justa causa.'
+  Aviso ao voltar: '&cVoce ficou fora por mais de &f{tempo} &ce foi demitido por justa causa da {empresa}&c.'
+  Aviso ao voltar zerado: '&cVoce ficou fora por mais de &f{tempo}&c, foi demitido por justa causa da {empresa} &ce teve a conta zerada.'
+
+Producao:
+  Actionbar: '&a+{valor} &7para {empresa} &8| &7Meta &f{feito}/{meta}'
+  Actionbar sem meta: '&a+{valor} &7para {empresa}'
+
+Pagamento:
+  Anuncio: '&#F2B01E&lDIA DE PAGAMENTO! &7{em_dia} empresa(s) pagaram em dia, &c{atrasadas} &7atrasaram.'
+  Salario recebido: '&aSalario recebido: &f{valor} &a({empresa}&a).'
+  Beneficio recebido: '&aBeneficio recebido: {beneficio} &7({empresa}&7).'
+  Resumo: |-
+    &a&lPagamento feito: &f{empresa}
+    &7Salarios &f{salarios} &8| &7Beneficios &f{beneficios} &8| &7Impostos &f{impostos}
+    &7Total &f{total}&7. Sobrou no banco: &f{saldo}&7.
+
+Atraso:
+  Patrao: |-
+    &c&lSUA EMPRESA ATRASOU! &f{empresa}
+    &7O banco nao cobriu a folha. Divida: &f{divida}&7.
+    &7Deposite em &f/empresa banco &7em ate &f{tempo}&7 ou a empresa vai a falencia e voce vai preso.
+  Funcionario: '&cA {empresa} &catrasou os salarios. O patrao tem &f{tempo} &cpara pagar; se nao pagar, o servidor paga a sua rescisao.'
+  Lembrete: '&c&lDivida! &7{empresa}&7 deve &f{divida}&7. Falta &f{tempo} &7para a falencia: &f/empresa banco'
+  Quitada: '&aDivida de &f{valor} &apaga. A {empresa} &avoltou ao normal.'
+  Quitada para o funcionario: '&aA {empresa} &apagou os salarios atrasados.'
+
+Falencia:
+  Funcionario: '&cA {empresa} &cfaliu. O servidor pagou a sua rescisao: &f{rescisao} &c(+ &f{parte} &cdo que sobrou no banco).'
+  Patrao: '&cSua empresa {empresa} &cfaliu com divida de &f{divida}&c.'
+  Patrao preso: '&cSua empresa {empresa} &cfaliu com divida de &f{divida}&c e voce foi preso. So a staff solta.'
+  Anuncio: '&c&lFALENCIA! &7A {empresa} &7de &f{dono} &7quebrou. &f{funcionarios} &7funcionario(s) receberam a rescisao do servidor.'
+  Anuncio preso: '&c&lFALENCIA! &7A {empresa} &7de &f{dono} &7quebrou e o patrao foi preso. &f{funcionarios} &7funcionario(s) receberam a rescisao do servidor.'
+
+Fechar:
+  Com divida: '&cA empresa tem divida (&f{divida}&c). Pague antes de fechar.'
+  Fechada: '&7A empresa {empresa} &7foi fechada.'
+  Funcionario: '&7A {empresa} &7fechou. Rescisao recebida: &f{valor}&7.'
+  Sobra: '&aO que sobrou no banco voltou para voce: &f{valor}&a.'
+
+Banco:
+  Depositado: '&aDepositado &f{valor}&a. Banco da {empresa}&a: &f{saldo}&a.'
+  Depositado do StarBanco: '&aDepositado &f{valor} &ado StarBanco. Banco da {empresa}&a: &f{saldo}&a.'
+  Sacado: '&aSacado &f{valor} &7(taxa &f{taxa}&7). Restou no banco: &f{saldo}&7.'
+  Acima do livre: '&cSo da para sacar &f{livre} &cagora (&f{reserva} &cficam para a folha e a divida).'
+  Sacar com divida: '&cA empresa tem divida: so da para depositar ate pagar.'
+  Sem StarBanco: '&cO StarBanco nao esta ligado.'
+  StarBanco sem saldo: '&cSua conta do StarBanco nao tem &f{valor}&c.'
+  Bonus dado: '&aBonus de &f{valor} &apago a &f{jogador}&a.'
+  Bonus recebido: '&aBonus de &f{valor} &ada {empresa}&a!'
+
+Beneficios:
+  Linha: '&8- {beneficio}'
+  Novo para a equipe: '&aA {empresa} &aagora oferece {beneficio}&a!'
+  Tirado da equipe: '&eA {empresa} &enao oferece mais {beneficio}&e.'
+
+Configurar:
+  Nome trocado: '&aA empresa agora se chama {empresa}&a.'
+  Tag trocada: '&aTag trocada.'
+  Tag invalida: '&cA tag tem no maximo &f{maximo} &cletras e numeros.'
+  Descricao trocada: '&aDescricao trocada.'
+  Comissao trocada: '&aComissao dos funcionarios: &f{comissao}%&a.'
+  Comissao invalida: '&cA comissao vai de 0 a &f{maximo}%&c.'
+  Comissao para a equipe: '&aA {empresa} &aagora paga &f{comissao}% &ade comissao sobre o que voce produz.'
+
+Terreno:
+  Entrada barrada: '&cSo quem trabalha na {empresa} &centra aqui.'
+  Teleporte barrado: '&cVoce nao pode ir para o terreno da {empresa}&c.'
+  Protegido: '&cEsse terreno e da {empresa}&c.'
+  Chegou no trabalho: '&a{empresa} &8| &7bom trabalho!'
+  Entrou como staff: '&e{empresa} &8| &7voce entrou como staff'
+  Teleportado: '&aVoce foi para a {empresa}&a.'
+  Mundo fora do ar: '&cO mundo da empresa nao esta carregado.'
+  Fora do terreno: '&cFique dentro do terreno da empresa.'
+  Entrada definida: '&aEntrada do terreno definida aqui.'
+  Mostrando divisa: '&7Mostrando a divisa do terreno por alguns segundos.'
+  Perdeu o terreno: '&cA {empresa} &cperdeu o terreno no StarTerrenos (apagado ou passado a outro dono). Ninguem produz ate a staff resolver.'
+
+Cadeia:
+  Motivo: 'Empresa {empresa} faliu sem pagar os salarios'
+  Preso: '&c&lVOCE ESTA PRESO. &7Sua empresa {empresa}&7 faliu sem pagar os funcionarios. So a staff pode soltar.'
+  Nao pode sair: '&cVoce esta preso.'
+  Comando bloqueado: '&cVoce nao pode usar esse comando na cadeia.'
+  Solto: '&aVoce foi solto por &f{staff}&a. So pode abrir outra empresa daqui a &f{bloqueio}&a.'
+  Nao esta preso: '&cVoce nao esta preso.'
+  Sem fianca: '&cA cadeia nao aceita fianca. So a staff solta.'
+  Fianca paga: '&aFianca de &f{valor} &apaga. Voce esta livre.'
+
+Info:
+  Empresa: |-
+    &8&m----------&r {empresa} &8(&7{id}&8) &8&m----------
+    &7Patrao: &f{dono} &8| &7Ramo: &f{ramo} &8| &7Situacao: {estado}
+    &7Funcionarios: &f{funcionarios}/{max_funcionarios} &8| &7Vagas: {vagas_abertas}
+    &7Faturamento: &f{receita} &8| &7Pagamentos em dia: &f{pagamentos_em_dia} &8| &7Atrasos: &f{atrasos}
+    &7Terreno: &f{tamanho} &8| &7{descricao}
+
+Admin:
+  Nao gravou: '&cNao foi possivel gravar &f{caminho} &cno config.yml (a chave sumiu do arquivo?).'
+  Recarregado: '&aArquivos recarregados.'
+  Pagamento rodado: '&aPagamento rodado para todas as empresas.'
+  Pagou: '&a{empresa} &apagou a folha.'
+  Atrasou: '&e{empresa} &enao tinha dinheiro: ficou com divida.'
+  Nao funcionando: '&cEssa empresa nao esta funcionando.'
+  Fundo alterado: '&aBanco da {empresa}&a: &f{saldo}&a.'
+  Suspensa: '&e{empresa} &esuspensa.'
+  Reativada: '&a{empresa} &areativada.'
+  Ja ativa: '&cA empresa ja esta funcionando.'
+  Dono tem outra: '&cO dono ja tem outra empresa aberta.'
+  Terreno ocupado: '&cO terreno dela agora e de outra empresa.'
+  Falida: '&c{empresa} &cfoi a falencia.'
+  Encerrada: '&7{empresa} &7encerrada.'
+  Suspensa para o dono: '&cSua empresa {empresa} &cfoi suspensa pela staff.'
+  Ativa para o dono: '&aSua empresa {empresa} &avoltou a funcionar.'
+  Encerrada para o dono: '&cSua empresa {empresa} &cfoi encerrada pela staff.'
+  Desligado pela staff: '&cVoce foi desligado da {empresa} &cpela staff.'
+  Desligou: '&a{jogador} &adesligado da {empresa}&a.'
+  Salario minimo: '&aSalario minimo agora e &f{valor}&a.'
+  Cadeia definida: '&aCadeia definida aqui.'
+  Saida definida: '&aSaida da cadeia definida aqui.'
+  Solto: '&a{jogador} &afoi solto.'
+  Nao esta preso: '&c{jogador} nao esta preso.'
+  Lote criado: '&aLote &f{lote} &acriado: &f{tamanho} &a(preco extra &f{preco}&a).'
+  Lote removido: '&aLote &f{lote} &aremovido.'
+  Lote nao existe: '&cNao existe o lote &f{lote}&c.'
+  Lote id invalido: '&cId &f{lote} &cinvalido ou ja usado.'
+  Lote em cima: '&cO lote ficaria em cima de &f{lote}&c.'
+  Lote ocupado: '&cO lote &f{lote} &cesta ocupado por uma empresa.'
+  Lote preco: '&aPreco do lote &f{lote}&a: &f{preco}&a.'
+
+Ramos:
+  Linha de acao: '&8- &f{acao}&7: &a{valor} &7e &e{pontos} pts &8({alvos})'
+  Trabalho ligado: '&7StarTrabalhos: &f{trabalho} &7(repasse {repasse}%)'
+  Exige trabalho: '&7Exige o trabalho &f{trabalho} &7(repasse {repasse}%)'
+
+Cargos:
+  Linha de permissao: '&8- &f{permissao}'
+  So trabalha: '&8- &7so trabalha'
+
+Permissoes do cargo:
+  CONTRATAR: 'Contratar'
+  DEMITIR: 'Demitir'
+  VER_BANCO: 'Ver o banco'
+  DEPOSITAR: 'Depositar'
+  SACAR: 'Sacar'
+  SALARIOS: 'Salarios e cargos'
+  VAGAS: 'Vagas'
+  TERRENO: 'Entrada do terreno'
+
+Acoes:
+  QUEBRAR: 'Quebrar'
+  COLHER: 'Colher'
+  PLANTAR: 'Plantar'
+  COLOCAR: 'Colocar'
+  MATAR: 'Matar'
+  MORTE_NA_AREA: 'Mobtrap'
+  PESCAR: 'Pescar'
+  FABRICAR: 'Fabricar'
+  FUNDIR: 'Fundir'
+  TOSQUIAR: 'Tosquiar'
+  PROCRIAR: 'Procriar'
+  ORDENHAR: 'Ordenhar'
+
+Estados:
+  ATIVA: '&aAtiva'
+  ATRASADA: '&cAtrasada'
+  SUSPENSA: '&6Suspensa'
+  FALIDA: '&4Falida'
+  FECHADA: '&8Fechada'
+
+Modos:
+  AUTO: 'Automatico'
+  LIVRE: 'Terreno marcado em volta de voce'
+  LOTES: 'Lotes reservados pela staff'
+  STARTERRENOS: 'Um terreno seu do StarTerrenos'
+
+Extrato:
+  Tipos:
+    ABERTURA: '&aAbertura'
+    DEPOSITO: '&aDeposito'
+    SAQUE: '&cSaque'
+    PRODUCAO: '&aProducao'
+    REPASSE: '&aRepasse do StarTrabalhos'
+    SALARIO: '&cSalarios'
+    BENEFICIO: '&cBeneficios'
+    IMPOSTO: '&cImpostos'
+    COMISSAO: '&cComissoes'
+    BONUS: '&cBonus'
+    RESCISAO: '&cRescisao'
+    DIVIDA: '&4Divida'
+    FALENCIA: '&4Falencia'
+    FECHAMENTO: '&8Fechamento'
+    ADMIN: '&dStaff'
+  Descricoes:
+    Abertura: 'Empresa aberta (custou {valor})'
+    Producao: '{quantidade} trabalho(s) da equipe'
+    Repasse: '{quantidade} repasse(s) do StarTrabalhos'
+    Comissao: 'Comissao de {quantidade} trabalho(s)'
+    Salarios: 'Salarios de {quantidade} funcionario(s)'
+    Beneficios: 'Beneficios da equipe'
+    Impostos: 'Impostos do periodo'
+    Divida: 'Folha nao paga: divida de {valor}'
+    Falencia: 'Falencia'
+    Fechamento: 'Empresa fechada'
+
+Carteira:
+  Motivos:
+    PEDIU_DEMISSAO: '&7Pediu demissao'
+    DEMITIDO: '&eDemitido'
+    META: '&cDesligado por meta'
+    JUSTA_CAUSA: '&4Justa causa'
+    FALENCIA: '&7Empresa faliu'
+    FECHAMENTO: '&7Empresa fechou'
+    ADMIN: '&dPela staff'
+    ATIVO: '&aEm andamento'
+
+Tops:
+  Criterios:
+    FUNDO: 'Banco da empresa'
+    RECEITA: 'Faturamento'
+    FUNCIONARIOS: 'Funcionarios'
+    SALARIOS_PAGOS: 'Folha paga'
+    PRODUCAO: 'Producao'
+    PONTOS: 'Pontos de meta'
+    SALARIOS: 'Salarios recebidos'
+    METAS: 'Metas batidas'
+
+Etiquetas:
+  Dia: 'd'
+  Hora: 'h'
+  Minuto: 'm'
+  Segundo: 's'
+  Sim: '&aSim'
+  Nao: '&cNao'
+  Nenhuma: '&7Nenhuma'
+  Nenhum: '&7Nenhum'
+  Ninguem: '&7---'
+  Patrao: '&6Patrao'
+  Sem tag: '&7sem tag'
+  Sem descricao: '&7sem descricao'
+  Sem limite: 'sem limite'
+  Formato da tag: '&8[&6{tag}&8]'
+  Abertas: '&aabertas'
+  Fechadas: '&cfechadas'
+  Online: '&aonline'
+  Offline: '&7offline'
+  Desempregado: '&7desempregado'
+  Barra cheia: '&a'
+  Barra vazia: '&8'
