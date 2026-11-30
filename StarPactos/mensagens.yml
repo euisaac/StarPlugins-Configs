@@ -1,0 +1,331 @@
+# ===================================================================
+#  StarPactos - mensagens
+# ===================================================================
+#  Mensagem vazia ('') nao e enviada: e assim que se desliga um aviso.
+#  Cores com & e #RRGGBB (1.16+). {prefixo} no meio da linha poe o prefixo
+#  ali e tira o da frente. Blocos com | saem linha por linha, sem prefixo.
+#
+#  Variaveis de um pacto (valem em quase tudo que fala de um pacto):
+#    {numero} {passiva} {credor} {devedor} {redator} {alvo} {papel_redator}
+#    {duracao} {restante} {porcentagem} {multa} {preco} {moeda} {fontes}
+#    {estado} {lucro} {repasse} {divida} {caucao_credor} {caucao_devedor}
+#    {criado} {assinado} {encerrado} {expira} {quem_encerrou} {motivo}
+#    {assinatura_credor} {assinatura_devedor} {suspenso}
+
+Versao do modelo: 1
+
+Prefixo: '&8[&5Pactos&8] &7'
+
+Geral:
+  Sem permissao: '&cVoce nao tem permissao para isso.'
+  So jogador: '&cSo um jogador pode usar isso.'
+  Carregando: '&eOs pactos ainda estao carregando. Tente de novo em instantes.'
+  Subcomando desconhecido: '&cSubcomando desconhecido. Use &f/{comando} ajuda&c.'
+  Uso: '&cUse: &f{uso}'
+  Pacto inexistente: '&cNao achei o pacto &f#{numero}&c (ou ele nao e seu).'
+  Passiva inexistente: '&cA passiva &f{passiva}&c nao existe ou esta desligada.'
+  Jogador inexistente: '&cO jogador &f{jogador}&c nunca entrou no servidor.'
+  Jogador offline: '&cO jogador &f{jogador}&c nao esta online.'
+  Economia indisponivel: '&cA economia &f{moeda}&c nao esta disponivel agora.'
+  Erro no banco: '&cO banco de dados recusou o pergaminho. Nada foi cobrado; tente de novo.'
+
+Entrada:
+  Como cancelar: '&7Digite &fcancelar&7 para voltar.'
+  Tempo esgotado: '&cTempo esgotado: nada foi alterado.'
+  Cancelado: '&7Cancelado.'
+
+Aviso:
+  Propostas: '&eVoce tem &f{quantidade}&e proposta(s) de pacto esperando a sua assinatura. Use &f/pacto propostas&e.'
+  Divida: '&cVoce deve &f{valor}&c em pactos. Pague com &f/pacto pagar <numero>&c para voltar a fazer pactos.'
+
+Escrever:
+  Nenhuma passiva: '&cNao ha nenhuma passiva para emprestar neste servidor.'
+  Escolha a passiva: '&cEscolha a passiva do pacto primeiro.'
+  Consigo mesmo: '&cVoce nao pode fazer um pacto consigo mesmo.'
+  Limite: '&cVoce ja tem o maximo de pactos abertos (&f{limite}&c). Termine ou retire um antes.'
+  Ja emprestando: '&cVoce ja empresta &f{passiva}&c para o maximo de pessoas ao mesmo tempo (&f{limite}&c).'
+  Sem fontes: '&cEscolha pelo menos uma fonte de lucro para a porcentagem.'
+  Fontes fixas: '&cAs fontes de lucro desta passiva sao fixas.'
+  Sem pergaminho em branco: '&cVoce precisa de um &fPergaminho em branco&c no inventario para escrever um pacto.'
+  Sem dinheiro para o pergaminho: '&cEscrever um pergaminho custa &f{valor}&c.'
+  Digite o alvo: '&eDigite o nick de quem deve assinar (ou feche e deixe "qualquer um").'
+  Digite a porcentagem: '&eDigite a porcentagem do lucro (ex.: &f25&e).'
+  Digite a multa: '&eDigite o valor da multa por romper (ex.: &f5000&e, &f5k&e).'
+  Digite o preco: '&eDigite o preco de entrada pago na assinatura (ex.: &f1000&e, &f0&e para nenhum).'
+  Numero invalido: '&c"{texto}" nao e um numero valido.'
+  Escrito aberto: '&aPergaminho do pacto &f#{numero}&a escrito! Entregue a quem vai assinar: com ele na mao, clique direito.'
+  Escrito para: '&aPergaminho do pacto &f#{numero}&a escrito para &f{alvo}&a. Ele pode assinar com o pergaminho ou em &f/pacto propostas&a.'
+  Voce recebeu uma proposta: '&e{redator}&e escreveu um pacto para voce: &f{passiva}&e por &f{duracao}&e, &f{porcentagem}%&e do lucro. Veja em &f/pacto ver {numero}&e.'
+
+Requisitos:
+  Voce nao pode emprestar: '&cVoce nao pode emprestar &f{passiva}&c: falta &f{requisito}&c.'
+  Voce nao pode receber: '&cVoce nao pode receber &f{passiva}&c: falta &f{requisito}&c.'
+  Credor nao pode: '&c{credor} nao pode emprestar &f{passiva}&c agora: falta &f{requisito}&c.'
+  Devedor nao pode: '&c{devedor} nao pode receber &f{passiva}&c agora: falta &f{requisito}&c.'
+
+Assinar:
+  Nao e proposta: '&cO pacto &f#{numero}&c nao esta mais esperando assinatura ({estado}&c).'
+  Sua propria: '&cVoce ja assinou este pacto. Entregue o pergaminho para o outro lado.'
+  Nao e para voce: '&cEste pacto foi escrito para &f{alvo}&c.'
+  Passiva sumiu: '&cA passiva deste pacto nao existe mais.'
+  Precisa do pergaminho: '&cEsta proposta e aberta: assine segurando o pergaminho do pacto &f#{numero}&c.'
+  Redator longe: '&c{redator} precisa estar perto de voce para assinar.'
+  Credor ocupado: '&c{credor} ja esta emprestando &f{passiva}&c para o maximo de pessoas.'
+  Ja recebe: '&c{devedor} ja esta recebendo &f{passiva}&c em outro pacto.'
+  Devedor com divida: '&c{devedor} tem divida de pacto em aberto e nao pode assinar outro.'
+  Sem saldo: '&c{quem} nao tem &f{valor}&c para a caucao/preco deste pacto.'
+  Selado credor: |-
+    &a&lPACTO SELADO! &7(#{numero})
+    &7Voce emprestou &f{passiva}&7 para &f{devedor}&7 por &f{duracao}&7.
+    &7Voce recebe &f{porcentagem}%&7 do lucro dele em: &f{fontes}
+  Selado devedor: |-
+    &a&lPACTO SELADO! &7(#{numero})
+    &7Voce recebeu &f{passiva}&7 de &f{credor}&7 por &f{duracao}&7.
+    &7Voce repassa &f{porcentagem}%&7 do seu lucro em: &f{fontes}
+    &7Romper antes da hora custa &c{multa}&7.
+  Titulo: "&5Pacto selado\n&7{passiva}"
+
+Recusar:
+  Retirou: '&7Voce retirou a proposta &f#{numero}&7.'
+  Recusou: '&7Voce recusou a proposta &f#{numero}&7.'
+  Retirada: '&7{redator} retirou a proposta de pacto &f#{numero}&7.'
+  Recusada: '&c{alvo} recusou o seu pacto &f#{numero}&c.'
+  Expirou: '&7A proposta &f#{numero}&7 ({passiva}&7) expirou sem ninguem assinar.'
+
+Romper:
+  Nao pode: '&cVoce nao faz parte deste pacto ativo.'
+  Sem saldo: '&cRomper custa &f{valor}&c de multa e voce nao tem.'
+  Voce rompeu: '&cVoce rompeu o pacto &f#{numero}&c e pagou &f{multa}&c de multa.'
+  Rompeu com voce: '&e{quem_encerrou} rompeu o pacto &f#{numero}&e ({passiva}&e). A multa de &f{multa}&e foi para voce.'
+
+Concluir:
+  Credor: '&aO pacto &f#{numero}&a acabou. {devedor} rendeu &f{lucro}&a e voce recebeu &f{repasse}&a.'
+  Devedor: '&aO pacto &f#{numero}&a acabou: &f{passiva}&a voltou para {credor}. Voce repassou &f{repasse}&a.'
+
+Cancelar:
+  Avisado: '&eO pacto &f#{numero}&e ({passiva}&e) foi cancelado pela staff, sem multa. Motivo: &f{motivo}'
+  Feito: '&aPacto &f#{numero}&a cancelado sem multa (caucoes devolvidas).'
+  Ja encerrado: '&cO pacto &f#{numero}&c ja esta encerrado ({estado}&c).'
+
+Repasse:
+  Pagou: '&7Repasse do pacto #{numero}: &c-{valor} &7para {credor}'
+  Recebeu: '&7Repasse do pacto #{numero}: &a+{valor} &7de {devedor}'
+
+Divida:
+  Bloqueado: '&cVoce tem &f{valor}&c de divida em pactos. Quite antes de pedir outro.'
+  Nada a pagar: '&cNao ha divida para pagar neste pacto.'
+  Sem saldo: '&cVoce nao tem saldo para pagar a divida de &f{valor}&c.'
+  Quitada: '&aDivida do pacto &f#{numero}&a quitada (&f{valor}&a).'
+  Parcial: '&ePagou &f{valor}&e da divida do pacto &f#{numero}&e. Ainda faltam &f{resta}&e.'
+  Suspensa devedor: '&cVoce nao teve saldo para o repasse do pacto &f#{numero}&c: a passiva &f{passiva}&c esta SUSPENSA ate pagar &f{divida}&c (&f/pacto pagar {numero}&c).'
+  Suspensa credor: '&e{devedor} ficou devendo &f{divida}&e no pacto &f#{numero}&e. A passiva dele esta suspensa ate pagar.'
+  Retomada: '&aDivida paga: a passiva &f{passiva}&a voltou a funcionar.'
+
+Admin:
+  Recarregado: '&aStarPactos recarregado (&f{passivas}&a passivas).'
+  Info: |-
+    &5&lStarPactos &7{versao}
+    &7Pactos ativos: &f{ativos} &8| &7Propostas: &f{propostas}
+    &7Passivas: &f{passivas} &8| &7Banco: &f{banco}
+    &7Integrado a: &f{integrados}
+  Efeito indisponivel: '&cPassiva &f{passiva}&c: &f{efeito}&c nao funciona aqui ({motivo}).'
+  Linha da lista: '&8#&f{numero} &7{estado} &8| &f{passiva} &8| &7{credor} -> {devedor} &8| &7{restante}'
+  Detalhe:
+    - '&5Pacto #{numero} &7- {estado} {suspenso}'
+    - '&7Passiva: &f{passiva}'
+    - '&7Credor: &f{credor} &8| &7Devedor: &f{devedor}'
+    - '&7Termos: &f{porcentagem}% &7de {fontes} &7por &f{duracao} &8| &7Multa: &f{multa} &8| &7Preco: &f{preco}'
+    - '&7Restante: &f{restante} &8| &7Lucro: &f{lucro} &8| &7Repasse: &f{repasse} &8| &7Divida: &f{divida}'
+    - '&7Criado: &f{criado} &8| &7Assinado: &f{assinado} &8| &7Encerrado: &f{encerrado} &7por &f{quem_encerrou} &7({motivo})'
+  Pergaminho entregue: '&aEntregue(s) &f{quantidade}&a pergaminho(s) em branco para &f{jogador}&a.'
+  Pergaminho recebido: '&aVoce recebeu &f{quantidade}&a pergaminho(s) em branco. Clique direito para escrever um pacto.'
+  Limpo: '&aPassivas de &f{jogador}&a tiradas ({quantidade}) e conferidas de novo: &f{agora}&a valendo agora.'
+
+Ajuda:
+  Cabecalho: '&5&lPactos &7- comandos:'
+  Linha: ' &d/{comando} {sub}{uso} &8- &7{descricao}'
+  escrever: 'Escreve um pergaminho de pacto (emprestar ou pedir uma passiva)'
+  lista: 'Os seus pactos ativos e propostas'
+  propostas: 'Propostas esperando assinatura (suas e para voce)'
+  ver: 'Abre um pacto: termos, assinar, romper, historico'
+  assinar: 'Assina uma proposta (aberta: com o pergaminho na mao)'
+  recusar: 'Recusa uma proposta para voce (ou retira a sua)'
+  romper: 'Rompe um pacto antes da hora, pagando a multa'
+  pagar: 'Paga a divida de repasse de um pacto'
+  historico: 'Todos os pactos que voce ja fez'
+  passivas: 'As passivas do servidor e quem pode emprestar'
+  ajuda: 'Esta lista'
+
+Ajuda de admin:
+  Cabecalho: '&5&lPactos &7- comandos da staff:'
+  Linha: ' &d/{comando} {sub}{uso} &8- &7{descricao}'
+  lista: 'Todos os pactos abertos do servidor'
+  historico: 'O historico de pactos de um jogador'
+  ver: 'Abre qualquer pacto (tambem os encerrados)'
+  cancelar: 'Cancela um pacto sem multa e devolve as caucoes'
+  pergaminho: 'Entrega pergaminhos em branco'
+  limpar: 'Tira e confere de novo as passivas de um jogador'
+  info: 'Resumo, integracoes e efeitos que nao funcionam aqui'
+  recarregar: 'Recarrega config, passivas, mensagens e menus'
+  ajuda: 'Esta lista'
+
+Pergaminho:
+  Em branco:
+    Nome: '&fPergaminho em branco'
+    Lore:
+      - '&7Clique direito para escrever um pacto:'
+      - '&7empreste ou peca uma passiva em troca'
+      - '&7de uma parte do lucro.'
+  Proposta:
+    Nome: '&dPacto #{numero} &7- {passiva}'
+    Lore:
+      - '&8Proposta, falta uma assinatura'
+      - ''
+      - '&7Credor: &f{credor} &8({assinatura_credor}&8)'
+      - '&7Devedor: &f{devedor} &8({assinatura_devedor}&8)'
+      - '&7Para: &f{alvo}'
+      - ''
+      - '&7Duracao: &f{duracao}'
+      - '&7Repasse: &f{porcentagem}% &7do lucro em'
+      - '  &f{fontes}'
+      - '&7Multa por romper: &c{multa}'
+      - '&7Preco de entrada: &f{preco}'
+      - ''
+      - '&7Expira em: &f{expira}'
+      - '&eClique direito para ler e assinar'
+  Selado:
+    Nome: '&5Pacto #{numero} &7- {passiva} &a(selado)'
+    Lore:
+      - '&7Credor: &f{credor} &8({assinatura_credor}&8)'
+      - '&7Devedor: &f{devedor} &8({assinatura_devedor}&8)'
+      - ''
+      - '&7Falta: &f{restante} {suspenso}'
+      - '&7Repasse: &f{porcentagem}% &7do lucro em'
+      - '  &f{fontes}'
+      - '&7Lucro do devedor: &f{lucro}'
+      - '&7Repassado: &f{repasse}'
+      - '&7Divida: &f{divida}'
+      - '&7Multa por romper: &c{multa}'
+      - ''
+      - '&eClique direito para abrir'
+  Encerrado:
+    Nome: '&8Pacto #{numero} &7- {passiva} &8({estado}&8)'
+    Lore:
+      - '&7Credor: &f{credor}'
+      - '&7Devedor: &f{devedor}'
+      - '&7Encerrado em &f{encerrado}'
+      - '&7Lucro: &f{lucro} &8| &7Repassado: &f{repasse}'
+      - ''
+      - '&8Papel velho: so para consulta'
+
+Menus:
+  Linha de efeito: '&8- &f{efeito}'
+  Nada no credor: '&8- &7nada (o credor nao perde nada)'
+  Sem requisitos: '&8- &7nenhum'
+  Requisito ok: '&a+ &7{requisito}'
+  Requisito falta: '&c- &7{requisito}'
+
+Efeitos descritos:
+  Pocao: '{pocao} {nivel}'
+  Atributo: '{atributo} {valor}'
+  Minas: '+{valor}% de {bonus} nas minas'
+  Trabalhos: '+{valor}% de {impulso} nos trabalhos ({afeta})'
+  XP skills: '+{valor}% de XP nas skills'
+  Permissao: 'Permissao {permissao}'
+  Voo: 'Pode voar'
+  Indisponivel: ' &c(nao funciona aqui)'
+
+Nomes das pocoes:
+  SPEED: 'Velocidade'
+  HASTE: 'Pressa'
+  FAST_DIGGING: 'Pressa'
+  MINING_FATIGUE: 'Fadiga'
+  SLOW_DIGGING: 'Fadiga'
+  STRENGTH: 'Forca'
+  INCREASE_DAMAGE: 'Forca'
+  REGENERATION: 'Regeneracao'
+  RESISTANCE: 'Resistencia'
+  DAMAGE_RESISTANCE: 'Resistencia'
+  FIRE_RESISTANCE: 'Resistencia ao fogo'
+  WATER_BREATHING: 'Respiracao aquatica'
+  NIGHT_VISION: 'Visao noturna'
+  JUMP_BOOST: 'Super pulo'
+  JUMP: 'Super pulo'
+  SATURATION: 'Saturacao'
+  LUCK: 'Sorte'
+  SLOWNESS: 'Lentidao'
+  SLOW: 'Lentidao'
+  ABSORPTION: 'Absorcao'
+  HEALTH_BOOST: 'Vida extra'
+  DOLPHINS_GRACE: 'Graca do golfinho'
+  CONDUIT_POWER: 'Poder do conduite'
+
+Nomes dos atributos:
+  MOVEMENT_SPEED: 'Velocidade'
+  MAX_HEALTH: 'Vida maxima'
+  ATTACK_DAMAGE: 'Dano'
+  ATTACK_SPEED: 'Velocidade de ataque'
+  ARMOR: 'Armadura'
+  ARMOR_TOUGHNESS: 'Resistencia da armadura'
+  KNOCKBACK_RESISTANCE: 'Resistencia a repulsao'
+  LUCK: 'Sorte'
+  BLOCK_BREAK_SPEED: 'Velocidade de quebrar'
+  MINING_EFFICIENCY: 'Eficiencia de mineracao'
+  SCALE: 'Tamanho'
+  JUMP_STRENGTH: 'Pulo'
+
+Nomes dos bonus da mina:
+  sorte: 'sorte'
+  dinheiro: 'dinheiro'
+  pepitas: 'pepitas'
+  energia: 'energia'
+  xp: 'XP'
+
+Nomes dos impulsos:
+  RECOMPENSAS: 'recompensa'
+  PROGRESSO: 'progresso'
+  PONTOS: 'pontos'
+
+Etiquetas:
+  Dia: 'd'
+  Hora: 'h'
+  Minuto: 'm'
+  Segundo: 's'
+  Sim: '&aSim'
+  Nao: '&cNao'
+  Credor: 'credor (empresto)'
+  Devedor: 'devedor (peco)'
+  Ninguem: '&7ninguem'
+  Qualquer um: 'qualquer um'
+  Sem preco: 'nenhum'
+  Gratis: 'gratis'
+  Assinado: '&aassinado'
+  Falta assinar: '&cfalta assinar'
+  Suspenso: '&c(SUSPENSO por divida)'
+  Voce empresta: '&bVoce empresta'
+  Voce recebe: '&dVoce recebe'
+  Motivo da staff: 'cancelado pela staff'
+  Tempo real: 'o relogio corre mesmo offline'
+  Tempo online: 'so conta com o devedor online'
+  Estado PROPOSTA: '&eproposta'
+  Estado ATIVO: '&aativo'
+  Estado CONCLUIDO: '&7concluido'
+  Estado QUEBRADO: '&crompido'
+  Estado CANCELADO: '&6cancelado'
+  Estado EXPIRADO: '&8expirado'
+  Estado RECUSADO: '&8recusado'
+  Lista MEUS: 'Meus pactos'
+  Lista PROPOSTAS: 'Propostas'
+  Lista HISTORICO: 'Historico'
+  Lista ADMIN: 'Todos os pactos'
+  Registro CRIADO: '&fEscrito'
+  Registro ASSINADO: '&aSelado'
+  Registro REPASSE: '&2Repasse'
+  Registro DIVIDA: '&cDivida'
+  Registro QUITADO: '&aDivida quitada'
+  Registro MULTA: '&cMulta'
+  Registro CONCLUIDO: '&7Concluido'
+  Registro QUEBRADO: '&cRompido'
+  Registro CANCELADO: '&6Cancelado'
+  Registro EXPIRADO: '&8Expirou'
+  Registro RECUSADO: '&8Recusado'

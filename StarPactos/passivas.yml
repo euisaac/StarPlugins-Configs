@@ -1,0 +1,151 @@
+# ===================================================================
+#  StarPactos - passivas que os jogadores podem emprestar
+# ===================================================================
+#
+#  Cada passiva e o que o CREDOR empresta e o DEVEDOR recebe enquanto o pacto
+#  vale. Crie quantas quiser; o nome da secao e o id (sem espaco).
+#
+#  Efeitos (no devedor) e Efeitos no credor (o que o credor sente enquanto
+#  empresta - deixe vazio se ele nao perde nada):
+#    pocao: SPEED 2               pocao no nivel II (aceita FAST_DIGGING ou HASTE)
+#    pocao: NIGHT_VISION 1 sem particulas
+#    atributo: MOVEMENT_SPEED 0.02     (1.9+; SOMAR, PORCENTAGEM ou MULTIPLICAR no fim)
+#    atributo: MAX_HEALTH 20%          (com % vira PORCENTAGEM)
+#    permissao: essentials.fly    qualquer permissao, so enquanto o pacto vale
+#    xpskills: 50                 +50% de XP no StarSkills
+#    minas: sorte 20              +20% no StarMinas (dinheiro, pepitas, energia, xp, sorte)
+#    trabalhos: RECOMPENSAS 20 todos   impulso no StarTrabalhos (RECOMPENSAS,
+#                                      PROGRESSO ou PONTOS; o ultimo pedaco e o
+#                                      que ele afeta: todos, gratuitos, premium
+#                                      ou o id de um trabalho)
+#    voo                          pode voar (tirado na saida e no desligar)
+#
+#  Nada disso vaza: tudo sai quando o pacto acaba, quando o jogador sai e
+#  quando o plugin desliga, e volta na entrada se o pacto ainda vale.
+#
+#  Requisitos para emprestar / para receber (todos precisam valer):
+#    permissao: starpactos.emprestar.asas
+#    nivel: 30                    nivel de XP do jogo
+#    skill: mineracao 100         nivel no StarSkills (precisa da PlaceholderAPI)
+#    papi: %startrabalhos_nivel_minerador% >= 20      qualquer placeholder
+#  Depois de ' | ' vem o texto que o jogador ve:  'nivel: 30 | Nivel 30 de XP'
+#
+#  O resto (tudo opcional; o que faltar vem de Termos no config.yml):
+#    Duracoes, Porcentagem (Minima/Maxima/Padrao), Multa (Minima/Maxima),
+#    Preco maximo, Emprestimos ao mesmo tempo, Fontes de lucro (ids do
+#    config.yml), Fontes fixas (true = o jogador nao muda as fontes),
+#    Mundos (so vale nesses; vazio = todos), Mundos bloqueados,
+#    Permissao (para usar a passiva), Ao comecar / Ao terminar (comandos do
+#    console com {credor} {devedor} {numero}).
+
+Passivas:
+  minerador:
+    Nome: '&6Vigor do Minerador'
+    Icone: GOLDEN_PICKAXE
+    Descricao:
+      - '&7Pernas e bracos de quem vive na mina:'
+      - '&7corre e quebra mais rapido, com mais'
+      - '&7sorte e mais lucro nas minas.'
+    Efeitos:
+      - 'pocao: SPEED 2'
+      - 'pocao: HASTE 2'
+      - 'minas: sorte 15'
+      - 'minas: dinheiro 10'
+    # O credor fica um pouco mais lento enquanto empresta.
+    Efeitos no credor:
+      - 'pocao: MINING_FATIGUE 1'
+    Requisitos para emprestar:
+      - 'nivel: 10 | Nivel 10 de XP'
+      # - 'skill: mineracao 100 | Nivel 100 em Mineracao'
+    Requisitos para receber: []
+    Fontes de lucro: [minas]
+    Duracoes: ['30m', '1h', '2h', '3h']
+    Porcentagem:
+      Minima: 10
+      Maxima: 50
+      Padrao: 25
+
+  vigor:
+    Nome: '&cCoracao Valente'
+    Icone: GOLDEN_APPLE
+    Descricao:
+      - '&7Mais vida e regeneracao para'
+      - '&7aguentar o tranco.'
+    Efeitos:
+      - 'atributo: MAX_HEALTH 4'
+      - 'pocao: REGENERATION 1'
+    Efeitos no credor: []
+    Requisitos para emprestar:
+      - 'nivel: 20 | Nivel 20 de XP'
+    Requisitos para receber: []
+
+  sabedoria:
+    Nome: '&bSabedoria do Mestre'
+    Icone: ENCHANTED_BOOK
+    Descricao:
+      - '&7Aprende mais rapido: XP extra nas'
+      - '&7skills e progresso nos trabalhos.'
+    Efeitos:
+      - 'xpskills: 50'
+      - 'trabalhos: PROGRESSO 20 todos'
+    Efeitos no credor: []
+    Requisitos para emprestar:
+      - 'nivel: 30 | Nivel 30 de XP'
+    Requisitos para receber: []
+    Fontes de lucro: [trabalhos]
+
+  trabalhador:
+    Nome: '&eMaos de Ouro'
+    Icone: GOLD_INGOT
+    Descricao:
+      - '&7Cada trabalho rende mais.'
+    Efeitos:
+      - 'trabalhos: RECOMPENSAS 25 todos'
+    Efeitos no credor: []
+    Requisitos para emprestar: []
+    Requisitos para receber: []
+    Fontes de lucro: [trabalhos]
+    Fontes fixas: true
+
+  pescador:
+    Nome: '&3Sorte do Pescador'
+    Icone: FISHING_ROD
+    Descricao:
+      - '&7O mar sorri para voce.'
+    Efeitos:
+      - 'atributo: LUCK 2'
+      - 'pocao: WATER_BREATHING 1 sem particulas'
+    Efeitos no credor: []
+    Requisitos para emprestar: []
+    Requisitos para receber: []
+    Fontes de lucro: [pesca]
+
+  visao:
+    Nome: '&9Olhos da Noite'
+    Icone: ENDER_EYE
+    Descricao:
+      - '&7Enxerga no escuro e respira'
+      - '&7debaixo d''agua.'
+    Efeitos:
+      - 'pocao: NIGHT_VISION 1 sem particulas'
+      - 'pocao: WATER_BREATHING 1 sem particulas'
+    Efeitos no credor: []
+    Requisitos para emprestar: []
+    Requisitos para receber: []
+
+  asas:
+    Nome: '&fAsas Emprestadas'
+    Icone: FEATHER
+    Descricao:
+      - '&7Pode voar enquanto o pacto vale.'
+      - '&7Nao vale nos mundos bloqueados.'
+    Efeitos:
+      - 'voo'
+    Efeitos no credor: []
+    Requisitos para emprestar:
+      - 'permissao: starpactos.emprestar.asas | Permissao para emprestar asas'
+    Requisitos para receber: []
+    Mundos bloqueados: [world_nether, world_the_end]
+    Duracoes: ['15m', '30m', '1h']
+    Multa:
+      Minima: 500

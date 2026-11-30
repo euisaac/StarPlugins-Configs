@@ -1,0 +1,529 @@
+# ===================================================================
+#  StarPactos - menus
+# ===================================================================
+#  Cada tela: Titulo, Linhas, Enfeite (vidro de fundo), Slots (onde entra o
+#  conteudo das listas) e Itens (botoes). Botao:
+#    Material, Slot ou Slots, Nome, Lore, Brilho, Textura (cabeca)
+#    Permissao + Esconder sem permissao
+#    Condicao: nome (ou lista; '!' na frente nega) - so aparece quando vale
+#    Acoes: lista; '[esquerdo] ...', '[direito] ...', '[shift] ...' so naquele clique
+#  Acoes comuns: principal, escrever, meus, propostas, historico, passivas,
+#  voltar, anterior, proxima, atualizar, fechar, comando: ..., console: ...,
+#  mensagem: ..., som: ...
+
+Versao do modelo: 1
+
+Principal:
+  Titulo: '&5Pactos'
+  Linhas: 4
+  Enfeite:
+    Material: BLACK_STAINED_GLASS_PANE
+  Itens:
+    Escrever:
+      Material: WRITABLE_BOOK
+      Slot: 11
+      Nome: '&d&lEscrever pacto'
+      Lore:
+        - '&7Empreste uma passiva (ou peca uma)'
+        - '&7em troca de uma parte do lucro.'
+        - ''
+        - '&7Pactos abertos: &f{abertos}&7/&f{limite}'
+        - ''
+        - '&eClique para escrever'
+      Permissao: starpactos.escrever
+      Acoes: [escrever]
+    Meus:
+      Material: PAPER
+      Slot: 13
+      Nome: '&5&lMeus pactos'
+      Lore:
+        - '&7Recebendo: &f{recebendo}'
+        - '&7Emprestando: &f{emprestando}'
+        - ''
+        - '&eClique para ver'
+      Acoes: [meus]
+    Propostas:
+      Material: MAP
+      Slot: 15
+      Nome: '&e&lPropostas'
+      Lore:
+        - '&7Esperando assinatura: &f{propostas}'
+        - '&7Escritas para voce: &f{para_mim}'
+        - ''
+        - '&eClique para ver'
+      Acoes: [propostas]
+    Historico:
+      Material: BOOK
+      Slot: 21
+      Nome: '&f&lHistorico'
+      Lore:
+        - '&7Todos os pactos que voce ja fez.'
+        - ''
+        - '&eClique para ver'
+      Acoes: [historico]
+    Passivas:
+      Material: NETHER_STAR
+      Slot: 23
+      Nome: '&b&lPassivas'
+      Lore:
+        - '&7O que da para emprestar e'
+        - '&7quem pode emprestar ou receber.'
+        - ''
+        - '&eClique para ver'
+      Acoes: [passivas]
+    Divida:
+      Material: REDSTONE
+      Slot: 4
+      Condicao: divida
+      Nome: '&c&lVoce tem divida'
+      Lore:
+        - '&7Total: &c{divida}'
+        - '&7A passiva fica suspensa ate pagar.'
+        - '&7Abra o pacto em "Meus pactos" e pague.'
+      Acoes: [meus]
+    Fechar:
+      Material: RED_DYE
+      Slot: 31
+      Nome: '&cFechar'
+      Acoes: [fechar]
+
+Passivas:
+  Titulo: '&5Passivas &8({pagina}/{paginas})'
+  Linhas: 6
+  Enfeite:
+    Material: BLACK_STAINED_GLASS_PANE
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+  # Como cada passiva aparece. O material e o Icone do passivas.yml.
+  # Expansoes (linha inteira): {descricao} {efeitos} {efeitos_credor}
+  #   {requisitos_emprestar} {requisitos_receber}
+  Passiva:
+    Nome: '{nome}'
+    Lore:
+      - '{descricao}'
+      - ''
+      - '&dQuem recebe ganha:'
+      - '{efeitos}'
+      - '&dQuem empresta fica com:'
+      - '{efeitos_credor}'
+      - ''
+      - '&7Para emprestar: &8({pode_emprestar}&8)'
+      - '{requisitos_emprestar}'
+      - '&7Para receber: &8({pode_receber}&8)'
+      - '{requisitos_receber}'
+      - ''
+      - '&7Repasse: &f{porcentagem_min}% &7a &f{porcentagem_max}%'
+      - '&eClique para escrever um pacto'
+  Itens:
+    Anterior:
+      Material: ARROW
+      Slot: 45
+      Nome: '&7Pagina anterior'
+      Acoes: [anterior]
+    Proxima:
+      Material: ARROW
+      Slot: 53
+      Nome: '&7Proxima pagina'
+      Acoes: [proxima]
+    Voltar:
+      Material: RED_DYE
+      Slot: 49
+      Nome: '&cVoltar'
+      Acoes: [voltar]
+
+Escrever:
+  Titulo: '&5Escrever pacto'
+  Linhas: 6
+  Enfeite:
+    Material: BLACK_STAINED_GLASS_PANE
+  Itens:
+    Papel:
+      Material: NAME_TAG
+      Slot: 10
+      Nome: '&dVoce e o: &f{papel}'
+      Lore:
+        - '&7Credor: empresta a passiva e'
+        - '&7recebe a porcentagem do lucro.'
+        - '&7Devedor: recebe a passiva e'
+        - '&7repassa a porcentagem.'
+        - ''
+        - '&eClique para trocar'
+      Acoes: [papel]
+    Passiva:
+      Material: NETHER_STAR
+      Slot: 12
+      Nome: '&dPassiva: &f{passiva}'
+      Lore:
+        - '&eClique para escolher outra'
+      Acoes: [passiva]
+    Alvo:
+      Material: PLAYER_HEAD
+      Slot: 14
+      Nome: '&dQuem assina: &f{alvo}'
+      Lore:
+        - '&7Qualquer um = quem estiver com o'
+        - '&7pergaminho na mao pode assinar.'
+        - ''
+        - '&eEsquerdo: digitar o nick'
+        - '&eDireito: qualquer um'
+      Acoes:
+        - '[direito] alvo limpar'
+        - '[esquerdo] alvo'
+        - '[shift] alvo'
+    Moeda:
+      Material: GOLD_NUGGET
+      Slot: 16
+      Condicao: varias_moedas
+      Nome: '&dMoeda: &f{moeda}'
+      Lore:
+        - '&eClique para trocar'
+      Acoes: [moeda]
+    Duracao:
+      Material: CLOCK
+      Slot: 28
+      Nome: '&dDuracao: &f{duracao}'
+      Lore:
+        - '&7{tempo_conta}'
+        - ''
+        - '&eEsquerdo: menos  &eDireito: mais'
+      Acoes:
+        - '[esquerdo] duracao -'
+        - '[direito] duracao +'
+    Porcentagem:
+      Material: GOLD_INGOT
+      Slot: 30
+      Nome: '&dRepasse: &f{porcentagem}% &ddo lucro'
+      Lore:
+        - '&7Entre &f{porcentagem_min}% &7e &f{porcentagem_max}%.'
+        - ''
+        - '&eEsquerdo: menos  &eDireito: mais'
+        - '&eShift: digitar'
+      Acoes:
+        - '[esquerdo] porcentagem -'
+        - '[direito] porcentagem +'
+        - '[shift] porcentagem digitar'
+    Fontes:
+      Material: HOPPER
+      Slot: 32
+      Nome: '&dLucro que conta'
+      Lore:
+        - '&f{fontes}'
+        - ''
+        - '&eClique para escolher'
+      Acoes: [fontes]
+    Multa:
+      Material: IRON_BARS
+      Slot: 34
+      Nome: '&cMulta por romper: &f{multa}'
+      Lore:
+        - '&7Entre &f{multa_min} &7e &f{multa_max}&7.'
+        - '&7Quem romper antes da hora paga'
+        - '&7este valor ao outro lado.'
+        - ''
+        - '&eClique para digitar'
+      Acoes: [multa]
+    Caucao:
+      Material: CHEST
+      Slot: 40
+      Condicao: caucao
+      Nome: '&6Caucao'
+      Lore:
+        - '&7Ao assinar, o valor da multa fica'
+        - '&7guardado. No fim volta para cada um;'
+        - '&7quem romper perde a dele.'
+    Preco:
+      Material: EMERALD
+      Slot: 38
+      Nome: '&aPreco de entrada: &f{preco}'
+      Lore:
+        - '&7Pago pelo devedor ao credor na'
+        - '&7assinatura (maximo &f{preco_max}&7).'
+        - ''
+        - '&eEsquerdo: digitar  &eDireito: zerar'
+      Acoes:
+        - '[esquerdo] preco'
+        - '[direito] preco zerar'
+    Confirmar:
+      Material: LIME_DYE
+      Slot: 42
+      Nome: '&a&lEscrever pergaminho'
+      Lore:
+        - '&7Voce assina como &f{papel}&7.'
+        - '&7Custo: &f{custo}'
+        - ''
+        - '&eClique para escrever'
+      Acoes: [confirmar]
+    Voltar:
+      Material: RED_DYE
+      Slot: 49
+      Nome: '&cVoltar'
+      Acoes: [voltar]
+
+Fontes:
+  Titulo: '&5Lucro que conta'
+  Linhas: 4
+  Enfeite:
+    Material: BLACK_STAINED_GLASS_PANE
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25]
+  Ligada:
+    Material: LIME_DYE
+    Nome: '{fonte} &a(conta)'
+    Lore:
+      - '&eClique para tirar'
+  Desligada:
+    Material: GRAY_DYE
+    Nome: '{fonte} &8(nao conta)'
+    Lore:
+      - '&eClique para incluir'
+  Itens:
+    Voltar:
+      Material: RED_DYE
+      Slot: 31
+      Nome: '&cVoltar'
+      Acoes: [voltar]
+
+Lista:
+  Titulo: '&5{modo} &8({pagina}/{paginas})'
+  Linhas: 6
+  Enfeite:
+    Material: BLACK_STAINED_GLASS_PANE
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+  # Material por estado; PASSIVA = o icone da passiva do pacto.
+  Pacto:
+    Material por estado:
+      PROPOSTA: MAP
+      ATIVO: PASSIVA
+      CONCLUIDO: PAPER
+      QUEBRADO: REDSTONE
+      CANCELADO: ORANGE_DYE
+      EXPIRADO: GRAY_DYE
+      RECUSADO: GRAY_DYE
+    Nome: '&dPacto #{numero} &7- {passiva}'
+    Lore:
+      - '{seu_papel}'
+      - '&7Estado: {estado} {suspenso}'
+      - '&7Credor: &f{credor} &8| &7Devedor: &f{devedor}'
+      - '&7Repasse: &f{porcentagem}% &8| &7Duracao: &f{duracao}'
+      - '&7Falta: &f{restante}'
+      - '&7Repassado: &f{repasse} &8| &7Divida: &f{divida}'
+      - ''
+      - '&eClique para abrir'
+  Itens:
+    Vazio:
+      Material: BARRIER
+      Slot: 22
+      Condicao: vazio
+      Nome: '&7Nenhum pacto aqui'
+    Anterior:
+      Material: ARROW
+      Slot: 45
+      Nome: '&7Pagina anterior'
+      Acoes: [anterior]
+    Proxima:
+      Material: ARROW
+      Slot: 53
+      Nome: '&7Proxima pagina'
+      Acoes: [proxima]
+    Escrever:
+      Material: WRITABLE_BOOK
+      Slot: 47
+      Condicao: '!admin'
+      Nome: '&dEscrever pacto'
+      Permissao: starpactos.escrever
+      Acoes: [escrever]
+    Voltar:
+      Material: RED_DYE
+      Slot: 49
+      Nome: '&cVoltar'
+      Acoes: [voltar]
+
+Pacto:
+  Titulo: '&5Pacto #{numero}'
+  Linhas: 5
+  Enfeite:
+    Material: BLACK_STAINED_GLASS_PANE
+  # O proprio pergaminho, com os termos.
+  Pergaminho:
+    Slot: 13
+  Itens:
+    Assinar:
+      Material: LIME_DYE
+      Slot: 29
+      Condicao: pode_assinar
+      Nome: '&a&lAssinar'
+      Lore:
+        - '&7Voce entra como o outro lado do pacto.'
+        - '&7Preco de entrada: &f{preco}'
+        - ''
+        - '&eClique para assinar'
+      Acoes: [assinar]
+    Recusar:
+      Material: GRAY_DYE
+      Slot: 33
+      Condicao: pode_recusar
+      Nome: '&7Recusar'
+      Acoes: [recusar]
+    Retirar:
+      Material: GRAY_DYE
+      Slot: 33
+      Condicao: pode_retirar
+      Nome: '&7Retirar a proposta'
+      Lore:
+        - '&7O custo do pergaminho nao volta.'
+      Acoes: [retirar]
+    Romper:
+      Material: TNT
+      Slot: 29
+      Condicao: pode_romper
+      Nome: '&c&lRomper o pacto'
+      Lore:
+        - '&7Multa: &c{multa}'
+        - '&7Sai do seu bolso agora: &c{custo_romper}'
+        - '&7(o resto vem da sua caucao)'
+        - ''
+        - '&eClique para romper'
+      Acoes: [romper]
+    Pagar:
+      Material: GOLD_INGOT
+      Slot: 31
+      Condicao: divida
+      Nome: '&6Pagar divida: &f{divida}'
+      Lore:
+        - '&7A passiva fica suspensa ate pagar.'
+        - ''
+        - '&eClique para pagar'
+      Acoes: [pagar]
+    Registros:
+      Material: BOOK
+      Slot: 22
+      Nome: '&fHistorico deste pacto'
+      Lore:
+        - '&7Escrito, assinado, cada repasse...'
+      Acoes: [registros]
+    Cancelar:
+      Material: ORANGE_DYE
+      Slot: 35
+      Condicao: staff
+      Nome: '&6Cancelar (staff)'
+      Lore:
+        - '&7Sem multa; caucoes devolvidas.'
+      Acoes: [cancelar]
+    Voltar:
+      Material: RED_DYE
+      Slot: 40
+      Nome: '&cVoltar'
+      Acoes: [voltar]
+
+Confirmar Assinar:
+  Titulo: '&aAssinar o pacto #{numero}?'
+  Linhas: 3
+  Enfeite:
+    Material: BLACK_STAINED_GLASS_PANE
+  Itens:
+    Termos:
+      Material: PAPER
+      Slot: 13
+      Nome: '&d{passiva}'
+      Lore:
+        - '&7Credor: &f{credor} &8| &7Devedor: &f{devedor}'
+        - '&7Duracao: &f{duracao}'
+        - '&7Repasse: &f{porcentagem}% &7do lucro em &f{fontes}'
+        - '&7Multa: &c{multa} &8| &7Preco: &f{preco}'
+    Sim:
+      Material: LIME_DYE
+      Slot: 11
+      Nome: '&a&lAssinar'
+      Acoes: [confirmar]
+    Nao:
+      Material: RED_DYE
+      Slot: 15
+      Nome: '&cVoltar'
+      Acoes: [voltar]
+
+Confirmar Romper:
+  Titulo: '&cRomper o pacto #{numero}?'
+  Linhas: 3
+  Enfeite:
+    Material: BLACK_STAINED_GLASS_PANE
+  Itens:
+    Aviso:
+      Material: TNT
+      Slot: 13
+      Nome: '&cA multa e &f{multa}'
+      Lore:
+        - '&7Sai do seu bolso agora: &c{custo_romper}'
+        - '&7A passiva acaba na hora.'
+    Sim:
+      Material: LIME_DYE
+      Slot: 11
+      Nome: '&c&lRomper e pagar'
+      Acoes: [confirmar]
+    Nao:
+      Material: RED_DYE
+      Slot: 15
+      Nome: '&cVoltar'
+      Acoes: [voltar]
+
+Confirmar Cancelar:
+  Titulo: '&6Cancelar o pacto #{numero}?'
+  Linhas: 3
+  Enfeite:
+    Material: BLACK_STAINED_GLASS_PANE
+  Itens:
+    Aviso:
+      Material: ORANGE_DYE
+      Slot: 13
+      Nome: '&6Cancelar sem multa'
+      Lore:
+        - '&7O lucro ja ganho e acertado e as'
+        - '&7caucoes voltam para cada um.'
+    Sim:
+      Material: LIME_DYE
+      Slot: 11
+      Nome: '&6&lCancelar'
+      Acoes: [confirmar]
+    Nao:
+      Material: RED_DYE
+      Slot: 15
+      Nome: '&cVoltar'
+      Acoes: [voltar]
+
+Registros:
+  Titulo: '&5Pacto #{numero} &8({pagina}/{paginas})'
+  Linhas: 6
+  Enfeite:
+    Material: BLACK_STAINED_GLASS_PANE
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+  Registro:
+    Material por tipo:
+      CRIADO: WRITABLE_BOOK
+      ASSINADO: LIME_DYE
+      REPASSE: GOLD_NUGGET
+      DIVIDA: REDSTONE
+      QUITADO: EMERALD
+      MULTA: TNT
+      CONCLUIDO: PAPER
+      QUEBRADO: REDSTONE
+      CANCELADO: ORANGE_DYE
+      Outro: PAPER
+    Nome: '{tipo}'
+    Lore:
+      - '&7{data}'
+      - '&7Quem: &f{ator}'
+      - '&7Valor: &f{valor}'
+      - '&7{texto}'
+  Itens:
+    Anterior:
+      Material: ARROW
+      Slot: 45
+      Nome: '&7Pagina anterior'
+      Acoes: [anterior]
+    Proxima:
+      Material: ARROW
+      Slot: 53
+      Nome: '&7Proxima pagina'
+      Acoes: [proxima]
+    Voltar:
+      Material: RED_DYE
+      Slot: 49
+      Nome: '&cVoltar'
+      Acoes: [voltar]

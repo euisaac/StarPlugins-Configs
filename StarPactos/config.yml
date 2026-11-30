@@ -1,0 +1,236 @@
+# ===================================================================
+#  StarPactos - contratos em pergaminho para emprestar passivas
+# ===================================================================
+#
+#  Um jogador (o CREDOR) empresta uma passiva - velocidade, sorte na mina,
+#  XP extra, voo... - para outro (o DEVEDOR) por um tempo. Em troca, o
+#  devedor repassa uma porcentagem do LUCRO que fizer enquanto o pacto vale
+#  (o dinheiro que entrou de verdade: mina, trabalhos, pesca, vendas...).
+#
+#  Os termos sao escritos num pergaminho e o pacto so comeca quando os DOIS
+#  assinam. Quem rompe antes da hora paga multa ao outro lado.
+#
+#  As passivas ficam no passivas.yml. Os textos no mensagens.yml e as telas
+#  no menus.yml.
+
+Versao do modelo: 1
+
+# Mostra no console o detalhe de cada repasse de lucro (para conferir).
+Debug: false
+
+# ------------------------------------------------------------------
+# Banco de dados
+# ------------------------------------------------------------------
+Banco:
+  # SQLITE (arquivo dentro da pasta do plugin) ou MYSQL.
+  Tipo: SQLITE
+  Host: localhost
+  Porta: 3306
+  Banco: starpactos
+  Usuario: root
+  Senha: ''
+  Prefixo das tabelas: 'starpactos_'
+  # So para MYSQL dividido entre varios servidores: cada servidor carrega
+  # apenas os pactos que nasceram nele. Deixe um nome diferente em cada um.
+  Servidor: ''
+
+# ------------------------------------------------------------------
+# Economia
+# ------------------------------------------------------------------
+# A moeda em que o pacto e escrito: multa, preco, caucao, divida e o lucro que
+# conta. Ganhos em outra moeda nao entram na porcentagem.
+#   vault                  a economia do Vault (padrao)
+#   stareconomia           a moeda principal do StarEconomia
+#   stareconomia-<moeda>   uma moeda do StarEconomia
+Economia: vault
+
+# Moedas que o jogador pode escolher ao escrever o pacto (a primeira e a
+# padrao). Vazio = so a de cima.
+Moedas para escolher: []
+
+# Como o valor aparece nas mensagens e menus. {valor} = numero formatado.
+# Vazio = o formato da propria moeda.
+Formato do valor: ''
+
+# ------------------------------------------------------------------
+# Pergaminho
+# ------------------------------------------------------------------
+Pergaminho:
+  Material: PAPER
+  # Numero do modelo (CustomModelData) para resource pack; 0 = nenhum.
+  Modelo: 0
+  Brilho: true
+  # Cobrado de quem escreve o pacto (alem do pergaminho em branco, se exigido).
+  # Formato 'moeda:valor' ou so o valor (na moeda do config). 0 = de graca.
+  Custo: '0'
+  # true = escrever um pacto gasta um "Pergaminho em branco" do inventario.
+  # A staff entrega com /pactoadmin pergaminho <jogador> [quantidade] (loja,
+  # caixa, kit...). false = o pergaminho nasce do nada.
+  Exigir pergaminho em branco: false
+  # Distancia maxima (em blocos) entre os dois para assinar. 0 = qualquer.
+  Distancia para assinar: 0
+  # A proposta que ninguem assina vira papel velho depois deste tempo.
+  Proposta expira em: 1d
+
+# ------------------------------------------------------------------
+# Termos (o que a passiva do passivas.yml nao disser cai aqui)
+# ------------------------------------------------------------------
+Termos:
+  # Opcoes de duracao do pacto (o jogador escolhe uma).
+  Duracoes: ['30m', '1h', '2h', '4h', '6h']
+  # Como o tempo conta:
+  #   REAL    corre o relogio, o devedor online ou nao (padrao)
+  #   ONLINE  so desconta com o devedor online
+  Tempo conta: REAL
+  Porcentagem:
+    Minima: 5
+    Maxima: 50
+    Padrao: 20
+    # Quanto cada clique sobe ou desce no menu.
+    Passo: 5
+  Multa:
+    Minima: 0
+    Maxima: 100000
+    Padrao: 1000
+  # Preco pago na hora da assinatura, do devedor para o credor (alem da
+  # porcentagem). 0 = o pacto nao tem preco de entrada.
+  Preco maximo: 1000000
+  # Quantas pessoas um credor pode ter recebendo a MESMA passiva dele ao
+  # mesmo tempo (a passiva pode mudar isso).
+  Emprestimos ao mesmo tempo: 1
+  # Fontes de lucro que contam quando a passiva nao diz (ids de Fontes de lucro).
+  Fontes padrao: [minas, trabalhos, pesca, vendas, maquinas, plantacoes, campo]
+
+# ------------------------------------------------------------------
+# Caucao
+# ------------------------------------------------------------------
+# Com a caucao ligada, os dois lados deixam o valor da multa guardado ao
+# assinar. Quem romper perde a caucao para o outro; no fim normal cada um
+# recebe a sua de volta. Sem caucao a multa e cobrada so na hora de romper
+# (e quem nao tem saldo nao consegue romper).
+Caucao:
+  Ativar: true
+  # Quem deixa a caucao: AMBOS, CREDOR ou DEVEDOR.
+  Quem deposita: AMBOS
+
+# ------------------------------------------------------------------
+# Repasse do lucro
+# ------------------------------------------------------------------
+Repasse:
+  # De quanto em quanto tempo o lucro acumulado e acertado (o devedor nao leva
+  # uma cobranca por bloco quebrado). O fim do pacto sempre acerta o resto.
+  Acertar a cada: 30s
+  # Abaixo disso o repasse espera o proximo acerto.
+  Minimo por acerto: 0.01
+  # Avisar os dois a cada acerto (actionbar). false = so no fim.
+  Avisar a cada acerto: true
+  # O devedor sem saldo para o repasse fica devendo. Passou deste valor de
+  # divida, a passiva fica SUSPENSA (para de funcionar) ate pagar com
+  # /pacto pagar <numero>. 0 = suspende na primeira falta.
+  Divida maxima: 0
+  # A divida que sobrar no fim do pacto continua cobrada dos proximos ganhos
+  # do devedor (qualquer fonte), e ele nao pode assinar pacto novo ate quitar.
+  Cobrar divida depois do fim: true
+
+# ------------------------------------------------------------------
+# Fontes de lucro
+# ------------------------------------------------------------------
+# De onde vem o "lucro" de que o devedor repassa a porcentagem. Cada fonte
+# tem um Tipo:
+#   STARECONOMIA  ganhos registrados no StarEconomia (Vault ou moeda dele)
+#                 cuja ORIGEM contem um dos textos de Origens. E o mais
+#                 exato: conta o dinheiro que entrou de verdade.
+#   STARMINAS     o aviso de venda do StarMinas/StarMinasV2 (para servidor
+#                 sem StarEconomia; conta o valor que a mina vendeu).
+#   STARPESCA     a venda de peixes do StarPesca (Chave = id da economia no
+#                 StarPesca que conta).
+#   STARFLORESTA  a lenha do StarFloresta (moeda starfloresta-lenha): a
+#                 porcentagem sai do proprio corte, antes de chegar ao devedor.
+#   AUTOMATICO    STARECONOMIA se ele estiver instalado; senao o gancho do
+#                 proprio produto (Gancho: STARMINAS ou STARPESCA).
+# Um ganho conta UMA vez so: o que um gancho de produto ja contou nao conta
+# de novo pelo StarEconomia.
+Fontes de lucro:
+  minas:
+    Nome: '&7Minas'
+    Tipo: AUTOMATICO
+    Gancho: STARMINAS
+    Origens: [StarMinas]
+  trabalhos:
+    Nome: '&eTrabalhos'
+    Tipo: STARECONOMIA
+    Origens: [StarTrabalhos]
+  pesca:
+    Nome: '&bPesca'
+    Tipo: AUTOMATICO
+    Gancho: STARPESCA
+    Origens: [StarPesca]
+    Chave: vault
+  vendas:
+    Nome: '&aVendas na loja'
+    Tipo: STARECONOMIA
+    Origens: [StarLoja, StarChestShop]
+  maquinas:
+    Nome: '&8Maquinas'
+    Tipo: STARECONOMIA
+    Origens: [StarMaquinas]
+  plantacoes:
+    Nome: '&2Plantacoes'
+    Tipo: STARECONOMIA
+    Origens: [StarPlantacoes, StarMagoFarms]
+  campo:
+    Nome: '&6Campo'
+    Tipo: STARECONOMIA
+    Origens: [StarCampo]
+  floresta:
+    Nome: '&2Floresta (lenha)'
+    Tipo: STARFLORESTA
+  # Qualquer ganho que o StarEconomia registrar (menos /pay e o que o proprio
+  # StarPactos movimenta). Use com cuidado: conta tambem premio de evento.
+  tudo:
+    Nome: '&fQualquer ganho'
+    Tipo: STARECONOMIA
+    Origens: ['*']
+
+# Origens do StarEconomia que NUNCA contam como lucro (texto contido).
+Origens ignoradas: [StarPactos, Comando, Pagamento, Pay]
+
+# ------------------------------------------------------------------
+# Limites por jogador
+# ------------------------------------------------------------------
+Limites:
+  # Pactos abertos (propostas + ativos) que cada um pode ter ao mesmo tempo.
+  # Quem tem a permissao starpactos.limite.<n> pode ter n (vale o maior n
+  # dado por extenso; o '*' da staff nao conta).
+  Pactos por jogador: 3
+  Teto por permissao: 20
+  # Pode receber duas vezes a mesma passiva ao mesmo tempo?
+  Mesma passiva duas vezes: false
+
+# ------------------------------------------------------------------
+# Efeitos
+# ------------------------------------------------------------------
+Efeitos:
+  # De quanto em quanto tempo as passivas sao conferidas e renovadas.
+  Renovar a cada: 5s
+
+# ------------------------------------------------------------------
+# Historico
+# ------------------------------------------------------------------
+Historico:
+  # Quantos pactos o /pacto historico mostra.
+  Limite: 90
+
+# ------------------------------------------------------------------
+# Sons (nome do som; vazio = sem som)
+# ------------------------------------------------------------------
+Sons:
+  Clique: UI_BUTTON_CLICK
+  Erro: ENTITY_VILLAGER_NO
+  Pagina: ITEM_BOOK_PAGE_TURN
+  Assinar: ENTITY_PLAYER_LEVELUP
+  Romper: ENTITY_ITEM_BREAK
+  Escrever: ITEM_BOOK_PAGE_TURN
+
+# Intervalo minimo entre dois cliques no menu (ms): evita o clique duplo.
+Intervalo entre cliques: 250
