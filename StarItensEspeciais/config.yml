@@ -1,0 +1,97 @@
+# ==========================================================================
+#  StarItensEspeciais - configuração geral
+#
+#  Os itens ficam no itens.yml (ou no editor: /itensespeciais editor).
+#  Mensagens no mensagens.yml, menus do jogador no menus.yml e as moedas
+#  dos custos/ações de dinheiro no economias.yml.
+# ==========================================================================
+
+Versao do modelo: 1
+
+# Linhas a mais no console para achar problema.
+Debug: false
+
+Banco de dados:
+  # SQLITE (arquivo na pasta do plugin) ou MYSQL (para dividir entre servidores).
+  Tipo: SQLITE
+  Prefixo: 'staritens_'
+  Host: 'localhost'
+  Porta: 3306
+  Banco: 'minecraft'
+  Usuario: 'root'
+  Senha: ''
+
+Uso:
+  # Milissegundos mínimos entre dois usos do mesmo jogador (anti clique duplo).
+  Intervalo entre usos: 250
+  # Recarga menor por permissão: 'permissao:porcentagem da recarga normal'.
+  # A permissão precisa ser dada por extenso (o '*' da staff não conta).
+  Recarga por permissao:
+    - 'staritensespeciais.recarga.vip:50'
+    - 'staritensespeciais.recarga.mvp:25'
+  # Nestes mundos nenhum item especial funciona.
+  Mundos bloqueados: [ ]
+  # Regiões do WorldGuard onde nenhum item funciona (ids).
+  Regioes bloqueadas: [ ]
+  Aquecimento:
+    Cancelar ao andar: true
+    Cancelar ao levar dano: true
+  # Avisa no chat quando a recarga de um item acaba (até 6 horas).
+  Avisar quando a recarga acabar: true
+  # Som quando o jogador não consegue usar (vazio = nenhum).
+  Som de falha: 'ENTITY_VILLAGER_NO'
+
+Entrega:
+  # Inventário cheio: PENDENTE (guarda no /meusitens) ou DERRUBAR (cai aos pés).
+  Inventario cheio: PENDENTE
+  # /ie dar para quem está offline: guarda para quando ele entrar.
+  Guardar para quem esta offline: true
+  # Ao entrar, avisa quem tem entregas esperando no /meusitens.
+  Avisar pendencias ao entrar: true
+  # Mensagem para quem recebe (Entrega.Recebeu do mensagens.yml).
+  Avisar quem recebe: true
+
+# O padrão de todos os itens; cada item pode trocar em 'Protecoes'.
+Protecoes:
+  # Itens que são blocos (cabeças, baús...) viram bloco ao colocar?
+  Colocar como bloco: false
+  # Pode soltar no chão com Q?
+  Dropar: true
+  # Pode entrar em receita de craft, bigorna, fornalha, encantamento...?
+  # (renomear na bigorna apagaria o visual)
+  Usar em craft e bigorna: false
+  # Pode guardar em baú, barril, shulker, funil?
+  Guardar em baus: true
+  # Volta para o jogador quando ele renasce (não cai no chão)?
+  Manter ao morrer: false
+
+Controle:
+  # Grava cada uso no histórico (além de entregas, revogações e cópias).
+  Registrar cada uso: true
+  # Item especial sem registro no banco (banco apagado, item muito antigo):
+  # PERMITIR (registra na hora) ou BLOQUEAR.
+  Item sem registro: PERMITIR
+  # Item vencido some do inventário (senão fica, mas não funciona).
+  Tirar itens expirados: true
+  # Apaga do histórico o que for mais velho que isso (0 = nunca apaga).
+  Guardar historico por dias: 180
+  Vigia:
+    # De tempos em tempos confere o inventário de quem está online: mais
+    # unidades de um serial do que ele pode ter = cópia (dupe).
+    Ligado: true
+    # Segundos entre uma vistoria e outra (mínimo 5).
+    Intervalo: 30
+    Olhar o bau do fim: true
+    # REMOVER (tira as cópias, a do dono fica) ou AVISAR (só avisa a staff).
+    Ao achar copia: REMOVER
+  Alertas:
+    # Quem tem staritensespeciais.alertas recebe no chat.
+    Staff: true
+    Console: true
+    # URL de um webhook do Discord para receber os alertas (vazio = desligado).
+    Webhook do Discord: ''
+
+Menus:
+  # Milissegundos mínimos entre dois cliques num menu.
+  Intervalo entre cliques: 150
+  Som do clique: 'UI_BUTTON_CLICK'

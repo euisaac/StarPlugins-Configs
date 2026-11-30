@@ -1,0 +1,314 @@
+# ==========================================================================
+#  StarItensEspeciais - itens
+#
+#  Cada item tem um id (a chave, sem espaço) e tudo é opcional menos
+#  Item + Acoes (ou Sorteio). O jeito mais fácil de criar é pelo jogo:
+#  /itensespeciais editor  (ou /ie criar <id> com o item na mão).
+#
+#  Entregar: /ie dar <jogador|*> <id> [quantidade] [usos=N] [validade=7d]
+#            [variavel=valor ...] [-s]
+#  Toda entrega ganha um SERIAL e fica no /ie controle.
+#
+#  ----------------------------------------------------------------------
+#  Item:                  o visual
+#    Material             PAPER, NETHER_STAR, 'AMETHYST_SHARD|EMERALD'
+#                         (o primeiro que existir na versão)
+#    Textura / Dono       para cabeças (base64, URL ou hash; ou um nick)
+#    Nome, Lore           aceitam as variáveis abaixo
+#    Brilho               brilho de encantamento sem mostrar o encanto
+#    Modelo               CustomModelData (1.14+), para resource pack
+#    Encantamentos        ['SHARPNESS:2', 'UNBREAKING:3']
+#    Inquebravel, Cor     (Cor: '#FF0000' em armadura de couro)
+#    Esconder detalhes    esconde encantos/atributos (padrão true)
+#    Serializado          gravado pelo editor: o item da mão inteiro
+#
+#  Variáveis do nome/lore/ações: {usos} {usos_max} {dono} {validade}
+#  {recarga} {serial} {item} e as da entrega: /ie dar Fulano cheque
+#  valor=5000 cria {valor} e {valor_formatado} (5.000). Nas ações ainda:
+#  {jogador} {uuid} {mundo} {x} {y} {z} {alvo} e PlaceholderAPI.
+#
+#  Gatilhos: DIREITO, ESQUERDO, SHIFT_DIREITO, SHIFT_ESQUERDO,
+#    DIREITO_ENTIDADE (clicar num jogador/mob), BATER, COMER, DROPAR (Q),
+#    TROCAR_MAO (F, 1.9+) ou QUALQUER_CLIQUE.
+#  Usos: 1 = some ao usar; N = cada unidade tem N usos (e o seu serial);
+#    -1 = infinito. Recarga: 30, '1m30s', '1d'. Grupo de recarga: itens
+#    do mesmo grupo dividem a recarga.
+#  Confirmar: abre o menu "usar agora?". Aquecimento: segundos parado
+#    (andar/apanhar cancela). Vincular ao dono: só quem recebeu usa.
+#  Validade: '7d', '12h' depois de entregue. Empilhar: false = cada
+#    unidade com serial próprio. Espaco livre no inventario: N slots.
+#
+#  Requisitos: Permissao, Permissao que bloqueia, Mundos, Mundos
+#    bloqueados, Regioes bloqueadas/permitidas (WorldGuard), Bloco
+#    (precisa clicar nele; aceita *_ORE), Nivel minimo, Minutos jogados,
+#    Custo ['dinheiro:1000', 'xp:5', 'item:DIAMOND 2'] (cobrado a cada uso).
+#
+#  Acoes (uma por linha, 'tipo: valor'):
+#    console | jogador | op: <comando>      mensagem | anuncio: <texto>
+#    titulo: Titulo<nl>Subtitulo            actionbar: <texto>
+#    som | som_local: SOM [volume] [tom]    particula: NOME [quantidade]
+#    efeito: POCAO segundos nivel           remover_efeito: POCAO|todos
+#    curar [vida]   alimentar   xp: N   nivel: N
+#    dinheiro: valor [economia]             item: MATERIAL [quantidade]
+#    itemespecial: <id> [quantidade]        teleportar: mundo x y z | spawn | alvo
+#    impulso: forca altura    raio    fogos: #COR    fechar    sorteio
+#    alvo_efeito | alvo_dano | alvo_fogo | alvo_empurrar | alvo_puxar | alvo_raio
+#    area_efeito: raio POCAO segundos nivel   area_dano: raio dano
+#    esperar: 2s   (atrasa as linhas de baixo)
+#    [30%] na frente de qualquer linha = só acontece às vezes.
+#  Acoes ao falhar: rodam quando o jogador não pode usar ({motivo}).
+#
+#  Sorteio: Quantidade ('1' ou '1-3'), Repetir, Mensagem ({premio}
+#    {chance}) e Premios com Peso, Nome, Acoes, Anunciar, Permissao.
+#    Sem 'sorteio' nas Acoes, ele roda depois delas.
+#
+#  Protecoes (só deste item; sem a chave = o do config.yml):
+#    Colocar como bloco, Dropar, Usar em craft e bigorna, Guardar em baus,
+#    Manter ao morrer.
+# ==========================================================================
+
+Itens:
+
+  # Um sorteio de três usos, com prêmio raro anunciado.
+  pedra_misteriosa:
+    Nome exibido: '&5&lPedra Misteriosa'
+    Item:
+      Material: 'AMETHYST_SHARD|EMERALD'
+      Nome: '&5&lPedra Misteriosa'
+      Brilho: true
+      Lore:
+        - '&7Uma pedra que pulsa... o que'
+        - '&7será que tem dentro?'
+        - ''
+        - '&7Usos: &d{usos}&7/&d{usos_max}'
+        - '&8Serial {serial}'
+        - ''
+        - '&eClique direito para quebrar um pedaço.'
+    Gatilhos: [ DIREITO ]
+    Usos: 3
+    Recarga: 10
+    Acoes:
+      - 'som: BLOCK_AMETHYST_BLOCK_BREAK'
+      - 'particula: SPELL_WITCH 30'
+      - 'sorteio'
+    Sorteio:
+      Quantidade: '1'
+      Mensagem: '&5&lPEDRA &8» &7Saiu {premio} &8({chance}%)'
+      Premios:
+        ferro:
+          Nome: '&f16 barras de ferro'
+          Peso: 50
+          Acoes: [ 'item: IRON_INGOT 16' ]
+        ouro:
+          Nome: '&e8 barras de ouro'
+          Peso: 30
+          Acoes: [ 'item: GOLD_INGOT 8' ]
+        diamante:
+          Nome: '&b3 diamantes'
+          Peso: 15
+          Acoes: [ 'item: DIAMOND 3', 'som: ENTITY_PLAYER_LEVELUP' ]
+        lendario:
+          Nome: '&6&lESTRELA DO NETHER'
+          Peso: 5
+          Anunciar: true
+          Acoes:
+            - 'item: NETHER_STAR 1'
+            - 'titulo: &6&lLENDÁRIO!<nl>&fVocê tirou {premio}'
+            - 'fogos: #FFAA00'
+
+  # Vale de VIP: confirmação, só o dono usa e vence em 30 dias.
+  vale_vip:
+    Nome exibido: '&6&lVale VIP'
+    Item:
+      Material: PAPER
+      Nome: '&6&lVale VIP &7(30 dias)'
+      Brilho: true
+      Lore:
+        - '&7Ative para ganhar o &6VIP&7 por 30 dias.'
+        - ''
+        - '&7Dono: &f{dono}'
+        - '&7Vale até: &f{validade}'
+        - ''
+        - '&eClique direito para ativar.'
+    Gatilhos: [ DIREITO ]
+    Usos: 1
+    Confirmar: true
+    Vincular ao dono: true
+    Validade: '90d'
+    Acoes:
+      - 'console: lp user {jogador} parent addtemp vip 30d'
+      - 'anuncio: &6&l✦ &e{jogador} &7ativou um {item}&7!'
+      - 'titulo: &6&lVIP ATIVADO<nl>&fObrigado por apoiar o servidor!'
+      - 'fogos: #FFD700'
+      - 'som: UI_TOAST_CHALLENGE_COMPLETE'
+
+  # Cheque com valor da entrega: /ie dar Fulano cheque 1 valor=5000
+  cheque:
+    Nome exibido: '&a&lCheque'
+    Item:
+      Material: 'MAP|PAPER'
+      Nome: '&a&lCheque de &f${valor_formatado}'
+      Lore:
+        - '&7Clique para depositar &a${valor_formatado}'
+        - '&7na sua conta.'
+        - ''
+        - '&8Emitido para {dono} | {serial}'
+    Gatilhos: [ DIREITO ]
+    Usos: 1
+    Empilhar: false
+    Acoes:
+      - 'dinheiro: {valor}'
+      - 'mensagem: &aVocê depositou &f${valor_formatado}&a.'
+      - 'som: ENTITY_EXPERIENCE_ORB_PICKUP'
+
+  # Teleporte com aquecimento: parado 5 segundos ou nada.
+  pergaminho_spawn:
+    Nome exibido: '&b&lPergaminho do Spawn'
+    Item:
+      Material: 'PAPER'
+      Nome: '&b&lPergaminho do Spawn'
+      Brilho: true
+      Lore:
+        - '&7Leva você ao spawn depois de'
+        - '&75 segundos parado.'
+        - ''
+        - '&7Usos: &b{usos}&7/&b{usos_max} &8| &7Recarga: &f{recarga}'
+    Gatilhos: [ DIREITO ]
+    Usos: 5
+    Recarga: '2m'
+    Aquecimento: 5
+    Requisitos:
+      Mundos bloqueados: [ world_the_end ]
+    Acoes:
+      - 'particula: PORTAL 80'
+      - 'som: ENTITY_ENDERMAN_TELEPORT'
+      - 'teleportar: spawn'
+    Acoes ao falhar:
+      - 'som: ENTITY_VILLAGER_NO'
+
+  # Magia de cura em área, usos infinitos, recarga dividida com as magias.
+  varinha_de_cura:
+    Nome exibido: '&d&lVarinha de Cura'
+    Item:
+      Material: BLAZE_ROD
+      Nome: '&d&lVarinha de Cura'
+      Brilho: true
+      Lore:
+        - '&7Cura você e quem estiver a 6 blocos.'
+        - ''
+        - '&7Recarga: &f{recarga} &8(grupo magias)'
+    Gatilhos: [ DIREITO ]
+    Usos: -1
+    Recarga: 30
+    Grupo de recarga: magias
+    Requisitos:
+      Nivel minimo: 5
+    Acoes:
+      - 'area_efeito: 6 REGENERATION 6 2'
+      - 'particula: HEART 15'
+      - 'som_local: ENTITY_PLAYER_LEVELUP'
+      - 'actionbar: &d✚ Cura lançada!'
+
+  # Golpe congelante: o efeito vai em quem apanha.
+  varinha_de_gelo:
+    Nome exibido: '&b&lVarinha de Gelo'
+    Item:
+      Material: 'PRISMARINE_SHARD|STICK'
+      Nome: '&b&lVarinha de Gelo'
+      Brilho: true
+      Lore:
+        - '&7Bater congela o alvo por 4 segundos.'
+        - ''
+        - '&7Cargas: &b{usos}&7/&b{usos_max}'
+    Gatilhos: [ BATER ]
+    Usos: 25
+    Recarga: 8
+    Grupo de recarga: magias
+    Acoes:
+      - 'alvo_efeito: SLOW 4 3'
+      - 'alvo_dano: 2'
+      - '[25%] alvo_raio'
+      - 'som_local: BLOCK_GLASS_BREAK'
+
+  # Bebida especial: os efeitos saem ao terminar de beber (gatilho COMER).
+  pocao_da_forca:
+    Nome exibido: '&c&lPoção da Força'
+    Item:
+      Material: POTION
+      Nome: '&c&lPoção da Força'
+      Brilho: true
+      Lore:
+        - '&7Beba para ganhar Força II e'
+        - '&7Velocidade por 1 minuto.'
+    Gatilhos: [ COMER ]
+    Usos: 1
+    Recarga: 60
+    Acoes:
+      - 'efeito: INCREASE_DAMAGE 60 2'
+      - 'efeito: SPEED 60 1'
+      - 'alimentar'
+      - 'som: ENTITY_GENERIC_DRINK'
+
+  # Só abre clicando num baú, e cobra para abrir.
+  chave_do_tesouro:
+    Nome exibido: '&e&lChave do Tesouro'
+    Item:
+      Material: TRIPWIRE_HOOK
+      Nome: '&e&lChave do Tesouro'
+      Brilho: true
+      Lore:
+        - '&7Clique num &fbaú&7 para abrir o tesouro.'
+        - '&7Custa &a$1.000&7 por abertura.'
+    Gatilhos: [ DIREITO ]
+    Usos: 1
+    Espaco livre no inventario: 2
+    Requisitos:
+      Bloco: [ CHEST, TRAPPED_CHEST ]
+      Custo: [ 'dinheiro:1000' ]
+    Acoes:
+      - 'som_local: BLOCK_CHEST_OPEN'
+      - 'esperar: 1s'
+      - 'sorteio'
+    Acoes ao falhar:
+      - 'actionbar: &c{motivo}'
+    Sorteio:
+      Quantidade: '1-2'
+      Mensagem: '&e&lTESOURO &8» &7{premio}'
+      Premios:
+        esmeraldas:
+          Nome: '&a12 esmeraldas'
+          Peso: 40
+          Acoes: [ 'item: EMERALD 12' ]
+        maca:
+          Nome: '&62 maçãs douradas'
+          Peso: 35
+          Acoes: [ 'item: GOLDEN_APPLE 2' ]
+        dinheiro:
+          Nome: '&a$5.000'
+          Peso: 20
+          Acoes: [ 'dinheiro: 5000' ]
+        pedra:
+          Nome: '&5uma Pedra Misteriosa'
+          Peso: 5
+          Anunciar: true
+          Acoes: [ 'itemespecial: pedra_misteriosa 1' ]
+
+  # Diversão: um impulso para frente com fogos.
+  foguete_de_impulso:
+    Nome exibido: '&6&lFoguete de Impulso'
+    Item:
+      Material: 'FIREWORK_ROCKET|FIREWORK'
+      Nome: '&6&lFoguete de Impulso'
+      Lore:
+        - '&7Lança você para frente.'
+        - ''
+        - '&7Cargas: &6{usos}&7/&6{usos_max}'
+    Gatilhos: [ SHIFT_DIREITO ]
+    Usos: 20
+    Recarga: 5
+    Protecoes:
+      Colocar como bloco: false
+    Acoes:
+      - 'impulso: 1.8 0.7'
+      - 'fogos'
+      - 'som: ENTITY_FIREWORK_ROCKET_LAUNCH'
