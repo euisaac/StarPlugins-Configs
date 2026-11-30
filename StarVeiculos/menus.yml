@@ -1,0 +1,585 @@
+# --------------------------------------------------------------------------
+# StarVeiculos - menus
+#
+# Cada tela tem Titulo, Linhas, Enfeite (vidro de fundo), Slots (onde entra a
+# lista, nas telas de lista), Item (como cada linha da lista e desenhada) e
+# Itens (os botoes). Botao: Slot ou Slots, Material, Nome, Lore, Brilho,
+# Permissao, Condicao ('!' nega) e Acoes.
+# Acoes de qualquer tela: garagem, loja, corridas, voltar, anterior, proxima,
+# atualizar, fechar, 'comando: x', 'console: x', 'mensagem: x', 'som: x'.
+# Uma acao pode comecar com [esquerdo], [direito], [shift] ou [q].
+# --------------------------------------------------------------------------
+Versao do modelo: 1
+
+Garagem:
+  Titulo: '&8Garagem &7({veiculos}/{limite})'
+  Linhas: 6
+  Enfeite:
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+  Item:
+    Nome: '&f{veiculo}'
+    Lore:
+      - '&8{tipo} - {id}'
+      - ''
+      - ' &7Situacao: {estado}'
+      - ' &7Onde: &f{local}'
+      - ' &7Combustivel: &f{combustivel}/{tanque} L'
+      - ' &7Motor: &fnivel {motor}/{niveis} &8| &7Cor: &f{cor}'
+      - ' &7Rodou: &f{distancia} km &8| {trancado}'
+      - ''
+      - '&aEsquerdo &7chamar / guardar'
+      - '&eDireito &7painel do veiculo'
+      - '&bShift esquerdo &7trazer para perto'
+  Itens:
+    vazio:
+      Slot: 22
+      Condicao: vazio
+      Material: MINECART
+      Nome: '&7Sua garagem esta vazia'
+      Lore:
+        - '&7Compre o primeiro na concessionaria.'
+      Acoes: [loja]
+    anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [anterior]
+    loja:
+      Slot: 48
+      Material: EMERALD
+      Nome: '&aConcessionaria'
+      Lore:
+        - '&7Veiculos novos a venda.'
+      Acoes: [loja]
+    fechar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cFechar'
+      Acoes: [fechar]
+    corridas:
+      Slot: 50
+      Material: LIME_BANNER
+      Nome: '&bCorridas'
+      Lore:
+        - '&7Pistas com checkpoints e recordes.'
+      Acoes: [corridas]
+    guardar_todos:
+      Slot: 51
+      Material: CHEST
+      Nome: '&eGuardar todos'
+      Lore:
+        - '&7Guarda os que estao perto de voce.'
+      Acoes: [guardar_todos]
+    proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [proxima]
+
+Veiculo:
+  Titulo: '&8{veiculo}'
+  Linhas: 5
+  Enfeite:
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    info:
+      Slot: 4
+      Material: BOOK
+      Nome: '&f{veiculo}'
+      Lore:
+        - '&8{tipo} - {id}'
+        - ''
+        - ' &7Dono: &f{dono}'
+        - ' &7Situacao: {estado}'
+        - ' &7Combustivel: &f{combustivel}/{tanque} L'
+        - ' &7Velocidade maxima: &f{velocidade} km/h'
+        - ' &7Motor: &fnivel {motor}/{niveis} &8| &7Cor: &f{cor}'
+        - ' &7Lugares: &f{lugares} &8| &7Porta-malas: &f{porta_malas}'
+        - ' &7Rodou: &f{distancia} km'
+    entrar:
+      Slot: 19
+      Condicao: [no_mundo, perto]
+      Material: SADDLE
+      Nome: '&aEntrar'
+      Acoes: [entrar]
+    chamar:
+      Slot: 19
+      Condicao: [dono, '!no_mundo']
+      Material: MINECART
+      Nome: '&aChamar da garagem'
+      Lore:
+        - '&7Poe o veiculo na sua frente.'
+      Acoes: [chamar]
+    porta_malas:
+      Slot: 20
+      Condicao: [porta_malas, no_mundo, perto]
+      Material: CHEST
+      Nome: '&ePorta-malas'
+      Lore:
+        - '&7{porta_malas} espacos.'
+      Acoes: [porta_malas]
+    abastecer:
+      Slot: 21
+      Condicao: [combustivel, perto]
+      Material: BUCKET
+      Nome: '&eAbastecer'
+      Lore:
+        - '&7Usa os combustiveis do seu inventario.'
+      Acoes: [abastecer]
+    posto:
+      Slot: 22
+      Condicao: [combustivel, posto]
+      Material: BLAST_FURNACE
+      Nome: '&6Bomba do posto'
+      Lore:
+        - '&7Encher o tanque pagando por litro.'
+      Acoes: [posto]
+    trancar:
+      Slot: 23
+      Condicao: [direito, trancado]
+      Material: IRON_DOOR
+      Nome: '&aDestrancar'
+      Lore:
+        - '&7Destrancado, qualquer um dirige.'
+      Acoes: [trancar]
+    destrancar:
+      Slot: 23
+      Condicao: [direito, '!trancado']
+      Material: OAK_DOOR
+      Nome: '&cTrancar'
+      Lore:
+        - '&7So voce, os confiados e quem'
+        - '&7tem a chave podem usar.'
+      Acoes: [trancar]
+    portas:
+      Slot: 33
+      Condicao: [tem_portas, perto, '!portas_abertas']
+      Material: OAK_DOOR
+      Nome: '&eAbrir as portas'
+      Lore:
+        - '&7Portas: {portas}'
+        - ''
+        - '&eClique para abrir'
+      Acoes: [portas]
+    fechar_portas:
+      Slot: 33
+      Condicao: [tem_portas, perto, portas_abertas]
+      Material: IRON_DOOR
+      Nome: '&eFechar as portas'
+      Lore:
+        - '&7Portas: {portas}'
+        - ''
+        - '&eClique para fechar'
+      Acoes: [portas]
+    oficina:
+      Slot: 24
+      Condicao: [dono, oficina]
+      Material: ANVIL
+      Nome: '&bOficina'
+      Lore:
+        - '&7Motor e pintura.'
+      Acoes: [oficina]
+    confiados:
+      Slot: 25
+      Condicao: [dono]
+      Material: PLAYER_HEAD
+      Nome: '&eConfiados &7({confiados})'
+      Lore:
+        - '&7Quem usa sem a chave.'
+      Acoes: [confiados]
+    chave:
+      Slot: 28
+      Condicao: [dono, chave]
+      Material: TRIPWIRE_HOOK
+      Nome: '&eCopiar chave'
+      Lore:
+        - '&7Uma chave para dar a alguem.'
+        - '&7Preco: &f{chave}'
+        - ''
+        - '&7Shift: trocar a fechadura (&f{fechadura}&7)'
+      Acoes:
+        - '[esquerdo] copiar_chave'
+        - '[direito] copiar_chave'
+        - '[shift] trocar_fechadura'
+    renomear:
+      Slot: 29
+      Condicao: [dono, renomear]
+      Material: NAME_TAG
+      Nome: '&eRenomear'
+      Acoes: [renomear]
+    vender:
+      Slot: 30
+      Condicao: [dono, venda, no_mundo, '!a_venda']
+      Material: GOLD_INGOT
+      Nome: '&6Colocar a venda'
+      Lore:
+        - '&7Exponha na sua concessionaria:'
+        - '&7quem clicar no veiculo compra.'
+      Acoes: [vender]
+    tirar_venda:
+      Slot: 30
+      Condicao: [dono, a_venda]
+      Material: GOLD_NUGGET
+      Nome: '&6Tirar da venda'
+      Lore:
+        - '&7Preco atual: &f{preco_venda}'
+      Acoes: [tirar_venda]
+    documento:
+      Slot: 31
+      Condicao: [dono, documento]
+      Material: PAPER
+      Nome: '&eTransformar em documento'
+      Lore:
+        - '&7Vira um item para trocar ou vender'
+        - '&7em qualquer loja.'
+      Acoes: [documento]
+    guardar:
+      Slot: 32
+      Condicao: [dono, no_mundo]
+      Material: ENDER_CHEST
+      Nome: '&aGuardar na garagem'
+      Acoes: [guardar]
+    voltar:
+      Slot: 40
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [voltar]
+
+Loja:
+  Titulo: '&8Concessionaria &7({filtro})'
+  Linhas: 6
+  Enfeite:
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+  Item:
+    Nome: '&f{veiculo} &8- {categoria}'
+    Lore:
+      - ''
+      - ' &7Velocidade: &f{velocidade} km/h'
+      - ' &7Lugares: &f{lugares} &8| &7Porta-malas: &f{porta_malas}'
+      - ' &7Tanque: &f{tanque} L &8| &7Consumo: &f{consumo} L/100'
+      - ' &7Niveis de motor: &f{niveis}'
+      - ''
+      - ' &7Preco: &a{preco}'
+      - ''
+      - '&eClique para comprar'
+  Itens:
+    vazio:
+      Slot: 22
+      Condicao: vazio
+      Material: BARRIER
+      Nome: '&7Nada a venda aqui'
+    todas:
+      Slot: 1
+      Material: COMPASS
+      Nome: '&fTodas'
+      Acoes: ['categoria todas']
+    carros:
+      Slot: 2
+      Material: MINECART
+      Nome: '&fCarros'
+      Acoes: ['categoria CARRO']
+    motos:
+      Slot: 3
+      Material: SADDLE
+      Nome: '&fMotos'
+      Acoes: ['categoria MOTO']
+    aereos:
+      Slot: 5
+      Material: ELYTRA
+      Nome: '&fAereos'
+      Acoes: ['categoria AEREO']
+    barcos:
+      Slot: 6
+      Material: OAK_BOAT
+      Nome: '&fBarcos'
+      Acoes: ['categoria BARCO']
+    submarinos:
+      Slot: 7
+      Material: HEART_OF_THE_SEA
+      Nome: '&fSubmarinos'
+      Acoes: ['categoria SUBMARINO']
+    anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [anterior]
+    garagem:
+      Slot: 48
+      Material: CHEST_MINECART
+      Nome: '&eMinha garagem'
+      Acoes: [garagem]
+    fechar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cFechar'
+      Acoes: [fechar]
+    proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [proxima]
+
+Oficina:
+  Titulo: '&8Oficina: {veiculo}'
+  Linhas: 3
+  Enfeite:
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    motor:
+      Slot: 11
+      Condicao: [tem_motor, '!motor_maximo']
+      Material: BLAZE_POWDER
+      Nome: '&bMelhorar motor'
+      Lore:
+        - ' &7Nivel: &f{motor}/{niveis} &8(+{bonus}%)'
+        - ' &7Proximo nivel: &a{preco_motor}'
+        - ''
+        - '&eClique para melhorar'
+      Acoes: [motor]
+    motor_maximo:
+      Slot: 11
+      Condicao: [tem_motor, motor_maximo]
+      Material: BLAZE_ROD
+      Nome: '&bMotor no maximo'
+      Lore:
+        - ' &7Nivel: &f{motor}/{niveis} &8(+{bonus}%)'
+      Brilho: true
+    reparar:
+      Slot: 4
+      Condicao: [dano, avariado]
+      Material: IRON_INGOT
+      Nome: '&aReparar o motor'
+      Lore:
+        - ' &7Saude do motor: &f{saude}%'
+        - ' &7Preco: &a{preco_reparo}'
+        - ''
+        - '&eClique para reparar'
+      Acoes: [reparar]
+    motor_bom:
+      Slot: 4
+      Condicao: [dano, '!avariado']
+      Material: IRON_BLOCK
+      Nome: '&aMotor em ordem'
+      Lore:
+        - ' &7Saude do motor: &f{saude}%'
+    nitro:
+      Slot: 13
+      Condicao: [nitro_a_venda]
+      Material: FIRE_CHARGE
+      Nome: '&bInstalar nitro'
+      Lore:
+        - ' &7Segure a tecla do nitro acelerando:'
+        - ' &7mais velocidade e chama no escapamento.'
+        - ' &7Preco: &a{preco_nitro}'
+        - ''
+        - '&eClique para instalar'
+      Acoes: [nitro]
+    nitro_instalado:
+      Slot: 13
+      Condicao: [tem_nitro]
+      Material: BLAZE_POWDER
+      Nome: '&bNitro: {nitro}'
+      Brilho: true
+    pintura:
+      Slot: 15
+      Material: CYAN_DYE
+      Nome: '&bPintura'
+      Lore:
+        - ' &7Cor atual: &f{cor}'
+        - ''
+        - '&eClique para escolher a cor'
+      Acoes: [cores]
+    voltar:
+      Slot: 22
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [voltar]
+
+Cores:
+  Titulo: '&8Pintura: {veiculo}'
+  Linhas: 4
+  Enfeite:
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25]
+  Item:
+    Nome: '{cor}'
+    Lore:
+      - ' &7Preco: &f{preco}'
+      - ''
+      - '{situacao}'
+  Itens:
+    anterior:
+      Slot: 27
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [anterior]
+    voltar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [voltar]
+    proxima:
+      Slot: 35
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [proxima]
+
+Posto:
+  Titulo: '&8Posto: {veiculo}'
+  Linhas: 4
+  Enfeite:
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Slots: [19, 20, 21, 22, 23, 24, 25]
+  Item:
+    Nome: '{combustivel}'
+    Lore:
+      - ' &7{litros} L por galao'
+      - ' &7Preco: &f{preco}'
+      - ''
+      - '&eEsquerdo &71 galao  &eShift &78 galoes'
+  Itens:
+    encher:
+      Slot: 11
+      Material: LAVA_BUCKET
+      Nome: '&6Encher o tanque'
+      Lore:
+        - ' &7Bomba: &f{bomba} &8({preco_litro} por litro)'
+        - ' &7Faltam: &f{falta} L'
+        - ' &7Total: &a{preco_encher}'
+      Acoes: [encher]
+    dez:
+      Slot: 13
+      Material: BUCKET
+      Nome: '&6Colocar 10 litros'
+      Lore:
+        - ' &7Bomba: &f{bomba} &8({preco_litro} por litro)'
+      Acoes: ['litros 10']
+    info:
+      Slot: 15
+      Material: BOOK
+      Nome: '&f{veiculo}'
+      Lore:
+        - ' &7Tanque: &f{combustivel}/{tanque} L'
+    voltar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [voltar]
+
+Confiados:
+  Titulo: '&8Confiados: {veiculo}'
+  Linhas: 4
+  Enfeite:
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25]
+  Item:
+    Nome: '&f{jogador}'
+    Lore:
+      - '&cClique para tirar'
+  Itens:
+    adicionar:
+      Slot: 30
+      Material: EMERALD
+      Nome: '&aAdicionar confiado'
+      Lore:
+        - '&7Pede o nick no chat.'
+      Acoes: [adicionar]
+    voltar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [voltar]
+
+Compra:
+  Titulo: '&8Comprar {veiculo}'
+  Linhas: 3
+  Enfeite:
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    ficha:
+      Slot: 13
+      Material: BOOK
+      Nome: '&f{veiculo}'
+      Lore:
+        - '&8{tipo}'
+        - ''
+        - ' &7Vendedor: &f{dono}'
+        - ' &7Concessionaria: &f{comercio}'
+        - ' &7Motor: &fnivel {motor}/{niveis} &8| &7Cor: &f{cor}'
+        - ' &7Rodou: &f{distancia} km'
+        - ' &7Combustivel: &f{combustivel}/{tanque} L'
+        - ''
+        - ' &7Preco: &a{preco_venda}'
+    comprar:
+      Slot: 11
+      Material: LIME_WOOL
+      Nome: '&aComprar por {preco_venda}'
+      Acoes: [comprar]
+    cancelar:
+      Slot: 15
+      Material: RED_DYE
+      Nome: '&cFechar'
+      Acoes: [cancelar]
+
+Corridas:
+  Titulo: '&8Corridas'
+  Linhas: 4
+  Enfeite:
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25]
+  Item:
+    Nome: '{corrida} &8- {estado}'
+    Lore:
+      - ' &7Na fila: &f{jogadores}/{maximo} &8(minimo {minimo})'
+      - ' &7Voltas: &f{voltas} &8| &7Checkpoints: &f{checkpoints}'
+      - ' &7Veiculo: &f{veiculo}'
+      - ' &7Recorde: &f{recorde}'
+      - ''
+      - '&aEsquerdo &7entrar na fila'
+      - '&eDireito &7melhores tempos'
+  Itens:
+    vazio:
+      Slot: 13
+      Condicao: vazio
+      Material: BARRIER
+      Nome: '&7Nenhuma corrida pronta'
+    voltar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [voltar]
+
+Confirmar:
+  Titulo: '&8Confirmar'
+  Linhas: 3
+  Enfeite:
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    confirmar:
+      Slot: 11
+      Material: LIME_WOOL
+      Nome: '&aConfirmar'
+      Lore:
+        - '&7{acao}'
+      Acoes: [confirmar]
+    info:
+      Slot: 13
+      Material: PAPER
+      Nome: '&f{acao}'
+    cancelar:
+      Slot: 15
+      Material: RED_DYE
+      Nome: '&cCancelar'
+      Acoes: [cancelar]

@@ -1,0 +1,3150 @@
+# --------------------------------------------------------------------------
+# StarVeiculos - tipos de veiculo
+#
+# Tudo daqui tambem se edita no jogo: /veiculosadmin editor (com "Testar").
+# Este arquivo e seu: apagar um tipo aqui nao faz ele voltar numa atualizacao.
+#
+# Categoria: CARRO, MOTO, AEREO (helicoptero/aviao), BARCO, SUBMARINO.
+# Fisica em km/h e por segundo. Consumo em litros a cada 100 blocos.
+#
+# Modelo: as pecas, contadas a partir do motorista no chao:
+#   Frente (+ nariz / - traseira), Lado (+ direita / - esquerda), Altura (centro).
+#   Largura, Alto e Comprimento sao o tamanho da peca (1 = um bloco).
+#   Material = bloco/item; Item = item do StarResourcePacks (pacote:id);
+#   Numero do modelo = custom model data do seu pacote (1.14+).
+#   Pintavel = troca de cor na oficina. Girar = gira com o motor (helice).
+#   Exibicao = NONE, FIXED, HEAD... (para modelos de pacote).
+#   Giro = graus da peca (modelo do pacote olhando para tras = 180).
+# Modelo do pacote: o mesmo veiculo com modelo 3D e textura (precisa do StarResourcePacks).
+# Alternativo: o modelo para servidores sem itens de exibicao (antes da 1.19.4),
+#   feito de cabecas de suportes de armadura (Pequeno = cabeca menor). Vazio =
+#   usa as pecas do Modelo, uma cabeca por peca.
+# Passageiros: lugares alem do motorista, 'frente/lado' (lado + = direita).
+# Altura do banco: onde fica o quadril de quem senta (1.20.5+: o assento encolhe
+#   para o jogador caber dentro; antes disso o jogo prende o passageiro mais alto).
+# Sons: SOM;volume;tom do jogo (o tom do motor sobe com o giro).
+#   Marchas: o giro sobe em cada marcha e cai na troca (0 = sem marcha: rotor, helice).
+# Sons do pacote: os mesmos, do pacote dos veiculos (veiculos:grupo.nome). Toca so
+#   para quem carregou o pacote do StarResourcePacks; o resto ouve os Sons.
+#   Motor: se o pacote tiver <id>.lenta/.baixo/.medio/.alto, toca a faixa do giro.
+#   Estouro: escapamento estourando quando solta o acelerador em giro alto.
+# Pecas que mexem (Modelo do pacote): Movimento RODA (gira com a velocidade),
+#   RODA_DIRECAO (gira e vira na curva), PORTA (Porta fe/fd/te/td abre Abre graus
+#   na dobradica, que e o ponto da peca), NITRO (chama do escapamento: so aparece
+#   com o nitro ligado); Raio da roda em blocos.
+# Fragilidade: multiplica o dano das batidas e quedas (0 = nao quebra).
+# Nitro: De fabrica ou a oficina instala por Preco na oficina (0 = nao vende).
+#   Carga = segundos de jato com a garrafa cheia; Recarga = segundos para encher.
+#   Velocidade/Aceleracao extra em %. Escapamento = 'frente/lado/altura' das saidas.
+# Fisica.Freio de mao: shift andando (padrao: so carro).
+# --------------------------------------------------------------------------
+Veiculos:
+  sedan:
+    Nome: '&fSedan'
+    Descricao:
+    - '&74 lugares: motorista, carona'
+    - '&7e dois no banco de tras.'
+    Categoria: CARRO
+    Icone: MINECART
+    Icone do pacote: veiculos:sedan
+    Permissao: ''
+    Loja:
+      A venda: true
+      Preco: 25000
+      Economia: ''
+    Fisica:
+      Velocidade maxima: 90
+      Aceleracao: 22
+      Freio: 45
+      Velocidade de re: 20
+      Atrito: 10
+      Curva: 95
+      Subir blocos: true
+    Combustivel:
+      Ativar: true
+      Tanque: 45
+      Consumo: 1.0
+      Aceitos:
+      - gasolina
+      - etanol
+    Porta-malas: 3
+    Altura do banco: 0.35
+    Passageiros:
+    - 0/0.8
+    - -1.0/0
+    - -1.0/0.8
+    Tamanho:
+      Comprimento: 4.6
+      Largura: 1.9
+      Altura: 1.75
+    Modelo:
+      chassi:
+        Material: RED_CONCRETE
+        Pintavel: true
+        Frente: 0.05
+        Altura: 0.45
+        Largura: 1.8
+        Alto: 0.6
+        Comprimento: 4.4
+        Lado: 0.4
+      cabine:
+        Material: BLACK_STAINED_GLASS
+        Frente: -0.3
+        Altura: 1.18
+        Largura: 1.7
+        Alto: 0.85
+        Comprimento: 2.3
+        Lado: 0.4
+      teto:
+        Material: RED_CONCRETE
+        Pintavel: true
+        Frente: -0.3
+        Altura: 1.67
+        Largura: 1.75
+        Alto: 0.1
+        Comprimento: 2.2
+        Lado: 0.4
+      roda1:
+        Material: BLACK_CONCRETE
+        Frente: 1.45
+        Lado: 1.2
+        Altura: 0.3
+        Largura: 0.3
+        Alto: 0.6
+        Comprimento: 0.6
+      roda2:
+        Material: BLACK_CONCRETE
+        Frente: 1.45
+        Lado: -0.4
+        Altura: 0.3
+        Largura: 0.3
+        Alto: 0.6
+        Comprimento: 0.6
+      roda3:
+        Material: BLACK_CONCRETE
+        Frente: -1.35
+        Lado: 1.2
+        Altura: 0.3
+        Largura: 0.3
+        Alto: 0.6
+        Comprimento: 0.6
+      roda4:
+        Material: BLACK_CONCRETE
+        Frente: -1.35
+        Lado: -0.4
+        Altura: 0.3
+        Largura: 0.3
+        Alto: 0.6
+        Comprimento: 0.6
+      farol1:
+        Material: SEA_LANTERN
+        Frente: 2.1
+        Lado: 1.0
+        Altura: 0.65
+        Largura: 0.35
+        Alto: 0.18
+        Comprimento: 0.05
+      farol2:
+        Material: SEA_LANTERN
+        Frente: 2.1
+        Lado: -0.2
+        Altura: 0.65
+        Largura: 0.35
+        Alto: 0.18
+        Comprimento: 0.05
+      lanterna1:
+        Material: REDSTONE_BLOCK
+        Frente: -1.5
+        Lado: 1.05
+        Altura: 0.7
+        Largura: 0.3
+        Alto: 0.15
+        Comprimento: 0.05
+      lanterna2:
+        Material: REDSTONE_BLOCK
+        Frente: -1.5
+        Lado: -0.25
+        Altura: 0.7
+        Largura: 0.3
+        Alto: 0.15
+        Comprimento: 0.05
+    Modelo do pacote:
+      corpo:
+        Item: veiculos:sedan_{cor}
+        Material: BARRIER
+        Altura: 1.0
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_0:
+        Item: 'veiculos:sedan_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA_DIRECAO'
+        Raio: 0.31
+        Frente: 1.45
+        Lado: -0.38
+        Altura: 0.31
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_1:
+        Item: 'veiculos:sedan_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA_DIRECAO'
+        Raio: 0.31
+        Frente: 1.45
+        Lado: 1.18
+        Altura: 0.31
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_2:
+        Item: 'veiculos:sedan_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA'
+        Raio: 0.31
+        Frente: -1.35
+        Lado: -0.38
+        Altura: 0.31
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_3:
+        Item: 'veiculos:sedan_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA'
+        Raio: 0.31
+        Frente: -1.35
+        Lado: 1.18
+        Altura: 0.31
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      porta_fe:
+        Item: 'veiculos:sedan_porta_fe_{cor}'
+        Material: 'BARRIER'
+        Movimento: 'PORTA'
+        Porta: 'fe'
+        Abre: 70
+        Frente: 0.85
+        Lado: -0.5
+        Altura: 0.15
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      porta_fd:
+        Item: 'veiculos:sedan_porta_fd_{cor}'
+        Material: 'BARRIER'
+        Movimento: 'PORTA'
+        Porta: 'fd'
+        Abre: -70
+        Frente: 0.85
+        Lado: 1.3
+        Altura: 0.15
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      porta_te:
+        Item: 'veiculos:sedan_porta_te_{cor}'
+        Material: 'BARRIER'
+        Movimento: 'PORTA'
+        Porta: 'te'
+        Abre: 70
+        Frente: -0.05
+        Lado: -0.5
+        Altura: 0.15
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      porta_td:
+        Item: 'veiculos:sedan_porta_td_{cor}'
+        Material: 'BARRIER'
+        Movimento: 'PORTA'
+        Porta: 'td'
+        Abre: -70
+        Frente: -0.05
+        Lado: 1.3
+        Altura: 0.15
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      chama_0:
+        Item: 'veiculos:chama_nitro'
+        Material: BARRIER
+        Movimento: NITRO
+        Frente: -2.25
+        Lado: 0.95
+        Altura: 0.3
+        Largura: 1.0
+        Alto: 1.0
+        Comprimento: 1.0
+    Alternativo:
+      frente1:
+        Material: RED_WOOL
+        Pintavel: true
+        Frente: 1.4
+        Lado: 0.72
+        Altura: 0.55
+      frente2:
+        Material: RED_WOOL
+        Pintavel: true
+        Frente: 1.4
+        Lado: 0.08
+        Altura: 0.55
+      meio1:
+        Material: RED_WOOL
+        Pintavel: true
+        Frente: 0.4
+        Lado: 0.72
+        Altura: 0.55
+      meio2:
+        Material: RED_WOOL
+        Pintavel: true
+        Frente: 0.4
+        Lado: 0.08
+        Altura: 0.55
+      tras1:
+        Material: RED_WOOL
+        Pintavel: true
+        Frente: -0.6
+        Lado: 0.72
+        Altura: 0.55
+      tras2:
+        Material: RED_WOOL
+        Pintavel: true
+        Frente: -0.6
+        Lado: 0.08
+        Altura: 0.55
+      vidro:
+        Material: BLACK_STAINED_GLASS
+        Frente: -0.1
+        Altura: 1.2
+        Lado: 0.4
+      roda1:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: 1.3
+        Lado: 1.02
+        Altura: 0.2
+      roda2:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: 1.3
+        Lado: -0.22
+        Altura: 0.2
+      roda3:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: -0.7
+        Lado: 1.02
+        Altura: 0.2
+      roda4:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: -0.7
+        Lado: -0.22
+        Altura: 0.2
+    Oficina:
+      Cor de fabrica: vermelho
+      Cores: []
+      Motor:
+        nivel1:
+          Bonus: 10
+          Preco: 5000
+        nivel2:
+          Bonus: 10
+          Preco: 12000
+        nivel3:
+          Bonus: 15
+          Preco: 25000
+    Sons:
+      Ligar: BLOCK_PISTON_EXTEND;0.6;0.6
+      Motor: ENTITY_MINECART_RIDING;0.25;0.7
+      Buzina: BLOCK_NOTE_BLOCK_BASS;1;1.2
+      Marchas: 5
+    Sons do pacote:
+      Ligar: veiculos:ligar.carro;0.9;1
+      Motor: veiculos:motor.carro;1;1
+      Buzina: veiculos:buzina.carro;0.8;1
+      Estouro: veiculos:estouro.carro;1;1
+    Fragilidade: 1.0
+    Nitro:
+      De fabrica: false
+      Preco na oficina: 8000
+      Carga: 3
+      Recarga: 25
+      Velocidade extra: 30
+      Aceleracao extra: 80
+      Escapamento:
+        - '-2.25/0.95/0.3'
+    Particula do escapamento: SMOKE
+  esportivo:
+    Nome: '&fEsportivo'
+    Descricao:
+    - '&72 lugares, baixo e muito rapido.'
+    Categoria: CARRO
+    Icone: MINECART
+    Icone do pacote: veiculos:esportivo
+    Permissao: ''
+    Loja:
+      A venda: true
+      Preco: 60000
+      Economia: ''
+    Fisica:
+      Velocidade maxima: 130
+      Aceleracao: 34
+      Freio: 55
+      Velocidade de re: 20
+      Atrito: 10
+      Curva: 110
+      Subir blocos: true
+    Combustivel:
+      Ativar: true
+      Tanque: 50
+      Consumo: 1.4
+      Aceitos:
+      - gasolina
+      - etanol
+    Porta-malas: 1
+    Altura do banco: 0.25
+    Passageiros:
+    - 0/0.82
+    Tamanho:
+      Comprimento: 4.5
+      Largura: 1.9
+      Altura: 1.55
+    Modelo:
+      chassi:
+        Material: RED_CONCRETE
+        Pintavel: true
+        Frente: 0.05
+        Altura: 0.37
+        Largura: 1.8
+        Alto: 0.5
+        Comprimento: 4.4
+        Lado: 0.4
+      cabine:
+        Material: BLACK_STAINED_GLASS
+        Frente: -0.2
+        Altura: 1.05
+        Largura: 1.7
+        Alto: 0.85
+        Comprimento: 1.65
+        Lado: 0.4
+      teto:
+        Material: RED_CONCRETE
+        Pintavel: true
+        Frente: -0.2
+        Altura: 1.52
+        Largura: 1.75
+        Alto: 0.1
+        Comprimento: 1.45
+        Lado: 0.4
+      roda1:
+        Material: BLACK_CONCRETE
+        Frente: 1.45
+        Lado: 1.2
+        Altura: 0.3
+        Largura: 0.3
+        Alto: 0.6
+        Comprimento: 0.6
+      roda2:
+        Material: BLACK_CONCRETE
+        Frente: 1.45
+        Lado: -0.4
+        Altura: 0.3
+        Largura: 0.3
+        Alto: 0.6
+        Comprimento: 0.6
+      roda3:
+        Material: BLACK_CONCRETE
+        Frente: -1.35
+        Lado: 1.2
+        Altura: 0.3
+        Largura: 0.3
+        Alto: 0.6
+        Comprimento: 0.6
+      roda4:
+        Material: BLACK_CONCRETE
+        Frente: -1.35
+        Lado: -0.4
+        Altura: 0.3
+        Largura: 0.3
+        Alto: 0.6
+        Comprimento: 0.6
+      farol1:
+        Material: SEA_LANTERN
+        Frente: 2.1
+        Lado: 1.0
+        Altura: 0.65
+        Largura: 0.35
+        Alto: 0.18
+        Comprimento: 0.05
+      farol2:
+        Material: SEA_LANTERN
+        Frente: 2.1
+        Lado: -0.2
+        Altura: 0.65
+        Largura: 0.35
+        Alto: 0.18
+        Comprimento: 0.05
+      lanterna1:
+        Material: REDSTONE_BLOCK
+        Frente: -1.5
+        Lado: 1.05
+        Altura: 0.7
+        Largura: 0.3
+        Alto: 0.15
+        Comprimento: 0.05
+      lanterna2:
+        Material: REDSTONE_BLOCK
+        Frente: -1.5
+        Lado: -0.25
+        Altura: 0.7
+        Largura: 0.3
+        Alto: 0.15
+        Comprimento: 0.05
+    Modelo do pacote:
+      corpo:
+        Item: veiculos:esportivo_{cor}
+        Material: BARRIER
+        Altura: 1.0
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_0:
+        Item: 'veiculos:esportivo_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA_DIRECAO'
+        Raio: 0.3
+        Frente: 1.5
+        Lado: -0.385
+        Altura: 0.3
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_1:
+        Item: 'veiculos:esportivo_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA_DIRECAO'
+        Raio: 0.3
+        Frente: 1.5
+        Lado: 1.205
+        Altura: 0.3
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_2:
+        Item: 'veiculos:esportivo_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA'
+        Raio: 0.3
+        Frente: -1.3
+        Lado: -0.385
+        Altura: 0.3
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_3:
+        Item: 'veiculos:esportivo_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA'
+        Raio: 0.3
+        Frente: -1.3
+        Lado: 1.205
+        Altura: 0.3
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      porta_fe:
+        Item: 'veiculos:esportivo_porta_fe_{cor}'
+        Material: 'BARRIER'
+        Movimento: 'PORTA'
+        Porta: 'fe'
+        Abre: 70
+        Frente: 0.6
+        Lado: -0.5
+        Altura: 0.12
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      porta_fd:
+        Item: 'veiculos:esportivo_porta_fd_{cor}'
+        Material: 'BARRIER'
+        Movimento: 'PORTA'
+        Porta: 'fd'
+        Abre: -70
+        Frente: 0.6
+        Lado: 1.32
+        Altura: 0.12
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      chama_0:
+        Item: 'veiculos:chama_nitro'
+        Material: BARRIER
+        Movimento: NITRO
+        Frente: -2.02
+        Lado: 0.2
+        Altura: 0.3
+        Largura: 1.0
+        Alto: 1.0
+        Comprimento: 1.0
+      chama_1:
+        Item: 'veiculos:chama_nitro'
+        Material: BARRIER
+        Movimento: NITRO
+        Frente: -2.02
+        Lado: 0.6
+        Altura: 0.3
+        Largura: 1.0
+        Alto: 1.0
+        Comprimento: 1.0
+    Alternativo:
+      frente1:
+        Material: RED_WOOL
+        Pintavel: true
+        Frente: 1.4
+        Lado: 0.72
+        Altura: 0.55
+      frente2:
+        Material: RED_WOOL
+        Pintavel: true
+        Frente: 1.4
+        Lado: 0.08
+        Altura: 0.55
+      meio1:
+        Material: RED_WOOL
+        Pintavel: true
+        Frente: 0.4
+        Lado: 0.72
+        Altura: 0.55
+      meio2:
+        Material: RED_WOOL
+        Pintavel: true
+        Frente: 0.4
+        Lado: 0.08
+        Altura: 0.55
+      tras1:
+        Material: RED_WOOL
+        Pintavel: true
+        Frente: -0.6
+        Lado: 0.72
+        Altura: 0.55
+      tras2:
+        Material: RED_WOOL
+        Pintavel: true
+        Frente: -0.6
+        Lado: 0.08
+        Altura: 0.55
+      vidro:
+        Material: BLACK_STAINED_GLASS
+        Frente: -0.1
+        Altura: 1.2
+        Lado: 0.4
+      roda1:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: 1.3
+        Lado: 1.02
+        Altura: 0.2
+      roda2:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: 1.3
+        Lado: -0.22
+        Altura: 0.2
+      roda3:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: -0.7
+        Lado: 1.02
+        Altura: 0.2
+      roda4:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: -0.7
+        Lado: -0.22
+        Altura: 0.2
+    Oficina:
+      Cor de fabrica: amarelo
+      Cores: []
+      Motor:
+        nivel1:
+          Bonus: 8
+          Preco: 15000
+        nivel2:
+          Bonus: 10
+          Preco: 35000
+    Sons:
+      Ligar: BLOCK_PISTON_EXTEND;0.6;0.6
+      Motor: ENTITY_MINECART_RIDING;0.25;0.7
+      Buzina: BLOCK_NOTE_BLOCK_BASS;1;1.2
+      Marchas: 6
+    Sons do pacote:
+      Ligar: veiculos:ligar.esportivo;0.9;1
+      Motor: veiculos:motor.esportivo;1;1
+      Buzina: veiculos:buzina.carro;0.8;1
+      Estouro: veiculos:estouro.esportivo;1;1
+    Fragilidade: 1.0
+    Nitro:
+      De fabrica: true
+      Preco na oficina: 0
+      Carga: 4
+      Recarga: 20
+      Velocidade extra: 35
+      Aceleracao extra: 100
+      Escapamento:
+        - '-2.02/0.2/0.3'
+        - '-2.02/0.6/0.3'
+    Particula do escapamento: SMOKE
+  moto:
+    Nome: '&fMoto'
+    Descricao:
+    - '&7Leve, rapida e inclina nas curvas.'
+    - '&7Leva um na garupa.'
+    Categoria: MOTO
+    Icone: SADDLE
+    Icone do pacote: veiculos:moto
+    Loja:
+      A venda: true
+      Preco: 15000
+    Fisica:
+      Velocidade maxima: 110
+      Aceleracao: 32
+      Freio: 50
+      Velocidade de re: 10
+      Atrito: 10
+      Curva: 115
+      Subir blocos: true
+      Inclinacao: 18
+    Combustivel:
+      Ativar: true
+      Tanque: 18
+      Consumo: 0.6
+      Aceitos:
+      - gasolina
+      - etanol
+    Porta-malas: 1
+    Altura do banco: 0.65
+    Passageiros:
+    - -0.55/0
+    Tamanho:
+      Comprimento: 2.0
+      Largura: 0.8
+      Altura: 1.4
+    Modelo:
+      quadro:
+        Material: BLACK_CONCRETE
+        Altura: 0.55
+        Largura: 0.3
+        Alto: 0.35
+        Comprimento: 1.3
+      tanque:
+        Material: RED_CONCRETE
+        Pintavel: true
+        Frente: 0.35
+        Altura: 0.8
+        Largura: 0.4
+        Alto: 0.28
+        Comprimento: 0.6
+      banco:
+        Material: BLACK_WOOL
+        Frente: -0.3
+        Altura: 0.78
+        Largura: 0.38
+        Alto: 0.12
+        Comprimento: 0.8
+      roda1:
+        Material: COAL_BLOCK
+        Frente: 0.75
+        Altura: 0.35
+        Largura: 0.14
+        Alto: 0.7
+        Comprimento: 0.7
+      roda2:
+        Material: COAL_BLOCK
+        Frente: -0.75
+        Altura: 0.35
+        Largura: 0.14
+        Alto: 0.7
+        Comprimento: 0.7
+      guidao:
+        Material: IRON_BLOCK
+        Frente: 0.7
+        Altura: 1.05
+        Largura: 0.7
+        Alto: 0.06
+        Comprimento: 0.06
+      farol:
+        Material: SEA_LANTERN
+        Frente: 0.85
+        Altura: 0.85
+        Largura: 0.2
+        Alto: 0.2
+        Comprimento: 0.05
+    Modelo do pacote:
+      corpo:
+        Item: veiculos:moto_{cor}
+        Material: BARRIER
+        Altura: 1.0
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_0:
+        Item: 'veiculos:moto_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA_DIRECAO'
+        Raio: 0.35
+        Frente: 0.8
+        Lado: 0.0
+        Altura: 0.35
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_1:
+        Item: 'veiculos:moto_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA'
+        Raio: 0.35
+        Frente: -0.75
+        Lado: 0.0
+        Altura: 0.35
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      chama_0:
+        Item: 'veiculos:chama_nitro'
+        Material: BARRIER
+        Movimento: NITRO
+        Frente: -0.95
+        Lado: -0.24
+        Altura: 0.3
+        Largura: 1.0
+        Alto: 1.0
+        Comprimento: 1.0
+    Alternativo:
+      frente:
+        Material: RED_WOOL
+        Pintavel: true
+        Frente: 0.4
+        Altura: 0.6
+      tras:
+        Material: BLACK_WOOL
+        Frente: -0.35
+        Altura: 0.6
+      roda1:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: 0.8
+        Altura: 0.25
+      roda2:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: -0.8
+        Altura: 0.25
+    Oficina:
+      Cor de fabrica: vermelho
+      Cores: []
+      Motor:
+        nivel1:
+          Bonus: 10
+          Preco: 3000
+        nivel2:
+          Bonus: 15
+          Preco: 9000
+    Sons:
+      Ligar: BLOCK_PISTON_EXTEND;0.5;1.2
+      Motor: ENTITY_MINECART_RIDING;0.2;1.1
+      Buzina: BLOCK_NOTE_BLOCK_BIT;1;1.4
+      Marchas: 5
+    Sons do pacote:
+      Ligar: veiculos:ligar.moto;0.9;1
+      Motor: veiculos:motor.moto;1;1
+      Buzina: veiculos:buzina.moto;0.8;1
+      Estouro: veiculos:estouro.moto;1;1
+    Fragilidade: 1.2
+    Nitro:
+      De fabrica: false
+      Preco na oficina: 6000
+      Carga: 3
+      Recarga: 22
+      Velocidade extra: 30
+      Aceleracao extra: 90
+      Escapamento:
+        - '-0.95/-0.24/0.3'
+    Particula do escapamento: SMOKE
+  helicoptero:
+    Nome: '&fHelicoptero'
+    Descricao:
+    - '&72 lugares. Espaco sobe, shift desce,'
+    - '&7sem nada ele paira no ar.'
+    Categoria: AEREO
+    Icone: ELYTRA
+    Icone do pacote: veiculos:helicoptero
+    Loja:
+      A venda: true
+      Preco: 120000
+    Fisica:
+      Velocidade maxima: 120
+      Aceleracao: 18
+      Freio: 30
+      Velocidade de re: 15
+      Atrito: 14
+      Curva: 70
+      Subida: 6
+      Descida: 7
+      Altura maxima: 90
+      Inclinacao: 10
+    Combustivel:
+      Ativar: true
+      Tanque: 80
+      Consumo: 2.0
+      Aceitos:
+      - querosene
+    Porta-malas: 2
+    Altura do banco: 0.5
+    Passageiros:
+    - 0/0.85
+    Tamanho:
+      Comprimento: 6.2
+      Largura: 2.0
+      Altura: 2.5
+    Modelo:
+      cabine:
+        Material: BLUE_CONCRETE
+        Pintavel: true
+        Frente: 0.2
+        Altura: 1.15
+        Largura: 1.9
+        Alto: 1.6
+        Comprimento: 2.1
+        Lado: 0.42
+      vidro:
+        Material: LIGHT_BLUE_STAINED_GLASS
+        Frente: 1.25
+        Altura: 1.0
+        Largura: 1.45
+        Alto: 1.0
+        Comprimento: 0.5
+        Lado: 0.42
+      cauda:
+        Material: BLUE_CONCRETE
+        Pintavel: true
+        Frente: -2.1
+        Altura: 1.15
+        Largura: 0.35
+        Alto: 0.35
+        Comprimento: 2.4
+        Lado: 0.42
+      leme:
+        Material: BLUE_CONCRETE
+        Pintavel: true
+        Frente: -3.2
+        Altura: 1.55
+        Largura: 0.1
+        Alto: 0.7
+        Comprimento: 0.4
+        Lado: 0.42
+      eixo:
+        Material: IRON_BLOCK
+        Frente: 0.2
+        Altura: 1.7
+        Largura: 0.15
+        Alto: 0.35
+        Comprimento: 0.15
+        Lado: 0.42
+      pa1:
+        Material: BLACK_CONCRETE
+        Frente: 0.2
+        Altura: 1.88
+        Largura: 5.0
+        Alto: 0.05
+        Comprimento: 0.22
+        Girar: 30
+        Lado: 0.42
+      pa2:
+        Material: BLACK_CONCRETE
+        Frente: 0.2
+        Altura: 1.88
+        Largura: 0.22
+        Alto: 0.05
+        Comprimento: 5.0
+        Girar: 30
+        Lado: 0.42
+      esqui1:
+        Material: IRON_BLOCK
+        Frente: 0.2
+        Lado: 1.07
+        Altura: 0.05
+        Largura: 0.1
+        Alto: 0.1
+        Comprimento: 2.6
+      esqui2:
+        Material: IRON_BLOCK
+        Frente: 0.2
+        Lado: -0.23
+        Altura: 0.05
+        Largura: 0.1
+        Alto: 0.1
+        Comprimento: 2.6
+    Modelo do pacote:
+      corpo:
+        Item: veiculos:helicoptero_{cor}
+        Material: BARRIER
+        Altura: 1.5
+        Largura: 3.0
+        Alto: 3.0
+        Comprimento: 3.0
+      rotor:
+        Item: veiculos:helicoptero_rotor
+        Material: BARRIER
+        Lado: 0.425
+        Frente: -0.2
+        Altura: 1.5
+        Largura: 3.0
+        Alto: 3.0
+        Comprimento: 3.0
+        Girar: 30
+    Alternativo:
+      cabine1:
+        Material: BLUE_WOOL
+        Pintavel: true
+        Frente: 0.6
+        Altura: 0.8
+        Lado: 0.42
+      cabine2:
+        Material: BLUE_WOOL
+        Pintavel: true
+        Frente: -0.2
+        Altura: 0.8
+        Lado: 0.42
+      vidro:
+        Material: LIGHT_BLUE_STAINED_GLASS
+        Frente: 1.2
+        Altura: 1.0
+        Lado: 0.42
+      cauda1:
+        Material: BLUE_WOOL
+        Pintavel: true
+        Pequeno: true
+        Frente: -1.3
+        Altura: 1.1
+        Lado: 0.42
+      cauda2:
+        Material: BLUE_WOOL
+        Pintavel: true
+        Pequeno: true
+        Frente: -1.9
+        Altura: 1.1
+        Lado: 0.42
+      cauda3:
+        Material: BLUE_WOOL
+        Pintavel: true
+        Pequeno: true
+        Frente: -2.5
+        Altura: 1.2
+        Lado: 0.42
+      rotor:
+        Material: BLACK_CARPET
+        Frente: 0.2
+        Altura: 1.75
+        Lado: 0.42
+    Oficina:
+      Cor de fabrica: azul
+      Cores: []
+      Motor:
+        nivel1:
+          Bonus: 10
+          Preco: 20000
+        nivel2:
+          Bonus: 10
+          Preco: 45000
+    Sons:
+      Ligar: ENTITY_IRON_GOLEM_ATTACK;0.6;0.5
+      Motor: ENTITY_MINECART_RIDING;0.35;0.5
+      Buzina: BLOCK_NOTE_BLOCK_BASS;1;0.8
+      Marchas: 0
+    Sons do pacote:
+      Ligar: veiculos:ligar.helicoptero;0.9;1
+      Motor: veiculos:motor.helicoptero;1;1
+      Buzina: veiculos:buzina.helicoptero;0.8;1
+    Fragilidade: 1.0
+    Particula do escapamento: ''
+  lancha:
+    Nome: '&fLancha'
+    Descricao:
+    - '&7So anda na agua.'
+    - '&7Rapida e com lugar para tres.'
+    Categoria: BARCO
+    Icone: OAK_BOAT
+    Icone do pacote: veiculos:lancha
+    Loja:
+      A venda: true
+      Preco: 30000
+    Fisica:
+      Velocidade maxima: 70
+      Aceleracao: 16
+      Freio: 25
+      Velocidade de re: 12
+      Atrito: 8
+      Curva: 75
+    Combustivel:
+      Ativar: true
+      Tanque: 60
+      Consumo: 1.2
+      Aceitos:
+      - gasolina
+      - diesel
+    Porta-malas: 2
+    Altura do banco: 0.25
+    Passageiros:
+    - -1.3/-0.4
+    - -1.3/0.4
+    Tamanho:
+      Comprimento: 5.0
+      Largura: 1.8
+      Altura: 1.2
+    Modelo:
+      casco:
+        Material: WHITE_CONCRETE
+        Pintavel: true
+        Frente: 0.2
+        Altura: 0.1
+        Largura: 1.7
+        Alto: 0.5
+        Comprimento: 3.4
+      proa:
+        Material: WHITE_CONCRETE
+        Pintavel: true
+        Frente: 2.1
+        Altura: 0.15
+        Largura: 1.0
+        Alto: 0.4
+        Comprimento: 0.8
+      painel:
+        Material: LIGHT_GRAY_STAINED_GLASS
+        Frente: 0.9
+        Altura: 0.6
+        Largura: 1.5
+        Alto: 0.4
+        Comprimento: 0.1
+      motor:
+        Material: BLACK_CONCRETE
+        Frente: -1.6
+        Altura: 0.3
+        Largura: 0.4
+        Alto: 0.6
+        Comprimento: 0.4
+    Modelo do pacote:
+      corpo:
+        Item: veiculos:lancha_{cor}
+        Material: BARRIER
+        Altura: 1.0
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      chama_0:
+        Item: 'veiculos:chama_nitro'
+        Material: BARRIER
+        Movimento: NITRO
+        Frente: -2.72
+        Lado: 0.0
+        Altura: 0.35
+        Largura: 1.0
+        Alto: 1.0
+        Comprimento: 1.0
+    Alternativo:
+      frente:
+        Material: WHITE_WOOL
+        Pintavel: true
+        Frente: 1.1
+        Altura: 0.2
+      meio:
+        Material: WHITE_WOOL
+        Pintavel: true
+        Frente: 0.3
+        Altura: 0.2
+      tras:
+        Material: WHITE_WOOL
+        Pintavel: true
+        Frente: -0.5
+        Altura: 0.2
+    Oficina:
+      Cor de fabrica: branco
+      Cores: []
+      Motor:
+        nivel1:
+          Bonus: 10
+          Preco: 6000
+        nivel2:
+          Bonus: 15
+          Preco: 15000
+    Sons:
+      Ligar: BLOCK_PISTON_EXTEND;0.6;0.8
+      Motor: ENTITY_MINECART_RIDING;0.25;0.6
+      Buzina: BLOCK_NOTE_BLOCK_BASS;1;0.6
+      Marchas: 1
+    Sons do pacote:
+      Ligar: veiculos:ligar.lancha;0.9;1
+      Motor: veiculos:motor.lancha;1;1
+      Buzina: veiculos:buzina.lancha;0.8;1
+    Fragilidade: 1.0
+    Nitro:
+      De fabrica: false
+      Preco na oficina: 8000
+      Carga: 4
+      Recarga: 25
+      Velocidade extra: 30
+      Aceleracao extra: 80
+      Escapamento:
+        - '-2.72/0/0.35'
+    Particula do escapamento: ''
+  submarino:
+    Nome: '&fSubmarino'
+    Descricao:
+    - '&7Espaco sobe, shift ou olhar para baixo'
+    - '&7mergulha. Ninguem se afoga dentro.'
+    - '&8(mergulha em servidor 1.20.3 ou mais novo)'
+    Categoria: SUBMARINO
+    Icone: HEART_OF_THE_SEA
+    Icone do pacote: veiculos:submarino
+    Loja:
+      A venda: true
+      Preco: 80000
+    Fisica:
+      Velocidade maxima: 45
+      Aceleracao: 10
+      Freio: 20
+      Velocidade de re: 10
+      Atrito: 8
+      Curva: 60
+      Subida: 3
+      Descida: 3
+    Combustivel:
+      Ativar: true
+      Tanque: 100
+      Consumo: 1.5
+      Aceitos:
+      - diesel
+    Porta-malas: 4
+    Altura do banco: 0.45
+    Passageiros:
+    - -1.0/0
+    Tamanho:
+      Comprimento: 5.7
+      Largura: 1.8
+      Altura: 2.4
+    Modelo:
+      corpo:
+        Material: YELLOW_CONCRETE
+        Pintavel: true
+        Altura: 0.6
+        Largura: 1.4
+        Alto: 1.2
+        Comprimento: 3.6
+      torre:
+        Material: YELLOW_CONCRETE
+        Pintavel: true
+        Frente: 0.2
+        Altura: 1.45
+        Largura: 0.6
+        Alto: 0.6
+        Comprimento: 1.0
+      janela:
+        Material: LIGHT_BLUE_STAINED_GLASS
+        Frente: 1.75
+        Altura: 0.7
+        Largura: 0.9
+        Alto: 0.6
+        Comprimento: 0.3
+      helice:
+        Material: BLACK_CONCRETE
+        Frente: -1.95
+        Altura: 0.6
+        Largura: 1.0
+        Alto: 0.15
+        Comprimento: 0.1
+    Modelo do pacote:
+      corpo:
+        Item: veiculos:submarino_{cor}
+        Material: BARRIER
+        Altura: 1.0
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+    Alternativo:
+      frente:
+        Material: YELLOW_WOOL
+        Pintavel: true
+        Frente: 0.9
+        Altura: 0.6
+      meio:
+        Material: YELLOW_WOOL
+        Pintavel: true
+        Altura: 0.6
+      tras:
+        Material: YELLOW_WOOL
+        Pintavel: true
+        Frente: -0.9
+        Altura: 0.6
+      torre:
+        Material: YELLOW_WOOL
+        Pintavel: true
+        Pequeno: true
+        Altura: 1.35
+    Oficina:
+      Cor de fabrica: amarelo
+      Cores: []
+      Motor:
+        nivel1:
+          Bonus: 15
+          Preco: 15000
+    Sons:
+      Ligar: BLOCK_BEACON_ACTIVATE;0.6;1.4
+      Motor: BLOCK_BUBBLE_COLUMN_UPWARDS_AMBIENT;0.4;1
+      Buzina: BLOCK_NOTE_BLOCK_DIDGERIDOO;1;1
+      Marchas: 0
+    Sons do pacote:
+      Ligar: veiculos:ligar.submarino;0.9;1
+      Motor: veiculos:motor.submarino;1;1
+      Buzina: veiculos:buzina.submarino;0.8;1
+    Fragilidade: 0.8
+    Particula do escapamento: ''
+  kart:
+    Nome: '&eKart de corrida'
+    Descricao:
+    - '&7O emprestado das pistas.'
+    Categoria: CARRO
+    Icone: MINECART
+    Icone do pacote: veiculos:kart
+    Loja:
+      A venda: false
+      Preco: 0
+    Fisica:
+      Velocidade maxima: 75
+      Aceleracao: 40
+      Freio: 60
+      Velocidade de re: 12
+      Atrito: 14
+      Curva: 130
+      Subir blocos: true
+    Combustivel:
+      Ativar: false
+    Porta-malas: 0
+    Altura do banco: 0.12
+    Passageiros: []
+    Tamanho:
+      Comprimento: 2.4
+      Largura: 2.0
+      Altura: 0.9
+    Modelo:
+      base:
+        Material: ORANGE_CONCRETE
+        Pintavel: true
+        Altura: 0.3
+        Largura: 1.2
+        Alto: 0.25
+        Comprimento: 2.0
+      bico:
+        Material: ORANGE_CONCRETE
+        Pintavel: true
+        Frente: 1.0
+        Altura: 0.35
+        Largura: 0.6
+        Alto: 0.2
+        Comprimento: 0.5
+      roda1:
+        Material: BLACK_CONCRETE
+        Frente: 0.75
+        Lado: 0.65
+        Altura: 0.2
+        Largura: 0.25
+        Alto: 0.4
+        Comprimento: 0.4
+      roda2:
+        Material: BLACK_CONCRETE
+        Frente: 0.75
+        Lado: -0.65
+        Altura: 0.2
+        Largura: 0.25
+        Alto: 0.4
+        Comprimento: 0.4
+      roda3:
+        Material: BLACK_CONCRETE
+        Frente: -0.7
+        Lado: 0.65
+        Altura: 0.2
+        Largura: 0.25
+        Alto: 0.4
+        Comprimento: 0.4
+      roda4:
+        Material: BLACK_CONCRETE
+        Frente: -0.7
+        Lado: -0.65
+        Altura: 0.2
+        Largura: 0.25
+        Alto: 0.4
+        Comprimento: 0.4
+    Modelo do pacote:
+      corpo:
+        Item: veiculos:kart_{cor}
+        Material: BARRIER
+        Altura: 1.0
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_0:
+        Item: 'veiculos:kart_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA'
+        Raio: 0.26
+        Frente: -0.7
+        Lado: -0.84
+        Altura: 0.26
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_1:
+        Item: 'veiculos:kart_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA'
+        Raio: 0.26
+        Frente: -0.7
+        Lado: 0.84
+        Altura: 0.26
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_2:
+        Item: 'veiculos:kart_roda2'
+        Material: 'BARRIER'
+        Movimento: 'RODA_DIRECAO'
+        Raio: 0.22
+        Frente: 0.85
+        Lado: -0.815
+        Altura: 0.22
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_3:
+        Item: 'veiculos:kart_roda2'
+        Material: 'BARRIER'
+        Movimento: 'RODA_DIRECAO'
+        Raio: 0.22
+        Frente: 0.85
+        Lado: 0.815
+        Altura: 0.22
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      chama_0:
+        Item: 'veiculos:chama_nitro'
+        Material: BARRIER
+        Movimento: NITRO
+        Frente: -1.15
+        Lado: 0.0
+        Altura: 0.42
+        Largura: 1.0
+        Alto: 1.0
+        Comprimento: 1.0
+    Alternativo:
+      base1:
+        Material: ORANGE_WOOL
+        Pintavel: true
+        Pequeno: true
+        Frente: 0.5
+        Altura: 0.25
+      base2:
+        Material: ORANGE_WOOL
+        Pintavel: true
+        Pequeno: true
+        Frente: -0.4
+        Altura: 0.25
+    Oficina:
+      Cor de fabrica: laranja
+      Cores: []
+    Sons:
+      Ligar: BLOCK_PISTON_EXTEND;0.5;1.5
+      Motor: ENTITY_MINECART_RIDING;0.2;1.3
+      Buzina: BLOCK_NOTE_BLOCK_BIT;1;1.6
+      Marchas: 1
+    Sons do pacote:
+      Ligar: veiculos:ligar.kart;0.9;1
+      Motor: veiculos:motor.kart;1;1
+      Buzina: veiculos:buzina.kart;0.8;1
+      Estouro: veiculos:estouro.kart;1;1
+    Fragilidade: 1.1
+    Nitro:
+      De fabrica: true
+      Preco na oficina: 0
+      Carga: 3
+      Recarga: 18
+      Velocidade extra: 30
+      Aceleracao extra: 100
+      Escapamento:
+        - '-1.15/0/0.42'
+    Particula do escapamento: SMOKE
+
+  # ------------------------------------------------------------ linha caprichada
+  picape:
+    Nome: '&fPicape'
+    Descricao:
+    - '&7Cabine dupla, 4 lugares'
+    - '&7e cacamba grande (porta-malas 6).'
+    Categoria: CARRO
+    Icone: MINECART
+    Icone do pacote: veiculos:picape
+    Permissao: ''
+    Loja:
+      A venda: true
+      Preco: 45000
+      Economia: ''
+    Fisica:
+      Velocidade maxima: 100
+      Aceleracao: 24
+      Freio: 45
+      Velocidade de re: 20
+      Atrito: 10
+      Curva: 85
+      Subir blocos: true
+    Combustivel:
+      Ativar: true
+      Tanque: 70
+      Consumo: 1.4
+      Aceitos:
+      - gasolina
+      - etanol
+      - diesel
+    Porta-malas: 6
+    Altura do banco: 0.6
+    Passageiros:
+    - 0/0.8
+    - -1.05/0
+    - -1.05/0.8
+    Tamanho:
+      Comprimento: 5.4
+      Largura: 1.95
+      Altura: 1.95
+    Modelo:
+      chassi:
+        Material: BLACK_CONCRETE
+        Pintavel: true
+        Frente: -0.18
+        Lado: 0.4
+        Altura: 0.72
+        Largura: 1.95
+        Alto: 0.73
+        Comprimento: 5.4
+      cabine:
+        Material: BLACK_STAINED_GLASS
+        Frente: -0.3
+        Lado: 0.4
+        Altura: 1.46
+        Largura: 1.85
+        Alto: 0.75
+        Comprimento: 2.3
+      teto:
+        Material: BLACK_CONCRETE
+        Pintavel: true
+        Frente: -0.3
+        Lado: 0.4
+        Altura: 1.88
+        Largura: 1.9
+        Alto: 0.1
+        Comprimento: 2.2
+      roda1:
+        Material: BLACK_CONCRETE
+        Frente: 1.62
+        Lado: 1.23
+        Altura: 0.43
+        Largura: 0.3
+        Alto: 0.86
+        Comprimento: 0.86
+      roda2:
+        Material: BLACK_CONCRETE
+        Frente: 1.62
+        Lado: -0.42
+        Altura: 0.43
+        Largura: 0.3
+        Alto: 0.86
+        Comprimento: 0.86
+      roda3:
+        Material: BLACK_CONCRETE
+        Frente: -1.95
+        Lado: 1.23
+        Altura: 0.43
+        Largura: 0.3
+        Alto: 0.86
+        Comprimento: 0.86
+      roda4:
+        Material: BLACK_CONCRETE
+        Frente: -1.95
+        Lado: -0.42
+        Altura: 0.43
+        Largura: 0.3
+        Alto: 0.86
+        Comprimento: 0.86
+      farol1:
+        Material: SEA_LANTERN
+        Frente: 2.48
+        Lado: 1.07
+        Altura: 0.93
+        Largura: 0.35
+        Alto: 0.18
+        Comprimento: 0.05
+      lanterna1:
+        Material: REDSTONE_BLOCK
+        Frente: -2.83
+        Lado: 1.07
+        Altura: 0.96
+        Largura: 0.3
+        Alto: 0.15
+        Comprimento: 0.05
+      farol2:
+        Material: SEA_LANTERN
+        Frente: 2.48
+        Lado: -0.27
+        Altura: 0.93
+        Largura: 0.35
+        Alto: 0.18
+        Comprimento: 0.05
+      lanterna2:
+        Material: REDSTONE_BLOCK
+        Frente: -2.83
+        Lado: -0.27
+        Altura: 0.96
+        Largura: 0.3
+        Alto: 0.15
+        Comprimento: 0.05
+      cacamba:
+        Material: BLACK_CONCRETE
+        Frente: -2.1
+        Lado: 0.4
+        Altura: 0.95
+        Largura: 1.8
+        Alto: 0.05
+        Comprimento: 1.2
+    Modelo do pacote:
+      corpo:
+        Item: veiculos:picape_{cor}
+        Material: BARRIER
+        Altura: 1.0
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_0:
+        Item: 'veiculos:picape_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA_DIRECAO'
+        Raio: 0.43
+        Frente: 1.62
+        Lado: -0.47
+        Altura: 0.43
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_1:
+        Item: 'veiculos:picape_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA_DIRECAO'
+        Raio: 0.43
+        Frente: 1.62
+        Lado: 1.27
+        Altura: 0.43
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_2:
+        Item: 'veiculos:picape_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA'
+        Raio: 0.43
+        Frente: -1.95
+        Lado: -0.47
+        Altura: 0.43
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_3:
+        Item: 'veiculos:picape_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA'
+        Raio: 0.43
+        Frente: -1.95
+        Lado: 1.27
+        Altura: 0.43
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      porta_fe:
+        Item: 'veiculos:picape_porta_fe_{cor}'
+        Material: 'BARRIER'
+        Movimento: 'PORTA'
+        Porta: 'fe'
+        Abre: 70
+        Frente: 0.88
+        Lado: -0.58
+        Altura: 0.46
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      porta_fd:
+        Item: 'veiculos:picape_porta_fd_{cor}'
+        Material: 'BARRIER'
+        Movimento: 'PORTA'
+        Porta: 'fd'
+        Abre: -70
+        Frente: 0.88
+        Lado: 1.38
+        Altura: 0.46
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      porta_te:
+        Item: 'veiculos:picape_porta_te_{cor}'
+        Material: 'BARRIER'
+        Movimento: 'PORTA'
+        Porta: 'te'
+        Abre: 70
+        Frente: -0.26
+        Lado: -0.58
+        Altura: 0.46
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      porta_td:
+        Item: 'veiculos:picape_porta_td_{cor}'
+        Material: 'BARRIER'
+        Movimento: 'PORTA'
+        Porta: 'td'
+        Abre: -70
+        Frente: -0.26
+        Lado: 1.38
+        Altura: 0.46
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      chama_0:
+        Item: 'veiculos:chama_nitro'
+        Material: BARRIER
+        Movimento: NITRO
+        Frente: -2.86
+        Lado: 1.1
+        Altura: 0.32
+        Largura: 1.0
+        Alto: 1.0
+        Comprimento: 1.0
+    Alternativo:
+      frente1:
+        Material: BLACK_WOOL
+        Pintavel: true
+        Frente: 1.6
+        Lado: 0.72
+        Altura: 0.88
+      frente2:
+        Material: BLACK_WOOL
+        Pintavel: true
+        Frente: 1.6
+        Lado: 0.08
+        Altura: 0.88
+      meio1:
+        Material: BLACK_WOOL
+        Pintavel: true
+        Frente: -0.18
+        Lado: 0.72
+        Altura: 0.88
+      meio2:
+        Material: BLACK_WOOL
+        Pintavel: true
+        Frente: -0.18
+        Lado: 0.08
+        Altura: 0.88
+      tras1:
+        Material: BLACK_WOOL
+        Pintavel: true
+        Frente: -1.95
+        Lado: 0.72
+        Altura: 0.88
+      tras2:
+        Material: BLACK_WOOL
+        Pintavel: true
+        Frente: -1.95
+        Lado: 0.08
+        Altura: 0.88
+      vidro:
+        Material: BLACK_STAINED_GLASS
+        Frente: -0.3
+        Lado: 0.4
+        Altura: 1.53
+      roda1:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: 1.62
+        Lado: 1.18
+        Altura: 0.2
+      roda2:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: 1.62
+        Lado: -0.37
+        Altura: 0.2
+      roda3:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: -1.95
+        Lado: 1.18
+        Altura: 0.2
+      roda4:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: -1.95
+        Lado: -0.37
+        Altura: 0.2
+    Oficina:
+      Cor de fabrica: preto
+      Cores: []
+      Motor:
+        nivel1:
+          Bonus: 10
+          Preco: 6000
+        nivel2:
+          Bonus: 10
+          Preco: 15000
+        nivel3:
+          Bonus: 15
+          Preco: 30000
+    Sons:
+      Ligar: BLOCK_PISTON_EXTEND;0.6;0.5
+      Motor: ENTITY_MINECART_RIDING;0.3;0.6
+      Buzina: BLOCK_NOTE_BLOCK_BASS;1;0.9
+      Marchas: 5
+    Sons do pacote:
+      Ligar: veiculos:ligar.picape;0.9;1
+      Motor: veiculos:motor.picape;1;1
+      Buzina: veiculos:buzina.picape;0.8;1
+      Estouro: veiculos:estouro.picape;1;1
+    Fragilidade: 0.8
+    Nitro:
+      De fabrica: false
+      Preco na oficina: 10000
+      Carga: 3
+      Recarga: 25
+      Velocidade extra: 30
+      Aceleracao extra: 90
+      Escapamento:
+        - '-2.86/1.1/0.32'
+    Particula do escapamento: SMOKE
+  supercarro:
+    Nome: '&cSupercarro'
+    Descricao:
+    - '&72 lugares, motor V12 no meio.'
+    - '&7O mais rapido da garagem.'
+    Categoria: CARRO
+    Icone: MINECART
+    Icone do pacote: veiculos:supercarro
+    Permissao: ''
+    Loja:
+      A venda: true
+      Preco: 150000
+      Economia: ''
+    Fisica:
+      Velocidade maxima: 160
+      Aceleracao: 45
+      Freio: 65
+      Velocidade de re: 20
+      Atrito: 10
+      Curva: 120
+      Subir blocos: true
+    Combustivel:
+      Ativar: true
+      Tanque: 60
+      Consumo: 2.0
+      Aceitos:
+      - gasolina
+    Porta-malas: 1
+    Altura do banco: 0.2
+    Passageiros:
+    - 0/0.8
+    Tamanho:
+      Comprimento: 4.8
+      Largura: 2.1
+      Altura: 1.45
+    Modelo:
+      chassi:
+        Material: RED_CONCRETE
+        Pintavel: true
+        Frente: 0.03
+        Lado: 0.4
+        Altura: 0.47
+        Largura: 2.1
+        Alto: 0.54
+        Comprimento: 4.8
+      cabine:
+        Material: BLACK_STAINED_GLASS
+        Frente: -0.3
+        Lado: 0.4
+        Altura: 1.06
+        Largura: 2.0
+        Alto: 0.65
+        Comprimento: 1.4
+      teto:
+        Material: RED_CONCRETE
+        Pintavel: true
+        Frente: -0.3
+        Lado: 0.4
+        Altura: 1.44
+        Largura: 2.05
+        Alto: 0.1
+        Comprimento: 1.3
+      roda1:
+        Material: BLACK_CONCRETE
+        Frente: 1.55
+        Lado: 1.3
+        Altura: 0.37
+        Largura: 0.3
+        Alto: 0.74
+        Comprimento: 0.74
+      roda2:
+        Material: BLACK_CONCRETE
+        Frente: 1.55
+        Lado: -0.5
+        Altura: 0.37
+        Largura: 0.3
+        Alto: 0.74
+        Comprimento: 0.74
+      roda3:
+        Material: BLACK_CONCRETE
+        Frente: -1.45
+        Lado: 1.3
+        Altura: 0.37
+        Largura: 0.3
+        Alto: 0.74
+        Comprimento: 0.74
+      roda4:
+        Material: BLACK_CONCRETE
+        Frente: -1.45
+        Lado: -0.5
+        Altura: 0.37
+        Largura: 0.3
+        Alto: 0.74
+        Comprimento: 0.74
+      farol1:
+        Material: SEA_LANTERN
+        Frente: 2.43
+        Lado: 1.15
+        Altura: 0.59
+        Largura: 0.35
+        Alto: 0.18
+        Comprimento: 0.05
+      lanterna1:
+        Material: REDSTONE_BLOCK
+        Frente: -2.38
+        Lado: 1.15
+        Altura: 0.62
+        Largura: 0.3
+        Alto: 0.15
+        Comprimento: 0.05
+      farol2:
+        Material: SEA_LANTERN
+        Frente: 2.43
+        Lado: -0.35
+        Altura: 0.59
+        Largura: 0.35
+        Alto: 0.18
+        Comprimento: 0.05
+      lanterna2:
+        Material: REDSTONE_BLOCK
+        Frente: -2.38
+        Lado: -0.35
+        Altura: 0.62
+        Largura: 0.3
+        Alto: 0.15
+        Comprimento: 0.05
+    Modelo do pacote:
+      corpo:
+        Item: veiculos:supercarro_{cor}
+        Material: BARRIER
+        Altura: 1.0
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_0:
+        Item: 'veiculos:supercarro_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA_DIRECAO'
+        Raio: 0.37
+        Frente: 1.55
+        Lado: -0.51
+        Altura: 0.37
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_1:
+        Item: 'veiculos:supercarro_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA_DIRECAO'
+        Raio: 0.37
+        Frente: 1.55
+        Lado: 1.31
+        Altura: 0.37
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_2:
+        Item: 'veiculos:supercarro_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA'
+        Raio: 0.37
+        Frente: -1.45
+        Lado: -0.51
+        Altura: 0.37
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_3:
+        Item: 'veiculos:supercarro_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA'
+        Raio: 0.37
+        Frente: -1.45
+        Lado: 1.31
+        Altura: 0.37
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      porta_fe:
+        Item: 'veiculos:supercarro_porta_fe_{cor}'
+        Material: 'BARRIER'
+        Movimento: 'PORTA'
+        Porta: 'fe'
+        Abre: 70
+        Frente: 0.62
+        Lado: -0.67
+        Altura: 0.26
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      porta_fd:
+        Item: 'veiculos:supercarro_porta_fd_{cor}'
+        Material: 'BARRIER'
+        Movimento: 'PORTA'
+        Porta: 'fd'
+        Abre: -70
+        Frente: 0.62
+        Lado: 1.47
+        Altura: 0.26
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      chama_0:
+        Item: 'veiculos:chama_nitro'
+        Material: BARRIER
+        Movimento: NITRO
+        Frente: -2.46
+        Lado: -0.02
+        Altura: 0.38
+        Largura: 1.0
+        Alto: 1.0
+        Comprimento: 1.0
+      chama_1:
+        Item: 'veiculos:chama_nitro'
+        Material: BARRIER
+        Movimento: NITRO
+        Frente: -2.46
+        Lado: 0.18
+        Altura: 0.38
+        Largura: 1.0
+        Alto: 1.0
+        Comprimento: 1.0
+      chama_2:
+        Item: 'veiculos:chama_nitro'
+        Material: BARRIER
+        Movimento: NITRO
+        Frente: -2.46
+        Lado: 0.62
+        Altura: 0.38
+        Largura: 1.0
+        Alto: 1.0
+        Comprimento: 1.0
+      chama_3:
+        Item: 'veiculos:chama_nitro'
+        Material: BARRIER
+        Movimento: NITRO
+        Frente: -2.46
+        Lado: 0.82
+        Altura: 0.38
+        Largura: 1.0
+        Alto: 1.0
+        Comprimento: 1.0
+    Alternativo:
+      frente1:
+        Material: RED_WOOL
+        Pintavel: true
+        Frente: 1.55
+        Lado: 0.72
+        Altura: 0.54
+      frente2:
+        Material: RED_WOOL
+        Pintavel: true
+        Frente: 1.55
+        Lado: 0.08
+        Altura: 0.54
+      meio1:
+        Material: RED_WOOL
+        Pintavel: true
+        Frente: 0.03
+        Lado: 0.72
+        Altura: 0.54
+      meio2:
+        Material: RED_WOOL
+        Pintavel: true
+        Frente: 0.03
+        Lado: 0.08
+        Altura: 0.54
+      tras1:
+        Material: RED_WOOL
+        Pintavel: true
+        Frente: -1.5
+        Lado: 0.72
+        Altura: 0.54
+      tras2:
+        Material: RED_WOOL
+        Pintavel: true
+        Frente: -1.5
+        Lado: 0.08
+        Altura: 0.54
+      vidro:
+        Material: BLACK_STAINED_GLASS
+        Frente: -0.3
+        Lado: 0.4
+        Altura: 1.19
+      roda1:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: 1.55
+        Lado: 1.25
+        Altura: 0.2
+      roda2:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: 1.55
+        Lado: -0.45
+        Altura: 0.2
+      roda3:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: -1.45
+        Lado: 1.25
+        Altura: 0.2
+      roda4:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: -1.45
+        Lado: -0.45
+        Altura: 0.2
+    Oficina:
+      Cor de fabrica: vermelho
+      Cores: []
+      Motor:
+        nivel1:
+          Bonus: 10
+          Preco: 6000
+        nivel2:
+          Bonus: 10
+          Preco: 15000
+        nivel3:
+          Bonus: 15
+          Preco: 30000
+    Sons:
+      Ligar: BLOCK_PISTON_EXTEND;0.6;0.9
+      Motor: ENTITY_MINECART_RIDING;0.3;0.9
+      Buzina: BLOCK_NOTE_BLOCK_BASS;1;1.3
+      Marchas: 6
+    Sons do pacote:
+      Ligar: veiculos:ligar.supercarro;0.9;1
+      Motor: veiculos:motor.supercarro;1;1
+      Buzina: veiculos:buzina.carro;0.8;1
+      Estouro: veiculos:estouro.supercarro;1;1
+    Fragilidade: 1.3
+    Nitro:
+      De fabrica: true
+      Preco na oficina: 0
+      Carga: 5
+      Recarga: 20
+      Velocidade extra: 30
+      Aceleracao extra: 120
+      Escapamento:
+        - '-2.46/-0.02/0.38'
+        - '-2.46/0.18/0.38'
+        - '-2.46/0.62/0.38'
+        - '-2.46/0.82/0.38'
+    Particula do escapamento: SMOKE
+  jipe:
+    Nome: '&2Jipe'
+    Descricao:
+    - '&7Aberto, 4 lugares, alto e forte:'
+    - '&7feito para estrada de terra.'
+    Categoria: CARRO
+    Icone: MINECART
+    Icone do pacote: veiculos:jipe
+    Permissao: ''
+    Loja:
+      A venda: true
+      Preco: 40000
+      Economia: ''
+    Fisica:
+      Velocidade maxima: 95
+      Aceleracao: 26
+      Freio: 45
+      Velocidade de re: 22
+      Atrito: 12
+      Curva: 95
+      Subir blocos: true
+    Combustivel:
+      Ativar: true
+      Tanque: 55
+      Consumo: 1.2
+      Aceitos:
+      - gasolina
+      - etanol
+      - diesel
+    Porta-malas: 3
+    Altura do banco: 0.62
+    Passageiros:
+    - 0/0.8
+    - -1.05/0
+    - -1.05/0.8
+    Tamanho:
+      Comprimento: 4.2
+      Largura: 1.85
+      Altura: 2.0
+    Modelo:
+      chassi:
+        Material: GREEN_CONCRETE
+        Pintavel: true
+        Frente: 0.03
+        Lado: 0.4
+        Altura: 0.76
+        Largura: 1.85
+        Alto: 0.72
+        Comprimento: 4.2
+      cabine:
+        Material: BLACK_STAINED_GLASS
+        Frente: -0.75
+        Lado: 0.4
+        Altura: 1.52
+        Largura: 1.75
+        Alto: 0.8
+        Comprimento: 1.9
+      teto:
+        Material: GREEN_CONCRETE
+        Pintavel: true
+        Frente: -0.75
+        Lado: 0.4
+        Altura: 1.97
+        Largura: 1.8
+        Alto: 0.1
+        Comprimento: 1.8
+      roda1:
+        Material: BLACK_CONCRETE
+        Frente: 1.35
+        Lado: 1.18
+        Altura: 0.46
+        Largura: 0.3
+        Alto: 0.92
+        Comprimento: 0.92
+      roda2:
+        Material: BLACK_CONCRETE
+        Frente: 1.35
+        Lado: -0.38
+        Altura: 0.46
+        Largura: 0.3
+        Alto: 0.92
+        Comprimento: 0.92
+      roda3:
+        Material: BLACK_CONCRETE
+        Frente: -1.3
+        Lado: 1.18
+        Altura: 0.46
+        Largura: 0.3
+        Alto: 0.92
+        Comprimento: 0.92
+      roda4:
+        Material: BLACK_CONCRETE
+        Frente: -1.3
+        Lado: -0.38
+        Altura: 0.46
+        Largura: 0.3
+        Alto: 0.92
+        Comprimento: 0.92
+      farol1:
+        Material: SEA_LANTERN
+        Frente: 2.08
+        Lado: 1.03
+        Altura: 0.97
+        Largura: 0.35
+        Alto: 0.18
+        Comprimento: 0.05
+      lanterna1:
+        Material: REDSTONE_BLOCK
+        Frente: -2.03
+        Lado: 1.03
+        Altura: 1.0
+        Largura: 0.3
+        Alto: 0.15
+        Comprimento: 0.05
+      farol2:
+        Material: SEA_LANTERN
+        Frente: 2.08
+        Lado: -0.23
+        Altura: 0.97
+        Largura: 0.35
+        Alto: 0.18
+        Comprimento: 0.05
+      lanterna2:
+        Material: REDSTONE_BLOCK
+        Frente: -2.03
+        Lado: -0.23
+        Altura: 1.0
+        Largura: 0.3
+        Alto: 0.15
+        Comprimento: 0.05
+    Modelo do pacote:
+      corpo:
+        Item: veiculos:jipe_{cor}
+        Material: BARRIER
+        Altura: 1.0
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_0:
+        Item: 'veiculos:jipe_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA_DIRECAO'
+        Raio: 0.46
+        Frente: 1.35
+        Lado: -0.45
+        Altura: 0.46
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_1:
+        Item: 'veiculos:jipe_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA_DIRECAO'
+        Raio: 0.46
+        Frente: 1.35
+        Lado: 1.25
+        Altura: 0.46
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_2:
+        Item: 'veiculos:jipe_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA'
+        Raio: 0.46
+        Frente: -1.3
+        Lado: -0.45
+        Altura: 0.46
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_3:
+        Item: 'veiculos:jipe_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA'
+        Raio: 0.46
+        Frente: -1.3
+        Lado: 1.25
+        Altura: 0.46
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      chama_0:
+        Item: 'veiculos:chama_nitro'
+        Material: BARRIER
+        Movimento: NITRO
+        Frente: -2.06
+        Lado: 1.1
+        Altura: 0.45
+        Largura: 1.0
+        Alto: 1.0
+        Comprimento: 1.0
+    Alternativo:
+      frente1:
+        Material: GREEN_WOOL
+        Pintavel: true
+        Frente: 1.2
+        Lado: 0.72
+        Altura: 0.92
+      frente2:
+        Material: GREEN_WOOL
+        Pintavel: true
+        Frente: 1.2
+        Lado: 0.08
+        Altura: 0.92
+      meio1:
+        Material: GREEN_WOOL
+        Pintavel: true
+        Frente: 0.03
+        Lado: 0.72
+        Altura: 0.92
+      meio2:
+        Material: GREEN_WOOL
+        Pintavel: true
+        Frente: 0.03
+        Lado: 0.08
+        Altura: 0.92
+      tras1:
+        Material: GREEN_WOOL
+        Pintavel: true
+        Frente: -1.15
+        Lado: 0.72
+        Altura: 0.92
+      tras2:
+        Material: GREEN_WOOL
+        Pintavel: true
+        Frente: -1.15
+        Lado: 0.08
+        Altura: 0.92
+      vidro:
+        Material: BLACK_STAINED_GLASS
+        Frente: -0.75
+        Lado: 0.4
+        Altura: 1.57
+      roda1:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: 1.35
+        Lado: 1.13
+        Altura: 0.2
+      roda2:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: 1.35
+        Lado: -0.33
+        Altura: 0.2
+      roda3:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: -1.3
+        Lado: 1.13
+        Altura: 0.2
+      roda4:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: -1.3
+        Lado: -0.33
+        Altura: 0.2
+    Oficina:
+      Cor de fabrica: verde
+      Cores: []
+      Motor:
+        nivel1:
+          Bonus: 10
+          Preco: 6000
+        nivel2:
+          Bonus: 10
+          Preco: 15000
+        nivel3:
+          Bonus: 15
+          Preco: 30000
+    Sons:
+      Ligar: BLOCK_PISTON_EXTEND;0.6;0.55
+      Motor: ENTITY_MINECART_RIDING;0.3;0.6
+      Buzina: BLOCK_NOTE_BLOCK_BASS;1;1.0
+      Marchas: 5
+    Sons do pacote:
+      Ligar: veiculos:ligar.jipe;0.9;1
+      Motor: veiculos:motor.jipe;1;1
+      Buzina: veiculos:buzina.carro;0.8;1
+      Estouro: veiculos:estouro.picape;1;1
+    Fragilidade: 0.7
+    Nitro:
+      De fabrica: false
+      Preco na oficina: 9000
+      Carga: 3
+      Recarga: 25
+      Velocidade extra: 30
+      Aceleracao extra: 80
+      Escapamento:
+        - '-2.06/1.1/0.45'
+    Particula do escapamento: SMOKE
+  viatura:
+    Nome: '&9Viatura'
+    Descricao:
+    - '&7Sedan da policia, 4 lugares,'
+    - '&7giroflex e sirene na buzina.'
+    Categoria: CARRO
+    Icone: MINECART
+    Icone do pacote: veiculos:viatura
+    Permissao: ''
+    Loja:
+      A venda: true
+      Preco: 50000
+      Economia: ''
+    Fisica:
+      Velocidade maxima: 125
+      Aceleracao: 32
+      Freio: 55
+      Velocidade de re: 22
+      Atrito: 10
+      Curva: 105
+      Subir blocos: true
+    Combustivel:
+      Ativar: true
+      Tanque: 55
+      Consumo: 1.3
+      Aceitos:
+      - gasolina
+      - etanol
+    Porta-malas: 2
+    Altura do banco: 0.38
+    Passageiros:
+    - 0/0.8
+    - -1.05/0
+    - -1.05/0.8
+    Tamanho:
+      Comprimento: 4.8
+      Largura: 1.9
+      Altura: 1.9
+    Modelo:
+      chassi:
+        Material: BLACK_CONCRETE
+        Pintavel: true
+        Frente: 0.02
+        Lado: 0.4
+        Altura: 0.61
+        Largura: 1.9
+        Alto: 0.62
+        Comprimento: 4.8
+      cabine:
+        Material: BLACK_STAINED_GLASS
+        Frente: -0.25
+        Lado: 0.4
+        Altura: 1.26
+        Largura: 1.8
+        Alto: 0.68
+        Comprimento: 2.0
+      teto:
+        Material: BLACK_CONCRETE
+        Pintavel: true
+        Frente: -0.25
+        Lado: 0.4
+        Altura: 1.65
+        Largura: 1.85
+        Alto: 0.1
+        Comprimento: 1.9
+      roda1:
+        Material: BLACK_CONCRETE
+        Frente: 1.48
+        Lado: 1.2
+        Altura: 0.36
+        Largura: 0.3
+        Alto: 0.72
+        Comprimento: 0.72
+      roda2:
+        Material: BLACK_CONCRETE
+        Frente: 1.48
+        Lado: -0.4
+        Altura: 0.36
+        Largura: 0.3
+        Alto: 0.72
+        Comprimento: 0.72
+      roda3:
+        Material: BLACK_CONCRETE
+        Frente: -1.42
+        Lado: 1.2
+        Altura: 0.36
+        Largura: 0.3
+        Alto: 0.72
+        Comprimento: 0.72
+      roda4:
+        Material: BLACK_CONCRETE
+        Frente: -1.42
+        Lado: -0.4
+        Altura: 0.36
+        Largura: 0.3
+        Alto: 0.72
+        Comprimento: 0.72
+      farol1:
+        Material: SEA_LANTERN
+        Frente: 2.38
+        Lado: 1.05
+        Altura: 0.77
+        Largura: 0.35
+        Alto: 0.18
+        Comprimento: 0.05
+      lanterna1:
+        Material: REDSTONE_BLOCK
+        Frente: -2.33
+        Lado: 1.05
+        Altura: 0.8
+        Largura: 0.3
+        Alto: 0.15
+        Comprimento: 0.05
+      farol2:
+        Material: SEA_LANTERN
+        Frente: 2.38
+        Lado: -0.25
+        Altura: 0.77
+        Largura: 0.35
+        Alto: 0.18
+        Comprimento: 0.05
+      lanterna2:
+        Material: REDSTONE_BLOCK
+        Frente: -2.33
+        Lado: -0.25
+        Altura: 0.8
+        Largura: 0.3
+        Alto: 0.15
+        Comprimento: 0.05
+      sirene_v:
+        Material: REDSTONE_BLOCK
+        Frente: -0.2
+        Lado: 0.15
+        Altura: 1.8
+        Largura: 0.5
+        Alto: 0.12
+        Comprimento: 0.25
+      sirene_a:
+        Material: LAPIS_BLOCK
+        Frente: -0.2
+        Lado: 0.65
+        Altura: 1.8
+        Largura: 0.5
+        Alto: 0.12
+        Comprimento: 0.25
+    Modelo do pacote:
+      corpo:
+        Item: veiculos:viatura
+        Material: BARRIER
+        Altura: 1.0
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_0:
+        Item: 'veiculos:viatura_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA_DIRECAO'
+        Raio: 0.36
+        Frente: 1.48
+        Lado: -0.42
+        Altura: 0.36
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_1:
+        Item: 'veiculos:viatura_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA_DIRECAO'
+        Raio: 0.36
+        Frente: 1.48
+        Lado: 1.22
+        Altura: 0.36
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_2:
+        Item: 'veiculos:viatura_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA'
+        Raio: 0.36
+        Frente: -1.42
+        Lado: -0.42
+        Altura: 0.36
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_3:
+        Item: 'veiculos:viatura_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA'
+        Raio: 0.36
+        Frente: -1.42
+        Lado: 1.22
+        Altura: 0.36
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      porta_fe:
+        Item: 'veiculos:viatura_porta_fe'
+        Material: 'BARRIER'
+        Movimento: 'PORTA'
+        Porta: 'fe'
+        Abre: 70
+        Frente: 0.93
+        Lado: -0.54
+        Altura: 0.32
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      porta_fd:
+        Item: 'veiculos:viatura_porta_fd'
+        Material: 'BARRIER'
+        Movimento: 'PORTA'
+        Porta: 'fd'
+        Abre: -70
+        Frente: 0.93
+        Lado: 1.34
+        Altura: 0.32
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      porta_te:
+        Item: 'veiculos:viatura_porta_te'
+        Material: 'BARRIER'
+        Movimento: 'PORTA'
+        Porta: 'te'
+        Abre: 70
+        Frente: -0.18
+        Lado: -0.54
+        Altura: 0.32
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      porta_td:
+        Item: 'veiculos:viatura_porta_td'
+        Material: 'BARRIER'
+        Movimento: 'PORTA'
+        Porta: 'td'
+        Abre: -70
+        Frente: -0.18
+        Lado: 1.34
+        Altura: 0.32
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      chama_0:
+        Item: 'veiculos:chama_nitro'
+        Material: BARRIER
+        Movimento: NITRO
+        Frente: -2.38
+        Lado: 0.9
+        Altura: 0.3
+        Largura: 1.0
+        Alto: 1.0
+        Comprimento: 1.0
+    Alternativo:
+      frente1:
+        Material: BLACK_WOOL
+        Pintavel: true
+        Frente: 1.5
+        Lado: 0.72
+        Altura: 0.72
+      frente2:
+        Material: BLACK_WOOL
+        Pintavel: true
+        Frente: 1.5
+        Lado: 0.08
+        Altura: 0.72
+      meio1:
+        Material: BLACK_WOOL
+        Pintavel: true
+        Frente: 0.02
+        Lado: 0.72
+        Altura: 0.72
+      meio2:
+        Material: BLACK_WOOL
+        Pintavel: true
+        Frente: 0.02
+        Lado: 0.08
+        Altura: 0.72
+      tras1:
+        Material: BLACK_WOOL
+        Pintavel: true
+        Frente: -1.45
+        Lado: 0.72
+        Altura: 0.72
+      tras2:
+        Material: BLACK_WOOL
+        Pintavel: true
+        Frente: -1.45
+        Lado: 0.08
+        Altura: 0.72
+      vidro:
+        Material: BLACK_STAINED_GLASS
+        Frente: -0.25
+        Lado: 0.4
+        Altura: 1.37
+      roda1:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: 1.48
+        Lado: 1.15
+        Altura: 0.2
+      roda2:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: 1.48
+        Lado: -0.35
+        Altura: 0.2
+      roda3:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: -1.42
+        Lado: 1.15
+        Altura: 0.2
+      roda4:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: -1.42
+        Lado: -0.35
+        Altura: 0.2
+    Oficina:
+      Cor de fabrica: preto
+      Cores:
+      - preto
+      Motor:
+        nivel1:
+          Bonus: 10
+          Preco: 6000
+        nivel2:
+          Bonus: 10
+          Preco: 15000
+        nivel3:
+          Bonus: 15
+          Preco: 30000
+    Sons:
+      Ligar: BLOCK_PISTON_EXTEND;0.6;0.6
+      Motor: ENTITY_MINECART_RIDING;0.3;0.7
+      Buzina: ENTITY_ENDER_DRAGON_GROWL;0.5;2
+      Marchas: 5
+    Sons do pacote:
+      Ligar: veiculos:ligar.viatura;0.9;1
+      Motor: veiculos:motor.viatura;1;1
+      Buzina: veiculos:buzina.sirene;0.8;1
+      Estouro: veiculos:estouro.picape;1;1
+    Fragilidade: 1.0
+    Nitro:
+      De fabrica: false
+      Preco na oficina: 10000
+      Carga: 4
+      Recarga: 22
+      Velocidade extra: 30
+      Aceleracao extra: 90
+      Escapamento:
+        - '-2.38/0.9/0.3'
+    Particula do escapamento: SMOKE
+  motoesportiva:
+    Nome: '&9Moto esportiva'
+    Descricao:
+    - '&7Carenada, piloto e garupa.'
+    - '&7Inclina forte nas curvas.'
+    Categoria: MOTO
+    Icone: SADDLE
+    Icone do pacote: veiculos:motoesportiva
+    Permissao: ''
+    Loja:
+      A venda: true
+      Preco: 35000
+      Economia: ''
+    Fisica:
+      Velocidade maxima: 150
+      Aceleracao: 42
+      Freio: 60
+      Velocidade de re: 10
+      Atrito: 10
+      Curva: 120
+      Subir blocos: true
+      Inclinacao: 22
+    Combustivel:
+      Ativar: true
+      Tanque: 17
+      Consumo: 0.8
+      Aceitos:
+      - gasolina
+      - etanol
+    Porta-malas: 1
+    Altura do banco: 0.76
+    Passageiros:
+    - -0.62/0
+    Tamanho:
+      Comprimento: 2.2
+      Largura: 0.8
+      Altura: 1.45
+    Modelo:
+      carenagem:
+        Material: BLUE_CONCRETE
+        Pintavel: true
+        Frente: 0.5
+        Lado: 0
+        Altura: 0.75
+        Largura: 0.4
+        Alto: 0.6
+        Comprimento: 0.9
+      banco:
+        Material: BLACK_WOOL
+        Frente: -0.3
+        Lado: 0
+        Altura: 0.72
+        Largura: 0.3
+        Alto: 0.1
+        Comprimento: 0.8
+      rabeta:
+        Material: BLUE_CONCRETE
+        Pintavel: true
+        Frente: -0.75
+        Lado: 0
+        Altura: 0.8
+        Largura: 0.3
+        Alto: 0.2
+        Comprimento: 0.5
+      roda1:
+        Material: BLACK_CONCRETE
+        Frente: 1.05
+        Lado: 0
+        Altura: 0.32
+        Largura: 0.15
+        Alto: 0.64
+        Comprimento: 0.64
+      roda2:
+        Material: BLACK_CONCRETE
+        Frente: -0.95
+        Lado: 0
+        Altura: 0.33
+        Largura: 0.15
+        Alto: 0.66
+        Comprimento: 0.66
+      farol:
+        Material: SEA_LANTERN
+        Frente: 1.06
+        Lado: 0
+        Altura: 0.85
+        Largura: 0.25
+        Alto: 0.12
+        Comprimento: 0.05
+    Modelo do pacote:
+      corpo:
+        Item: veiculos:motoesportiva_{cor}
+        Material: BARRIER
+        Altura: 1.0
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_0:
+        Item: 'veiculos:motoesportiva_roda'
+        Material: 'BARRIER'
+        Movimento: 'RODA_DIRECAO'
+        Raio: 0.32
+        Frente: 1.05
+        Lado: 0.0
+        Altura: 0.32
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      roda_1:
+        Item: 'veiculos:motoesportiva_roda2'
+        Material: 'BARRIER'
+        Movimento: 'RODA'
+        Raio: 0.33
+        Frente: -0.95
+        Lado: 0.0
+        Altura: 0.33
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      chama_0:
+        Item: 'veiculos:chama_nitro'
+        Material: BARRIER
+        Movimento: NITRO
+        Frente: -0.85
+        Lado: 0.19
+        Altura: 0.42
+        Largura: 1.0
+        Alto: 1.0
+        Comprimento: 1.0
+    Alternativo:
+      frente:
+        Material: BLUE_WOOL
+        Pintavel: true
+        Frente: 0.55
+        Lado: 0
+        Altura: 0.55
+      tras:
+        Material: BLUE_WOOL
+        Pintavel: true
+        Frente: -0.55
+        Lado: 0
+        Altura: 0.6
+      roda1:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: 1.0
+        Lado: 0
+        Altura: 0.15
+      roda2:
+        Material: COAL_BLOCK
+        Pequeno: true
+        Frente: -0.95
+        Lado: 0
+        Altura: 0.15
+    Oficina:
+      Cor de fabrica: azul
+      Cores: []
+      Motor:
+        nivel1:
+          Bonus: 10
+          Preco: 6000
+        nivel2:
+          Bonus: 10
+          Preco: 15000
+        nivel3:
+          Bonus: 15
+          Preco: 30000
+    Sons:
+      Ligar: BLOCK_PISTON_EXTEND;0.5;1.3
+      Motor: ENTITY_MINECART_RIDING;0.25;1.2
+      Buzina: BLOCK_NOTE_BLOCK_BIT;1;1.5
+      Marchas: 6
+    Sons do pacote:
+      Ligar: veiculos:ligar.motoesportiva;0.9;1
+      Motor: veiculos:motor.motoesportiva;1;1
+      Buzina: veiculos:buzina.moto;0.8;1
+      Estouro: veiculos:estouro.moto;1;1
+    Fragilidade: 1.3
+    Nitro:
+      De fabrica: true
+      Preco na oficina: 0
+      Carga: 4
+      Recarga: 18
+      Velocidade extra: 30
+      Aceleracao extra: 100
+      Escapamento:
+        - '-0.85/0.19/0.42'
+    Particula do escapamento: SMOKE
+  jetski:
+    Nome: '&eJet ski'
+    Descricao:
+    - '&7Piloto e garupa.'
+    - '&7Rapido e esperto na agua.'
+    Categoria: BARCO
+    Icone: OAK_BOAT
+    Icone do pacote: veiculos:jetski
+    Permissao: ''
+    Loja:
+      A venda: true
+      Preco: 20000
+      Economia: ''
+    Fisica:
+      Velocidade maxima: 85
+      Aceleracao: 26
+      Freio: 25
+      Velocidade de re: 10
+      Atrito: 8
+      Curva: 95
+    Combustivel:
+      Ativar: true
+      Tanque: 30
+      Consumo: 1.0
+      Aceitos:
+      - gasolina
+    Porta-malas: 1
+    Altura do banco: 0.46
+    Passageiros:
+    - -0.7/0
+    Tamanho:
+      Comprimento: 3.2
+      Largura: 1.0
+      Altura: 1.0
+    Modelo:
+      casco:
+        Material: WHITE_CONCRETE
+        Frente: -0.1
+        Lado: 0
+        Altura: 0.0
+        Largura: 0.9
+        Alto: 0.4
+        Comprimento: 2.4
+      topo:
+        Material: YELLOW_CONCRETE
+        Pintavel: true
+        Frente: 0.2
+        Lado: 0
+        Altura: 0.3
+        Largura: 0.8
+        Alto: 0.2
+        Comprimento: 2.0
+      proa:
+        Material: YELLOW_CONCRETE
+        Pintavel: true
+        Frente: 1.3
+        Lado: 0
+        Altura: 0.15
+        Largura: 0.5
+        Alto: 0.3
+        Comprimento: 0.6
+      banco:
+        Material: BLACK_WOOL
+        Frente: -0.35
+        Lado: 0
+        Altura: 0.4
+        Largura: 0.34
+        Alto: 0.12
+        Comprimento: 1.2
+    Modelo do pacote:
+      corpo:
+        Item: veiculos:jetski_{cor}
+        Material: BARRIER
+        Altura: 1.0
+        Largura: 2.0
+        Alto: 2.0
+        Comprimento: 2.0
+      chama_0:
+        Item: 'veiculos:chama_nitro'
+        Material: BARRIER
+        Movimento: NITRO
+        Frente: -1.75
+        Lado: 0.0
+        Altura: 0.05
+        Largura: 1.0
+        Alto: 1.0
+        Comprimento: 1.0
+    Alternativo:
+      frente:
+        Material: YELLOW_WOOL
+        Pintavel: true
+        Frente: 0.7
+        Lado: 0
+        Altura: 0.1
+      tras:
+        Material: YELLOW_WOOL
+        Pintavel: true
+        Frente: -0.6
+        Lado: 0
+        Altura: 0.1
+    Oficina:
+      Cor de fabrica: amarelo
+      Cores: []
+      Motor:
+        nivel1:
+          Bonus: 10
+          Preco: 6000
+        nivel2:
+          Bonus: 10
+          Preco: 15000
+        nivel3:
+          Bonus: 15
+          Preco: 30000
+    Sons:
+      Ligar: BLOCK_PISTON_EXTEND;0.5;1.1
+      Motor: ENTITY_MINECART_RIDING;0.25;1.0
+      Buzina: BLOCK_NOTE_BLOCK_BIT;1;1.2
+      Marchas: 1
+    Sons do pacote:
+      Ligar: veiculos:ligar.jetski;0.9;1
+      Motor: veiculos:motor.jetski;1;1
+      Buzina: veiculos:buzina.kart;0.8;1
+    Fragilidade: 1.0
+    Nitro:
+      De fabrica: false
+      Preco na oficina: 6000
+      Carga: 3
+      Recarga: 22
+      Velocidade extra: 30
+      Aceleracao extra: 80
+      Escapamento:
+        - '-1.75/0/0.05'
+    Particula do escapamento: ''

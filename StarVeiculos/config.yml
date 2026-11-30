@@ -1,0 +1,291 @@
+# --------------------------------------------------------------------------
+# StarVeiculos - configuracao principal
+# Os veiculos ficam no veiculos.yml, os combustiveis no combustiveis.yml e as
+# pistas no corridas.yml. Oficinas e postos sao marcados no jogo
+# (/veiculosadmin local criar).
+# --------------------------------------------------------------------------
+Versao do modelo: 1
+
+# Mostra no console o que o plugin faz por dentro.
+Debug: false
+
+Banco:
+  # SQLITE (arquivo em dados/veiculos.db) ou MYSQL.
+  # Um prefixo por servidor: o mesmo veiculo nao pode estar em dois mundos.
+  Tipo: SQLITE
+  Host: localhost
+  Porta: 3306
+  Banco: minecraft
+  Usuario: root
+  Senha: ''
+  Prefixo: 'starveiculos_'
+
+# Economia padrao (ids do loader): vault, stareconomia, stareconomia-<moeda>,
+# yeconomy, yeconomias-<moeda>. Cada veiculo pode ter a propria (Loja.Economia).
+Economia: vault
+
+Modelo:
+  # AUTO = itens de exibicao quando o servidor tem (1.19.4+); senao o modelo
+  # alternativo (cabecas de suportes de armadura), que roda em qualquer versao.
+  # EXIBICAO ou SUPORTE forcam um dos dois.
+  Modo: AUTO
+  # Distancia de visao das pecas de exibicao (1 = padrao do jogo).
+  Alcance: 1.0
+  # Modelos 3D (com textura) dos veiculos de fabrica: vem dentro do plugin como um pacote do
+  # StarResourcePacks. Com ele instalado, copia sozinho na primeira vez (/veiculosadmin pacote
+  # copia de novo). Sem ele, os veiculos usam o modelo de blocos.
+  Instalar o pacote sozinho: true
+
+Garagem:
+  # Quantos veiculos de um jogador podem estar fora da garagem ao mesmo tempo.
+  Maximo no mundo por jogador: 2
+  # Distancia maxima para guardar (starveiculos.guardarlonge ignora).
+  Distancia para guardar: 16
+  # Segundos entre um /veiculos chamar e outro (starveiculos.semintervalo ignora).
+  Intervalo para chamar: 10
+  # Custo para chamar da garagem (0 = de graca), na economia padrao.
+  Custo para chamar: 0
+  # Mundos onde nao se chama veiculo. Aceita * (ex.: 'evento_*').
+  Mundos bloqueados: []
+  # Pergunta aos plugins de protecao (terrenos, regioes) se o jogador pode
+  # construir no lugar antes de chamar.
+  Respeitar protecao: true
+  # Guarda os veiculos do jogador quando ele sai do servidor.
+  Guardar ao sair do servidor: false
+  # Minutos parado e vazio para voltar sozinho para a garagem (0 = nunca).
+  Guardar parado depois de: 0
+  # Veiculo comprado ou dado vem de tanque cheio.
+  Veiculo novo vem de tanque cheio: true
+
+# Quantos veiculos cada jogador pode ter (garagem + mundo).
+# As permissoes daqui sao dadas por extenso: o * e o OP nao contam.
+Limites:
+  Padrao: 3
+  Por permissao:
+    starveiculos.limite.vip: 6
+    starveiculos.limite.mvp: 10
+
+Fisica:
+  # Nenhum veiculo passa disso (km/h), por mais tunado que esteja.
+  Velocidade maxima do servidor: 160
+  # Da 1.20.5 em diante o proprio jogo sobe o degrau de um bloco (mais suave).
+  Subir blocos pelo jogo quando der: true
+  # Ao sair, desce pela porta (do lado) em vez de em cima do teto.
+  Descer ao lado do veiculo: true
+  Respirar no submarino: true
+  Sem dano de queda dentro do veiculo: true
+
+Sair:
+  # Um shift sozinho nao tira ninguem do veiculo (no helicoptero e no submarino o
+  # shift desce): e preciso apertar duas vezes seguidas. false = um shift sai.
+  Shift duas vezes: true
+  # Milissegundos entre os dois shifts.
+  Intervalo entre os dois shifts: 450
+  # Carro andando: o shift e o freio de mao (drift). Os dois shifts so tiram do
+  # carro abaixo desta velocidade (km/h).
+  Velocidade maxima para sair do carro: 8
+
+# Teclas de quem esta dentro do veiculo. Valores: ESQUERDO (clique esquerdo),
+# DIREITO (clique direito), F (trocar de mao), ESPACO ou NENHUM.
+# O clique DIREITO so chega ao servidor com um item na mao ou mirando um bloco:
+# de mao vazia no ar o jogo nao manda nada (por isso o F existe).
+# ESPACO no nitro e segurar; nas outras teclas, um clique liga e outro desliga.
+# No helicoptero e no submarino o espaco sobe (e o shift desce).
+Controles:
+  Buzina: ESQUERDO
+  Trancar: DIREITO
+  Nitro: ESPACO
+
+# Nitro (turbo): cada veiculo diz se tem de fabrica, se a oficina instala e
+# quanto empurra (veiculos.yml, Nitro). Aqui os efeitos.
+Nitro:
+  # Chama que sai do escapamento (SOUL_FIRE_FLAME = chama azul, 1.16+).
+  Particula: FLAME
+  Som: 'ENTITY_FIREWORK_ROCKET_LAUNCH;1;0.7'
+  # Sons do pacote dos veiculos (para quem carregou o pacote de texturas).
+  Som do pacote: 'veiculos:nitro.ativar;1;1'
+  Jato do pacote: 'veiculos:nitro.jato;0.8;1'
+
+# Freio de mao (shift com o carro andando): a traseira solta e o carro desliza.
+Drift:
+  Particula: CLOUD
+  Som: 'BLOCK_GRAVEL_HIT;0.5;0.6'
+  Som do pacote: 'veiculos:pneu.derrapagem;0.7;1'
+
+# Saude do motor (0 a 100%): batidas e quedas gastam, a oficina repara.
+Dano:
+  Ativar: true
+  # Batida mais rapida que isto (km/h) machuca; cada km/h acima tira este tanto de saude.
+  Velocidade minima da batida: 18
+  Dano por km/h: 0.6
+  # Queda maior que isto (blocos) machuca; cada bloco acima tira este tanto.
+  Queda minima: 4
+  Dano por bloco de queda: 4
+  # Abaixo disto o motor perde forca e solta fumaca; abaixo de Critico, fumaca preta e falha.
+  # Em 0 o motor para de vez ate ser reparado.
+  Avariado abaixo de: 50
+  Critico abaixo de: 20
+  # A oficina cobra por ponto de saude que faltar (na economia da oficina).
+  Preco do reparo por ponto: 40
+  Som da batida: 'ENTITY_GENERIC_EXPLODE;0.5;1.8'
+  Som da batida do pacote: 'veiculos:batida.lataria;1;1'
+
+Painel:
+  # A cada quantos tiques a barra de acao de quem dirige e atualizada.
+  Intervalo: 4
+  # Quem carregou o pacote dos veiculos ve o painel desenhado no canto de baixo
+  # da tela (velocimetro, marcha, cadeado, motor, nitro, teclas). O canto certo
+  # depende da largura da tela: cada jogador acerta com /pacote escala
+  # (StarResourcePacks). false = so o painel de texto (mensagens.yml, Painel).
+  Na tela: true
+
+Efeitos:
+  # Tiques entre um som de motor e outro (0 = sem som de motor).
+  Intervalo do som do motor: 12
+  # Tiques entre uma buzina e outra.
+  Espera da buzina: 20
+  Fumaca do escapamento: true
+
+Oficina:
+  # false = so dentro de uma oficina marcada (/veiculosadmin local criar <id> oficina).
+  Em qualquer lugar: false
+  # Economia de oficina, posto, chave e fechadura ('' = a padrao).
+  Economia: ''
+
+Posto:
+  # false = a bomba so funciona dentro de um posto marcado. Os itens de
+  # combustivel funcionam em qualquer lugar.
+  Em qualquer lugar: false
+
+# Cores da oficina. Material = bloco das pecas pintaveis do modelo de blocos;
+# Hex = tinta dos itens tingiveis (couro e modelos de pacote que usam tinta).
+Pintura:
+  Cores:
+    branco:
+      Nome: '&fBranco'
+      Material: WHITE_CONCRETE
+      Hex: 'F2F2F2'
+      Preco: 500
+    preto:
+      Nome: '&8Preto'
+      Material: BLACK_CONCRETE
+      Hex: '1D1D21'
+      Preco: 500
+    vermelho:
+      Nome: '&cVermelho'
+      Material: RED_CONCRETE
+      Hex: 'B02E26'
+      Preco: 500
+    azul:
+      Nome: '&9Azul'
+      Material: BLUE_CONCRETE
+      Hex: '3C44AA'
+      Preco: 500
+    verde:
+      Nome: '&2Verde'
+      Material: GREEN_CONCRETE
+      Hex: '5E7C16'
+      Preco: 500
+    amarelo:
+      Nome: '&eAmarelo'
+      Material: YELLOW_CONCRETE
+      Hex: 'FED83D'
+      Preco: 500
+    laranja:
+      Nome: '&6Laranja'
+      Material: ORANGE_CONCRETE
+      Hex: 'F9801D'
+      Preco: 500
+    cinza:
+      Nome: '&7Cinza'
+      Material: GRAY_CONCRETE
+      Hex: '474F52'
+      Preco: 500
+    rosa:
+      Nome: '&dRosa'
+      Material: PINK_CONCRETE
+      Hex: 'F38BAA'
+      Preco: 800
+    roxo:
+      Nome: '&5Roxo'
+      Material: PURPLE_CONCRETE
+      Hex: '8932B8'
+      Preco: 800
+    ouro:
+      Nome: '&6&lOuro'
+      Material: GOLD_BLOCK
+      Hex: 'F5C542'
+      Preco: 5000
+      # Vazio = todos. Para uma cor de VIP, ponha uma permissao aqui.
+      Permissao: ''
+
+Chave:
+  # Chave fisica: quem tem a chave valida dirige e abre o porta-malas.
+  Ativar: true
+  Preco da copia: 100
+  # Trocar a fechadura invalida todas as chaves antigas.
+  Preco da troca de fechadura: 250
+
+Confiados:
+  # Jogadores que usam o veiculo sem a chave.
+  Maximo: 8
+
+Documento:
+  # O dono transforma o veiculo num item (documento) para trocar ou vender em
+  # qualquer loja. Quem usar o item fica com o veiculo; copia de documento
+  # ja usado nao vale.
+  Ativar: true
+
+Concessionaria:
+  # Jogadores expoem veiculos a venda (clique no veiculo = comprar).
+  Ativar: true
+  # Com o StarCormercios instalado: so dentro do comercio que o jogador aluga.
+  # Sem ele, vale em qualquer lugar.
+  So dentro de comercio: true
+  # Porcentagem que fica com o servidor em cada venda.
+  Taxa: 5
+  Economia: ''
+
+Itens:
+  Chave:
+    Material: TRIPWIRE_HOOK
+    # Item do StarResourcePacks (pacote:id) ou numero de modelo do seu pacote.
+    Item do pacote: ''
+    Numero do modelo: 0
+    Nome: '&eChave: &f{veiculo}'
+    Lore:
+      - '&7Abre e liga o veiculo &f{id}&7.'
+      - '&7Dono: &f{dono}'
+      - ''
+      - '&eClique no veiculo para trancar/destrancar.'
+    Brilho: true
+  Documento:
+    Material: PAPER
+    Item do pacote: ''
+    Numero do modelo: 0
+    Nome: '&6Documento: &f{veiculo}'
+    Lore:
+      - '&7Veiculo: &f{tipo}'
+      - '&7Motor: &fnivel {motor}'
+      - '&7Cor: &f{cor}'
+      - '&7Rodou: &f{distancia} km'
+      - ''
+      - '&eClique direito para colocar na sua garagem.'
+    Brilho: true
+
+Sons:
+  Clique: 'UI_BUTTON_CLICK;0.6;1.2'
+  Erro: 'ENTITY_VILLAGER_NO;0.8;1'
+  Pagina: 'ITEM_BOOK_PAGE_TURN;0.8;1'
+  Chamar: 'ENTITY_ITEM_FRAME_ADD_ITEM;0.8;0.8'
+  Guardar: 'ENTITY_ITEM_PICKUP;0.8;0.8'
+  Trancar: 'BLOCK_IRON_TRAPDOOR_CLOSE;0.8;1.4'
+  Abastecer: 'ITEM_BUCKET_EMPTY;0.8;1'
+  Comprar: 'ENTITY_PLAYER_LEVELUP;0.7;1.4'
+  Checkpoint: 'ENTITY_EXPERIENCE_ORB_PICKUP;0.9;1.4'
+  Contagem: 'BLOCK_NOTE_BLOCK_PLING;1;1'
+  Largada: 'BLOCK_NOTE_BLOCK_PLING;1;2'
+
+Menus:
+  # Milissegundos entre cliques (contra clique duplo).
+  Intervalo entre cliques: 150
