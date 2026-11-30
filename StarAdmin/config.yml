@@ -1,0 +1,397 @@
+# =========================================================================
+#  StarAdmin - configuracao geral
+#  Menus em menus.yml, punicoes e motivos em punicoes.yml,
+#  textos em mensagens.yml e nomes dos comandos em comandos.yml.
+# =========================================================================
+Versao do modelo: 1
+
+# Nome deste servidor no registro de acoes (util com MySQL compartilhado na rede).
+Servidor: ''
+
+Banco de dados:
+  # SQLITE (arquivo na pasta do plugin) ou MYSQL (compartilhado entre servidores).
+  Tipo: SQLITE
+  Prefixo das tabelas: 'staradmin_'
+  MySQL:
+    Host: localhost
+    Porta: 3306
+    Banco: minecraft
+    Usuario: root
+    Senha: ''
+
+Menus:
+  # Botao cuja Permissao o staff nao tem some do menu (false = aparece, mas recusa o clique).
+  Esconder botoes sem permissao: true
+  # Intervalo minimo entre cliques (evita clique duplo aplicando duas vezes).
+  Intervalo entre cliques ms: 150
+
+Registro:
+  # Quantas acoes o menu de registro mostra.
+  Mostrar ultimas: 300
+  # Acoes mais antigas que isso sao apagadas do banco (0 = nunca apagar).
+  Apagar depois de dias: 90
+
+Vanish:
+  # Quem sai em vanish volta em vanish.
+  Lembrar ao reentrar: true
+  # Mostra "saiu do jogo" / "entrou no jogo" falso aos jogadores ao ligar e desligar.
+  Mensagem falsa de saida: true
+  # Staff em vanish nao toma dano.
+  Imortal: true
+  # Staff em vanish nao causa dano (evita bater em alguem sem querer).
+  Sem dano: false
+
+Modo staff:
+  Ligar vanish: true
+  # SURVIVAL, CREATIVE, ADVENTURE ou MANTER (nao troca).
+  Modo de jogo: SURVIVAL
+  Voar: true
+  Imortal: true
+  Sem dano: true
+  # Ferramentas da hotbar. Slot 0 a 8 (ou ate 35). Acao: as mesmas do menus.yml.
+  # "alvo:<acao>" roda sobre o jogador clicado com a ferramenta.
+  # A ferramenta com Acao 'vanish' usa "Material desligado" quando o vanish esta desligado.
+  Itens:
+    teleporte:
+      Slot: 0
+      Material: COMPASS
+      Nome: '&bTeleporte aleatorio &7(clique direito)'
+      Lore:
+        - '&7Leva voce ate um jogador'
+        - '&7qualquer (fora da staff).'
+      Acao: 'tp-aleatorio'
+    inventario:
+      Slot: 1
+      Material: BOOK
+      Nome: '&eVer inventario &7(clique no jogador)'
+      Acao: 'alvo:ver-inventario'
+    congelar:
+      Slot: 2
+      Material: PACKED_ICE
+      Nome: '&bCongelar &7(clique no jogador)'
+      Acao: 'alvo:congelar'
+    knockback:
+      Slot: 3
+      Material: STICK
+      Nome: '&6Testar knockback &7(clique no jogador)'
+      Acao: 'alvo:testar-knockback'
+    gerenciar:
+      Slot: 4
+      Material: BLAZE_ROD
+      Nome: '&cGerenciar jogador &7(clique no jogador)'
+      Lore:
+        - '&7Abre o painel completo do jogador.'
+      Acao: 'alvo:gerenciar'
+    jogadores:
+      Slot: 6
+      Material: PLAYER_HEAD
+      Dono: '{staff}'
+      Nome: '&aJogadores online &7(clique direito)'
+      Acao: 'jogadores'
+    vanish:
+      Slot: 7
+      Material: LIME_DYE
+      Material desligado: GRAY_DYE
+      Nome: '&fVanish: {vanish} &7(clique direito)'
+      Acao: 'vanish'
+    sair:
+      Slot: 8
+      Material: RED_DYE
+      Nome: '&cSair do modo staff'
+      Acao: 'modo-staff'
+
+Congelar:
+  # Lembrete na tela do congelado a cada X segundos.
+  Lembrete a cada segundos: 5
+  Imortal: true
+  # Comandos que o congelado ainda pode usar (sem a barra).
+  Comandos liberados:
+    - 'tell'
+    - 'msg'
+    - 'r'
+    - 'discord'
+  # Sair do servidor congelado.
+  Ao sair:
+    Punir: false
+    # EXPULSAR, AVISO, MUTAR, BANIR, BANIR_IP ou PRISAO
+    Tipo: BANIR
+    Duracao: 30d
+    Motivo: 'Saiu do servidor durante a verificacao'
+
+Espectar:
+  # Ao parar de espectar, continua em vanish (recomendado).
+  Manter vanish ao sair: true
+  # Se o staff sair da camera (tecla shift), volta para dentro do jogador sozinho.
+  Prender na camera: false
+
+Staff chat:
+  # Comecar a mensagem com isso manda direto para a staff (vazio desliga).
+  Prefixo rapido: '#'
+
+Servidor:
+  Linhas ao limpar o chat: 100
+
+# ------------------------------------------------------------------------
+#  Motor INTERNO (so vale quando o StarAdmin pune sozinho, sem StarPunicoes)
+# ------------------------------------------------------------------------
+Prisao:
+  # Definido com /staradmin setprisao.
+  Local: ''
+  # Quanto o preso pode andar em volta do local.
+  Raio: 8
+  Comandos liberados:
+    - 'tell'
+    - 'msg'
+    - 'r'
+
+Mute:
+  # Comandos que o silenciado nao pode usar (sem a barra).
+  Comandos bloqueados:
+    - 'tell'
+    - 'msg'
+    - 'w'
+    - 'r'
+    - 'me'
+    - 'say'
+    - 'g'
+    - 'l'
+
+# ------------------------------------------------------------------------
+#  Testes
+# ------------------------------------------------------------------------
+Testes:
+  Knockback:
+    # Forca horizontal do empurrao (so velocidade, sem dano).
+    Forca: 0.5
+    # Quantos tiques depois a distancia e medida.
+    Tiques: 12
+    # Andou menos que isso (blocos) = suspeito de anti-knockback.
+    Minimo: 0.8
+  Voo:
+    Forca: 1.0
+    # Tempo observando a queda.
+    Tiques: 50
+  CPS:
+    Segundos: 10
+    Suspeito acima de: 16
+  # Minerios falsos que so o jogador ve, enterrados na pedra em volta dele.
+  Isca:
+    Quantidade: 6
+    Raio: 14
+    Segundos: 180
+    # Cavar ate essa quantidade de iscas = suspeito.
+    Suspeito com: 2
+
+# ------------------------------------------------------------------------
+#  Mineracao (xray por estatistica) e alertas para a staff
+# ------------------------------------------------------------------------
+Mineracao:
+  Ativar: true
+  Guardar horas: 24
+  # Blocos que contam como "pedra" na proporcao (e onde a isca pode ser escondida).
+  Pedras:
+    - STONE
+    - DEEPSLATE
+    - TUFF
+    - GRANITE
+    - DIORITE
+    - ANDESITE
+    - NETHERRACK
+    - BASALT
+    - BLACKSTONE
+  Minerios:
+    diamante:
+      Nome: '&bDiamante'
+      Icone: DIAMOND
+      Materiais: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE]
+      # Avisa a staff quando passar de Quantidade em Minutos (0 desliga).
+      Alerta:
+        Quantidade: 8
+        Minutos: 5
+    esmeralda:
+      Nome: '&aEsmeralda'
+      Icone: EMERALD
+      Materiais: [EMERALD_ORE, DEEPSLATE_EMERALD_ORE]
+      Alerta:
+        Quantidade: 6
+        Minutos: 5
+    detritos:
+      Nome: '&4Detritos antigos'
+      Icone: ANCIENT_DEBRIS
+      Materiais: [ANCIENT_DEBRIS]
+      Alerta:
+        Quantidade: 6
+        Minutos: 5
+    ouro:
+      Nome: '&6Ouro'
+      Icone: GOLD_INGOT
+      Materiais: [GOLD_ORE, DEEPSLATE_GOLD_ORE, NETHER_GOLD_ORE]
+      Alerta:
+        Quantidade: 20
+        Minutos: 5
+    ferro:
+      Nome: '&fFerro'
+      Icone: IRON_INGOT
+      Materiais: [IRON_ORE, DEEPSLATE_IRON_ORE]
+      Alerta:
+        Quantidade: 0
+        Minutos: 0
+    lapis:
+      Nome: '&9Lapis-lazuli'
+      Icone: LAPIS_LAZULI
+      Materiais: [LAPIS_ORE, DEEPSLATE_LAPIS_ORE]
+      Alerta:
+        Quantidade: 0
+        Minutos: 0
+    redstone:
+      Nome: '&cRedstone'
+      Icone: REDSTONE
+      Materiais: [REDSTONE_ORE, DEEPSLATE_REDSTONE_ORE, GLOWING_REDSTONE_ORE]
+      Alerta:
+        Quantidade: 0
+        Minutos: 0
+    carvao:
+      Nome: '&8Carvao'
+      Icone: COAL
+      Materiais: [COAL_ORE, DEEPSLATE_COAL_ORE]
+      Alerta:
+        Quantidade: 0
+        Minutos: 0
+
+# ========================================================================
+#  1.1.0
+# ========================================================================
+
+# ------------------------------------------------------------------------
+#  Layout por cargo: cada cargo ve o seu painel. O cargo do staff e o
+#  PRIMEIRO desta lista cuja permissao ele tem. As permissoes de cargo nao
+#  vem com o OP: de na mao (LuckPerms). Staff sem cargo ve o painel inteiro.
+#  No menus.yml: "Cargos: [moderador, admin]" num item, ou "Itens por cargo"
+#  numa tela.
+# ------------------------------------------------------------------------
+Cargos:
+  Ativar: true
+  Lista:
+    admin: 'staradmin.cargo.admin'
+    moderador: 'staradmin.cargo.moderador'
+    ajudante: 'staradmin.cargo.ajudante'
+
+# ------------------------------------------------------------------------
+#  Provas: cada punicao guarda as ultimas mensagens do chat, o local, o
+#  mundo e o horario. Com o StarPunicoes elas tambem entram na punicao dele
+#  (link publico e painel do site).
+# ------------------------------------------------------------------------
+Provas:
+  Ativar: true
+  # Mensagens guardadas por jogador e por quanto tempo (tambem depois que ele sai).
+  Mensagens guardadas: 20
+  Guardar chat por minutos: 15
+  # Quantas das ultimas mensagens vao para a prova.
+  Mensagens na prova: 10
+  # Comandos que contam como chat (sem a barra). Tire 'tell', 'msg' e 'r'
+  # se nao quiser guardar mensagens privadas.
+  Comandos que contam como chat:
+    - 'g'
+    - 'l'
+    - 'global'
+    - 'local'
+    - 'tell'
+    - 'msg'
+    - 'w'
+    - 'r'
+  Enviar ao StarPunicoes: true
+  # O chat vai ao StarPunicoes em pedacos de ate ~480 letras (maximo de pedacos).
+  Pedacos de chat no StarPunicoes: 3
+  # Punicao digitada nos comandos do StarPunicoes (/mute, /ban...) tambem leva a prova.
+  Anexar em punicoes digitadas: true
+
+# ------------------------------------------------------------------------
+#  Contestacoes: o jogador punido usa /contestar e OUTRO membro da staff
+#  aprova (a punicao e desfeita) ou nega pela fila do /admin.
+# ------------------------------------------------------------------------
+Contestacoes:
+  Ativar: true
+  # Tipos que podem ser contestados.
+  Tipos: [AVISO, MUTAR, PRISAO, BANIR, BANIR_IP, EXPULSAR]
+  # Punicao ja encerrada so pode ser contestada ate X dias depois (0 = sempre).
+  Prazo em dias: 7
+  Minimo de letras: 15
+  Maximo abertas por jogador: 2
+  Intervalo entre pedidos minutos: 30
+  # Quem aplicou nunca julga a propria punicao; com true, um staradmin.admin pode.
+  Admin julga as proprias: false
+  # Banido nao entra para usar /contestar: mostre onde ele contesta (site, Discord).
+  Link para banidos: ''
+
+# ------------------------------------------------------------------------
+#  Estatisticas (/staradmin estatisticas ou o botao do /admin).
+# ------------------------------------------------------------------------
+Estatisticas:
+  Semanas no grafico: 8
+  # Conta as punicoes do console e automaticas (anticheat, escada de avisos).
+  Contar console e automaticas: true
+
+# ------------------------------------------------------------------------
+#  Discord: um webhook do canal da staff (Configuracoes do canal >
+#  Integracoes > Webhooks). Vazio = nada vai para o Discord.
+# ------------------------------------------------------------------------
+Discord:
+  Webhook: ''
+  # Os alertas de seguranca podem ir para outro canal (vazio = o mesmo).
+  Webhook dos alertas: ''
+  Nome: 'StarAdmin'
+  Enviar:
+    Resumo semanal: true
+    Contestacoes: true
+    Alertas da staff: true
+  Resumo semanal:
+    # SEGUNDA, TERCA, QUARTA, QUINTA, SEXTA, SABADO ou DOMINGO
+    Dia: SEGUNDA
+    Hora: 9
+
+# ------------------------------------------------------------------------
+#  Protecao da staff
+# ------------------------------------------------------------------------
+Protecao da staff:
+  IP novo:
+    # Staff que entra de um IP nunca confirmado fica bloqueado ate um admin
+    # liberar (/staradmin liberar <nick>) ou ele digitar o PIN dele
+    # (/staradmin confirmar <pin>; o PIN e definido com /staradmin pin <pin>).
+    # Na primeira entrada depois da atualizacao o IP atual e aprendido.
+    Ativar: true
+    # Quem passa pela conferencia.
+    Permissao: 'staradmin.staff'
+    # 4 = IP inteiro; 3 = mesmo bloco (a.b.c.*), bom para internet com IP que muda.
+    Partes comparadas: 4
+    # Comandos que o bloqueado ainda usa (sem a barra), ex.: o login.
+    Comandos liberados:
+      - 'login'
+      - 'logar'
+      - 'register'
+      - 'registrar'
+    Liberar o chat: false
+  Volume incomum:
+    # Alerta (admins e Discord) quando um staff aplica X punicoes em Y minutos.
+    Ativar: true
+    Punicoes: 8
+    Minutos: 5
+    # Tambem bloqueia as punicoes pelo painel desse staff ate um admin liberar.
+    Bloquear: false
+
+# ------------------------------------------------------------------------
+#  Rede (Velocity/BungeeCord): todos os servidores com o MESMO MySQL e um
+#  "Servidor" diferente. Sincroniza bans e mutes do motor INTERNO,
+#  contestacoes, alertas e liberacao da staff. Com o StarPunicoes, as
+#  punicoes ja sao da rede pelo proxy dele.
+# ------------------------------------------------------------------------
+Rede:
+  Ativar: false
+  Intervalo segundos: 5
+  # Opcional: com Redis os outros servidores ficam sabendo na hora.
+  Redis:
+    Ativar: false
+    Host: localhost
+    Porta: 6379
+    Senha: ''
+    Banco: 0
+    Canal: 'staradmin'

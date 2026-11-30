@@ -1,0 +1,523 @@
+# =========================================================================
+#  StarAdmin - mensagens
+#  Cores: &a, &l... e hex &#RRGGBB (1.16+). Mensagem vazia ('') nao e enviada.
+#  Titulos usam "Titulo<nl>Subtitulo".
+# =========================================================================
+Versao do modelo: 1
+
+Prefixo: '&8[&cStarAdmin&8] &7'
+
+Sem permissao: '&cVoce nao tem permissao para isso.'
+So jogador: '&cEsse comando so pode ser usado dentro do jogo.'
+Inativo: '&cO StarAdmin esta inativo (veja o console: provavelmente o banco de dados nao abriu).'
+Recarregado: '&aConfiguracoes recarregadas.'
+Jogador offline: '&c{jogador} nao esta online.'
+Jogador desconhecido: '&cNinguem com o nick &f{jogador}&c entrou neste servidor.'
+Alvo protegido: '&c{jogador} faz parte da staff e esta protegido.'
+Acao desconhecida: '&cAcao desconhecida no menu: &f{acao}&c. Confira o menus.yml.'
+Menu inexistente: '&cO menu &f{menu}&c nao existe no menus.yml.'
+Teleportado: '&aTeleportado ate &f{jogador}&a.'
+Teleporte oculto: '&aTeleportado ate &f{jogador}&a sem ser visto (vanish ligado).'
+Puxado: '&aVoce puxou &f{jogador}&a ate voce.'
+Foi puxado: '&eVoce foi teleportado ate &f{staff}&e.'
+Ninguem para teleportar: '&cNao ha nenhum jogador (fora da staff) para teleportar.'
+
+Uso:
+  Congelar: '&cUse: &f/{comando} <jogador>'
+  Ver inventario: '&cUse: &f/{comando} <jogador>'
+  Staff chat: '&cUse: &f/{comando} <mensagem>'
+
+Admin:
+  Info: |-
+    &8&m-------------&r &cStarAdmin {versao} &8&m-------------
+    &7Punicoes por: &f{motor}
+    &7Banco: &f{banco}
+    &7StarPunicoes: &f{starpunicoes} &8| &7StarReportar: &f{starreportar}
+    &7Motivos prontos: &f{motivos}
+    &7Celas do StarPunicoes: &f{celas}
+  Info 1.1: |-
+    &7Escalonamento: &f{escalonamento} grupos &8| &7Provas: &f{provas}
+    &7Contestacoes abertas: &f{contestacoes} &8| &7Rede: &f{rede}
+    &7Cargos: &f{cargos}
+  Uso: '&cUse: &f{uso}'
+  Resumo: |-
+    &8&m-----&r &cResumo da semana &8&m-----
+    &7De &f{de} &7a &f{ate}
+    &7Punicoes: &f{total} &8| &7Desfeitas: &f{revogadas}
+    &7Quem mais puniu: &f{top_staff}
+    &7Motivo mais comum: &f{top_motivo}
+  Resumo enviado: '&aResumo enviado ao Discord.'
+  Sem webhook: '&cNao ha webhook do Discord em config.yml (Discord.Webhook).'
+  Prisao definida: '&aLocal da prisao (motor interno) definido em &f{local}&a.'
+
+Entrada:
+  Como cancelar: '&7Digite &fcancelar &7para desistir.'
+  Cancelado: '&cCancelado.'
+  Tempo esgotado: '&cO tempo para responder acabou.'
+  Buscar nick: '&eDigite no chat o nick (ou parte dele) que voce quer buscar.'
+  Motivo: '&eDigite no chat o motivo de &f{tipo}&e para &f{jogador}&e.'
+  Duracao: '&eAgora digite a duracao para &f{motivo}&e (ex.: &f30m&e, &f12h&e, &f7d&e, &f1mo&e ou &fperm&e).'
+  Duracao invalida: '&c"{texto}" nao e uma duracao valida. Exemplos: 30m, 12h, 7d, 1mo, perm.'
+  Criar motivo: '&eDigite no chat o nome do novo motivo de &f{tipo}&e (e tambem o texto que o jogador vai ler).'
+  Anotacao: '&eDigite no chat a anotacao sobre &f{jogador}&e (so a staff le).'
+
+Punicao:
+  Aplicada: '&a{tipo} aplicado em &f{jogador}&a. &7Motivo: &f{motivo}&7. Duracao: &f{duracao}&7.'
+  Anuncio: '&c{jogador} &7recebeu &c{tipo}&7 de &f{staff}&7. Motivo: &f{motivo}&7. Duracao: &f{duracao}&7.'
+  Revogada: '&a{tipo} de &f{jogador}&a foi desfeito.'
+  Escada: '&e{jogador} chegou a &f{avisos} avisos&e e recebeu automaticamente: &c{tipo} &7({duracao}).'
+  Motor indisponivel: '&cO {motor} nao esta ligado; a punicao nao foi aplicada.'
+  Nao suportado: '&cO {motor} nao tem como fazer isso pelo painel.'
+  Sem cela: '&cNenhuma cela criada no StarPunicoes. Crie uma com /cadeia ou defina "StarPunicoes.Cela" no punicoes.yml.'
+  Sem comando: '&cNao ha comando configurado para {tipo} em "Comandos" no punicoes.yml.'
+  Prisao sem local: '&cO local da prisao nao foi definido. Use &f/staradmin setprisao&c.'
+  Sem IP: '&cO IP de {jogador} nao e conhecido (ele precisa ter entrado com o StarAdmin instalado).'
+  Offline: '&cO jogador precisa estar online para ser expulso.'
+  Avisado: '&e&lAVISO! &eVoce recebeu um aviso de &f{staff}&e: &f{motivo}'
+  Mutado: '&cVoce foi silenciado por &f{staff}&c. Motivo: &f{motivo}&c. Duracao: &f{duracao}&c.'
+  Voce esta mutado: '&cVoce esta silenciado. Motivo: &f{motivo}&c. Falta: &f{duracao}&c.'
+  Preso: '&cVoce foi preso por &f{staff}&c. Motivo: &f{motivo}&c. Duracao: &f{duracao}&c.'
+  Solto: '&aVoce cumpriu a pena e foi solto.'
+  Nao pode sair da prisao: '&cVoce nao pode sair da prisao.'
+  Comando bloqueado na prisao: '&cVoce nao pode usar esse comando preso.'
+
+# Telas de expulsao (motor interno). Use \n para quebrar linha.
+Telas:
+  Expulso: "&c&lVoce foi expulso!\n\n&7Por: &f{staff}\n&7Motivo: &f{motivo}"
+  Banido: "&c&lVoce foi banido!\n\n&7Por: &f{staff}\n&7Motivo: &f{motivo}\n&7Duracao: &f{duracao}"
+
+Avisos:
+  # {tipo}, {duracao}, {faltam} (avisos que faltam), {avisos} (total do degrau)
+  Proxima: '&c{tipo} &7({duracao}) &7em &f{faltam} &7aviso(s)'
+
+Confirmar:
+  Punir: '&c{tipo} &f{jogador}&7 - &f{motivo} &7({duracao})'
+  Apagar motivo: '&cApagar o motivo &f{motivo}'
+  Limpar inventario: '&cLimpar o inventario de &f{jogador}'
+  Matar: '&cMatar &f{jogador}'
+  Limpar itens: '&cRemover todos os itens do chao'
+  Matar mobs: '&cMatar todos os monstros (sem nome)'
+  Escalonamento: '&6Reincidencia: &f{vez}a vez &7em {grupo} &8(era {original})'
+  Aprovar contestacao: '&aAprovar a contestacao de &f{jogador} &7({tipo}): a punicao sera desfeita'
+
+Motivos:
+  # Linhas acrescentadas embaixo da lore de cada motivo.
+  Lore:
+    - ''
+    - '&7Motivo: &f{motivo}'
+    - '&7Duracao: &f{duracao}'
+    - ''
+    - '&eClique para punir {jogador}'
+  Lore criado:
+    - ''
+    - '&7Motivo: &f{motivo}'
+    - '&7Duracao: &f{duracao}'
+    - '&8(criado pelo menu)'
+    - ''
+    - '&eClique para punir {jogador}'
+  Lore apagar:
+    - '&cShift + direito para apagar'
+  Lore escalonamento:
+    - ''
+    - '&6Reincidencia ({grupo}):'
+    - '&7Para este jogador sera a &f{vez}a vez'
+    - '&7-> &c{tipo} &7({duracao})'
+  Lore escalonamento primeira:
+    - ''
+    - '&7Primeira vez em &f{grupo}&7: &f{tipo} &7({duracao})'
+  Cor do nome: '&e'
+  # Icone dos motivos criados pelo menu, por tipo.
+  Material:
+    EXPULSAR: LEATHER_BOOTS
+    AVISO: YELLOW_DYE
+    MUTAR: ORANGE_DYE
+    BANIR: IRON_AXE
+    BANIR_IP: DIAMOND_AXE
+    PRISAO: IRON_BARS
+  Criado: '&aMotivo &f{motivo}&a criado. Ele fica salvo em motivos-criados.yml.'
+  Nao criado: '&cNao foi possivel salvar o motivo (veja o console).'
+  Apagado: '&aMotivo &f{motivo}&a apagado.'
+  Nao apagado: '&cEsse motivo esta no punicoes.yml: apague por la.'
+
+Historico:
+  Ativa: '&cAtiva'
+  Encerrada: '&7Encerrada'
+  Registrada: '&7Registrada'
+  Revogada: '&aDesfeita por {staff}'
+  Lore prova:
+    - ''
+    - '&eClique: &fver a prova &7({mensagens} mensagens do chat)'
+  Lore sem prova:
+    - ''
+    - '&8Sem prova guardada'
+
+Registro:
+  Feitas por: 'feitas por {jogador}'
+  Sobre: 'sobre {jogador}'
+
+Reportes:
+  Sem StarReportar: '&cO historico de reportes vem do StarReportar, que nao esta instalado.'
+
+Anotacoes:
+  Salva: '&aAnotacao sobre &f{jogador}&a salva.'
+  Apagada: '&aAnotacao apagada.'
+
+Informacoes:
+  Linha alt: '&8- &f{nick} &7({ultima})'
+  Sem alts: '&7Nenhuma outra conta.'
+
+Vanish:
+  Ligado: '&aVanish ligado: os jogadores nao te veem mais.'
+  Desligado: '&cVanish desligado: voce esta visivel.'
+  Outro ligado: '&aVanish de &f{jogador}&a ligado.'
+  Outro desligado: '&cVanish de &f{jogador}&c desligado.'
+  Voltou oculto: '&aVoce entrou em vanish (estava assim quando saiu).'
+  Actionbar: '&a&lVANISH &7- os jogadores nao te veem'
+  Staff ligou: '&8[Staff] &f{jogador} &7entrou em vanish.'
+  Staff desligou: '&8[Staff] &f{jogador} &7saiu do vanish.'
+  # Mensagens falsas mostradas aos jogadores ao ligar/desligar (vazio desliga).
+  Saida falsa: '&e{jogador} saiu do jogo'
+  Entrada falsa: '&e{jogador} entrou no jogo'
+
+Modo staff:
+  Ligado: '&aModo staff ligado. Seu inventario foi guardado.'
+  Desligado: '&cModo staff desligado. Seu inventario voltou.'
+  Restaurado: '&aSeu inventario guardado no modo staff foi devolvido.'
+  Erro ao guardar: '&cNao foi possivel guardar seu inventario; o modo staff nao foi ligado.'
+  Clique num jogador: '&eClique com essa ferramenta em um jogador.'
+
+Congelar:
+  Titulo: '&b&lCONGELADO<nl>&fNao saia do servidor! Aguarde a staff.'
+  Titulo liberado: '&a&lLIBERADO<nl>&fObrigado pela paciencia.'
+  Congelado: |-
+    &8&m------------------------------------
+    &b&lVOCE FOI CONGELADO por {staff}
+    &fNao saia do servidor: sair agora e tratado como confissao.
+    &fResponda a staff no chat e siga as instrucoes.
+    &8&m------------------------------------
+  Lembrete: '&b&lCONGELADO! &fNao saia e aguarde a staff ({staff}).'
+  Descongelado: '&aVoce foi descongelado por &f{staff}&a.'
+  Comando bloqueado: '&cVoce esta congelado e nao pode usar comandos.'
+  Voce congelou: '&bVoce congelou &f{jogador}&b.'
+  Voce descongelou: '&aVoce descongelou &f{jogador}&a.'
+  Staff congelou: '&8[Staff] &f{staff} &7congelou &b{jogador}&7.'
+  Staff descongelou: '&8[Staff] &f{staff} &7descongelou &a{jogador}&7.'
+  Saiu congelado: '&8[Staff] &c{jogador} saiu do servidor congelado! &7(congelado por {staff})'
+  Ao entrar staff: '&8[Staff] &7Ha &b{quantidade} &7jogador(es) congelado(s) agora.'
+
+Espectar:
+  Espectando: '&aEspectando &f{jogador}&a. Use &f/espectar &apara voltar.'
+  Saiu: '&aVoce parou de espectar e voltou para onde estava.'
+  Alvo saiu: '&cO jogador que voce espectava saiu.'
+  Nao espectando: '&cVoce nao esta espectando ninguem.'
+  Voce mesmo: '&cVoce nao pode espectar a si mesmo.'
+  Actionbar: '&7Espectando &f{jogador} &8| &7/espectar para voltar'
+
+Inventario:
+  Olhando: '&7Vendo o inventario de &f{jogador} &8(so olhar)'
+  Editando: '&7Vendo o inventario de &f{jogador} &8(pode mexer)'
+  Ender olhando: '&7Vendo o bau do ender de &f{jogador} &8(so olhar)'
+  Ender editando: '&7Vendo o bau do ender de &f{jogador} &8(pode mexer)'
+  Voce mesmo: '&cAbra o seu proprio inventario com a tecla E.'
+
+Utilidades:
+  Curado: '&a{jogador} foi curado.'
+  Alimentado: '&a{jogador} foi alimentado.'
+  Inventario limpo: '&aO inventario de {jogador} foi limpo.'
+  Morto: '&a{jogador} foi morto.'
+
+Voo:
+  Ligado: '&aVoo ligado.'
+  Desligado: '&cVoo desligado.'
+  Alvo ligado: '&aVoo de &f{jogador}&a ligado.'
+  Alvo desligado: '&cVoo de &f{jogador}&c desligado.'
+
+Modo de jogo:
+  Proprio: '&aSeu modo de jogo agora e &f{modo}&a.'
+  Do alvo: '&aModo de jogo de &f{jogador}&a agora e &f{modo}&a.'
+
+Staff chat:
+  # {jogador} e {mensagem}; aceita placeholders do PlaceholderAPI.
+  Formato: '&8[&cStaff&8] &f{jogador}&7: &b{mensagem}'
+  Fixo ligado: '&aChat da staff fixo: tudo o que voce escrever vai so para a staff.'
+  Fixo desligado: '&cChat da staff fixo desligado: voce voltou ao chat normal.'
+
+Servidor:
+  Chat limpo: '&7O chat foi limpo por &f{staff}&7.'
+  Chat mutado: '&cO chat foi silenciado por &f{staff}&c.'
+  Chat liberado: '&aO chat foi liberado por &f{staff}&a.'
+  Chat esta mutado: '&cO chat esta silenciado pela staff.'
+  Horario: '&aAgora e &f{horario}&a em &f{mundo}&a.'
+  Clima: '&aClima de &f{mundo}&a: &f{clima}&a.'
+  Itens removidos: '&a{quantidade} itens removidos do chao.'
+  Mobs removidos: '&a{quantidade} monstros removidos.'
+
+Mineracao:
+  Alerta: '&8[&cXray&8] &f{jogador} &7minerou &c{quantidade} {minerio} &7em {minutos} min. &e[Clique para ver]'
+  Alerta dica: '&7Abrir o painel de {jogador}'
+
+Testes:
+  Knockback no ar: '&c{jogador} precisa estar no chao para o teste de knockback.'
+  Knockback iniciado: '&7Empurrando &f{jogador}&7...'
+  Knockback normal: '&aKnockback de &f{jogador}&a normal: andou &f{distancia}&a blocos (minimo {minimo}).'
+  Knockback suspeito: '&c&lSUSPEITO! &c{jogador} andou so &f{distancia}&c blocos com o empurrao (minimo {minimo}). &7Confira se nao havia parede atras.'
+  Voo liberado: '&c{jogador} tem voo liberado; o teste nao faz sentido.'
+  Voo iniciado: '&7Jogando &f{jogador}&7 para cima e observando a queda...'
+  Voo normal: '&aVoo de &f{jogador}&a normal: subiu {subiu} e caiu {caiu} blocos.'
+  Voo suspeito: '&c&lSUSPEITO! &c{jogador} subiu {subiu} blocos e ficou no ar (caiu so {caiu}).'
+  CPS iniciado: '&7Contando os cliques de &f{jogador}&7 por {segundos}s...'
+  CPS ja rodando: '&eO CPS de {jogador} ja esta sendo contado; voce vai receber o resultado tambem.'
+  CPS actionbar: '&7CPS de &f{jogador}&7: &e{cps} &8| &7max &c{maximo} &8| &7{restante}s'
+  CPS normal: '&aCPS de &f{jogador}&a: media {media}, maximo {maximo} (limite {limite}).'
+  CPS suspeito: '&c&lSUSPEITO! &cCPS de {jogador}: media {media}, maximo &f{maximo}&c (limite {limite}).'
+  Isca sem lugar: '&cNao achei pedra fechada em volta de {jogador} para esconder as iscas. Tente com ele no subsolo.'
+  Isca ja rodando: '&eJa ha um teste de isca rodando em {jogador}.'
+  Isca iniciada: '&7{quantidade} minerios falsos escondidos em volta de &f{jogador}&7 (so ele ve). Teste de {segundos}s.'
+  Isca perto: '&e{jogador} chegou perto de uma isca &7({perto}/{total})'
+  Isca achada: '&c{jogador} cavou ate uma isca! &7({achadas}/{total})'
+  Isca normal: '&aIsca de xray em &f{jogador}&a: {achadas} cavadas e {perto} visitadas de {total} em {tempo}. Nada suspeito.'
+  Isca suspeito: '&c&lSUSPEITO DE XRAY! &c{jogador} cavou ate &f{achadas}&c e chegou perto de &f{perto}&c iscas (de {total}) em {tempo}.'
+  Isca alvo saiu: '&7({jogador} saiu do servidor durante o teste.)'
+
+Etiquetas:
+  Sim: '&aSim'
+  Nao: '&cNao'
+  Ligado: '&aLigado'
+  Desligado: '&cDesligado'
+  Online: '&aOnline'
+  Offline: '&cOffline'
+  Permanente: 'Permanente'
+  Permanente sufixo: 'permanente'
+  Temporario sufixo: 'temporario'
+  Sem motivo: 'Nao informado'
+  Nenhuma: 'Nenhuma'
+  Nunca: 'Nunca'
+  Agora: 'Agora (online)'
+  Desconhecida: 'Desconhecida'
+  Escondido: '&8(sem permissao)'
+  Todos: 'todas'
+  Normal: '&aNormal'
+  Acima do alerta: '&cAcima do alerta'
+  Horario dia: 'dia'
+  Horario noite: 'noite'
+  Sol: 'sol'
+  Chuva: 'chuva'
+  Dia: 'd'
+  Hora: 'h'
+  Minuto: 'min'
+  Segundo: 's'
+  Sem cargo: '-'
+  Ativa: '&cAtiva'
+  Encerrada: '&7Encerrada'
+  Abertas: 'abertas'
+  Todas: 'todas'
+  Todo o periodo: 'todo o periodo'
+  Com prova: '&aCom prova'
+  Sem prova: '&8Sem prova'
+  Sem resposta: '-'
+  Contestacao aberta: '&eAberta'
+  Contestacao aprovada: '&aAprovada'
+  Contestacao negada: '&cNegada'
+  Estatisticas membros: 'Por membro'
+  Estatisticas motivos: 'Por motivo'
+  Estatisticas semanas: 'Por semana'
+  Discord tipo: 'Punicao'
+  Discord aplicada por: 'Aplicada por'
+  Discord motivo: 'Motivo'
+  Discord pedido: 'O que o jogador escreveu'
+  Discord julgada por: 'Julgada por'
+  Discord resposta: 'Resposta'
+  Discord por tipo: 'Por tipo'
+  Discord por membro: 'Quem mais puniu'
+  Discord por motivo: 'Motivos mais comuns'
+  Discord contestacoes: 'Contestacoes'
+  Acoes:
+    CONGELAR: 'Congelado'
+    DESCONGELAR: 'Descongelado'
+    VER_INVENTARIO: 'Inventario visto'
+    VER_ENDER: 'Bau do ender visto'
+    TELEPORTAR: 'Teleporte ate ele'
+    PUXAR: 'Puxado'
+    TP_OCULTO: 'Teleporte oculto'
+    ESPECTAR: 'Espectado'
+    TESTE_KNOCKBACK: 'Teste de knockback'
+    TESTE_VOO: 'Teste de voo'
+    TESTE_CPS: 'Teste de CPS'
+    TESTE_XRAY: 'Isca de xray'
+    IP_NOVO_STAFF: 'Entrou de IP novo (staff)'
+    LIBERAR_STAFF: 'Staff liberado'
+    VOLUME_INCOMUM: 'Volume incomum de punicoes'
+    CURAR: 'Curado'
+    ALIMENTAR: 'Alimentado'
+    LIMPAR_INVENTARIO: 'Inventario limpo'
+    MATAR: 'Morto pela staff'
+    GAMEMODE: 'Modo de jogo trocado'
+    VOO: 'Voo trocado'
+    ANOTACAO: 'Anotacao escrita'
+  Tipos:
+    EXPULSAR: 'Expulsao'
+    AVISO: 'Aviso'
+    MUTAR: 'Silenciamento'
+    BANIR: 'Banimento'
+    BANIR_IP: 'Banimento de IP'
+    PRISAO: 'Prisao'
+  Modos:
+    SURVIVAL: 'Sobrevivencia'
+    CREATIVE: 'Criativo'
+    ADVENTURE: 'Aventura'
+    SPECTATOR: 'Espectador'
+  Estados reporte:
+    ABERTO: '&eAberto'
+    ANALISE: '&6Em analise'
+    ACEITO: '&aAceito'
+    NEGADO: '&cNegado'
+    ARQUIVADO: '&7Arquivado'
+
+Falha no banco: '&cO banco de dados nao respondeu. Tente de novo em instantes.'
+
+# ------------------------------------------------------------------ 1.1.0
+# Ajuda do /staradmin: o cabecalho e uma linha por subcomando (montada pela
+# lista real do plugin; a descricao de cada um fica na chave com o nome dele).
+Ajuda:
+  Cabecalho: |-
+    &8&m-------------&r &cStarAdmin &8&m-------------
+    &f/admin [jogador] &7- painel da staff
+    &f/checar <jogador> &7- tudo sobre o jogador
+    &f/investigar <jogador> &7ou &f/investigar ip <ip> &7- IPs, contas e linha do tempo
+    &f/vanish [jogador] &7- some para os jogadores
+    &f/modostaff &7- ferramentas da staff na hotbar
+    &f/congelar <jogador> &7- congela e descongela
+    &f/espectar [jogador|sair] &7- assiste de dentro do jogador
+    &f/tpoculto <jogador> &7- teleporte sem ser visto
+    &f/verinv &7e &f/verender <jogador> &7- inventarios
+    &f/sc [mensagem] &7- chat da staff
+    &f/contestar &7- (jogadores) pede revisao de uma punicao
+  Linha: '&f/{comando} {sub}{uso} &7- {descricao}'
+  info: 'versao, motor, banco e o que esta ligado'
+  recarregar: 'recarrega os arquivos de config'
+  setprisao: 'define a prisao do motor interno onde voce esta'
+  soltar: 'solta um preso do motor interno'
+  contestacoes: 'abre a fila de contestacoes (todas = inclusive as julgadas)'
+  estatisticas: 'punicoes por membro, por motivo e por semana'
+  resumo: 'resumo da semana passada (enviar = manda no Discord agora)'
+  liberar: 'libera um staff bloqueado (IP novo ou volume incomum)'
+  pin: 'define o seu PIN para se liberar de um IP novo'
+  confirmar: 'confirma o seu PIN quando entrou de um IP novo'
+
+Cargos:
+  admin: '&cAdmin'
+  moderador: '&9Moderador'
+  ajudante: '&aAjudante'
+
+Provas:
+  Marca bloqueada: ' (bloqueada)'
+  Texto contexto: "Momento da punicao: {horario}\nMundo: {mundo} | Local: {local}\nServidor: {servidor} | Jogador: {situacao}"
+  Titulo chat: 'Ultimas mensagens do chat:'
+  Sem chat: '&7(nenhuma mensagem nos ultimos minutos)'
+  Escalonamento: '&7Reincidencia: &f{vez}a vez &7(grupo {grupo})'
+  Sem prova: '&cEssa punicao nao tem prova guardada (aplicada antes da 1.1.0 ou com as provas desligadas).'
+  Mundo de outro servidor: '&cEsse local e do servidor &f{servidor}&c: nao da para ir ate ele daqui.'
+  Teleportado: '&aVoce foi ate o local da punicao (&f{local}&a em &f{mundo}&a).'
+
+Contestacoes:
+  Desligado: '&cAs contestacoes estao desligadas neste servidor.'
+  Nada para contestar: '&aVoce nao tem nenhuma punicao para contestar (prazo: {dias} dias).'
+  Digite: '&eEscreva no chat por que a sua punicao (&f{tipo}&e) foi injusta. Minimo de {minimo} letras.'
+  Texto curto: '&cExplique melhor: escreva pelo menos {minimo} letras.'
+  Espere: '&cEspere &f{tempo}&c para pedir outra revisao.'
+  Ja aberta: '&eVoce ja contestou essa punicao; espere a staff responder.'
+  Ja julgada: '&cEssa punicao ja foi contestada e julgada.'
+  Limite: '&cVoce ja tem {maximo} contestacoes abertas. Espere a staff responder.'
+  Enviada: '&aContestacao &f#{id}&a enviada! Outro membro da staff vai analisar e voce sera avisado.'
+  Aviso staff: '&8[&eContestacao&8] &f{jogador} &7contestou um(a) &f{tipo} &7(#{id}). &e[Clique para abrir a fila]'
+  Dica abrir: '&7Abrir a fila de contestacoes'
+  Ao entrar staff: '&8[&eContestacao&8] &7Ha &f{quantidade} &7contestacao(oes) esperando. &e[Clique para abrir]'
+  Nao julga a propria: '&cVoce aplicou essa punicao: outro membro da staff precisa julgar.'
+  Nao julga a propria curto: '&cVoce aplicou: outro staff julga'
+  Sem permissao de julgar: '&cVoce pode ver, mas nao julgar'
+  Pode julgar: '&aVoce pode julgar'
+  Punicao sumiu: '&eA punicao nao esta mais no historico; a contestacao sera fechada assim mesmo.'
+  Ja decidida: '&eOutro membro da staff ja decidiu essa contestacao.'
+  Aprovou: '&aContestacao &f#{id}&a de &f{jogador}&a aprovada: a punicao foi desfeita.'
+  Negou: '&cContestacao &f#{id}&c de &f{jogador}&c negada.'
+  Jogador aprovada: '&a&lCONTESTACAO APROVADA! &aSua punicao (&f{tipo}&a) foi desfeita por &f{staff}&a. &7Resposta: &f{resposta}'
+  Jogador negada: '&c&lCONTESTACAO NEGADA. &cSua punicao (&f{tipo}&c) foi mantida por &f{staff}&c. &7Resposta: &f{resposta}'
+  Digite resposta aprovar: '&eEscreva a resposta para &f{jogador}&e (ela aparece para o jogador).'
+  Digite resposta negar: '&eEscreva por que a contestacao de &f{jogador}&e foi negada (o jogador le).'
+  Revogue no StarPunicoes: '&eNao deu para desfazer a punicao #{id} direto no StarPunicoes: desfaca por la.'
+  Material:
+    EXPULSAR: LEATHER_BOOTS
+    AVISO: YELLOW_DYE
+    MUTAR: ORANGE_DYE
+    BANIR: DIAMOND_AXE
+    BANIR_IP: TNT
+    PRISAO: IRON_BARS
+  Material estado:
+    ABERTA: WRITABLE_BOOK
+    APROVADA: LIME_DYE
+    NEGADA: RED_DYE
+
+Estatisticas:
+  Ultimos dias: 'ultimos {dias} dias'
+
+Investigacao:
+  Uso: '&cUse: &f/{comando} <jogador> &cou &f/{comando} ip <ip> &7(189.40.* busca pelo comeco)'
+  Digite IP: '&eDigite o IP (ou o comeco dele com *, ex.: &f189.40.*&e).'
+  IP invalido: '&c"{ip}" nao parece um IP.'
+  Ninguem no IP: '&7Nenhuma conta usou o IP &f{ip}&7.'
+  Sem StarRegistros: '&cO atalho dos registros precisa do StarRegistros instalado.'
+  Conta banida: '&cBanida'
+  Conta limpa: '&aSem ban'
+
+Linha do tempo:
+  Primeira entrada: '&aPrimeira entrada no servidor'
+  Ultima visita: '&7Ultima visita'
+  Primeiro IP: '&bPrimeiro IP registrado'
+  IP novo: '&bEntrou por um IP novo'
+  Detalhe IP: '{ip} ({vezes} entradas)'
+  Punicao: '&c{tipo} &7por &f{staff}'
+  Detalhe punicao: '{motivo} ({duracao})'
+  Detalhe revogada: '{motivo} ({duracao}) - desfeita por {revogada_por}'
+  Acao: '&e{acao} &7por &f{staff}'
+  Anotacao: '&dAnotacao de &f{staff}'
+  Contestacao: '&6Contestou: {tipo}'
+  Contestacao decidida: '&6Contestacao {estado} &7por &f{staff}'
+  Reporte: '&4Reportado por &f{autor}'
+
+Discord:
+  Contestacao aberta: 'Contestacao #{id} aberta por {jogador}'
+  Contestacao decidida: 'Contestacao #{id} de {jogador}: {estado}'
+  Resumo titulo: 'Resumo semanal da staff ({de} a {ate})'
+  Resumo descricao: "**{total}** punicoes na semana ({variacao} contra as {anterior} da anterior).\n{revogadas} foram desfeitas."
+  Resumo contestacoes: 'Abertas: {abertas} | Aprovadas: {aprovadas} | Negadas: {negadas}'
+  Alerta IP novo titulo: 'Staff entrou de um IP novo: {staff}'
+  Alerta IP novo: '{staff} entrou no servidor {servidor} de um IP que nao foi confirmado e esta bloqueado ate um admin liberar (/staradmin liberar {staff}).'
+  Alerta volume titulo: 'Punicoes em volume incomum: {staff}'
+  Alerta volume: '{staff} aplicou {quantidade} punicoes em {minutos} minutos no servidor {servidor}.'
+
+Protecao:
+  Punicoes bloqueadas: '&cSuas punicoes pelo painel estao bloqueadas. Fale com um admin.'
+  Titulo bloqueado: '&c&lIP NOVO<nl>&fConfirme sua identidade para usar a staff'
+  Bloqueado com pin: '&cVoce entrou de um IP novo: a staff esta bloqueada. Use &f/staradmin confirmar <pin>&c ou peca para um admin liberar.'
+  Bloqueado sem pin: '&cVoce entrou de um IP novo: a staff esta bloqueada ate um admin liberar (&f/staradmin liberar {staff}&c). Depois, defina um PIN com &f/staradmin pin <pin>&c.'
+  Alerta IP novo: '&8[&cSeguranca&8] &f{staff} &7entrou de um IP novo (&f{ip}&7) e foi bloqueado. &a[Clique para liberar]'
+  Dica liberar: '&7Liberar este staff'
+  Alerta IP novo rede: '{staff} entrou de um IP novo e foi bloqueado.'
+  Liberado: '&aVoce foi liberado por &f{staff}&a. Bom trabalho!'
+  Liberou: '&a{staff} liberado.'
+  Nao estava bloqueado: '&e{staff} nao estava bloqueado.'
+  Comando bloqueado: '&cStaff bloqueado por IP novo: use &f/staradmin confirmar <pin> &cou espere um admin.'
+  Chat bloqueado: '&cStaff bloqueado por IP novo: o chat volta depois da confirmacao.'
+  Pin bloqueado: '&cConfirme o IP antes de trocar o PIN.'
+  Pin invalido: '&cO PIN precisa ter de 4 a 32 letras ou numeros.'
+  Pin definido: '&aPIN definido. Se entrar de um IP novo, use &f/staradmin confirmar <pin>&a.'
+  Nao bloqueado: '&aVoce nao esta bloqueado.'
+  Sem pin: '&cVoce nao tem PIN: peca para um admin liberar.'
+  Expulso pin: '&cPIN errado 3 vezes.'
+  Pin errado: '&cPIN errado. Restam &f{restam}&c tentativas.'
+  Alerta volume: '&8[&cSeguranca&8] &f{staff} &7aplicou &c{quantidade} &7punicoes em {minutos} min. &e[Clique para liberar]'
+  Alerta volume bloqueado: '&8[&cSeguranca&8] &f{staff} &7aplicou &c{quantidade} &7punicoes em {minutos} min e foi bloqueado de punir. &a[Clique para liberar]'
+  Alerta volume rede: '{staff} aplicou {quantidade} punicoes em {minutos} min.'
+
+Rede:
+  Alerta: '&8[&cRede&8] &7({servidor}) &f{texto}'

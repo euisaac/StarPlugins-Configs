@@ -3,28 +3,42 @@
 #
 #  Cada menu: Titulo, Linhas (1 a 6), Fundo (item que preenche o vazio) e Itens.
 #  Cada item: Slot (ou Slots: [..]), Material, Nome, Lore, Brilho, Quantidade,
-#  Dono (cabeça: '{jogador}' = o jogador escolhido, '{staff}' = você), Textura,
-#  Permissao (sem ela o botão some), Acao e "Acao direito" (clique direito).
-#  "Mostrar se:" esconde o item fora da condição (online, offline, banido,
+#  Dono (cabeca: '{jogador}' = o jogador escolhido, '{staff}' = voce), Textura,
+#  Permissao (sem ela o botao some), Acao e "Acao direito" (clique direito).
+#  "Mostrar se:" esconde o item fora da condicao (online, offline, banido,
 #  mutado, preso, congelado, starpunicoes, starreportar, motor-interno...;
 #  "!" na frente inverte). "Estado:" + "Ligado:" troca o visual (e a Acao, se
-#  a seção Ligado tiver uma) quando a condição vale: vanish, modo-staff,
+#  a secao Ligado tiver uma) quando a condicao vale: vanish, modo-staff,
 #  staff-chat, voo, espectando, congelado, voo-alvo, chat-mutado...
 #
-#  AÇÕES (Acao aceita uma ou uma lista):
-#   Navegar: fechar, voltar, atualizar, principal, menu <Seção>, jogadores, offline,
+#  ACOES (Acao aceita uma ou uma lista):
+#   Navegar: fechar, voltar, atualizar, principal, menu <Secao>, jogadores, offline,
 #            escolher <GERENCIAR|TP_OCULTO|ESPECTAR|TELEPORTAR|PUXAR|INFORMACOES>,
 #            staff-online, log
-#   Você:    vanish, modo-staff, staff-chat, voo, gamemode <MODO>, tp-aleatorio, espectar-sair
+#   Voce:    vanish, modo-staff, staff-chat, voo, gamemode <MODO>, tp-aleatorio, espectar-sair
 #   Servidor: limpar-chat, mutar-chat, dia, noite, sol, chuva, limpar-itens, matar-mobs, recarregar
 #   Jogador: gerenciar, informacoes, historico, reportes, anotacoes, acoes, mineracao,
 #            punir <TIPO> [permanente|temporario], revogar <TIPO>,
 #            teleportar, puxar, tp-oculto, espectar, congelar, ver-inventario, ver-ender,
 #            curar, alimentar, limpar-inventario, matar, gamemode-alvo <MODO>, voo-alvo,
 #            testar-knockback, testar-voo, testar-cps, testar-xray
+#   1.1.0:   contestacoes [todas], estatisticas [membros|motivos|semanas|periodo], buscar-ip,
+#            investigar, linha-do-tempo, contas-relacionadas, ips, registros (StarRegistros),
+#            contestacoes-alvo
 #   Livres:  '[jogador] comando', '[console] comando', '[mensagem] texto'
 #
-#  Menus novos: crie uma seção com Titulo/Linhas/Itens e abra com 'menu <Seção>'.
+#  LAYOUT POR CARGO (cargos em config.yml, Cargos.Lista): um item com
+#  "Cargos: [moderador, admin]" so aparece para esses cargos, e uma tela com
+#  "Itens por cargo: { ajudante: { ...itens... } }" troca os itens inteiros
+#  para aquele cargo. Staff sem cargo nenhum ve o layout padrao inteiro.
+#  Condicoes novas do "Mostrar se:": starregistros, contestacoes, escalonamento, rede.
+#  Placeholders novos em toda tela: {contestacoes} {cargo}.
+#
+#  BOTOES NOVOS (com "Desde:") aparecem sozinhos para quem ja tinha este
+#  arquivo, se o slot estiver livre. Para tirar um, copie o item para a
+#  tela com "Slot: -1".
+#
+#  Menus novos: crie uma secao com Titulo/Linhas/Itens e abra com 'menu <Secao>'.
 #
 #  Placeholders em toda tela: {staff} {online} {max} {staff_online} {ocultos}
 #  {congelados} {vanish} {modo_staff} {staff_chat} {voo} {meu_modo} {tps}
@@ -75,17 +89,17 @@ Principal:
       Dono: '{staff}'
       Nome: '&c&lPainel da Staff'
       Lore:
-        - '&7Olá, &f{staff}&7!'
+        - '&7Ola, &f{staff}&7!'
         - ''
         - '&7Online: &f{online}&7/&f{max} &8| &7Staff: &f{staff_online}'
         - '&7Em vanish: &f{ocultos} &8| &7Congelados: &f{congelados}'
         - '&7TPS: {tps_cor}{tps} &8| &7RAM: &f{ram}&7/&f{ram_max} MB'
-        - '&7Punições por: &f{motor}'
+        - '&7Punicoes por: &f{motor}'
       Acao: ''
     vitima:
       Slot: 31
       Material: PAPER
-      Nome: '&e&lSelecione a vítima'
+      Nome: '&e&lSelecione a vitima'
       Lore:
         - '&7Escolha o jogador para punir,'
         - '&7testar, espectar e muito mais.'
@@ -97,7 +111,7 @@ Principal:
     staff:
       Slot: 29
       Material: NETHER_STAR
-      Nome: '&b&lÁrea da staff'
+      Nome: '&b&lArea da staff'
       Lore:
         - '&7Vanish, TP silencioso, espectar,'
         - '&7modo de jogo, modo staff e chat.'
@@ -107,7 +121,7 @@ Principal:
       Material: COMPARATOR
       Nome: '&6&lServidor'
       Lore:
-        - '&7Desempenho, chat, horário,'
+        - '&7Desempenho, chat, horario,'
         - '&7clima e limpeza.'
       Permissao: 'staradmin.servidor'
       Acao: 'menu Servidor'
@@ -128,7 +142,7 @@ Principal:
       Material: BLAZE_ROD
       Nome: '&fModo staff: {modo_staff}'
       Lore:
-        - '&7Guarda seu inventário e dá as'
+        - '&7Guarda seu inventario e da as'
         - '&7ferramentas da staff na hotbar.'
       Permissao: 'staradmin.modostaff'
       Acao: 'modo-staff'
@@ -148,10 +162,43 @@ Principal:
       Material: RED_DYE
       Nome: '&cFechar'
       Acao: 'fechar'
+    contestacoes:
+      Desde: '1.1.0'
+      Slot: 38
+      Material: WRITABLE_BOOK
+      Nome: '&6&lContestacoes &7({contestacoes} abertas)'
+      Lore:
+        - '&7Jogadores pedindo revisao de punicao.'
+        - '&7Outro membro da staff aprova ou nega.'
+      Permissao: 'staradmin.contestacoes'
+      Acao: 'contestacoes'
+      Estado: contestacoes
+      Ligado:
+        Brilho: true
+    estatisticas:
+      Desde: '1.1.0'
+      Slot: 42
+      Material: PAINTING
+      Nome: '&d&lEstatisticas'
+      Lore:
+        - '&7Punicoes por membro, por motivo'
+        - '&7e por semana.'
+      Permissao: 'staradmin.estatisticas'
+      Acao: 'estatisticas'
+    buscar-ip:
+      Desde: '1.1.0'
+      Slot: 13
+      Material: COMPASS
+      Nome: '&bBuscar por IP'
+      Lore:
+        - '&7Quem ja entrou por um IP'
+        - '&7(ou por um bloco: 189.40.*).'
+      Permissao: 'staradmin.ver.ip'
+      Acao: 'buscar-ip'
 
-# --------------------------------------------------------- área da staff
+# --------------------------------------------------------- area da staff
 Staff:
-  Titulo: '&8Área da staff'
+  Titulo: '&8Area da staff'
   Linhas: 5
   Fundo:
     Material: GRAY_STAINED_GLASS_PANE
@@ -163,7 +210,7 @@ Staff:
       Nome: '&fVanish: {vanish}'
       Lore:
         - '&7Some do mundo e da lista do TAB.'
-        - '&7Não pega itens, não é mirado por monstros.'
+        - '&7Nao pega itens, nao e mirado por monstros.'
       Permissao: 'staradmin.vanish'
       Acao: 'vanish'
       Estado: vanish
@@ -175,8 +222,8 @@ Staff:
       Material: ENDER_PEARL
       Nome: '&5TP silencioso'
       Lore:
-        - '&7Liga o vanish e teleporta até'
-        - '&7o jogador sem ninguém ver.'
+        - '&7Liga o vanish e teleporta ate'
+        - '&7o jogador sem ninguem ver.'
       Permissao: 'staradmin.tpoculto'
       Acao: 'escolher TP_OCULTO'
     espectar:
@@ -184,15 +231,15 @@ Staff:
       Material: ENDER_EYE
       Nome: '&dEspectar'
       Lore:
-        - '&7Modo espectador já dentro do jogador,'
-        - '&7vendo o que ele vê. Sem sair do vanish.'
+        - '&7Modo espectador ja dentro do jogador,'
+        - '&7vendo o que ele ve. Sem sair do vanish.'
       Permissao: 'staradmin.espectar'
       Acao: 'escolher ESPECTAR'
       Estado: espectando
       Ligado:
         Nome: '&dParar de espectar'
         Lore:
-          - '&7Volta para onde você estava.'
+          - '&7Volta para onde voce estava.'
         Brilho: true
         Acao: 'espectar-sair'
     gamemode:
@@ -209,7 +256,7 @@ Staff:
       Nome: '&fModo staff: {modo_staff}'
       Lore:
         - '&7Ferramentas na hotbar: teleporte,'
-        - '&7ver inventário, congelar, knockback...'
+        - '&7ver inventario, congelar, knockback...'
       Permissao: 'staradmin.modostaff'
       Acao: 'modo-staff'
       Estado: modo-staff
@@ -220,8 +267,8 @@ Staff:
       Material: OAK_SIGN
       Nome: '&fChat da staff fixo: {staff_chat}'
       Lore:
-        - '&7Tudo o que você escrever vai'
-        - '&7só para a staff. Atalho: &f#mensagem'
+        - '&7Tudo o que voce escrever vai'
+        - '&7so para a staff. Atalho: &f#mensagem'
       Permissao: 'staradmin.staffchat'
       Acao: 'staff-chat'
       Estado: staff-chat
@@ -242,7 +289,7 @@ Staff:
       Dono: '{staff}'
       Nome: '&bStaff online &7({staff_online})'
       Lore:
-        - '&7Quem está on, em vanish ou no modo staff.'
+        - '&7Quem esta on, em vanish ou no modo staff.'
       Acao: 'staff-online'
     jogadores:
       Slot: 22
@@ -272,7 +319,7 @@ Modo de jogo:
     sobrevivencia:
       Slot: 10
       Material: IRON_SWORD
-      Nome: '&fSobrevivência'
+      Nome: '&fSobrevivencia'
       Acao: 'gamemode SURVIVAL'
     criativo:
       Slot: 12
@@ -308,7 +355,7 @@ Servidor:
       Material: CLOCK
       Nome: '&6Desempenho'
       Lore:
-        - '&7TPS agora: {tps_cor}{tps} &8| &7média 1 min: &f{tps_minuto}'
+        - '&7TPS agora: {tps_cor}{tps} &8| &7media 1 min: &f{tps_minuto}'
         - '&7RAM: &f{ram}&7/&f{ram_max} MB'
         - '&7Entidades: &f{entidades} &8| &7Chunks: &f{chunks}'
         - '&7Mundos: &f{mundos} &8| &7Online: &f{online}'
@@ -320,14 +367,14 @@ Servidor:
       Material: PAPER
       Nome: '&fLimpar o chat'
       Lore:
-        - '&7A staff não perde o chat.'
+        - '&7A staff nao perde o chat.'
       Acao: 'limpar-chat'
     mutar-chat:
       Slot: 20
       Material: OAK_SIGN
       Nome: '&fChat silenciado: {chat_mutado}'
       Lore:
-        - '&7Só a staff fala enquanto estiver ligado.'
+        - '&7So a staff fala enquanto estiver ligado.'
       Acao: 'mutar-chat'
       Estado: chat-mutado
       Ligado:
@@ -337,7 +384,7 @@ Servidor:
       Material: SUNFLOWER
       Nome: '&eDeixar de dia'
       Lore:
-        - '&7No mundo em que você está.'
+        - '&7No mundo em que voce esta.'
       Acao: 'dia'
     noite:
       Slot: 22
@@ -357,7 +404,7 @@ Servidor:
     limpar-itens:
       Slot: 25
       Material: HOPPER
-      Nome: '&fLimpar itens do chão'
+      Nome: '&fLimpar itens do chao'
       Lore:
         - '&7Em todos os mundos.'
       Acao: 'limpar-itens'
@@ -396,14 +443,14 @@ Alvo:
       Nome: '&f{jogador} {status}'
       Lore:
         - '&7Avisos: &e{avisos} &8| &7Reportes abertos: &c{reportes}'
-        - '&7Próxima punição automática: {proxima_punicao}'
+        - '&7Proxima punicao automatica: {proxima_punicao}'
         - '&7Banido: {banido} &8| &7Silenciado: {mutado} &8| &7Preso: {preso}'
         - '&7Congelado: {congelado}'
         - ''
-        - '&eClique para ver todas as informações'
+        - '&eClique para ver todas as informacoes'
       Permissao: 'staradmin.informacoes'
       Acao: 'informacoes'
-    # -------- punições
+    # -------- punicoes
     expulsar:
       Slot: 10
       Material: LEATHER_BOOTS
@@ -419,7 +466,7 @@ Alvo:
       Nome: '&eDar aviso'
       Lore:
         - '&7Avisos: &f{avisos}'
-        - '&7Próxima punição automática:'
+        - '&7Proxima punicao automatica:'
         - '&7{proxima_punicao}'
       Permissao: 'staradmin.punir.aviso'
       Acao: 'punir AVISO'
@@ -429,7 +476,7 @@ Alvo:
       Nome: '&6Silenciar'
       Lore:
         - '&7Silenciado agora: {mutado}'
-        - '&7Até: &f{mute_expira}'
+        - '&7Ate: &f{mute_expira}'
       Permissao: 'staradmin.punir.mutar'
       Acao: 'punir MUTAR'
     reportes:
@@ -455,7 +502,7 @@ Alvo:
     banir-temp:
       Slot: 15
       Material: IRON_AXE
-      Nome: '&cBanir temporário'
+      Nome: '&cBanir temporario'
       Lore:
         - '&7Motivos com prazo.'
       Permissao: 'staradmin.punir.banir'
@@ -471,13 +518,13 @@ Alvo:
     banir-ip-temp:
       Slot: 19
       Material: TNT_MINECART
-      Nome: '&cBanir o IP temporário'
+      Nome: '&cBanir o IP temporario'
       Permissao: 'staradmin.punir.banirip'
       Acao: 'punir BANIR_IP temporario'
     prisao:
       Slot: 20
       Material: IRON_BARS
-      Nome: '&8Prisão'
+      Nome: '&8Prisao'
       Lore:
         - '&7Preso agora: {preso}'
       Permissao: 'staradmin.punir.prender'
@@ -487,8 +534,8 @@ Alvo:
       Material: PACKED_ICE
       Nome: '&bCongelar'
       Lore:
-        - '&7Para a verificação: não anda,'
-        - '&7não usa comandos, não toma dano.'
+        - '&7Para a verificacao: nao anda,'
+        - '&7nao usa comandos, nao toma dano.'
       Permissao: 'staradmin.congelar'
       Mostrar se: online
       Acao: 'congelar'
@@ -502,7 +549,7 @@ Alvo:
     historico:
       Slot: 22
       Material: BOOK
-      Nome: '&fHistórico de punições'
+      Nome: '&fHistorico de punicoes'
       Lore:
         - '&7Registradas: &f{punicoes}'
       Permissao: 'staradmin.historico'
@@ -510,7 +557,7 @@ Alvo:
     anotacoes:
       Slot: 23
       Material: WRITABLE_BOOK
-      Nome: '&fAnotações da staff'
+      Nome: '&fAnotacoes da staff'
       Lore:
         - '&7O que a staff anotou sobre ele.'
       Permissao: 'staradmin.anotacoes'
@@ -518,7 +565,7 @@ Alvo:
     revogar:
       Slot: 24
       Material: MILK_BUCKET
-      Nome: '&aDesfazer punições'
+      Nome: '&aDesfazer punicoes'
       Lore:
         - '&7Desbanir, desmutar, soltar...'
       Permissao: 'staradmin.revogar'
@@ -533,7 +580,7 @@ Alvo:
     teleportar:
       Slot: 28
       Material: COMPASS
-      Nome: '&aTeleportar até ele'
+      Nome: '&aTeleportar ate ele'
       Permissao: 'staradmin.teleportar'
       Mostrar se: online
       Acao: 'teleportar'
@@ -549,7 +596,7 @@ Alvo:
     puxar:
       Slot: 30
       Material: FISHING_ROD
-      Nome: '&aPuxar até você'
+      Nome: '&aPuxar ate voce'
       Permissao: 'staradmin.teleportar'
       Mostrar se: online
       Acao: 'puxar'
@@ -566,21 +613,21 @@ Alvo:
     inventario:
       Slot: 32
       Material: CHEST
-      Nome: '&eVer inventário'
+      Nome: '&eVer inventario'
       Permissao: 'staradmin.inventario'
       Mostrar se: online
       Acao: 'ver-inventario'
     ender:
       Slot: 33
       Material: ENDER_CHEST
-      Nome: '&5Ver baú do ender'
+      Nome: '&5Ver bau do ender'
       Permissao: 'staradmin.inventario'
       Mostrar se: online
       Acao: 'ver-ender'
     informacoes:
       Slot: 34
       Material: NAME_TAG
-      Nome: '&fInformações'
+      Nome: '&fInformacoes'
       Lore:
         - '&7IP, ping, contas no mesmo IP,'
         - '&7local, vida, primeira entrada...'
@@ -602,18 +649,18 @@ Alvo:
       Material: DIAMOND_ORE
       Nome: '&bTestar xray (isca)'
       Lore:
-        - '&7Esconde minérios falsos na pedra que'
-        - '&7só ele vê. Quem cava direto até eles'
-        - '&7está vendo através da pedra.'
+        - '&7Esconde minerios falsos na pedra que'
+        - '&7so ele ve. Quem cava direto ate eles'
+        - '&7esta vendo atraves da pedra.'
       Permissao: 'staradmin.testes'
       Mostrar se: online
       Acao: 'testar-xray'
     mineracao:
       Slot: 39
       Material: DIAMOND_PICKAXE
-      Nome: '&bMineração recente'
+      Nome: '&bMineracao recente'
       Lore:
-        - '&7Minérios contra pedra nas últimas horas.'
+        - '&7Minerios contra pedra nas ultimas horas.'
       Permissao: 'staradmin.xray'
       Acao: 'mineracao'
     cps:
@@ -631,7 +678,7 @@ Alvo:
       Nome: '&fTestar voo'
       Lore:
         - '&7Joga o jogador para cima e observa'
-        - '&7se ele cai (a queda não machuca).'
+        - '&7se ele cai (a queda nao machuca).'
       Permissao: 'staradmin.testes'
       Mostrar se: online
       Acao: 'testar-voo'
@@ -657,7 +704,7 @@ Alvo:
     limpar:
       Slot: 48
       Material: LAVA_BUCKET
-      Nome: '&cLimpar inventário'
+      Nome: '&cLimpar inventario'
       Permissao: 'staradmin.utilidades'
       Mostrar se: online
       Acao: 'limpar-inventario'
@@ -672,7 +719,36 @@ Alvo:
       Nome: '&4Matar'
       Permissao: 'staradmin.utilidades'
       Mostrar se: online
+      # Layout por cargo: so estes cargos veem (quem nao tem cargo ve tudo).
+      Cargos: [moderador, admin]
       Acao: 'matar'
+    investigar:
+      Desde: '1.1.0'
+      Slot: 45
+      Material: ENDER_EYE
+      Nome: '&dInvestigar'
+      Lore:
+        - '&7Linha do tempo, contas relacionadas'
+        - '&7e IPs usados.'
+      Permissao: 'staradmin.investigar'
+      Acao: 'investigar'
+    contestacoes:
+      Desde: '1.1.0'
+      Slot: 46
+      Material: WRITABLE_BOOK
+      Nome: '&6Contestacoes de {jogador}'
+      Permissao: 'staradmin.contestacoes'
+      Acao: 'contestacoes-alvo'
+    registros:
+      Desde: '1.1.0'
+      Slot: 47
+      Material: BOOKSHELF
+      Nome: '&aRegistros (StarRegistros)'
+      Lore:
+        - '&7Chat, comandos, blocos e mortes'
+        - '&7de {jogador}.'
+      Mostrar se: starregistros
+      Acao: 'registros'
 
 Modo de jogo do alvo:
   Titulo: '&8Modo de jogo de {jogador}'
@@ -684,7 +760,7 @@ Modo de jogo do alvo:
     sobrevivencia:
       Slot: 10
       Material: IRON_SWORD
-      Nome: '&fSobrevivência'
+      Nome: '&fSobrevivencia'
       Acao: 'gamemode-alvo SURVIVAL'
     criativo:
       Slot: 11
@@ -713,7 +789,7 @@ Modo de jogo do alvo:
       Acao: 'voltar'
 
 Revogar:
-  Titulo: '&8Desfazer punições de {jogador}'
+  Titulo: '&8Desfazer punicoes de {jogador}'
   Linhas: 3
   Fundo:
     Material: GRAY_STAINED_GLASS_PANE
@@ -741,7 +817,7 @@ Revogar:
     soltar:
       Slot: 15
       Material: IRON_DOOR
-      Nome: '&aSoltar da prisão'
+      Nome: '&aSoltar da prisao'
       Lore:
         - '&7Preso agora: {preso}'
       Acao: 'revogar PRISAO'
@@ -759,9 +835,9 @@ Revogar:
       Nome: '&cVoltar'
       Acao: 'voltar'
 
-# ------------------------------------------------ informações completas
+# ------------------------------------------------ informacoes completas
 Informacoes:
-  Titulo: '&8Informações de {jogador}'
+  Titulo: '&8Informacoes de {jogador}'
   Linhas: 5
   Fundo:
     Material: GRAY_STAINED_GLASS_PANE
@@ -781,17 +857,17 @@ Informacoes:
       Nome: '&fConta'
       Lore:
         - '&7Primeira entrada: &f{primeira}'
-        - '&7Última vez visto: &f{ultima}'
-        - '&7Online há: &f{sessao}'
+        - '&7Ultima vez visto: &f{ultima}'
+        - '&7Online ha: &f{sessao}'
         - '&7Operador: {op}'
     conexao:
       Slot: 20
       Material: COMPASS
-      Nome: '&fConexão'
+      Nome: '&fConexao'
       Lore:
         - '&7IP: &f{ip}'
         - '&7Ping: &f{ping} ms'
-        - '&7Versão do cliente: &f{versao_cliente}'
+        - '&7Versao do cliente: &f{versao_cliente}'
         - '&7Contas no mesmo IP: &f{quantidade_alts}'
     alts:
       Slot: 21
@@ -806,7 +882,7 @@ Informacoes:
       Lore:
         - '&7Vida: &c{vida}&7/&c{vida_max}'
         - '&7Fome: &6{fome}'
-        - '&7Nível: &a{nivel}'
+        - '&7Nivel: &a{nivel}'
         - '&7Modo de jogo: &f{modo}'
         - '&7Voando: {voando}'
         - '&7Em vanish: {alvo_vanish}'
@@ -816,7 +892,7 @@ Informacoes:
       Nome: '&fLocal'
       Lore:
         - '&7Mundo: &f{mundo}'
-        - '&7Posição: &f{local}'
+        - '&7Posicao: &f{local}'
         - ''
         - '&eClique para teleportar'
       Permissao: 'staradmin.teleportar'
@@ -824,15 +900,15 @@ Informacoes:
     punicoes:
       Slot: 24
       Material: IRON_AXE
-      Nome: '&fPunições'
+      Nome: '&fPunicoes'
       Lore:
         - '&7Banido: {banido} &7- &f{ban_motivo} &7({ban_expira})'
         - '&7Silenciado: {mutado} &7- &f{mute_motivo} &7({mute_expira})'
         - '&7Preso: {preso} &8| &7Congelado: {congelado}'
         - '&7Avisos: &e{avisos}'
-        - '&7Próxima automática: {proxima_punicao}'
+        - '&7Proxima automatica: {proxima_punicao}'
         - ''
-        - '&eClique para ver o histórico'
+        - '&eClique para ver o historico'
       Permissao: 'staradmin.historico'
       Acao: 'historico'
     reportes:
@@ -849,9 +925,9 @@ Informacoes:
     anotacoes:
       Slot: 31
       Material: BOOK
-      Nome: '&fAnotações da staff'
+      Nome: '&fAnotacoes da staff'
       Lore:
-        - '&7Anotações: &f{anotacoes}'
+        - '&7Anotacoes: &f{anotacoes}'
       Permissao: 'staradmin.anotacoes'
       Acao: 'anotacoes'
     gerenciar:
@@ -863,7 +939,7 @@ Informacoes:
     mineracao:
       Slot: 32
       Material: DIAMOND_PICKAXE
-      Nome: '&bMineração recente'
+      Nome: '&bMineracao recente'
       Permissao: 'staradmin.xray'
       Acao: 'mineracao'
     voltar:
@@ -919,7 +995,7 @@ Jogadores:
     Material: PLAYER_HEAD
     Nome: '&7{jogador}'
     Lore:
-      - '&7Visto por último: &f{ultima}'
+      - '&7Visto por ultimo: &f{ultima}'
       - ''
       - '&eClique para selecionar'
   Aba online:
@@ -948,11 +1024,11 @@ Jogadores:
   Anterior:
     Slot: 45
     Material: ARROW
-    Nome: '&7Página anterior'
+    Nome: '&7Pagina anterior'
   Proxima:
     Slot: 53
     Material: ARROW
-    Nome: '&7Próxima página'
+    Nome: '&7Proxima pagina'
   Voltar:
     Slot: 49
     Material: RED_DYE
@@ -960,7 +1036,7 @@ Jogadores:
   Vazio:
     Slot: 22
     Material: BARRIER
-    Nome: '&cNinguém encontrado'
+    Nome: '&cNinguem encontrado'
     Lore:
       - '&7Busca: &f{busca}'
 
@@ -976,21 +1052,21 @@ Motivos:
     Material: WRITABLE_BOOK
     Nome: '&eMotivo personalizado'
     Lore:
-      - '&7Digite o motivo (e a duração) no chat.'
+      - '&7Digite o motivo (e a duracao) no chat.'
   Criar:
     Slot: 50
     Material: ANVIL
     Nome: '&aCriar motivo pronto'
     Lore:
-      - '&7Fica salvo para as próximas vezes.'
+      - '&7Fica salvo para as proximas vezes.'
   Anterior:
     Slot: 45
     Material: ARROW
-    Nome: '&7Página anterior'
+    Nome: '&7Pagina anterior'
   Proxima:
     Slot: 53
     Material: ARROW
-    Nome: '&7Próxima página'
+    Nome: '&7Proxima pagina'
   Voltar:
     Slot: 49
     Material: RED_DYE
@@ -1004,7 +1080,7 @@ Motivos:
       - '&7crie um motivo pronto.'
 
 Historico:
-  Titulo: '&8Histórico de {jogador} ({pagina}/{paginas})'
+  Titulo: '&8Historico de {jogador} ({pagina}/{paginas})'
   Linhas: 6
   Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
   Fundo:
@@ -1017,13 +1093,13 @@ Historico:
       - '&7Motivo: &f{motivo}'
       - '&7Por: &f{staff}'
       - '&7Quando: &f{data}'
-      - '&7Duração: &f{duracao}'
-      - '&7Situação: {estado}'
+      - '&7Duracao: &f{duracao}'
+      - '&7Situacao: {estado}'
   # Material e nome de cada tipo.
   Tipos:
     EXPULSAR:
       Material: LEATHER_BOOTS
-      Nome: '&cExpulsão'
+      Nome: '&cExpulsao'
     AVISO:
       Material: YELLOW_DYE
       Nome: '&eAviso'
@@ -1038,15 +1114,15 @@ Historico:
       Nome: '&4Banimento de IP'
     PRISAO:
       Material: IRON_BARS
-      Nome: '&8Prisão'
+      Nome: '&8Prisao'
   Anterior:
     Slot: 45
     Material: ARROW
-    Nome: '&7Página anterior'
+    Nome: '&7Pagina anterior'
   Proxima:
     Slot: 53
     Material: ARROW
-    Nome: '&7Próxima página'
+    Nome: '&7Proxima pagina'
   Voltar:
     Slot: 49
     Material: RED_DYE
@@ -1054,7 +1130,7 @@ Historico:
   Vazio:
     Slot: 22
     Material: LIME_DYE
-    Nome: '&aNenhuma punição registrada'
+    Nome: '&aNenhuma punicao registrada'
 
 Reportes:
   Titulo: '&8Reportes de {jogador} ({quantidade})'
@@ -1082,11 +1158,11 @@ Reportes:
   Anterior:
     Slot: 45
     Material: ARROW
-    Nome: '&7Página anterior'
+    Nome: '&7Pagina anterior'
   Proxima:
     Slot: 53
     Material: ARROW
-    Nome: '&7Próxima página'
+    Nome: '&7Proxima pagina'
   Voltar:
     Slot: 49
     Material: RED_DYE
@@ -1097,7 +1173,7 @@ Reportes:
     Nome: '&aNunca foi reportado'
 
 Anotacoes:
-  Titulo: '&8Anotações sobre {jogador}'
+  Titulo: '&8Anotacoes sobre {jogador}'
   Linhas: 6
   Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
   Fundo:
@@ -1113,17 +1189,17 @@ Anotacoes:
   Nova:
     Slot: 50
     Material: WRITABLE_BOOK
-    Nome: '&aNova anotação'
+    Nome: '&aNova anotacao'
     Lore:
-      - '&7Escreva no chat (só a staff lê).'
+      - '&7Escreva no chat (so a staff le).'
   Anterior:
     Slot: 45
     Material: ARROW
-    Nome: '&7Página anterior'
+    Nome: '&7Pagina anterior'
   Proxima:
     Slot: 53
     Material: ARROW
-    Nome: '&7Próxima página'
+    Nome: '&7Proxima pagina'
   Voltar:
     Slot: 49
     Material: RED_DYE
@@ -1131,7 +1207,7 @@ Anotacoes:
   Vazio:
     Slot: 22
     Material: BOOK
-    Nome: '&7Nenhuma anotação ainda'
+    Nome: '&7Nenhuma anotacao ainda'
 
 Registro:
   Titulo: '&8Registro da staff: {filtro}'
@@ -1147,18 +1223,18 @@ Registro:
       - '&7Por: &f{staff}'
       - '&7Quando: &f{data}'
       - '&7Motivo: &f{motivo}'
-      - '&7Duração: &f{duracao}'
+      - '&7Duracao: &f{duracao}'
       - '&7Detalhe: &f{detalhe}'
       - '&7Servidor: &f{servidor}'
       - ''
       - '&eClique para abrir o jogador'
   Tipos:
-    EXPULSAR: {Material: LEATHER_BOOTS, Nome: '&cExpulsão'}
+    EXPULSAR: {Material: LEATHER_BOOTS, Nome: '&cExpulsao'}
     AVISO: {Material: YELLOW_DYE, Nome: '&eAviso'}
     MUTAR: {Material: ORANGE_DYE, Nome: '&6Silenciamento'}
     BANIR: {Material: DIAMOND_AXE, Nome: '&4Banimento'}
     BANIR_IP: {Material: TNT, Nome: '&4Banimento de IP'}
-    PRISAO: {Material: IRON_BARS, Nome: '&8Prisão'}
+    PRISAO: {Material: IRON_BARS, Nome: '&8Prisao'}
     REVOGAR_BANIR: {Material: LIME_DYE, Nome: '&aDesbanido'}
     REVOGAR_BANIR_IP: {Material: LIME_DYE, Nome: '&aIP desbanido'}
     REVOGAR_MUTAR: {Material: NOTE_BLOCK, Nome: '&aDesmutado'}
@@ -1170,30 +1246,48 @@ Registro:
     TELEPORTAR: {Material: ENDER_PEARL, Nome: '&aTeleportou'}
     TP_OCULTO: {Material: ENDER_PEARL, Nome: '&5TP silencioso'}
     PUXAR: {Material: FISHING_ROD, Nome: '&aPuxou'}
-    VER_INVENTARIO: {Material: CHEST, Nome: '&eViu o inventário'}
-    VER_ENDER: {Material: ENDER_CHEST, Nome: '&5Viu o baú do ender'}
+    VER_INVENTARIO: {Material: CHEST, Nome: '&eViu o inventario'}
+    VER_ENDER: {Material: ENDER_CHEST, Nome: '&5Viu o bau do ender'}
     TESTE_KNOCKBACK: {Material: STICK, Nome: '&6Teste de knockback'}
     TESTE_VOO: {Material: FEATHER, Nome: '&fTeste de voo'}
     TESTE_CPS: {Material: CLOCK, Nome: '&eTeste de CPS'}
     TESTE_XRAY: {Material: DIAMOND_ORE, Nome: '&bIsca de xray'}
     CURAR: {Material: GOLDEN_APPLE, Nome: '&aCurou'}
     ALIMENTAR: {Material: BREAD, Nome: '&aAlimentou'}
-    LIMPAR_INVENTARIO: {Material: LAVA_BUCKET, Nome: '&cLimpou o inventário'}
+    LIMPAR_INVENTARIO: {Material: LAVA_BUCKET, Nome: '&cLimpou o inventario'}
     MATAR: {Material: SKELETON_SKULL, Nome: '&4Matou'}
     GAMEMODE: {Material: GRASS_BLOCK, Nome: '&aTrocou o modo de jogo'}
     VOO: {Material: FEATHER, Nome: '&fTrocou o voo'}
     LIMPAR_CHAT: {Material: PAPER, Nome: '&fLimpou o chat'}
     MUTAR_CHAT: {Material: OAK_SIGN, Nome: '&fSilenciou o chat'}
-    LIMPAR_ITENS: {Material: HOPPER, Nome: '&fLimpou os itens do chão'}
+    LIMPAR_ITENS: {Material: HOPPER, Nome: '&fLimpou os itens do chao'}
+    CONTESTACAO_ABERTA:
+      Material: WRITABLE_BOOK
+      Nome: '&6Contestou uma punicao'
+    CONTESTACAO_APROVADA:
+      Material: LIME_DYE
+      Nome: '&aAprovou uma contestacao'
+    CONTESTACAO_NEGADA:
+      Material: RED_DYE
+      Nome: '&cNegou uma contestacao'
+    IP_NOVO_STAFF:
+      Material: TRIPWIRE_HOOK
+      Nome: '&cStaff entrou de IP novo'
+    LIBERAR_STAFF:
+      Material: IRON_DOOR
+      Nome: '&aLiberou um staff'
+    VOLUME_INCOMUM:
+      Material: REDSTONE
+      Nome: '&cPunicoes em volume incomum'
     MATAR_MOBS: {Material: ROTTEN_FLESH, Nome: '&cMatou os monstros'}
   Anterior:
     Slot: 45
     Material: ARROW
-    Nome: '&7Página anterior'
+    Nome: '&7Pagina anterior'
   Proxima:
     Slot: 53
     Material: ARROW
-    Nome: '&7Próxima página'
+    Nome: '&7Proxima pagina'
   Voltar:
     Slot: 49
     Material: RED_DYE
@@ -1224,18 +1318,18 @@ Staff online:
   Anterior:
     Slot: 45
     Material: ARROW
-    Nome: '&7Página anterior'
+    Nome: '&7Pagina anterior'
   Proxima:
     Slot: 53
     Material: ARROW
-    Nome: '&7Próxima página'
+    Nome: '&7Proxima pagina'
   Voltar:
     Slot: 49
     Material: RED_DYE
     Nome: '&cVoltar'
 
 Mineracao:
-  Titulo: '&8Mineração de {jogador} ({horas}h)'
+  Titulo: '&8Mineracao de {jogador} ({horas}h)'
   Linhas: 6
   Slots: [19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
   Fundo:
@@ -1245,34 +1339,497 @@ Mineracao:
     Material: STONE
     Nome: '{minerio}'
     Lore:
-      - '&7Na última hora: &f{hora}'
-      - '&7No período: &f{total}'
-      - '&7Proporção contra a pedra: &f{proporcao}%'
+      - '&7Na ultima hora: &f{hora}'
+      - '&7No periodo: &f{total}'
+      - '&7Proporcao contra a pedra: &f{proporcao}%'
       - '&7Alerta: &f{alerta}'
-      - '&7Situação: {situacao}'
+      - '&7Situacao: {situacao}'
   Pedras:
     Slot: 4
     Material: STONE
     Nome: '&7Pedra quebrada: &f{pedras}'
     Lore:
       - '&7Quem minera de verdade quebra muita'
-      - '&7pedra para cada minério. Com xray a'
-      - '&7proporção de minério fica alta.'
+      - '&7pedra para cada minerio. Com xray a'
+      - '&7proporcao de minerio fica alta.'
   Isca:
     Slot: 50
     Material: DIAMOND_ORE
     Nome: '&bTestar xray com isca'
     Lore:
-      - '&7Minérios falsos que só ele vê.'
+      - '&7Minerios falsos que so ele ve.'
   Anterior:
     Slot: 45
     Material: ARROW
-    Nome: '&7Página anterior'
+    Nome: '&7Pagina anterior'
   Proxima:
     Slot: 53
     Material: ARROW
-    Nome: '&7Próxima página'
+    Nome: '&7Proxima pagina'
   Voltar:
     Slot: 49
     Material: RED_DYE
     Nome: '&cVoltar'
+
+# =================================================================== 1.1.0
+# Telas novas: contestacoes, provas, estatisticas e investigacao.
+# Quem ja tinha este arquivo recebe estas telas do modelo do plugin ate
+# copia-las para ca (ai passam a valer as suas).
+
+# ----------------------------------------------- /contestar (o jogador)
+Contestar:
+  Titulo: '&8Contestar uma punicao'
+  Linhas: 4
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25]
+  Fundo:
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Item:
+    Material: PAPER
+    Nome: '&e{tipo} &7({estado}&7)'
+    Lore:
+      - '&7Motivo: &f{motivo}'
+      - '&7Por: &f{staff}'
+      - '&7Quando: &f{data}'
+      - '&7Duracao: &f{duracao}'
+      - ''
+      - '&eClique para contestar'
+      - '&7e escrever o que aconteceu.'
+  Anterior:
+    Slot: 27
+    Material: ARROW
+    Nome: '&7Pagina anterior'
+  Proxima:
+    Slot: 35
+    Material: ARROW
+    Nome: '&7Proxima pagina'
+  Voltar:
+    Slot: 31
+    Material: RED_DYE
+    Nome: '&cFechar'
+
+# --------------------------------------------- fila de contestacoes (staff)
+Contestacoes:
+  Titulo: '&8Contestacoes ({filtro}): {jogador}'
+  Linhas: 6
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+  Fundo:
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Item:
+    Material: PLAYER_HEAD
+    Dono: '{jogador}'
+    Nome: '&e#{id} &f{jogador} &7- {estado}'
+    Lore:
+      - '&7Punicao: &f{tipo}'
+      - '&7Motivo: &f{motivo}'
+      - '&7Aplicada por: &f{staff}'
+      - '&7Pedida em: &f{data}'
+      - ''
+      - '&7O que o jogador escreveu:'
+      - '{texto}'
+      - ''
+      - '&7Julgada por: &f{juiz} &8| &7Resposta: &f{resposta}'
+      - '&eClique para abrir'
+  Filtro:
+    Slot: 48
+    Material: HOPPER
+    Nome: '&eMostrando: &f{filtro}'
+    Lore:
+      - '&7Clique para alternar entre as'
+      - '&7abertas e todas.'
+  Anterior:
+    Slot: 45
+    Material: ARROW
+    Nome: '&7Pagina anterior'
+  Proxima:
+    Slot: 53
+    Material: ARROW
+    Nome: '&7Proxima pagina'
+  Voltar:
+    Slot: 49
+    Material: RED_DYE
+    Nome: '&cVoltar'
+  Vazio:
+    Slot: 22
+    Material: LIME_DYE
+    Nome: '&aNenhuma contestacao aqui'
+
+# ----------------------------------------------------- uma contestacao
+Contestacao:
+  Titulo: '&8Contestacao #{id}: {jogador}'
+  Linhas: 5
+  Fundo:
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Resumo:
+    Slot: 13
+    Material: PLAYER_HEAD
+    Dono: '{jogador}'
+    Nome: '&e{jogador} &7- {estado}'
+    Lore:
+      - '&7Punicao: &f{tipo} &7em &f{punida_em}'
+      - '&7Motivo: &f{motivo}'
+      - '&7Aplicada por: &f{staff}'
+      - '&7Prova: {prova}'
+      - ''
+      - '&7O que o jogador escreveu:'
+      - '{texto}'
+      - ''
+      - '{pode_julgar}'
+  Aprovar:
+    Slot: 29
+    Material: LIME_WOOL
+    Nome: '&a&lAPROVAR'
+    Lore:
+      - '&7Desfaz a punicao e avisa o jogador.'
+      - '&eClique: &faprovar'
+      - '&eDireito: &faprovar com uma resposta'
+  Provas:
+    Slot: 31
+    Material: BOOK
+    Nome: '&bVer a prova'
+    Lore:
+      - '&7Chat, local, mundo e horario'
+      - '&7do momento da punicao.'
+  Negar:
+    Slot: 33
+    Material: RED_WOOL
+    Nome: '&c&lNEGAR'
+    Lore:
+      - '&7Mantem a punicao. Voce escreve'
+      - '&7a resposta para o jogador.'
+  Historico:
+    Slot: 40
+    Material: WRITABLE_BOOK
+    Nome: '&fHistorico do jogador'
+  Voltar:
+    Slot: 36
+    Material: RED_DYE
+    Nome: '&cVoltar'
+
+# ------------------------------------------------- prova de uma punicao
+Prova:
+  Titulo: '&8Prova: {tipo} de {jogador}'
+  Linhas: 3
+  Fundo:
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Resumo:
+    Slot: 11
+    Material: CLOCK
+    Nome: '&e{tipo} &7- {horario}'
+    Lore:
+      - '&7Motivo: &f{motivo}'
+      - '&7Aplicada por: &f{staff}'
+      - '&7Servidor: &f{servidor} &8| &7Motor: &f{motor}'
+      - '&7Punicao: &f{punicao} &8| &7Jogador: {situacao}'
+      - '{escalonamento}'
+  Chat:
+    Slot: 13
+    Material: WRITABLE_BOOK
+    Nome: '&bUltimas mensagens ({mensagens})'
+    Lore:
+      - '&f{chat}'
+  Local:
+    Slot: 15
+    Material: COMPASS
+    Nome: '&aOnde ele estava'
+    Lore:
+      - '&7Mundo: &f{mundo}'
+      - '&7Local: &f{local}'
+      - ''
+      - '&eClique para ir ate la'
+  Voltar:
+    Slot: 22
+    Material: RED_DYE
+    Nome: '&cVoltar'
+
+# -------------------------------------------------------- estatisticas
+# Botoes: 'estatisticas membros|motivos|semanas' abrem as listas e
+# 'estatisticas periodo' troca o periodo (7, 30, 90, 365 dias ou tudo).
+Estatisticas:
+  Titulo: '&8Estatisticas ({periodo})'
+  Linhas: 5
+  Fundo:
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    resumo:
+      Slot: 13
+      Material: NETHER_STAR
+      Nome: '&e&l{total} punicoes &7({periodo})'
+      Lore:
+        - '&7Avisos: &f{avisos} &8| &7Mutes: &f{mutes}'
+        - '&7Expulsoes: &f{expulsoes} &8| &7Bans: &f{bans}'
+        - '&7Prisoes: &f{prisoes} &8| &7Desfeitas: &f{revogadas}'
+        - ''
+        - '&7Esta semana: &f{esta_semana} &8| &7Passada: &f{semana_passada}'
+        - '&7Contestacoes: &e{contestacoes_abertas} abertas&7,'
+        - '&a{contestacoes_aprovadas} aprovadas&7, &c{contestacoes_negadas} negadas'
+    membros:
+      Slot: 29
+      Material: PLAYER_HEAD
+      Dono: '{staff}'
+      Nome: '&bPor membro da staff'
+      Lore:
+        - '&7{membros} membros punindo.'
+        - '&7Quem mais puniu: &f{top_staff} &7({top_staff_total})'
+      Acao: 'estatisticas membros'
+    motivos:
+      Slot: 31
+      Material: BOOK
+      Nome: '&6Por motivo'
+      Lore:
+        - '&7Mais comum: &f{top_motivo} &7({top_motivo_total})'
+      Acao: 'estatisticas motivos'
+    semanas:
+      Slot: 33
+      Material: CLOCK
+      Nome: '&dPor semana'
+      Lore:
+        - '&7O volume de cada semana.'
+      Acao: 'estatisticas semanas'
+    periodo:
+      Slot: 40
+      Material: COMPASS
+      Nome: '&ePeriodo: &f{periodo}'
+      Lore:
+        - '&7Clique para trocar.'
+      Acao: 'estatisticas periodo'
+    voltar:
+      Slot: 36
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acao: 'voltar'
+
+Estatisticas lista:
+  Titulo: '&8{modo} ({periodo})'
+  Linhas: 6
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+  Fundo:
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Item membro:
+    Material: PLAYER_HEAD
+    Dono: '{staff}'
+    Nome: '&b{staff} &7- &f{total}'
+    Lore:
+      - '&7Avisos: &f{avisos} &8| &7Mutes: &f{mutes}'
+      - '&7Expulsoes: &f{expulsoes} &8| &7Bans: &f{bans}'
+      - '&7Prisoes: &f{prisoes} &8| &7Desfeitas: &f{revogadas}'
+      - '&7Ultima: &f{ultima}'
+  Item motivo:
+    Material: PAPER
+    Nome: '&6{motivo} &7- &f{total}'
+    Lore:
+      - '&7Avisos: &f{avisos} &8| &7Mutes: &f{mutes}'
+      - '&7Bans: &f{bans} &8| &7Desfeitas: &f{revogadas}'
+  # A quantidade do item mostra o volume da semana (o "grafico").
+  Item semana:
+    Material: CLOCK
+    Nome: '&dSemana {semana} &7- &f{total}'
+    Lore:
+      - '&7Avisos: &f{avisos} &8| &7Mutes: &f{mutes}'
+      - '&7Expulsoes: &f{expulsoes} &8| &7Bans: &f{bans}'
+      - '&7Desfeitas: &f{revogadas}'
+  Anterior:
+    Slot: 45
+    Material: ARROW
+    Nome: '&7Pagina anterior'
+  Proxima:
+    Slot: 53
+    Material: ARROW
+    Nome: '&7Proxima pagina'
+  Voltar:
+    Slot: 49
+    Material: RED_DYE
+    Nome: '&cVoltar'
+  Vazio:
+    Slot: 22
+    Material: LIME_DYE
+    Nome: '&aNenhuma punicao no periodo'
+
+# --------------------------------------------------- /investigar <jogador>
+Investigacao:
+  Titulo: '&8Investigar {jogador}'
+  Linhas: 4
+  Fundo:
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    cabeca:
+      Slot: 4
+      Material: PLAYER_HEAD
+      Dono: '{jogador}'
+      Nome: '&e{jogador}'
+      Lore:
+        - '&7Primeira entrada: &f{primeira}'
+        - '&7Ultima visita: &f{ultima}'
+        - '&7IPs usados: &f{ips} &8| &7Contas ligadas: &f{contas}'
+      Acao: 'gerenciar'
+    linha:
+      Slot: 11
+      Material: CLOCK
+      Nome: '&dLinha do tempo'
+      Lore:
+        - '&7Entradas, IPs novos, punicoes, acoes'
+        - '&7da staff, anotacoes, contestacoes'
+        - '&7e reportes, em ordem.'
+      Acao: 'linha-do-tempo'
+    contas:
+      Slot: 13
+      Material: PLAYER_HEAD
+      Nome: '&cContas relacionadas &7({contas})'
+      Lore:
+        - '&7Quem ja dividiu IP com {jogador}.'
+      Acao: 'contas-relacionadas'
+    ips:
+      Slot: 15
+      Material: COMPASS
+      Nome: '&bIPs usados &7({ips})'
+      Permissao: 'staradmin.ver.ip'
+      Acao: 'ips'
+    historico:
+      Slot: 20
+      Material: WRITABLE_BOOK
+      Nome: '&fHistorico de punicoes'
+      Permissao: 'staradmin.historico'
+      Acao: 'historico'
+    contestacoes:
+      Slot: 22
+      Material: WRITABLE_BOOK
+      Nome: '&6Contestacoes de {jogador}'
+      Permissao: 'staradmin.contestacoes'
+      Acao: 'contestacoes-alvo'
+    registros:
+      Slot: 24
+      Material: ENDER_EYE
+      Nome: '&aRegistros (StarRegistros)'
+      Lore:
+        - '&7Chat, comandos, blocos e mortes'
+        - '&7de {jogador} no StarRegistros.'
+      Mostrar se: starregistros
+      Acao: 'registros'
+    voltar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acao: 'voltar'
+
+Linha do tempo:
+  Titulo: '&8Linha do tempo: {jogador} ({pagina}/{paginas})'
+  Linhas: 6
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+  Fundo:
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Item:
+    Material: PAPER
+    Nome: '{titulo}'
+    Lore:
+      - '&7{data}'
+      - '{detalhe}'
+  # Material de cada tipo de acontecimento.
+  Tipos:
+    ENTRADA:
+      Material: OAK_DOOR
+    IP:
+      Material: COMPASS
+    PUNICAO:
+      Material: IRON_SWORD
+    REVOGADA:
+      Material: LIME_DYE
+    ACAO:
+      Material: BLAZE_ROD
+    ANOTACAO:
+      Material: WRITABLE_BOOK
+    CONTESTACAO:
+      Material: BOOK
+    REPORTE:
+      Material: REDSTONE_TORCH
+  Anterior:
+    Slot: 45
+    Material: ARROW
+    Nome: '&7Pagina anterior'
+  Proxima:
+    Slot: 53
+    Material: ARROW
+    Nome: '&7Proxima pagina'
+  Voltar:
+    Slot: 49
+    Material: RED_DYE
+    Nome: '&cVoltar'
+  Vazio:
+    Slot: 22
+    Material: BARRIER
+    Nome: '&7Nada registrado ainda'
+
+Contas relacionadas:
+  Titulo: '&8Contas de {origem} ({quantidade})'
+  Linhas: 6
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+  Fundo:
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Item:
+    Material: PLAYER_HEAD
+    Dono: '{jogador}'
+    Nome: '&f{jogador} &7- {situacao}'
+    Lore:
+      - '&7IPs em comum: &f{ips}'
+      - '&7Visto por ultimo: &f{ultima}'
+      - '&7Achada por: &f{fonte}'
+      - ''
+      - '&eClique: &fgerenciar'
+      - '&eDireito: &finvestigar'
+  Anterior:
+    Slot: 45
+    Material: ARROW
+    Nome: '&7Pagina anterior'
+  Proxima:
+    Slot: 53
+    Material: ARROW
+    Nome: '&7Proxima pagina'
+  Voltar:
+    Slot: 49
+    Material: RED_DYE
+    Nome: '&cVoltar'
+  Vazio:
+    Slot: 22
+    Material: LIME_DYE
+    Nome: '&aNenhuma conta relacionada'
+
+IPs do jogador:
+  Titulo: '&8IPs de {jogador} ({quantidade})'
+  Linhas: 6
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+  Fundo:
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Item:
+    Material: COMPASS
+    Nome: '&b{ip}'
+    Lore:
+      - '&7Entradas: &f{vezes}'
+      - '&7Primeira: &f{primeira}'
+      - '&7Ultima: &f{ultima}'
+      - '&7Confirmado (staff): {confirmado}'
+      - ''
+      - '&eClique: &fquem mais usou este IP'
+  Anterior:
+    Slot: 45
+    Material: ARROW
+    Nome: '&7Pagina anterior'
+  Proxima:
+    Slot: 53
+    Material: ARROW
+    Nome: '&7Proxima pagina'
+  Voltar:
+    Slot: 49
+    Material: RED_DYE
+    Nome: '&cVoltar'
+  Vazio:
+    Slot: 22
+    Material: BARRIER
+    Nome: '&7Nenhum IP registrado (desde a 1.1.0)'

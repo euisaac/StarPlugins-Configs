@@ -1,5 +1,5 @@
 # =========================================================================
-#  StarAdmin - punições
+#  StarAdmin - punicoes
 # =========================================================================
 
 # ---------------------------------------------------------------------------
@@ -27,36 +27,36 @@
 
 Versao do modelo: 1
 
-# Quem aplica as punições:
-#   AUTO         - o StarPunicoes, quando ele está instalado; senão, o INTERNO
-#   STARPUNICOES - sempre o StarPunicoes (histórico, anúncios, Discord e proxy dele)
-#   INTERNO      - o próprio StarAdmin (lista de bans do servidor + mute e prisão próprios)
-#   COMANDOS     - roda os comandos da seção "Comandos" (outro plugin de punições)
+# Quem aplica as punicoes:
+#   AUTO         - o StarPunicoes, quando ele esta instalado; senao, o INTERNO
+#   STARPUNICOES - sempre o StarPunicoes (historico, anuncios, Discord e proxy dele)
+#   INTERNO      - o proprio StarAdmin (lista de bans do servidor + mute e prisao proprios)
+#   COMANDOS     - roda os comandos da secao "Comandos" (outro plugin de punicoes)
 Motor: AUTO
 
 # Pergunta "tem certeza?" antes de aplicar.
 Confirmar antes de punir: true
 
-# Quem tem staradmin.protegido (a staff) só é punido, congelado ou testado
+# Quem tem staradmin.protegido (a staff) so e punido, congelado ou testado
 # por quem tem staradmin.admin.
 Proteger staff: true
 
-# Anúncio no chat de toda punição (motores INTERNO e COMANDOS; o StarPunicoes
+# Anuncio no chat de toda punicao (motores INTERNO e COMANDOS; o StarPunicoes
 # anuncia sozinho).
 Anunciar punicoes no chat: true
 
 StarPunicoes:
-  # JOGADOR: o comando sai no nome do staff (a punição fica no nome dele e
-  #          o StarPunicoes confere as permissões dele).
+  # JOGADOR: o comando sai no nome do staff (a punicao fica no nome dele e
+  #          o StarPunicoes confere as permissoes dele).
   # CONSOLE: o comando sai pelo console (autor "CONSOLE").
   Executar como: JOGADOR
   # Cela usada no "Prender" (vazio = a primeira cela criada com /cadeia).
   Cela: ''
 
-# Usado só com Motor: COMANDOS.
+# Usado so com Motor: COMANDOS.
 # Placeholders: {jogador}, {duracao} (7d, 30m... ou perm), {motivo}, {staff}, {uuid}.
 # Cada tipo aceita uma lista. A variante _PERMANENTE (quando existe) vale para
-# punição sem prazo.
+# punicao sem prazo.
 Comandos:
   # CONSOLE ou JOGADOR
   Executar como: CONSOLE
@@ -77,12 +77,12 @@ Comandos:
     PRISAO: 'unjail {jogador}'
 
 # ------------------------------------------------------------------------
-#  Avisos automáticos: ao chegar num número de avisos, a punição do degrau
-#  é aplicada sozinha (vale para os avisos dados pelo painel).
+#  Avisos automaticos: ao chegar num numero de avisos, a punicao do degrau
+#  e aplicada sozinha (vale para os avisos dados pelo painel).
 # ------------------------------------------------------------------------
 Avisos automaticos:
   Ativar: true
-  # Só contam os avisos dos últimos X dias (0 = todos).
+  # So contam os avisos dos ultimos X dias (0 = todos).
   Contar avisos dos ultimos dias: 30
   Escada:
     '3':
@@ -103,10 +103,65 @@ Avisos automaticos:
       Motivo: 'Acumulou {avisos} avisos'
 
 # ------------------------------------------------------------------------
+#  Escalonamento automatico: a mesma infracao pesa mais a cada vez.
+#  Os motivos de um grupo contam juntos. Na 1a vez vale o proprio motivo
+#  (ou o degrau '1', se existir); na 2a o degrau '2'... Passou do ultimo
+#  degrau, repete o ultimo. Conta as punicoes do grupo nos ultimos X dias
+#  (desfeitas e contestacoes aprovadas nao contam).
+#  Tipo: EXPULSAR, AVISO, MUTAR, BANIR, BANIR_IP ou PRISAO.
+# ------------------------------------------------------------------------
+Escalonamento:
+  Ativar: true
+  Contar dos ultimos dias: 90
+  # true: o 3o mute que vira ban exige que o staff tenha a permissao de banir.
+  Exigir permissao do tipo final: false
+  Grupos:
+    chat:
+      Nome: 'Ofensas no chat'
+      Motivos: [mute-spam, mute-xingamento, mute-staff, mute-divulgacao]
+      # O texto da punicao a partir da 2a vez ({motivo} e {vez}).
+      Motivo na reincidencia: '{motivo} ({vez}a vez)'
+      Degraus:
+        '1':
+          Tipo: MUTAR
+          Duracao: 1h
+        '2':
+          Tipo: MUTAR
+          Duracao: 1d
+        '3':
+          Tipo: BANIR
+          Duracao: 3d
+        '4':
+          Tipo: BANIR
+          Duracao: 7d
+    hack:
+      Nome: 'Hack e abuso de bug'
+      Motivos: [ban-hack, ban-bug]
+      Motivo na reincidencia: '{motivo} ({vez}a vez)'
+      Degraus:
+        '2':
+          Tipo: BANIR
+          Duracao: 90d
+        '3':
+          Tipo: BANIR
+          Duracao: perm
+    grief:
+      Nome: 'Grief e antijogo'
+      Motivos: [prisao-grief, prisao-antijogo]
+      Motivo na reincidencia: '{motivo} ({vez}a vez)'
+      Degraus:
+        '2':
+          Tipo: PRISAO
+          Duracao: 6h
+        '3':
+          Tipo: BANIR
+          Duracao: 3d
+
+# ------------------------------------------------------------------------
 #  Motivos prontos. Cada um aparece no menu do seu Tipo.
 #  Tipo: EXPULSAR, AVISO, MUTAR, BANIR, BANIR_IP ou PRISAO
-#  Duracao: 30m, 12h, 7d, 2w, 1mo... ou perm (sem prazo). Expulsar e avisar não usam.
-#  Motivo: o texto que o jogador lê.   Permissao: opcional, só quem tem vê o motivo.
+#  Duracao: 30m, 12h, 7d, 2w, 1mo... ou perm (sem prazo). Expulsar e avisar nao usam.
+#  Motivo: o texto que o jogador le.   Permissao: opcional, so quem tem ve o motivo.
 #  Motivos criados pelo menu ficam em motivos-criados.yml.
 # ------------------------------------------------------------------------
 Motivos:
@@ -118,8 +173,8 @@ Motivos:
     Material: LEATHER_BOOTS
   expulsar-ausente:
     Tipo: EXPULSAR
-    Nome: '&cAusente (AFK) em área de evento'
-    Motivo: 'Ausente em área de evento'
+    Nome: '&cAusente (AFK) em area de evento'
+    Motivo: 'Ausente em area de evento'
     Material: CLOCK
   expulsar-flood:
     Tipo: EXPULSAR
@@ -130,8 +185,8 @@ Motivos:
   # ------------------------------ avisos ------------------------------
   aviso-linguagem:
     Tipo: AVISO
-    Nome: '&eLinguagem imprópria'
-    Motivo: 'Linguagem imprópria no chat'
+    Nome: '&eLinguagem impropria'
+    Motivo: 'Linguagem impropria no chat'
     Material: YELLOW_DYE
   aviso-spam:
     Tipo: AVISO
@@ -145,13 +200,13 @@ Motivos:
     Material: POPPY
   aviso-comercio:
     Tipo: AVISO
-    Nome: '&eComércio fora do lugar'
-    Motivo: 'Comércio no chat global'
+    Nome: '&eComercio fora do lugar'
+    Motivo: 'Comercio no chat global'
     Material: GOLD_NUGGET
   aviso-caps:
     Tipo: AVISO
-    Nome: '&eExcesso de letras maiúsculas'
-    Motivo: 'Excesso de maiúsculas'
+    Nome: '&eExcesso de letras maiusculas'
+    Motivo: 'Excesso de maiusculas'
     Material: NAME_TAG
 
   # ---------------------------- silenciar -----------------------------
@@ -169,26 +224,26 @@ Motivos:
     Material: ORANGE_DYE
   mute-staff:
     Tipo: MUTAR
-    Nome: '&6Ofensa à staff'
-    Motivo: 'Ofensa à staff'
+    Nome: '&6Ofensa a staff'
+    Motivo: 'Ofensa a staff'
     Duracao: 6h
     Material: GOLDEN_HELMET
   mute-divulgacao:
     Tipo: MUTAR
-    Nome: '&6Divulgação de outro servidor'
-    Motivo: 'Divulgação'
+    Nome: '&6Divulgacao de outro servidor'
+    Motivo: 'Divulgacao'
     Duracao: 1d
     Material: BOOK
   mute-assedio:
     Tipo: MUTAR
-    Nome: '&6Assédio'
-    Motivo: 'Assédio'
+    Nome: '&6Assedio'
+    Motivo: 'Assedio'
     Duracao: 7d
     Material: BONE
   mute-odio:
     Tipo: MUTAR
-    Nome: '&4Discurso de ódio'
-    Motivo: 'Discurso de ódio'
+    Nome: '&4Discurso de odio'
+    Motivo: 'Discurso de odio'
     Duracao: perm
     Material: REDSTONE_BLOCK
     Brilho: true
@@ -222,8 +277,8 @@ Motivos:
     Material: GOLD_INGOT
   ban-hack-reincidencia:
     Tipo: BANIR
-    Nome: '&4Hack (reincidência)'
-    Motivo: 'Uso de hack (reincidência)'
+    Nome: '&4Hack (reincidencia)'
+    Motivo: 'Uso de hack (reincidencia)'
     Duracao: perm
     Material: GOLDEN_SWORD
     Brilho: true
@@ -235,8 +290,8 @@ Motivos:
     Material: NAME_TAG
   ban-ameaca:
     Tipo: BANIR
-    Nome: '&4Ameaça / exposição de dados'
-    Motivo: 'Ameaça ou exposição de dados pessoais'
+    Nome: '&4Ameaca / exposicao de dados'
+    Motivo: 'Ameaca ou exposicao de dados pessoais'
     Duracao: perm
     Material: TNT
 
@@ -261,7 +316,7 @@ Motivos:
     Duracao: 30d
     Material: PLAYER_HEAD
 
-  # ------------------------------ prisão ------------------------------
+  # ------------------------------ prisao ------------------------------
   prisao-grief:
     Tipo: PRISAO
     Nome: '&8Grief leve'
