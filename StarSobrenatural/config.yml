@@ -1,0 +1,111 @@
+# ============================================================
+#  StarSobrenatural - configuracao geral
+#  O que cada fenomeno faz fica no fenomenos.yml; onde e quando ele
+#  acontece fica no mundos.yml. Tudo isso tambem se edita no jogo:
+#  /starsobrenatural editor
+# ============================================================
+Versao do modelo: 1
+
+Geral:
+  Debug: false
+  # Fuso dos horarios marcados no mundos.yml (servidor hospedado fora do
+  # Brasil continua virando o dia na hora certa).
+  Fuso horario: 'America/Sao_Paulo'
+  # Fenomeno ativo quando o servidor desliga volta no mesmo ponto ao ligar.
+  Retomar depois de reiniciar: true
+  # Um horario marcado caiu com o mundo ja num fenomeno:
+  #   ESPERAR = comeca quando o atual acabar
+  #   PULAR   = nao acontece dessa vez
+  #   TROCAR  = encerra o atual e comeca o marcado
+  Horario com fenomeno ativo: ESPERAR
+  # Criativo e espectador nao sofrem exposicao nem efeitos.
+  Ignorar criativo e espectador: true
+
+Anuncios:
+  # SERVIDOR = o chat do servidor inteiro fica sabendo; MUNDO = so quem esta no mundo.
+  # (titulo, dicas e barra sao sempre so para quem esta no mundo)
+  Para: SERVIDOR
+  # Barra de tempo no topo da tela (1.9+). Na 1.8 vira actionbar.
+  Barra: true
+  # Segundos do aviso antes de comecar em que aparece a contagem.
+  Contagem: [60, 30, 10, 5, 4, 3, 2, 1]
+  # Avisa que o fenomeno continuou depois de um reinicio.
+  Avisar quando retomar: true
+
+Exposicao:
+  # Quantos blocos acima da cabeca contam como teto. 0 = ate o ceu
+  # (qualquer bloco solido acima protege, ate o mais alto).
+  Altura maxima do teto: 0
+
+Meteoros:
+  Protecao:
+    # Meteoro nunca cai em area de: StarTerrenos, StarSkyBlock, StarOneBlock,
+    # StarPlots, StarFactions, StarBunkers, GriefDefender, GriefPrevention,
+    # WorldGuard, Towny e Residence. O chao inteiro onde ele cai (com a
+    # margem) e conferido antes da queda.
+    Respeitar terrenos: true
+    # Regioes do WorldGuard que NAO contam como protegidas.
+    Regioes do WorldGuard liberadas:
+      - '__global__'
+    # Nenhum meteoro cai a menos disso do spawn do mundo (0 = sem limite).
+    Distancia do spawn do mundo: 64
+    # Blocos que o meteoro nunca toca (aceita *). Se houver um deles na area,
+    # ele procura outro lugar. Bloco com coisa dentro (bau, placa, spawner,
+    # cama, fornalha...) ja nunca e tocado.
+    Blocos intocaveis:
+      - 'BEDROCK'
+      - '*CHEST*'
+      - '*SHULKER_BOX'
+      - 'BARREL'
+      - 'BEACON'
+      - '*DOOR*'
+      - '*BED'
+      - 'OBSIDIAN'
+      - '*PORTAL*'
+      - '*RAIL*'
+      - 'HOPPER'
+      - 'SPAWNER'
+      - 'MOB_SPAWNER'
+    # Blocos de folga em volta do meteoro na conferencia.
+    Margem: 3
+  # Quantos lugares ele tenta antes de desistir daquela queda.
+  Tentativas por meteoro: 12
+  # Avisa no chat do mundo onde caiu (corrida pelos minerios).
+  Anunciar coordenadas: true
+  # De quanto em quanto tempo o registro dos meteoros vai para o disco.
+  Salvar a cada segundos: 30
+
+Mobs:
+  # Como o mob precisa ter nascido para ser reforcado (NATURAL, SPAWNER,
+  # SPAWNER_EGG, CHUNK_GEN, REINFORCEMENTS... ou '*').
+  Origens:
+    - 'NATURAL'
+    - 'REINFORCEMENTS'
+  # Mob de outro plugin (Lua de Sangue, apocalipse, pets, NPC) nao e reforcado.
+  Ignorar mobs de outros plugins: true
+  # Mob com nome (de placa de nome ou de outro plugin) nao e reforcado.
+  Ignorar mobs com nome: true
+  # Marcas (metadata) que dizem "este mob e de outro plugin".
+  Marcas de outros plugins:
+    - 'starluadesangue_mob'
+    - 'sapocz_tipo'
+    - 'starpets'
+    - 'NPC'
+    - 'MythicMob'
+
+Integracoes:
+  # Se o StarClima controla o clima do mundo, a chuva do fenomeno e pedida a ele.
+  StarClima: true
+  # Fenomeno marcado com "Bloqueado na Lua de Sangue" espera a lua acabar.
+  StarLuaDeSangue: true
+  # A lista "Estacoes" de cada fenomeno segue a estacao do StarEstacoes.
+  StarEstacoes: true
+
+Sons:
+  Clique: 'UI_BUTTON_CLICK;0.6;1.2'
+  Erro: 'ENTITY_VILLAGER_NO;0.8;1'
+  Pagina: 'ITEM_BOOK_PAGE_TURN;0.8;1'
+
+Menus:
+  # Milissegundos minimos entre dois cliques num menu.
+  Intervalo entre cliques: 150
