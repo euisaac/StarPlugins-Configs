@@ -1,0 +1,73 @@
+# ==========================================================
+#                      StarCamuflar
+#   Cosmeticos que mudam so a APARENCIA: a armadura, a
+#   ferramenta e a arma de verdade continuam no corpo e na
+#   mao do jogador, e o cosmetico nunca cai na morte.
+#   Desenvolvido por EuIsaac  -  StarPlugins
+# ==========================================================
+#
+# Os cosmeticos e conjuntos ficam no cosmeticos.yml e tambem se editam DENTRO
+# do jogo: /camuflaradmin editor
+# Mexeu nos arquivos? /camuflaradmin recarregar
+
+# Nao mexa: e por ele que o plugin sabe completar o arquivo nas atualizacoes.
+Versao do modelo: 1
+
+# Mostra no console os detalhes de erros e os pacotes reconhecidos.
+Debug: false
+
+Banco de dados:
+  # SQLITE (arquivo local) ou MYSQL (para a rede inteira dividir os cosmeticos).
+  Tipo: SQLITE
+  Host: localhost
+  Porta: 3306
+  Banco: starcamuflar
+  Usuario: root
+  Senha: ''
+  Prefixo: starcamuflar_
+
+# ----------------------------------------------------------
+# Aparencia
+# ----------------------------------------------------------
+Aparencia:
+  # O jogador ve a skin das ferramentas e da armadura no PROPRIO inventario
+  # (da 1.14 em diante, quando o cosmetico tem modelo de pacote de texturas).
+  # O material nunca muda para ele: quebrar bloco e bater continuam iguais.
+  # No modo criativo isso sempre fica desligado.
+  Mostrar para o proprio jogador: true
+  # Peca cosmetica aparece mesmo SEM a peca de verdade por baixo.
+  # false e o mais justo no PvP: ninguem parece blindado sem estar.
+  Mostrar com o encaixe vazio: false
+  # O chapeu aparece mesmo com a cabeca vazia (sem capacete).
+  Chapeu sem capacete: true
+  # Quando o cosmetico troca o material (ex.: netherita vista como ouro), o
+  # brilho do encantamento da peca de verdade continua aparecendo.
+  Manter brilho do encantamento: true
+  # O peitoral cosmetico cobre a elytra (as asas somem para os outros).
+  Cobrir elytra: false
+  # Pausa a vista do proprio jogador no criativo (recomendado deixar true).
+  Pausar no criativo: true
+  # Mundos onde ninguem mostra cosmetico (ex.: arenas de evento).
+  Mundos desligados: []
+
+# ----------------------------------------------------------
+# Guarda-roupa (/camuflar)
+# ----------------------------------------------------------
+Guarda-roupa:
+  # Mostra os cosmeticos que o jogador ainda nao tem, com o aviso de bloqueado.
+  Mostrar bloqueados: true
+  # Milissegundos entre um clique e outro nos menus.
+  Intervalo entre cliques: 250
+
+# ----------------------------------------------------------
+# StarResourcePacks (texturas proprias)
+# ----------------------------------------------------------
+# Com o StarResourcePacks instalado, um cosmetico pode usar a cara de qualquer
+# item dele (campo Pacote: ns:id) ou texturas proprias da pasta texturas/.
+# /camuflaradmin pacote escreve conteudo/starcamuflar/ dentro dele.
+StarResourcePacks:
+  Usar: true
+  # Gera o conteudo sozinho a cada inicio do servidor.
+  Gerar pacote ao iniciar: false
+  # Depois de gerar, pede ao StarResourcePacks para montar e enviar o pacote.
+  Montar o pacote depois de gerar: true

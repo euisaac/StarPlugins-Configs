@@ -1,0 +1,210 @@
+# ==========================================================
+#   StarCamuflar - cosmeticos e conjuntos
+#   Mais facil pelo jogo: /camuflaradmin editor
+#   (segure o item que vai dar a cara e clique em "Criar").
+# ==========================================================
+#
+# A peca de VERDADE continua no corpo e na mao do jogador (encantamentos,
+# durabilidade, protecao). O cosmetico so muda o que aparece -- e nunca cai
+# na morte, porque e uma escolha guardada no perfil, nao um item.
+#
+# Cada cosmetico:
+#   Nome / Descricao        texto do guarda-roupa
+#   Tipo                    ARMADURA, CHAPEU ou FERRAMENTA
+#   Encaixe                 (ARMADURA) CAPACETE, PEITORAL, CALCA ou BOTAS
+#   Grupo                   (FERRAMENTA) ESPADA, MACHADO, PICARETA, PA, ENXADA,
+#                           LANCA, ARCO, BESTA, TRIDENTE, MACA, ESCUDO, VARA, TESOURA
+#   Permissao               vazio = starcamuflar.cosmetico.<id> | LIVRE = todos | outro no
+#   Mostrar no guarda-roupa false = so aparece pelo conjunto
+#   Ordem                   menor vem primeiro
+#   Aparencia:
+#     Material              o item que os OUTROS veem (vazio = o de verdade)
+#     Cor                   couro tingido: #RRGGBB ou R,G,B (todas as versoes)
+#     Brilho                MANTER, SIM ou NAO
+#     Acabamento            1.20+: MATERIAL PADRAO, ex.: GOLD SENTRY
+#     Cabeca                textura de cabeca (base64, URL ou hash)
+#     Modelo                numero de modelo do pacote de texturas (1.14+)
+#     Item model            modelo por nome ns:id (1.21.4+)
+#     Equipamento           camada de armadura do pacote ns:id (1.21.2+)
+#     Pacote                item do StarResourcePacks ns:id (pega a cara dele)
+#     Esconder              true = a peca some para os outros
+#
+# Para os outros jogadores a aparencia vale inteira. Para o PROPRIO jogador
+# (no inventario dele) so o modelo muda, nunca o material: assim quebrar bloco
+# e bater continuam iguais para o cliente.
+#
+# Conjuntos: Pecas = ids dos cosmeticos (um por parte). Quem tem o conjunto
+# (starcamuflar.conjunto.<id>) veste todas as pecas dele.
+
+Cosmeticos:
+
+  # ----- Conjunto Real (ouro brilhante por cima de qualquer armadura) -----
+  real_capacete:
+    Nome: '&6Coroa Real'
+    Descricao: ['&7Ouro polido que nunca perde o brilho.']
+    Tipo: ARMADURA
+    Encaixe: CAPACETE
+    Permissao: ''
+    Mostrar no guarda-roupa: false
+    Ordem: 0
+    Aparencia: {Material: GOLDEN_HELMET, Brilho: SIM}
+  real_peitoral:
+    Nome: '&6Manto Real'
+    Descricao: ['&7Ouro polido que nunca perde o brilho.']
+    Tipo: ARMADURA
+    Encaixe: PEITORAL
+    Permissao: ''
+    Mostrar no guarda-roupa: false
+    Ordem: 0
+    Aparencia: {Material: GOLDEN_CHESTPLATE, Brilho: SIM}
+  real_calca:
+    Nome: '&6Calca Real'
+    Descricao: ['&7Ouro polido que nunca perde o brilho.']
+    Tipo: ARMADURA
+    Encaixe: CALCA
+    Permissao: ''
+    Mostrar no guarda-roupa: false
+    Ordem: 0
+    Aparencia: {Material: GOLDEN_LEGGINGS, Brilho: SIM}
+  real_botas:
+    Nome: '&6Botas Reais'
+    Descricao: ['&7Ouro polido que nunca perde o brilho.']
+    Tipo: ARMADURA
+    Encaixe: BOTAS
+    Permissao: ''
+    Mostrar no guarda-roupa: false
+    Ordem: 0
+    Aparencia: {Material: GOLDEN_BOOTS, Brilho: SIM}
+
+  # ----- Conjunto Sombra (couro preto) -----
+  sombra_capacete:
+    Nome: '&8Capuz da Sombra'
+    Descricao: ['&7Ninguem ve voce chegar.']
+    Tipo: ARMADURA
+    Encaixe: CAPACETE
+    Aparencia: {Material: LEATHER_HELMET, Cor: '#1E1E24'}
+  sombra_peitoral:
+    Nome: '&8Capa da Sombra'
+    Descricao: ['&7Ninguem ve voce chegar.']
+    Tipo: ARMADURA
+    Encaixe: PEITORAL
+    Aparencia: {Material: LEATHER_CHESTPLATE, Cor: '#1E1E24'}
+  sombra_calca:
+    Nome: '&8Calca da Sombra'
+    Descricao: ['&7Ninguem ve voce chegar.']
+    Tipo: ARMADURA
+    Encaixe: CALCA
+    Aparencia: {Material: LEATHER_LEGGINGS, Cor: '#1E1E24'}
+  sombra_botas:
+    Nome: '&8Botas da Sombra'
+    Descricao: ['&7Ninguem ve voce chegar.']
+    Tipo: ARMADURA
+    Encaixe: BOTAS
+    Aparencia: {Material: LEATHER_BOOTS, Cor: '#1E1E24'}
+
+  # ----- Pecas soltas -----
+  botas_de_fogo:
+    Nome: '&cBotas de Fogo'
+    Descricao: ['&7Deixam um rastro quente no chao.']
+    Tipo: ARMADURA
+    Encaixe: BOTAS
+    Ordem: 1
+    Aparencia: {Material: LEATHER_BOOTS, Cor: '#FF5A1F', Brilho: SIM}
+  peitoral_gelo:
+    Nome: '&bPeitoral de Gelo'
+    Descricao: ['&7Frio ao toque.']
+    Tipo: ARMADURA
+    Encaixe: PEITORAL
+    Ordem: 1
+    Aparencia: {Material: LEATHER_CHESTPLATE, Cor: '#8FE3FF'}
+  capacete_invisivel:
+    Nome: '&fCapacete Invisivel'
+    Descricao: ['&7Protege, mas ninguem ve.', '&7Bom para mostrar o cabelo da skin.']
+    Tipo: ARMADURA
+    Encaixe: CAPACETE
+    Ordem: 2
+    Aparencia: {Esconder: true}
+
+  # ----- Chapeus -----
+  chapeu_astronauta:
+    Nome: '&fCapacete de Astronauta'
+    Descricao: ['&7Pronto para o espaco.']
+    Tipo: CHAPEU
+    Aparencia: {Material: GLASS}
+  chapeu_abobora:
+    Nome: '&6Cabeca de Abobora'
+    Descricao: ['&7Toda noite e noite de festa.']
+    Tipo: CHAPEU
+    Aparencia: {Material: CARVED_PUMPKIN}
+  chapeu_creeper:
+    Nome: '&aCabeca de Creeper'
+    Descricao: ['&7Ssssss...']
+    Tipo: CHAPEU
+    Aparencia: {Material: CREEPER_HEAD}
+  chapeu_esqueleto:
+    Nome: '&7Cranio de Esqueleto'
+    Descricao: ['&7Lembranca de uma noite longa.']
+    Tipo: CHAPEU
+    Aparencia: {Material: SKELETON_SKULL}
+
+  # ----- Ferramentas e armas -----
+  espada_dourada:
+    Nome: '&eEspada Dourada'
+    Descricao: ['&7Sua espada de sempre, vestida de ouro.']
+    Tipo: FERRAMENTA
+    Grupo: ESPADA
+    Aparencia: {Material: GOLDEN_SWORD, Brilho: SIM}
+  espada_de_fogo:
+    Nome: '&cEspada de Fogo'
+    Descricao: ['&7Os outros veem um bastao de fogo.']
+    Tipo: FERRAMENTA
+    Grupo: ESPADA
+    Ordem: 1
+    Aparencia: {Material: BLAZE_ROD, Brilho: SIM}
+  picareta_dourada:
+    Nome: '&ePicareta Dourada'
+    Descricao: ['&7Mineracao com estilo.']
+    Tipo: FERRAMENTA
+    Grupo: PICARETA
+    Aparencia: {Material: GOLDEN_PICKAXE, Brilho: SIM}
+  machado_dourado:
+    Nome: '&eMachado Dourado'
+    Descricao: ['&7Corta lenha como um rei.']
+    Tipo: FERRAMENTA
+    Grupo: MACHADO
+    Aparencia: {Material: GOLDEN_AXE, Brilho: SIM}
+  arco_encantado:
+    Nome: '&dArco Encantado'
+    Descricao: ['&7Brilha mesmo sem encantamento.']
+    Tipo: FERRAMENTA
+    Grupo: ARCO
+    Aparencia: {Brilho: SIM}
+
+  # ----- Com o StarResourcePacks (exemplo; precisa dele instalado) -----
+  # Usa a cara da espada de rubi do pacote de exemplo dele. Para ver na mao do
+  # proprio jogador da 1.14 a 1.21.3, rode /camuflaradmin pacote.
+  espada_rubi:
+    Nome: '&cEspada de Rubi'
+    Descricao: ['&7Forjada com rubis lapidados.', '&8Precisa do StarResourcePacks.']
+    Tipo: FERRAMENTA
+    Grupo: ESPADA
+    Ordem: 5
+    Aparencia: {Pacote: 'exemplo:espada_rubi'}
+
+Conjuntos:
+  real:
+    Nome: '&6&lConjunto Real'
+    Descricao: ['&7Coroa, manto, calca e botas de ouro', '&7brilhante por cima da sua armadura.']
+    Icone: GOLDEN_CHESTPLATE
+    Pecas: [real_capacete, real_peitoral, real_calca, real_botas]
+    Permissao: ''
+    Mostrar no guarda-roupa: true
+    Ordem: 0
+  sombra:
+    Nome: '&8&lConjunto Sombra'
+    Descricao: ['&7Couro preto da cabeca aos pes.']
+    Icone: LEATHER_CHESTPLATE
+    Pecas: [sombra_capacete, sombra_peitoral, sombra_calca, sombra_botas]
+    Permissao: ''
+    Mostrar no guarda-roupa: true
+    Ordem: 1
