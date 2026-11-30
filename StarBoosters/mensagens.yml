@@ -1,0 +1,245 @@
+# ==========================================================================
+#  StarBoosters - mensagens
+#
+#  Cores: & e &#RRGGBB (1.16+). Mensagem vazia ('') nao e enviada: e assim
+#  que se desliga um aviso. Blocos com | saem uma linha por mensagem.
+#  {prefixo} coloca o prefixo onde voce quiser numa mensagem de varias linhas.
+#
+#  Variaveis de um booster (anuncios, barra, menus):
+#    {booster} {jogador} {ativador} {multiplicador} {duracao} {tempo}
+#    {restante} {efeitos} {obrigados} {alcance} {tipo} {id}
+#    Na fila: {posicao} {espera}
+#
+#  PlaceholderAPI (%starboosters_<nome>%):
+#    globais, fila, lista, proximo, proximo_ativador, pessoais,
+#    guardados, guardados_<booster>, obrigados_recebidos, obrigados_dados,
+#    ativados, obrigado_pendentes, barra_oculta,
+#    multiplicador_<efeito>, multiplicador_<efeito>_raw, ativo_<efeito>,
+#    global_<efeito>, global_<efeito>_tempo, global_<efeito>_segundos,
+#    global_<efeito>_ativador, global_<efeito>_multiplicador,
+#    global_<efeito>_obrigados, pessoal_<efeito>, pessoal_<efeito>_tempo,
+#    pessoal_<efeito>_segundos, pessoal_<efeito>_multiplicador
+#  Ex.: %starboosters_multiplicador_dinheiro% = 2 com um 2x Dinheiro ativo.
+# ==========================================================================
+
+Versao do modelo: 1
+
+Prefixo: '&6&lBOOSTERS &8> &7'
+
+Geral:
+  Sem permissao: '&cVoce nao tem permissao para isso.'
+  So jogador: '&cSo jogadores podem usar isso.'
+  Numero invalido: '&c"&f{texto}&c" nao e um numero valido.'
+  Tempo invalido: '&c"&f{texto}&c" nao e um tempo valido. Use 30s, 10m, 2h, 1h30m...'
+  Subcomando desconhecido: '&cNao conheco &f/{comando} {sub}&c. Use &f/{comando} ajuda&c.'
+  Uso: '&cUse: &f{uso}'
+  Tem guardados: '&7Voce tem &e{guardados} &7booster(s) guardado(s). Use &f/boosters &7para ver.'
+
+Ajuda:
+  Linha: ' &e/{comando} {uso} &8- &7{descricao}'
+  Jogador:
+    Topo: |-
+      &6&l  BOOSTERS &8- &7comandos
+      &7  Sem nada, &f/{comando} &7abre o menu.
+    Rodape: ' &7Agradeca quem ativou um booster global com &f/obrigado&7.'
+    menu: 'Abre o menu dos boosters'
+    usar: 'Usa um booster guardado na sua chave'
+    guardar: 'Guarda o booster da sua mao na chave'
+    retirar: 'Tira um booster da chave como item'
+    ativos: 'Mostra os boosters ativos e a fila'
+    fila: 'Lista a fila no chat'
+    barra: 'Esconde ou mostra a barra dos boosters'
+    ajuda: 'Mostra esta ajuda'
+  Admin:
+    Topo: |-
+      &6&l  BOOSTERS &8- &7comandos da staff
+      &7  Sem nada, &f/{comando} &7abre o editor.
+    Rodape: ' &7Para lojas e caixas: &f/{comando} dar {jogador} <booster> [quantidade]'
+    editor: 'Abre o editor dos boosters'
+    dar: 'Da boosters (na chave ou como item; * = todos online)'
+    tirar: 'Tira boosters da chave de alguem'
+    ativar: 'Ativa um booster sem gastar nada'
+    cancelar: 'Encerra boosters ativos ou na fila'
+    tempo: 'Soma ou tira tempo de boosters'
+    comecar: 'Comeca agora um booster da fila'
+    ativos: 'Ativos e fila com controles'
+    ver: 'Mostra os boosters de um jogador'
+    status: 'Situacao do plugin e das integracoes'
+    historico: 'Ultimos boosters globais'
+    recarregar: 'Recarrega os arquivos'
+    ajuda: 'Mostra esta ajuda'
+
+Ativar:
+  Sem permissao: '&cVoce nao tem permissao para ativar {booster}&c.'
+  Cancelado: '&cA ativacao foi cancelada. Seu booster nao foi gasto.'
+  Fila cheia: '&cA fila de boosters globais esta cheia (&f{maximo}&c). Seu booster nao foi gasto.'
+  Fila cheia jogador: '&cVoce ja tem &f{maximo} &cbooster(s) na fila. Seu booster nao foi gasto.'
+  Repetido: '&cVoce ja tem um booster parecido ativo. Seu booster nao foi gasto.'
+
+Global:
+  Comecou: |-
+    &8&m
+    &6&l  BOOSTER GLOBAL ATIVADO!
+    &f  {ativador} &7ativou {booster}
+    &7  Multiplica &f{efeitos} &7por &a{multiplicador}x &7durante &f{duracao}&7.
+    &8&m
+  Titulo ao comecar: '{booster}<nl>&7ativado por &f{ativador} &7- &a{multiplicador}x'
+  Lembrete obrigado: '&7Digite &e/obrigado &7para agradecer &f{ativador} &7e ganhar uma recompensa!'
+  Na fila: '&f{ativador} &7colocou {booster} &7na fila (&fposicao {posicao}&7). Comeca em cerca de &f{espera}&7.'
+  Terminou: '{booster} &7de &f{ativador} &7acabou. &8({obrigados} obrigado(s))'
+  Cancelado: '{booster} &7de &f{ativador} &7foi encerrado pela staff.'
+
+Pessoal:
+  Comecou: '&aSeu booster {booster} &acomecou! &7&f{multiplicador}x &7em &f{efeitos} &7por &f{duracao}&7.'
+  Titulo ao comecar: '{booster}<nl>&7so para voce - &a{multiplicador}x'
+  Na fila: '{booster} &7entrou na sua fila (&fposicao {posicao}&7): comeca quando o atual acabar.'
+  Tempo somado: '&7Somei &f{tempo} &7ao seu {booster}&7. Agora faltam &f{restante}&7.'
+  Terminou: '&7Seu booster {booster} &7acabou.'
+  Cancelado: '&7Seu booster {booster} &7foi encerrado pela staff.'
+
+Usar:
+  Tipo nao existe: '&cO booster &f{id} &cnao existe (ou foi apagado do boosters.yml).'
+  Sem booster: '&cVoce nao tem {booster} &cguardado.'
+  Item sumiu: '&cO booster saiu da sua mao. Segure ele e tente de novo.'
+  Nao e booster: '&cSegure um item de booster na mao.'
+  Guardado: '&aGuardei &f{quantidade}x {booster} &ana sua chave (&f/boosters&a).'
+  Retirado: '&aVoce tirou &f{quantidade}x {booster} &ada chave.'
+  Retirar desligado: '&cNeste servidor os boosters nao saem da chave como item.'
+  Recebeu: '&aVoce recebeu &f{quantidade}x {booster}&a! Use em &f/boosters&a.'
+  Recebeu item: '&aVoce recebeu &f{quantidade}x {booster} &acomo item!'
+
+Obrigado:
+  Desligado: '&cO /obrigado esta desligado neste servidor.'
+  Nenhum: '&cNao ha nenhum booster global para agradecer agora.'
+  Nenhum de: '&f{alvo} &cnao tem booster global ativo agora.'
+  Proprio: '&cVoce nao pode agradecer o seu proprio booster.'
+  Ja agradeceu: '&7Voce ja agradeceu todos os boosters ativos. Valeu!'
+  Agradeceu: '&aVoce agradeceu &f{ativador} &apelo {booster}&a! Recompensa: &f{recompensa}'
+  Recebeu: '&f{quem} &aagradeceu o seu {booster}&a! &7(+{recompensa}, +{pontos} ponto(s))'
+  # Mensagem para todos a cada obrigado. '' = desligado (padrao, evita spam).
+  Anuncio: ''
+
+Barra:
+  Global: '{booster} &7de &f{ativador} &8| &f{tempo} &8| &a{multiplicador}x'
+  Global com obrigado: '{booster} &7de &f{ativador} &8| &f{tempo} &8| &e/obrigado'
+  Pessoal: '{booster} &7(seu) &8| &f{tempo} &8| &a{multiplicador}x'
+  Pausado: ' &c(pausado)'
+  Contador: ' &8[{atual}/{total}]'
+  Escondida: '&7Barra dos boosters escondida. Use de novo para mostrar.'
+  Mostrando: '&aBarra dos boosters de volta.'
+  Nao pode esconder: '&cNeste servidor a barra dos boosters nao pode ser escondida.'
+
+Fila:
+  Vazia: '&7Nenhum booster global ativo ou na fila.'
+  Topo: '&6Boosters globais: &f{globais} &7ativo(s), &f{fila} &7na fila.'
+  Linha rodando: ' &a> {booster} &7de &f{ativador} &8- &f{tempo} &8({multiplicador}x)'
+  Linha fila: ' &e{posicao}. {booster} &7de &f{ativador} &8- comeca em ~&f{espera}'
+
+Entrada:
+  Como cancelar: '&7Digite &fcancelar &7para desistir.'
+  Cancelado: '&7Cancelado.'
+  Tempo esgotado: '&7O tempo para responder acabou.'
+
+Editor:
+  Digite o id: '&eDigite o id do novo booster (letras, numeros e _), ex.: &fdinheiro_3x'
+  Digite o nome: '&eDigite o nome (aceita cores &):'
+  Digite o multiplicador: '&eDigite o multiplicador (ex.: 2 ou 1.5):'
+  Digite a duracao: '&eDigite a duracao (ex.: 30m, 1h, 1h30m):'
+  Digite a permissao: '&eDigite a permissao para ativar (ou &fnenhuma&e):'
+  Digite o texto da barra: '&eDigite o texto da barra (ou &fpadrao&e). Variaveis: {booster} {ativador} {tempo} {multiplicador}'
+  Digite o efeito: '&eDigite o nome do efeito (ex.: VENDAS):'
+  Id invalido: '&c"&f{texto}&c" nao serve. Use letras, numeros e _.'
+  Id existe: '&cJa existe um booster com o id &f{id}&c.'
+  Criado: '&aBooster &f{id} &acriado. Ajuste os detalhes no menu.'
+  Apagado: '&7Booster &f{id} &7apagado do boosters.yml.'
+  Material trocado: '&aMaterial trocado para &f{material}&a.'
+  Nao gravou: '&cNao consegui gravar o boosters.yml (ele tem um erro de escrita? veja o console).'
+  Aviso: '&e{aviso}'
+
+Admin:
+  Resultado: '&7Resultado: &f{resultado}'
+  Deu: '&aDei &f{quantidade}x {booster} &ana chave de &f{alvo}&a.'
+  Deu item: '&aDei &f{quantidade}x {booster} &acomo item para &f{alvo}&a.'
+  Deu na chave offline: '&f{alvo} &7esta offline: &f{quantidade}x {booster} &7foram para a chave dele.'
+  Deu a todos: '&aDei &f{quantidade}x {booster} &apara &f{jogadores} &ajogador(es) online.'
+  Tirou: '&7Tirei &f{quantidade}x {id} &7da chave de &f{alvo}&7.'
+  Pessoal sem dono: '&cBooster pessoal precisa de um jogador: &f/boostersadmin ativar <booster> <jogador>'
+  Pessoal offline: '&f{alvo} &cesta offline. Booster pessoal so ativa com o dono online (use &fdar&c para guardar).'
+  Nao achou: '&cNenhum booster ativo ou na fila casa com &f{alvo}&c.'
+  Cancelados: '&7{quantidade} booster(s) encerrado(s).'
+  Tempo somado: '&aSomei &f{tempo} &aem {quantidade} booster(s).'
+  Tempo tirado: '&7Tirei &f{tempo} &7de {quantidade} booster(s).'
+  Comecou agora: '{booster} &afurou a fila e comecou agora.'
+  Ja rodando: '{booster} &7ja esta rodando.'
+  Recebeu item: '&aVoce recebeu 1x {booster}&a.'
+  Guardou: '&aGuardei 1x {booster} &ana sua chave.'
+  Recarregado: '&aStarBoosters recarregado: &f{boosters} &abooster(s).'
+  Ver topo: |-
+    &6Boosters de &f{alvo}&6:
+    &7  Guardados: &f{guardados} &8| &7Ativados: &f{ativados}
+    &7  Obrigados recebidos: &f{obrigados_recebidos} &8| &7dados: &f{obrigados_dados}
+  Ver guardado: ' &8- &f{quantidade}x {booster} &8({id})'
+  Ver pessoal: ' &a> {booster} &8- &f{tempo}'
+  Ver pessoal na fila: ' &e~ {booster} &8- na fila'
+  Status topo: |-
+    &6StarBoosters &f{versao}
+    &7  Boosters: &f{boosters} &8| &7Globais: &f{globais} &8| &7Fila: &f{fila} &8| &7Tempo: &f{situacao}
+    &7  Barra: &f{barra}
+    &7  Integracoes:
+  Status ligado: '   &a+ &f{produto}&7: {situacao}'
+  Status ausente: '   &8- {produto}: {situacao}'
+  Status problema: '   &c! &f{produto}&7: &c{situacao}'
+  Historico vazio: '&7Nenhum booster global terminou ainda.'
+  Historico topo: '&6Ultimos boosters globais:'
+  Historico linha: ' &8{quando} &f{booster} &7de &f{jogador} &8({obrigados} obrigado(s))'
+
+Etiquetas:
+  Dia: 'd'
+  Hora: 'h'
+  Minuto: 'm'
+  Segundo: 's'
+  Separador: '&7, '
+  Servidor: 'Servidor'
+  Nenhum: 'Nenhum'
+  Sim: 'Sim'
+  Nao: 'Nao'
+  Global: 'Global'
+  Pessoal: 'Pessoal'
+  Oculta: '&cescondida'
+  Visivel: '&avisivel'
+  Contando: '&acorrendo'
+  Pausado: '&cpausado'
+  Sem recompensa: 'nada'
+  Barra bossbar: 'BossBar'
+  Barra actionbar: 'actionbar (1.8)'
+  Barra desligada: 'desligada'
+  Pode agradecer: '&eClique para agradecer (/obrigado)'
+  Pode retirar: '&eDireito &7retira 1 como item &8| &eShift+direito &7todos'
+  Controles rodando:
+    - '&eEsquerdo &7+10m  &eDireito &7-10m'
+    - '&cShift + direito &7encerrar'
+  Controles fila:
+    - '&eEsquerdo &7+10m  &eDireito &7-10m'
+    - '&aShift + esquerdo &7comecar agora'
+    - '&cShift + direito &7tirar da fila'
+  Efeitos:
+    DINHEIRO: '&aDinheiro'
+    XP: '&bXP'
+    DROPS: '&eDrops'
+    SKILLS: '&dSkills'
+    MINAS: '&7Minas'
+    PESCA: '&3Pesca'
+    PLANTACOES: '&2Plantacoes'
+    TRABALHOS: '&6Trabalhos'
+    SPAWNERS: '&5Spawners'
+    CAIXAS: '&cCaixas'
+  Resultado:
+    COMECOU: '&acomecou'
+    NA_FILA: '&eentrou na fila'
+    TEMPO_SOMADO: '&atempo somado ao ativo'
+    FILA_CHEIA: '&cfila cheia'
+    FILA_CHEIA_JOGADOR: '&cfila do jogador cheia'
+    REPETIDO: '&cja tem um parecido ativo'
+    SEM_PERMISSAO: '&csem permissao'
+    CANCELADO: '&ccancelado por outro plugin'
+    OFFLINE: '&cdono offline'

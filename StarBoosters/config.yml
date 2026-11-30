@@ -1,0 +1,273 @@
+# ==========================================================================
+#  StarBoosters - configuracao geral
+#
+#  Boosters sao multiplicadores temporarios (2x Dinheiro, 2x XP, 2x Drops,
+#  2x Skills...) que o jogador ativa para ele mesmo (PESSOAL) ou para o
+#  servidor inteiro (GLOBAL). Os tipos de booster ficam no boosters.yml.
+#
+#  Tempos aceitam: 30s, 10m, 2h, 7d, 1h30m (s=segundos, m=minutos, h=horas,
+#  d=dias). Quase tudo tambem pode ser mudado no jogo: /boostersadmin
+# ==========================================================================
+
+Versao do modelo: 1
+
+# Mostra no console cada booster ativado, encerrado e cada ganho multiplicado.
+Debug: false
+
+# --------------------------------------------------------------------------
+#  Como os multiplicadores se juntam
+# --------------------------------------------------------------------------
+Combinacao:
+  # Quando mais de um booster vale para o mesmo ganho (um global e um
+  # pessoal, por exemplo):
+  #   SOMAR        soma os bonus: 2x + 2x = 3x (padrao)
+  #   MULTIPLICAR  multiplica: 2x + 2x = 4x
+  #   MAIOR        so o maior vale: 2x + 3x = 3x
+  Modo: SOMAR
+  # Teto do multiplicador final de qualquer ganho. 0 = sem teto.
+  Teto: 10
+
+# --------------------------------------------------------------------------
+#  Boosters globais (valem para todo mundo online)
+# --------------------------------------------------------------------------
+Global:
+  # Fila automatica quando alguem ativa um booster global e ja existe outro:
+  #   POR_EFEITO  so espera se o ativo mexe no MESMO ganho (um 2x Dinheiro
+  #               espera outro 2x Dinheiro, mas roda junto com um 2x XP)
+  #   UNICA       um global por vez, de qualquer tipo
+  #   NENHUMA     sem fila: todos valem ao mesmo tempo (somam pela Combinacao)
+  Fila: POR_EFEITO
+  # Quantos globais podem rodar ao mesmo tempo (vale para POR_EFEITO e
+  # NENHUMA). 0 = sem limite.
+  Maximo ao mesmo tempo: 4
+  # Tamanho maximo da fila. Cheia, o jogador nao consegue ativar (o booster
+  # dele nao e gasto). 0 = sem limite.
+  Maximo na fila: 20
+  # Quantos boosters globais um mesmo jogador pode ter na fila. 0 = sem limite.
+  Maximo na fila por jogador: 3
+  # O tempo so corre com pelo menos esta quantidade de jogadores online.
+  # Abaixo disso o booster fica pausado (a barra avisa). 0 = sempre corre.
+  Minimo online para contar: 0
+  # O tempo continua correndo com o servidor desligado? false = o booster
+  # volta de onde parou quando o servidor ligar de novo.
+  Contar com servidor desligado: false
+  # Anuncia no chat quando um global comeca, acaba e quando alguem entra
+  # na fila (textos no mensagens.yml).
+  Anunciar: true
+  # Titulo na tela de todos quando um global comeca.
+  Titulo ao comecar: true
+  # Som tocado para todos quando um global comeca. '' = sem som.
+  Som ao comecar: 'ENTITY_PLAYER_LEVELUP;1.0;1.2'
+
+# --------------------------------------------------------------------------
+#  Boosters pessoais (valem so para quem ativou)
+# --------------------------------------------------------------------------
+Pessoal:
+  # Quando o jogador ja tem um pessoal ativo que mexe no mesmo ganho:
+  #   FILA         o novo espera o atual acabar (padrao)
+  #   SOMAR_TEMPO  se for o MESMO booster, o tempo e somado ao do ativo;
+  #                se for outro, entra na fila
+  #   JUNTOS       os dois valem ao mesmo tempo (somam pela Combinacao)
+  #   RECUSAR      nao deixa ativar (o booster nao e gasto)
+  Repetido: FILA
+  # Quantos boosters pessoais o jogador pode ter na fila. 0 = sem limite.
+  Maximo na fila: 5
+  # O tempo do pessoal so corre com o jogador online. false = corre sempre.
+  Pausar offline: true
+
+# --------------------------------------------------------------------------
+#  Barra (BossBar) mostrando os boosters ativos
+#
+#  Da 1.9 em diante e a BossBar de verdade. Na 1.8 o jogo nao tem BossBar:
+#  vale o 'Na 1.8' abaixo.
+# --------------------------------------------------------------------------
+Barra:
+  Ativar: true
+  # UMA_POR_BOOSTER  uma barra para cada global ativo (padrao)
+  # ROTATIVA         uma barra so, mostrando um booster de cada vez
+  Modo: UMA_POR_BOOSTER
+  # Segundos que cada booster fica na barra ROTATIVA (e no actionbar da 1.8).
+  Troca a cada: 5
+  # Mostra tambem os pessoais (so para o dono, numa barra propria).
+  Mostrar pessoais: true
+  # Cores: PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE.
+  # Estilos: SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20.
+  # Cada booster pode ter a sua (boosters.yml -> Barra); estas sao o padrao.
+  Cor: YELLOW
+  Estilo: SEGMENTED_10
+  # Na 1.8 (sem BossBar):
+  #   ACTIONBAR  texto acima da hotbar, trocando entre os ativos (padrao)
+  #   NENHUM     nao mostra nada (use as placeholders no scoreboard)
+  Na 1.8: ACTIONBAR
+  # Quem usar /boosters barra esconde as barras so para ele (fica gravado).
+  Jogador pode esconder: true
+
+# --------------------------------------------------------------------------
+#  /obrigado - agradecer quem ativou um booster global
+# --------------------------------------------------------------------------
+Obrigado:
+  Ativar: true
+  # Um obrigado por jogador em cada booster ativado. Quem ativou nao pode
+  # agradecer a si mesmo.
+  # Um obrigado por IP em cada booster (contra contas fake).
+  Um por IP: true
+  # So da para agradecer nos primeiros X do booster. 0 = durante ele todo.
+  Prazo: 0
+  # Quantos obrigados pagam recompensa ao ativador em cada booster.
+  # Passando disso o obrigado ainda conta, mas so quem agradeceu ganha.
+  # 0 = sem limite.
+  Maximo pago ao ativador: 50
+  # Recompensa de quem agradece (uma vez por booster).
+  Quem agradece:
+    # Economia: vault, stareconomia, stareconomia-<moeda>. '' = sem dinheiro.
+    Economia: vault
+    Valor: 100
+    # Comandos rodados pelo console. {jogador} = quem agradeceu,
+    # {ativador} = quem ativou, {booster} = nome do booster.
+    Comandos: []
+  # Recompensa de quem ativou, por obrigado recebido.
+  Quem ativou:
+    Economia: vault
+    Valor: 250
+    Comandos: []
+    # Pontos de agradecimento (placeholder %starboosters_obrigados_recebidos%).
+    Pontos: 1
+  # Lembrete no chat quando um global comeca: "digite /obrigado".
+  Lembrar ao comecar: true
+
+# --------------------------------------------------------------------------
+#  Ganhos de cada plugin e quais efeitos multiplicam cada um
+#
+#  Os efeitos de um booster (boosters.yml -> Efeitos) sao nomes livres. Os
+#  de fabrica sao: DINHEIRO, XP, DROPS, SKILLS, MINAS, PESCA, PLANTACOES,
+#  TRABALHOS, SPAWNERS e CAIXAS. Aqui voce diz quais efeitos valem para
+#  cada ganho. Exemplo: o dinheiro das minas e multiplicado por quem tem o
+#  efeito DINHEIRO OU o efeito MINAS.
+#
+#  Um ganho com lista vazia ([]) deixa de ser multiplicado.
+#  Os plugins sao achados sozinhos; sem o plugin, a linha nao faz nada.
+# --------------------------------------------------------------------------
+Ganhos:
+  # Sem plugin nenhum (jogo puro).
+  Jogo:
+    # XP das bolinhas que o jogador pega (minerio, mob, fornalha...).
+    xp: [XP]
+    # Drops dos mobs que o jogador mata.
+    drops de mobs: [DROPS]
+    # Drops dos blocos da lista 'Blocos com drop multiplicado' abaixo.
+    drops de blocos: [DROPS]
+  StarMinas:
+    dinheiro: [DINHEIRO, MINAS]
+    pepitas: [MINAS]
+    energia: [MINAS]
+    xp: [XP, MINAS]
+    sorte: [MINAS]
+  StarMinasV2:
+    dinheiro: [DINHEIRO, MINAS]
+    pepitas: [MINAS]
+    energia: [MINAS]
+    xp: [XP, MINAS]
+    sorte: [MINAS]
+  StarSkills:
+    # XP das skills.
+    xp: [SKILLS]
+  StarPesca:
+    # Valor de venda dos peixes.
+    dinheiro: [DINHEIRO, PESCA]
+    perolas: [PESCA]
+    xp: [XP, PESCA]
+  StarPlantacoes:
+    # Itens da colheita (quando ela nao e vendida na hora).
+    drops: [DROPS, PLANTACOES]
+    # Dinheiro da colheita vendida na hora: vale DROPS ou DINHEIRO (um
+    # booster com os dois conta uma vez so).
+    venda: [DINHEIRO, DROPS, PLANTACOES]
+    sementes: [PLANTACOES]
+    xp: [XP, PLANTACOES]
+  StarTrabalhos:
+    # Progresso (XP) do trabalho.
+    xp: [XP, TRABALHOS]
+    pontos: [TRABALHOS]
+    # Salario e recompensas em dinheiro.
+    dinheiro: [DINHEIRO, TRABALHOS]
+  StarSpawners:
+    # Drops dos mobs de spawner (inclusive os do mobs.yml e da pilha).
+    drops: [DROPS, SPAWNERS]
+    # Venda do armazem do spawner.
+    dinheiro: [DINHEIRO, SPAWNERS]
+    # XP guardado no armazem do spawner.
+    xp: [XP, SPAWNERS]
+  StarCaixas:
+    # Quantos premios cada abertura sorteia (2x = o dobro de premios).
+    premios: [CAIXAS]
+  StarEconomia:
+    # Qualquer GANHO de dinheiro que passa pelo StarEconomia, de plugins que
+    # nao estao acima (o dos produtos acima ja e multiplicado neles; aqui
+    # eles sao ignorados para nao contar duas vezes).
+    dinheiro: [DINHEIRO]
+
+# Quais origens de dinheiro do StarEconomia entram no 'StarEconomia.dinheiro'
+# acima. Origem e o nome que o plugin passa ao depositar ("Plugin: Jobs",
+# "StarLoja"...). Vale pedaco do nome, sem diferenciar maiusculas.
+# Lista vazia = nenhuma (padrao). '*' = todas.
+# CUIDADO: multiplicar venda de loja deixa comprar barato e vender caro.
+Origens do StarEconomia: []
+
+# Blocos cujo drop o efeito DROPS multiplica (jogo puro, sem plugin).
+# Nunca multiplica com Toque Suave nem drop igual ao bloco quebrado (pedra
+# que vira pedra): colocar e quebrar de novo nao gera nada.
+Blocos com drop multiplicado:
+  - COAL_ORE
+  - IRON_ORE
+  - GOLD_ORE
+  - DIAMOND_ORE
+  - EMERALD_ORE
+  - LAPIS_ORE
+  - REDSTONE_ORE
+  - NETHER_QUARTZ_ORE
+  - DEEPSLATE_COAL_ORE
+  - DEEPSLATE_IRON_ORE
+  - DEEPSLATE_GOLD_ORE
+  - DEEPSLATE_DIAMOND_ORE
+  - DEEPSLATE_EMERALD_ORE
+  - DEEPSLATE_LAPIS_ORE
+  - DEEPSLATE_REDSTONE_ORE
+  - NETHER_GOLD_ORE
+  - COPPER_ORE
+  - DEEPSLATE_COPPER_ORE
+  - WHEAT
+  - CARROTS
+  - POTATOES
+  - BEETROOTS
+  - NETHER_WART
+  - MELON
+  - PUMPKIN
+
+# Drop de mob morto sem jogador por perto (moedor, lava, armadilha):
+#   GLOBAL  vale so o booster global (padrao)
+#   NAO     nao multiplica
+Mobs sem matador: GLOBAL
+
+# Mundos onde nenhum booster vale (ganhos ficam normais). Ex.: [ 'eventos' ]
+Mundos sem booster: []
+
+# --------------------------------------------------------------------------
+#  Itens de booster
+# --------------------------------------------------------------------------
+Item:
+  # Pede confirmacao (menu) antes de ativar pelo clique direito.
+  Confirmar: true
+  # Agachar + clique direito guarda o item na chave (/boosters).
+  Agachar guarda: true
+  # O jogador pode tirar um booster da chave como item (para trocar/vender).
+  Pode retirar como item: true
+
+# --------------------------------------------------------------------------
+#  Menus
+# --------------------------------------------------------------------------
+Menus:
+  Intervalo entre cliques: 150
+  Som do clique: 'UI_BUTTON_CLICK;0.6;1.2'
+  Som de erro: 'ENTITY_VILLAGER_NO;0.8;1.0'
+  Som de pagina: 'ITEM_BOOK_PAGE_TURN;0.8;1.0'
+  Som de sucesso: 'ENTITY_PLAYER_LEVELUP;0.7;1.4'

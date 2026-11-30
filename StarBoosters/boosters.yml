@@ -1,0 +1,202 @@
+# ==========================================================================
+#  StarBoosters - tipos de booster
+#
+#  Cada bloco abaixo e um booster. O nome do bloco (dinheiro_2x...) e o id,
+#  usado nos comandos: /boostersadmin dar <jogador> <id> [quantidade]
+#  Tudo aqui tambem pode ser criado e editado no jogo: /boostersadmin editor
+#
+#  Nome            nome mostrado no chat, na barra e nos menus
+#  Efeitos         o que ele multiplica: DINHEIRO, XP, DROPS, SKILLS, MINAS,
+#                  PESCA, PLANTACOES, TRABALHOS, SPAWNERS, CAIXAS (veja a
+#                  tabela 'Ganhos' do config.yml) ou um nome seu, lido por
+#                  outro plugin pela API
+#  Multiplicador   2 = dobro, 1.5 = +50%, 3 = triplo
+#  Duracao         quanto tempo ele dura depois de comecar
+#  Alcance         GLOBAL (servidor inteiro) ou PESSOAL (so quem ativou)
+#  Permissao       permissao para ATIVAR ('' = qualquer um). Dar e guardar
+#                  nao pedem permissao.
+#  Obrigado        GLOBAL: deixa os outros usarem /obrigado neste booster
+#  Barra           texto, cor e estilo da BossBar deste booster ('' = padrao)
+#  Item            como ele aparece como item e nos menus
+#  Comandos ao comecar / Comandos ao terminar
+#                  rodados pelo console. {jogador} = quem ativou,
+#                  {booster} = nome, {multiplicador}, {duracao}
+# ==========================================================================
+
+Versao do modelo: 1
+
+Boosters:
+  dinheiro_2x:
+    Nome: '&a2x Dinheiro'
+    Efeitos: [DINHEIRO]
+    Multiplicador: 2
+    Duracao: 30m
+    Alcance: GLOBAL
+    Permissao: ''
+    Obrigado: true
+    Barra:
+      Texto: ''
+      Cor: GREEN
+      Estilo: SEGMENTED_10
+    Item:
+      Material: EMERALD
+      Nome: '&a&lBooster &f2x Dinheiro &7(Global)'
+      Lore:
+        - '&7Dobra o dinheiro ganho por'
+        - '&7TODOS do servidor por &f{duracao}&7.'
+        - ''
+        - '&eClique direito &7para ativar.'
+        - '&eAgachado &7guarda na sua chave.'
+      Brilho: true
+    Comandos ao comecar: []
+    Comandos ao terminar: []
+
+  xp_2x:
+    Nome: '&b2x XP'
+    Efeitos: [XP]
+    Multiplicador: 2
+    Duracao: 30m
+    Alcance: GLOBAL
+    Permissao: ''
+    Obrigado: true
+    Barra:
+      Texto: ''
+      Cor: BLUE
+      Estilo: SEGMENTED_10
+    Item:
+      Material: EXPERIENCE_BOTTLE
+      Nome: '&b&lBooster &f2x XP &7(Global)'
+      Lore:
+        - '&7Dobra o XP ganho por'
+        - '&7TODOS do servidor por &f{duracao}&7.'
+        - ''
+        - '&eClique direito &7para ativar.'
+        - '&eAgachado &7guarda na sua chave.'
+      Brilho: true
+    Comandos ao comecar: []
+    Comandos ao terminar: []
+
+  drops_2x:
+    Nome: '&e2x Drops'
+    Efeitos: [DROPS]
+    Multiplicador: 2
+    Duracao: 30m
+    Alcance: GLOBAL
+    Permissao: ''
+    Obrigado: true
+    Barra:
+      Texto: ''
+      Cor: YELLOW
+      Estilo: SEGMENTED_10
+    Item:
+      Material: GOLD_INGOT
+      Nome: '&e&lBooster &f2x Drops &7(Global)'
+      Lore:
+        - '&7Dobra os drops de mobs, minerios'
+        - '&7e plantacoes de TODOS por &f{duracao}&7.'
+        - ''
+        - '&eClique direito &7para ativar.'
+        - '&eAgachado &7guarda na sua chave.'
+      Brilho: true
+    Comandos ao comecar: []
+    Comandos ao terminar: []
+
+  skills_2x:
+    Nome: '&d2x Skills'
+    Efeitos: [SKILLS]
+    Multiplicador: 2
+    Duracao: 30m
+    Alcance: GLOBAL
+    Permissao: ''
+    Obrigado: true
+    Barra:
+      Texto: ''
+      Cor: PURPLE
+      Estilo: SEGMENTED_10
+    Item:
+      Material: ENCHANTED_BOOK
+      Nome: '&d&lBooster &f2x Skills &7(Global)'
+      Lore:
+        - '&7Dobra o XP das skills de'
+        - '&7TODOS do servidor por &f{duracao}&7.'
+        - ''
+        - '&eClique direito &7para ativar.'
+        - '&eAgachado &7guarda na sua chave.'
+      Brilho: true
+    Comandos ao comecar: []
+    Comandos ao terminar: []
+
+  dinheiro_2x_pessoal:
+    Nome: '&a2x Dinheiro Pessoal'
+    Efeitos: [DINHEIRO]
+    Multiplicador: 2
+    Duracao: 1h
+    Alcance: PESSOAL
+    Permissao: ''
+    Obrigado: false
+    Barra:
+      Texto: ''
+      Cor: GREEN
+      Estilo: SOLID
+    Item:
+      Material: EMERALD
+      Nome: '&a&lBooster &f2x Dinheiro &7(Pessoal)'
+      Lore:
+        - '&7Dobra o SEU dinheiro ganho'
+        - '&7por &f{duracao}&7 de jogo.'
+        - ''
+        - '&eClique direito &7para ativar.'
+        - '&eAgachado &7guarda na sua chave.'
+      Brilho: false
+    Comandos ao comecar: []
+    Comandos ao terminar: []
+
+  xp_2x_pessoal:
+    Nome: '&b2x XP Pessoal'
+    Efeitos: [XP, SKILLS]
+    Multiplicador: 2
+    Duracao: 1h
+    Alcance: PESSOAL
+    Permissao: ''
+    Obrigado: false
+    Barra:
+      Texto: ''
+      Cor: BLUE
+      Estilo: SOLID
+    Item:
+      Material: EXPERIENCE_BOTTLE
+      Nome: '&b&lBooster &f2x XP &7(Pessoal)'
+      Lore:
+        - '&7Dobra o SEU XP e o XP das'
+        - '&7suas skills por &f{duracao}&7 de jogo.'
+        - ''
+        - '&eClique direito &7para ativar.'
+        - '&eAgachado &7guarda na sua chave.'
+      Brilho: false
+    Comandos ao comecar: []
+    Comandos ao terminar: []
+
+  supremo_3x:
+    Nome: '&6&l3x SUPREMO'
+    Efeitos: [DINHEIRO, XP, DROPS, SKILLS]
+    Multiplicador: 3
+    Duracao: 15m
+    Alcance: GLOBAL
+    Permissao: ''
+    Obrigado: true
+    Barra:
+      Texto: ''
+      Cor: RED
+      Estilo: SEGMENTED_6
+    Item:
+      Material: NETHER_STAR
+      Nome: '&6&lBooster &f3x SUPREMO &7(Global)'
+      Lore:
+        - '&7Triplica dinheiro, XP, drops e'
+        - '&7skills de TODOS por &f{duracao}&7.'
+        - ''
+        - '&eClique direito &7para ativar.'
+        - '&eAgachado &7guarda na sua chave.'
+      Brilho: true
+    Comandos ao comecar: []
+    Comandos ao terminar: []

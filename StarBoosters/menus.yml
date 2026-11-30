@@ -1,0 +1,191 @@
+# ==========================================================================
+#  StarBoosters - menus do jogador
+#
+#  Cada tela: Titulo, Linhas (1 a 6), Fundo e os Itens (botoes) com Slot,
+#  Material, Nome, Lore e Brilho. Slot -1 esconde o botao.
+#  Os "Modelo ..." dizem como cada booster aparece (o material e o do
+#  proprio booster, do boosters.yml).
+#  O editor da staff (/boostersadmin) nao fica aqui: e ferramenta de staff.
+# ==========================================================================
+
+Versao do modelo: 1
+
+Principal:
+  Titulo: '&8Boosters'
+  Linhas: 6
+  Fundo:
+    Ativar: true
+    Material: GRAY_STAINED_GLASS_PANE
+  # Onde aparecem os boosters valendo agora (globais e os seus pessoais).
+  Slots ativos: [10, 11, 12, 13, 14, 15, 16]
+  # Onde aparecem os boosters guardados na sua chave.
+  Slots da chave: [28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+  Modelo global:
+    Nome: '{booster} &8(global)'
+    Lore:
+      - '&7Ativado por &f{ativador}'
+      - '&7Multiplica: &f{efeitos}'
+      - '&7Multiplicador: &a{multiplicador}x'
+      - '&7Faltam: &f{tempo}'
+      - '&7Obrigados: &f{obrigados}'
+      - ''
+      - '{obrigado}'
+  Modelo pessoal:
+    Nome: '{booster} &8(seu)'
+    Lore:
+      - '&7Multiplica: &f{efeitos}'
+      - '&7Multiplicador: &a{multiplicador}x'
+      - '&7Faltam: &f{tempo}'
+  Modelo guardado:
+    Nome: '{booster}'
+    Lore:
+      - '&7Voce tem: &f{quantidade}'
+      - '&7Multiplica: &f{efeitos}'
+      - '&7Multiplicador: &a{multiplicador}x'
+      - '&7Duracao: &f{duracao}'
+      - '&7Alcance: &f{alcance}'
+      - ''
+      - '&eEsquerdo &7ativar'
+      - '{retirar}'
+  Itens:
+    Perfil:
+      Slot: 4
+      Material: NETHER_STAR
+      Nome: '&e&l{jogador}'
+      Lore:
+        - '&7Boosters guardados: &f{guardados}'
+        - '&7Boosters ativados: &f{ativados}'
+        - '&7Obrigados recebidos: &f{obrigados_recebidos}'
+        - '&7Obrigados dados: &f{obrigados_dados}'
+    Sem ativos:
+      Slot: 13
+      Material: GRAY_DYE
+      Nome: '&7Nenhum booster valendo agora'
+      Lore:
+        - '&7Ative um da sua chave abaixo!'
+    Chave vazia:
+      Slot: 31
+      Material: GLASS_BOTTLE
+      Nome: '&7Sua chave esta vazia'
+      Lore:
+        - '&7Boosters vem de VIP, caixas e da loja.'
+    Desconhecido:
+      Material: BARRIER
+      Nome: '&c{id}'
+      Lore:
+        - '&7Voce tem &f{quantidade}&7, mas este booster'
+        - '&7foi apagado pela staff.'
+    Anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&7Pagina anterior'
+    Fila:
+      Slot: 47
+      Material: CLOCK
+      Nome: '&e&lAtivos e fila'
+      Lore:
+        - '&7Globais ativos: &f{globais}'
+        - '&7Na fila: &f{fila}'
+    Obrigado:
+      Slot: 48
+      Material: CAKE
+      Nome: '&e&lAgradecer'
+      Lore:
+        - '&7Agradece quem ativou os boosters'
+        - '&7globais e ganha uma recompensa.'
+        - '&7Pode agradecer: &f{obrigado_pendentes}'
+    Fechar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&c&lFechar'
+    Barra:
+      Slot: 50
+      Material: PAPER
+      Nome: '&e&lBarra dos boosters'
+      Lore:
+        - '&7Agora: {barra}'
+        - '&eClique &7para trocar'
+    Proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&7Proxima pagina'
+
+Fila:
+  Titulo: '&8Boosters ativos e fila'
+  Linhas: 6
+  Fundo:
+    Ativar: true
+    Material: GRAY_STAINED_GLASS_PANE
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+  Modelo rodando:
+    Nome: '{booster} &a(ativo)'
+    Lore:
+      - '&7Ativado por &f{ativador}'
+      - '&7Multiplica: &f{efeitos}'
+      - '&7Multiplicador: &a{multiplicador}x'
+      - '&7Faltam: &f{tempo}'
+      - '&7Obrigados: &f{obrigados}'
+  Modelo na fila:
+    Nome: '{booster} &e(fila: {posicao})'
+    Lore:
+      - '&7Ativado por &f{ativador}'
+      - '&7Multiplica: &f{efeitos}'
+      - '&7Duracao: &f{duracao}'
+      - '&7Comeca em cerca de &f{espera}'
+  Modelo pessoal:
+    Nome: '{booster} &b(seu, ativo)'
+    Lore:
+      - '&7Multiplica: &f{efeitos}'
+      - '&7Faltam: &f{tempo}'
+  Modelo pessoal na fila:
+    Nome: '{booster} &b(seu, na fila)'
+    Lore:
+      - '&7Multiplica: &f{efeitos}'
+      - '&7Duracao: &f{duracao}'
+      - '&7Comeca quando o seu atual acabar.'
+  Itens:
+    Informacao:
+      Slot: 4
+      Material: CLOCK
+      Nome: '&e&lBoosters globais'
+      Lore:
+        - '&7Ativos: &f{globais}'
+        - '&7Na fila: &f{fila}'
+        - '&7Tempo: {situacao}'
+    Vazio:
+      Slot: 22
+      Material: GLASS_BOTTLE
+      Nome: '&7Nada ativo nem na fila'
+    Anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&7Pagina anterior'
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&c&lVoltar'
+    Proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&7Proxima pagina'
+
+Confirmar:
+  Titulo: '&8Confirmar: {booster}'
+  Linhas: 3
+  Fundo:
+    Ativar: true
+    Material: GRAY_STAINED_GLASS_PANE
+  Itens:
+    Booster:
+      Slot: 13
+    Confirmar:
+      Slot: 11
+      Material: LIME_DYE
+      Nome: '&a&lConfirmar'
+      Lore:
+        - '&7{booster}'
+        - '&7{multiplicador}x por {duracao} ({alcance})'
+    Cancelar:
+      Slot: 15
+      Material: RED_DYE
+      Nome: '&c&lCancelar'
