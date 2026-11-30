@@ -1,0 +1,261 @@
+# ==========================================================================
+#  StarMaldicao - menus
+# --------------------------------------------------------------------------
+#  Cada tela: Titulo, Linhas (1 a 6), Enfeite (vidro de fundo), Slots (onde
+#  entra o conteudo da lista, quando a tela tem lista) e Itens (botoes).
+#
+#  Botao: Material, Slot ou Slots, Nome, Lore, Brilho, Quantidade,
+#         Textura (hash/URL/base64 de cabeca) ou Dono (nick),
+#         Permissao (+ "Esconder sem permissao"), Condicao e Acoes.
+#  Condicao: nome da condicao da tela; '!' na frente nega. Ex.: '!seguro'.
+#  Acoes (uma por linha; [esquerdo] [direito] [shift] [shift_direito] [meio]
+#  [q] na frente = so nesse clique):
+#    proprias da tela (abaixo), aura, itens, pistas, voltar, fechar,
+#    anterior, proxima, atualizar,
+#    comando: <cmd>, console: <cmd>, mensagem: <texto>, som: <SOM>,
+#    titulo: <titulo<nl>subtitulo>, actionbar: <texto>
+#
+#  Variaveis em todas as telas: {jogador} {valor} {valor_abreviado} {nivel}
+#  {nivel_numero} {niveis} {proximo} {proximo_valor} {falta} {progresso}
+#  {barra} {seguro} {motivo} {protegido} {cacadores} {indicador}
+#  {cacadores_mortos} {emboscadas_vencidas} {vezes_roubado} {vezes_cacado}
+#  {recompensas} {maior_aura} {pagina} {paginas}
+#
+#  Botao de fechar/voltar e RED_DYE (corante vermelho) em todas as telas.
+# ==========================================================================
+
+Versao do modelo: 1
+
+# --------------------------------------------------------------------------
+# /maldicao - a aura do jogador
+#  Acao propria: indicador (troca actionbar -> bossbar -> desligado)
+#  Condicoes: com_aura, seguro, protegido, cacado, nivel_maximo, bossbar,
+#             bussola, mapa, pistas
+# --------------------------------------------------------------------------
+Aura:
+  Titulo: '&8Sua aura de riqueza'
+  Linhas: 5
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    Aura:
+      Slot: 13
+      Material: NETHER_STAR
+      Brilho: true
+      Nome: '&5&lAura: {nivel}'
+      Lore:
+        - '&7Valor que voce carrega: &6{valor}'
+        - ''
+        - '&7Proximo nivel: {proximo}'
+        - '&7Faltam: &6{falta}'
+        - ' {barra} &7{progresso}%'
+        - ''
+        - '&7Quanto mais valioso o que voce'
+        - '&7carrega, mais forte a aura brilha'
+        - '&7e mais cacadores ela atrai.'
+    Segura:
+      Slot: 20
+      Material: OAK_FENCE_GATE
+      Nome: '&aVoce esta seguro aqui'
+      Lore:
+        - '{motivo}'
+        - ''
+        - '&7Aqui nao surgem cacadores nem'
+        - '&7emboscadas, e voce nao deixa rastro.'
+      Condicao: seguro
+    Perigosa:
+      Slot: 20
+      Material: CRYING_OBSIDIAN
+      Nome: '&cA maldicao vale aqui'
+      Lore:
+        - '&7Cacadores atras de voce: &c{cacadores}'
+        - '&7Protecao de chegada: &f{protegido}'
+        - ''
+        - '&7Va para uma area segura para'
+        - '&7despistar quem te segue.'
+      Condicao: '!seguro'
+    Itens:
+      Slot: 22
+      Material: GOLD_INGOT
+      Nome: '&6O que pesa na sua aura'
+      Lore:
+        - '&7Veja os itens mais valiosos'
+        - '&7que voce carrega agora.'
+        - ''
+        - '&eClique para ver'
+      Acoes: [ itens ]
+    Indicador:
+      Slot: 24
+      Material: EXPERIENCE_BOTTLE
+      Nome: '&bIndicador: &f{indicador}'
+      Lore:
+        - '&7Como voce acompanha a sua aura.'
+        - ''
+        - '&eClique para trocar'
+      Acoes: [ indicador ]
+    Pistas:
+      Slot: 30
+      Material: MAP
+      Nome: '&eRastros de riqueza'
+      Lore:
+        - '&7Auras fortes sentidas pelo mundo.'
+        - ''
+        - '&eClique para ver'
+      Condicao: pistas
+      Acoes: [ pistas ]
+    Bussola:
+      Slot: 31
+      Material: COMPASS
+      Nome: '&6Bussola do Cacador'
+      Lore:
+        - '&7Aponta para a aura mais forte'
+        - '&7deste mundo.'
+        - ''
+        - '&eClique para pegar'
+      Condicao: bussola
+      Acoes: [ 'comando: maldicao rastrear', fechar ]
+    Mapa:
+      Slot: 32
+      Material: FILLED_MAP
+      Nome: '&eMapa de Rastros'
+      Lore:
+        - '&7Um X em cada aura sentida'
+        - '&7perto de voce.'
+        - ''
+        - '&eClique para pegar'
+      Condicao: mapa
+      Acoes: [ 'comando: maldicao mapa', fechar ]
+    Estatisticas:
+      Slot: 40
+      Material: BOOK
+      Nome: '&fSuas marcas'
+      Lore:
+        - '&7Cacadores derrubados: &f{cacadores_mortos}'
+        - '&7Emboscadas vencidas: &f{emboscadas_vencidas}'
+        - '&7Vezes cacado: &f{vezes_cacado}'
+        - '&7Vezes roubado: &f{vezes_roubado}'
+        - '&7Recompensas: &6{recompensas}'
+        - '&7Maior aura: &6{maior_aura}'
+    Fechar:
+      Slot: 44
+      Material: RED_DYE
+      Nome: '&cFechar'
+      Acoes: [ fechar ]
+
+# --------------------------------------------------------------------------
+# /maldicao itens - o que pesa na aura
+#  Conteudo: os itens carregados, do mais valioso ao menos. Item.Lore entra
+#  embaixo da lore do proprio item: {valor} {unidade} {quantidade} {posicao}
+# --------------------------------------------------------------------------
+Valiosos:
+  Titulo: '&8O que pesa na sua aura'
+  Linhas: 6
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Item:
+    Lore:
+      - ''
+      - '&8#{posicao} &7Vale &6{valor}'
+      - '&7Por unidade: &6{unidade}'
+  Itens:
+    Resumo:
+      Slot: 4
+      Material: GOLD_BLOCK
+      Nome: '&6Total: {valor}'
+      Lore:
+        - '&7Nivel: {nivel}'
+    Anterior:
+      Slot: 48
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+    Proxima:
+      Slot: 50
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+
+# --------------------------------------------------------------------------
+# /maldicao pistas - rastros recentes
+#  Conteudo: uma pista por item (secao "Item"): {jogador} {nivel} {x} {z}
+#  {mundo} {erro} {distancia} {tempo}. Clique manda as coordenadas no chat.
+#  Condicao: vazio
+# --------------------------------------------------------------------------
+Pistas:
+  Titulo: '&8Rastros de riqueza &7({rastros})'
+  Linhas: 6
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Item:
+    Material: MAP
+    Nome: '&7Aura {nivel}'
+    Lore:
+      - '&7Quem: &f{jogador}'
+      - '&7Perto de: &fX {x} Z {z}'
+      - '&7Erro: &f+-{erro} blocos'
+      - '&7Mundo: &f{mundo}'
+      - '&7Distancia: &f{distancia} &7blocos'
+      - '&7Sentida ha &f{tempo}'
+      - ''
+      - '&eClique para mandar no chat'
+  Itens:
+    Vazio:
+      Slot: 22
+      Material: GLASS_BOTTLE
+      Nome: '&7Nenhum rastro recente'
+      Lore:
+        - '&7Ninguem com uma aura forte'
+        - '&7passou por aqui ultimamente.'
+      Condicao: vazio
+    Anterior:
+      Slot: 48
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+    Proxima:
+      Slot: 50
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+
+# --------------------------------------------------------------------------
+# Confirmacao (editor: apagar nivel, cacador, emboscada, area)
+# --------------------------------------------------------------------------
+Confirmar:
+  Titulo: '&8Tem certeza?'
+  Linhas: 3
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    Sim:
+      Slot: 11
+      Material: LIME_WOOL
+      Nome: '&aConfirmar'
+      Lore:
+        - '&7{acao}'
+      Acoes: [ confirmar ]
+    Nao:
+      Slot: 15
+      Material: RED_DYE
+      Nome: '&cCancelar'
+      Acoes: [ cancelar ]

@@ -1,0 +1,173 @@
+# ============================================================================
+#  StarMaldicao - configuracao geral
+#  Quanto mais valioso o inventario que o jogador carrega pelo mundo, maior a
+#  aura de riqueza dele: ela brilha, atrai cacadores de recompensas, arma
+#  emboscadas e deixa rastros para os outros jogadores.
+#
+#  Onde fica cada coisa:
+#    valores.yml     quanto vale cada item (material, encantamento, item
+#                    customizado, preco de venda da loja)
+#    niveis.yml      os niveis da aura: valor minimo, visual, cacadores,
+#                    emboscadas e pistas de cada um
+#    cacadores.yml   os cacadores de recompensas (entidade, equipamento,
+#                    vida, roubo, recompensa de quem mata)
+#    emboscadas.yml  as emboscadas (grupos de cacadores de uma vez)
+#    areas.yml       mundos ligados, areas seguras e regioes do WorldGuard
+#    mensagens.yml   todos os textos
+#    menus.yml       as telas do /maldicao
+#
+#  Quase tudo tambem se muda pelo jogo: /maldicaoadmin editor
+# ============================================================================
+
+Versao do modelo: 1
+
+# Mostra no console o motivo de cada cacada sorteada (ou nao).
+Debug: false
+
+Aura:
+  # De quantos em quantos segundos o inventario de cada jogador e reavaliado.
+  # O valor dos itens fica guardado em memoria, entao 2-3s nao pesa.
+  Intervalo da avaliacao: 3
+  # Avisar com titulo quando o jogador sobe ou desce de nivel.
+  Avisar mudanca de nivel: true
+  # Depois de entrar no servidor, renascer ou trocar de mundo, quantos segundos
+  # o jogador fica sem cacadores, emboscadas e pistas (a aura ainda aparece).
+  Protecao ao chegar: 30
+  # Jogador no criativo ou espectador nao tem aura.
+  Ignorar criativo e espectador: true
+  # Multiplicadores por permissao: quem tiver a permissao tem o valor total
+  # multiplicado (o MENOR multiplicador vence). Ex.: um VIP com a aura mais
+  # discreta. Apague a lista para nao usar.
+  Multiplicador por permissao:
+    starmaldicao.multiplicador.discreto: 0.75
+
+Indicador:
+  # Como o proprio jogador ve a aura dele: ACTIONBAR, BOSSBAR (1.9+) ou
+  # NENHUM. Cada jogador troca o dele em /maldicao indicador.
+  Padrao: ACTIONBAR
+  # De quantos em quantos segundos a actionbar e reenviada.
+  Intervalo da actionbar: 2
+  # Sem aura (abaixo do primeiro nivel) o indicador some.
+  Esconder sem aura: true
+  # Barra do bossbar: a barra enche ate o proximo nivel.
+  Bossbar:
+    # Cor quando o nivel nao define uma: PINK, BLUE, RED, GREEN, YELLOW,
+    # PURPLE, WHITE.
+    Cor padrao: YELLOW
+    # SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
+    Estilo: SEGMENTED_10
+
+Cacadas:
+  # De quantos em quantos segundos cada jogador passa pelo sorteio de cacada
+  # e emboscada (a chance de cada nivel vale por sorteio).
+  Ciclo: 45
+  # Tempo minimo entre duas cacadas no mesmo jogador (segundos).
+  Intervalo minimo: 120
+  # Jogadores online necessarios para haver cacadas (0 = sempre).
+  Minimo de jogadores online: 0
+  # Cacadores vivos no servidor inteiro, somando todos os jogadores.
+  Maximo no servidor: 40
+  # Cacadores vivos atras de um mesmo jogador.
+  Maximo por jogador: 6
+  # Distancia em que os cacadores aparecem do jogador (blocos).
+  Distancia minima: 14
+  Distancia maxima: 26
+  # Aparecer fora da vista do jogador quando der (atras dele).
+  Preferir fora da vista: true
+  # O cacador some quando o alvo se afasta mais que isso.
+  Distancia para desistir: 80
+  # O cacador some quando o alvo entra numa area segura.
+  Sumir em area segura: true
+  # Os cacadores so atacam o proprio alvo (nao perseguem outros jogadores).
+  So atacar o alvo: true
+  # Quem nao e o alvo pode bater no cacador (ajudar um amigo)? false = so o
+  # alvo consegue ferir os cacadores dele.
+  Outros podem atacar: true
+  # Os cacadores nao pegam fogo no sol.
+  Imunes ao sol: true
+  # Particula no lugar onde o cacador aparece e some ('' desliga).
+  Particula ao surgir: LARGE_SMOKE
+  # Com o alvo morto, os cacadores comemoram e vao embora em X segundos.
+  Sumir depois que o alvo morre: 5
+
+# O que o cacador leva quando rouba (definido por cacador no cacadores.yml).
+Roubo:
+  # Quando o ladrao some sem ser morto (tempo acabou, alvo se afastou, o
+  # servidor desligou): CHAO deixa o saque cair onde ele estava; PERDER apaga;
+  # DEVOLVER manda de volta para o inventario do alvo (ou o chao perto dele).
+  Ao sumir: CHAO
+  # Itens que nunca sao roubados (curinga * aceito).
+  Nunca roubar:
+    - "*_SHULKER_BOX"
+    - SHULKER_BOX
+  # Itens com estes textos no nome tambem ficam a salvo (ex.: itens de kit).
+  Nunca roubar com nome contendo: []
+
+Pistas:
+  # De quantos em quantos segundos as pistas dos jogadores sao renovadas.
+  # A pista guarda um ponto APROXIMADO (o erro sai do niveis.yml).
+  Intervalo: 60
+  # A pista some quando fica mais velha que isso (segundos).
+  Validade: 300
+  # Mandar a mensagem de pista no chat para quem tem starmaldicao.pistas.
+  Anunciar no chat: true
+  # So recebe a mensagem quem esta no MESMO mundo da pista.
+  So no mesmo mundo: true
+  # O proprio jogador nao recebe a pista dele.
+  Esconder do proprio: true
+
+  Bussola:
+    # /maldicao rastrear entrega a bussola de rastreio.
+    Ativar: true
+    # Preco para pegar a bussola (0 = de graca) e a moeda (vault,
+    # stareconomia, stareconomia-<moeda>...).
+    Preco: 500
+    Moeda: vault
+    # Quantos rastreios a bussola faz antes de quebrar (0 = infinitos).
+    Usos: 10
+    # Intervalo entre dois rastreios com a mesma bussola (segundos).
+    Recarga: 15
+    # Nivel minimo da aura do alvo para a bussola apontar para ele.
+    Nivel minimo do alvo: 3
+    Material: COMPASS
+    Nome: "&6Bussola do Cacador"
+    Lore:
+      - "&7Clique com o botao direito para"
+      - "&7apontar para a aura mais forte"
+      - "&7deste mundo."
+      - ""
+      - "&8Usos restantes: &f{usos}"
+
+  Mapa:
+    # /maldicao mapa entrega o mapa de pistas: ele mostra um X em cada pista
+    # do mundo ao redor de quem pegou o mapa.
+    Ativar: true
+    Preco: 250
+    Moeda: vault
+    # Escala do mapa: 0 (1 bloco por pixel) a 4 (16 blocos por pixel).
+    Escala: 3
+    Nome: "&eMapa de Rastros"
+    Lore:
+      - "&7Cada X e uma aura de riqueza"
+      - "&7sentida nos ultimos minutos."
+
+Recompensas:
+  # Moeda das recompensas por matar cacadores (valor definido por cacador).
+  Moeda: vault
+  # Quem mata um cacador que perseguia OUTRA pessoa tambem ganha a recompensa.
+  Pagar quem nao era o alvo: true
+
+Sons:
+  Clique: UI_BUTTON_CLICK
+  Erro: ENTITY_VILLAGER_NO
+  Pagina: ITEM_BOOK_PAGE_TURN
+  Subiu de nivel: BLOCK_NOTE_BLOCK_PLING
+  Desceu de nivel: BLOCK_NOTE_BLOCK_BASS
+  Cacador surgiu: ENTITY_WITHER_AMBIENT
+  Emboscada: ENTITY_ENDER_DRAGON_GROWL
+  Roubo: ENTITY_ITEM_PICKUP
+  Rastreio: BLOCK_NOTE_BLOCK_CHIME
+
+Menus:
+  # Intervalo minimo entre cliques (milissegundos): impede o clique duplo.
+  Intervalo entre cliques: 150

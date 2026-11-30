@@ -1,0 +1,163 @@
+# ============================================================================
+#  StarMaldicao - quanto vale cada item
+#
+#  O valor de uma pilha e: (valor do item x quantidade) + encantamentos, com
+#  desconto pelo desgaste quando ligado. Itens customizados (abaixo) ganham de
+#  tudo. A soma do que o jogador carrega e a aura dele (niveis.yml).
+#
+#  Tudo aqui tambem se edita em /maldicaoadmin editor -> Valores, e
+#  /maldicaoadmin avaliar mostra a conta do item que voce segura.
+# ============================================================================
+
+Versao do modelo: 1
+
+# O que entra na conta.
+Contar:
+  Inventario: true
+  Armadura vestida: true
+  # O conteudo de shulker box e bundle carregados (1.11+).
+  Dentro de shulker e bundle: true
+  # O bau do ender NAO e carregado pelo mundo: desligado de fabrica.
+  Bau do ender: false
+  # Somar parte do dinheiro da conta (vault). 0 desliga; 0.01 = 1% do saldo.
+  Parte do saldo: 0
+  Moeda do saldo: vault
+
+# Itens que nunca contam (curinga * aceito).
+Ignorar:
+  - "*_SPAWN_EGG"
+  - BEDROCK
+  - BARRIER
+  - COMMAND_BLOCK
+# Itens com estes textos no nome ou na lore nao contam (ex.: itens de menu).
+Ignorar com texto: []
+
+# Item gasto vale menos: um capacete com metade da durabilidade vale metade.
+Desconto por desgaste: true
+# Mesmo muito gasto, o item vale pelo menos esta fracao do valor cheio.
+Valor minimo com desgaste: 0.25
+
+# Preco de venda das lojas instaladas. Quando ligado, um item que a loja
+# compra vale o preco de venda dela (por unidade, vezes o multiplicador).
+Loja:
+  Usar preco de venda: true
+  # Em que ordem procurar: STARLOJA, SHOPGUIPLUS, ESSENTIALS (worth.yml).
+  Fontes:
+    - STARLOJA
+    - SHOPGUIPLUS
+    - ESSENTIALS
+  Multiplicador: 1.0
+  # Como juntar com a tabela de Materiais:
+  #   MAIOR       = o maior dos dois
+  #   LOJA        = a loja quando ela tem preco; senao a tabela
+  #   TABELA      = a tabela quando ela tem o item; senao a loja
+  Regra: MAIOR
+
+# Valor por unidade de cada material (curinga * aceito; o mais especifico
+# vence). Material que nao estiver aqui (nem na loja) vale o Padrao.
+Padrao: 0
+Materiais:
+  NETHERITE_BLOCK: 9000
+  NETHERITE_INGOT: 1000
+  NETHERITE_SCRAP: 250
+  ANCIENT_DEBRIS: 250
+  "NETHERITE_*": 6000
+  DIAMOND_BLOCK: 900
+  DIAMOND: 100
+  DIAMOND_ORE: 100
+  DEEPSLATE_DIAMOND_ORE: 100
+  "DIAMOND_HELMET": 500
+  "DIAMOND_CHESTPLATE": 800
+  "DIAMOND_LEGGINGS": 700
+  "DIAMOND_BOOTS": 400
+  "DIAMOND_SWORD": 200
+  "DIAMOND_PICKAXE": 300
+  "DIAMOND_AXE": 300
+  "DIAMOND_SHOVEL": 100
+  "DIAMOND_HOE": 200
+  "DIAMOND_HORSE_ARMOR": 300
+  EMERALD_BLOCK: 720
+  EMERALD: 80
+  GOLD_BLOCK: 270
+  GOLD_INGOT: 30
+  GOLD_NUGGET: 3
+  RAW_GOLD: 25
+  "GOLDEN_*": 60
+  GOLDEN_APPLE: 250
+  ENCHANTED_GOLDEN_APPLE: 3000
+  IRON_BLOCK: 90
+  IRON_INGOT: 10
+  RAW_IRON: 8
+  "IRON_*": 40
+  LAPIS_BLOCK: 45
+  LAPIS_LAZULI: 5
+  REDSTONE_BLOCK: 18
+  AMETHYST_SHARD: 4
+  QUARTZ: 4
+  NETHER_STAR: 5000
+  BEACON: 5500
+  ELYTRA: 4000
+  TOTEM_OF_UNDYING: 2500
+  TRIDENT: 1500
+  HEART_OF_THE_SEA: 1200
+  DRAGON_EGG: 20000
+  DRAGON_HEAD: 2000
+  SHULKER_SHELL: 300
+  "*_SHULKER_BOX": 600
+  SHULKER_BOX: 600
+  ENDER_CHEST: 250
+  EXPERIENCE_BOTTLE: 15
+  ENCHANTED_BOOK: 50
+  SPAWNER: 8000
+  MACE: 3000
+  HEAVY_CORE: 2000
+
+# Valor de cada nivel de encantamento (somado a pilha). O nome pode ser o
+# moderno (SHARPNESS) ou o antigo (DAMAGE_ALL). Encantamento que nao estiver
+# aqui vale o Padrao por nivel.
+Encantamentos:
+  Padrao por nivel: 40
+  # Encantamentos de maldicao reduzem o valor (numero negativo).
+  Valores:
+    MENDING: 600
+    SHARPNESS: 80
+    PROTECTION: 80
+    EFFICIENCY: 60
+    UNBREAKING: 50
+    FORTUNE: 150
+    LOOTING: 150
+    SILK_TOUCH: 200
+    FEATHER_FALLING: 40
+    INFINITY: 250
+    POWER: 60
+    FIRE_ASPECT: 70
+    KNOCKBACK: 20
+    THORNS: 60
+    DEPTH_STRIDER: 40
+    SWIFT_SNEAK: 120
+    SOUL_SPEED: 60
+    BINDING_CURSE: -100
+    VANISHING_CURSE: -100
+
+# Itens customizados (de outros plugins, de evento, de kit). O primeiro que
+# servir manda: o valor dele substitui a conta normal da pilha (por unidade).
+# Cada regra pode olhar:
+#   Material        material (curinga * aceito)
+#   Nome contem     texto no nome (sem cores)
+#   Lore contem     texto em alguma linha da lore (sem cores)
+#   Modelo          CustomModelData (1.14+)
+#   Item serializado  o item exato (gravado pelo editor com o item na mao)
+# e dar:
+#   Valor           valor fixo por unidade
+#   Multiplicador   multiplica a conta normal (use no lugar do Valor)
+Itens customizados:
+  espada_lendaria:
+    Nome contem: "Lendaria"
+    Material: "*_SWORD"
+    Valor: 5000
+  bilhete_dourado:
+    Lore contem: "Bilhete Dourado"
+    Valor: 1500
+  itens_de_kit:
+    Lore contem: "Item de kit"
+    Multiplicador: 0

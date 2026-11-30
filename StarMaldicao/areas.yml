@@ -1,0 +1,46 @@
+# ============================================================================
+#  StarMaldicao - onde a maldicao vale
+#
+#  Numa area segura a aura fica contida: o jogador ainda ve o indicador, mas
+#  nao surge cacador, nao abre emboscada e nao sai pista dele. Os cacadores
+#  que o seguiam desistem quando ele entra (config.yml Cacadas.Sumir em area
+#  segura).
+#
+#  Areas seguras podem vir de quatro lugares:
+#    1. Mundos desligados (Mundos.Modo)
+#    2. Raio em volta do spawn de cada mundo
+#    3. WorldGuard: a flag "starmaldicao" (/rg flag <regiao> starmaldicao deny)
+#       ou a lista de regioes abaixo (vale tambem no WorldGuard 6)
+#    4. Areas proprias, criadas no jogo: /maldicaoadmin area criar <nome> <raio>
+#       ou marcando dois cantos com /maldicaoadmin area pos1 / pos2
+# ============================================================================
+
+Versao do modelo: 1
+
+Mundos:
+  # TODOS     = a maldicao vale em todos os mundos
+  # SO_LISTA  = so nos mundos da lista
+  # EXCETO    = em todos, menos nos da lista
+  Modo: EXCETO
+  Lista:
+    - lobby
+    - spawn
+
+Spawn seguro:
+  Ativar: true
+  # Raio em blocos em volta do ponto de spawn de cada mundo.
+  Raio: 48
+
+WorldGuard:
+  # A flag "starmaldicao" (allow/deny) so e registrada quando o produto sobe
+  # junto com o servidor (o WorldGuard so aceita flag nova antes de ligar).
+  Usar flag: true
+  # Regioes que sempre sao seguras. "regiao" vale em qualquer mundo;
+  # "mundo:regiao" so naquele mundo.
+  Regioes seguras:
+    - spawn
+    - loja
+
+# Criadas e apagadas pelo jogo (/maldicaoadmin area ...). Formato:
+#   nome: { Mundo: world, Min: "x,y,z", Max: "x,y,z" }
+Areas: {}

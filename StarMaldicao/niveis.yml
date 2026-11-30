@@ -1,0 +1,167 @@
+# ============================================================================
+#  StarMaldicao - niveis da aura de riqueza
+#
+#  O nivel do jogador e o mais alto cujo "Valor minimo" ele alcanca. Abaixo do
+#  primeiro nivel ele nao tem aura nenhuma. Crie, apague e renomeie a vontade
+#  (o id e so o nome da secao) -- ou pelo jogo: /maldicaoadmin editor.
+#
+#  Cada nivel define:
+#    Visual      particulas em volta do jogador (todos veem) e o contorno
+#                brilhante (1.9+, visivel atraves das paredes)
+#    Cacadores   chance por ciclo (config.yml Cacadas.Ciclo), quantos e quais
+#                (id do cacadores.yml : peso do sorteio)
+#    Emboscada   chance por ciclo e quais (id do emboscadas.yml : peso)
+#    Pistas      se o jogador deixa rastro para os outros, e com que erro
+#
+#  Formatos de particula: ANEL, ESPIRAL, NUVEM, COROA, PES. "DUST" usa a Cor
+#  do nivel; outros nomes: FLAME, HAPPY_VILLAGER, ENCHANT, WITCH, END_ROD,
+#  SOUL_FIRE_FLAME, CRIT, PORTAL...
+# ============================================================================
+
+Versao do modelo: 1
+
+Niveis:
+  discreta:
+    Nome: "&aDiscreta"
+    Valor minimo: 2000
+    Cor: "#7CFC00"
+    Bossbar cor: GREEN
+    Visual:
+      Particula: DUST
+      Formato: PES
+      Quantidade: 3
+      Raio: 0.4
+      Intervalo: 30
+      Contorno brilhante: false
+      Visivel em area segura: false
+    Cacadores:
+      Chance: 0
+      Quantidade: "1"
+      Tipos: []
+    Emboscada:
+      Chance: 0
+      Tipos: []
+    Pistas:
+      Ativar: false
+      Erro: 300
+      Mostrar nome: false
+    Comandos ao entrar: []
+
+  notavel:
+    Nome: "&eNotavel"
+    Valor minimo: 8000
+    Cor: "#FFE135"
+    Bossbar cor: YELLOW
+    Visual:
+      Particula: DUST
+      Formato: ANEL
+      Quantidade: 8
+      Raio: 0.7
+      Intervalo: 20
+      Contorno brilhante: false
+      Visivel em area segura: false
+    Cacadores:
+      Chance: 12
+      Quantidade: "1"
+      Tipos:
+        - "batedor:1"
+    Emboscada:
+      Chance: 0
+      Tipos: []
+    Pistas:
+      Ativar: false
+      Erro: 250
+      Mostrar nome: false
+    Comandos ao entrar: []
+
+  reluzente:
+    Nome: "&6Reluzente"
+    Valor minimo: 25000
+    Cor: "#FFA500"
+    Bossbar cor: YELLOW
+    Visual:
+      Particula: DUST
+      Formato: ESPIRAL
+      Quantidade: 10
+      Raio: 0.8
+      Intervalo: 15
+      Contorno brilhante: false
+      Visivel em area segura: false
+    Cacadores:
+      Chance: 22
+      Quantidade: "1-2"
+      Tipos:
+        - "batedor:3"
+        - "mercenario:2"
+    Emboscada:
+      Chance: 3
+      Tipos:
+        - "cerco:1"
+    Pistas:
+      Ativar: true
+      Erro: 150
+      Mostrar nome: false
+    Comandos ao entrar: []
+
+  ostentosa:
+    Nome: "&cOstentosa"
+    Valor minimo: 70000
+    Cor: "#FF3030"
+    Bossbar cor: RED
+    Visual:
+      Particula: DUST
+      Formato: COROA
+      Quantidade: 12
+      Raio: 0.5
+      Intervalo: 10
+      Contorno brilhante: false
+      Visivel em area segura: false
+    Cacadores:
+      Chance: 32
+      Quantidade: "2-3"
+      Tipos:
+        - "mercenario:3"
+        - "atirador:2"
+        - "ladrao:1"
+    Emboscada:
+      Chance: 8
+      Tipos:
+        - "cerco:2"
+        - "tocaia:1"
+    Pistas:
+      Ativar: true
+      Erro: 80
+      Mostrar nome: false
+    Comandos ao entrar: []
+
+  amaldicoada:
+    Nome: "&5&lAmaldicoada"
+    Valor minimo: 200000
+    Cor: "#9B30FF"
+    Bossbar cor: PURPLE
+    Visual:
+      Particula: DUST
+      Formato: ESPIRAL
+      Quantidade: 16
+      Raio: 1.0
+      Intervalo: 8
+      Contorno brilhante: true
+      Visivel em area segura: false
+    Cacadores:
+      Chance: 45
+      Quantidade: "2-4"
+      Tipos:
+        - "atirador:2"
+        - "ladrao:2"
+        - "cacador_elite:3"
+    Emboscada:
+      Chance: 15
+      Tipos:
+        - "tocaia:2"
+        - "cerco_elite:1"
+    Pistas:
+      Ativar: true
+      Erro: 30
+      Mostrar nome: true
+    Comandos ao entrar:
+      - "console: broadcast &5{jogador} carrega uma riqueza amaldicoada..."

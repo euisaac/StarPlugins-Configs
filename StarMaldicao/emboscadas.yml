@@ -1,0 +1,68 @@
+# ============================================================================
+#  StarMaldicao - emboscadas
+#
+#  A emboscada cerca o alvo com um grupo de cacadores de uma vez, com aviso
+#  na tela. Quem derrubar todos dentro do tempo limite ganha a recompensa de
+#  sobrevivente. Os niveis (niveis.yml) escolhem quais emboscadas podem sair.
+#
+#  Grupo: "id_do_cacador:quantidade"
+#  Efeitos no alvo: "EFEITO:NIVEL:SEGUNDOS" aplicados quando a emboscada abre
+#    (SLOWNESS, BLINDNESS, DARKNESS 1.19+...). Efeito que nao existir na
+#    versao e ignorado.
+#  Distancia: raio do cerco em volta do alvo.
+# ============================================================================
+
+Versao do modelo: 1
+
+Emboscadas:
+  cerco:
+    Nome: "&cCerco dos Bandidos"
+    Grupo:
+      - "batedor:3"
+      - "mercenario:1"
+    Distancia: 9
+    Tempo limite: 120
+    Efeitos no alvo:
+      - "SLOWNESS:0:3"
+    Anunciar no servidor: false
+    Recompensa:
+      Dinheiro: 250
+      XP: 30
+      Itens: []
+      Comandos: []
+
+  tocaia:
+    Nome: "&4Tocaia"
+    Grupo:
+      - "atirador:2"
+      - "ladrao:1"
+      - "mercenario:2"
+    Distancia: 12
+    Tempo limite: 150
+    Efeitos no alvo:
+      - "BLINDNESS:0:2"
+      - "SLOWNESS:1:3"
+    Anunciar no servidor: true
+    Recompensa:
+      Dinheiro: 600
+      XP: 60
+      Itens: []
+      Comandos: []
+
+  cerco_elite:
+    Nome: "&5&lCerco de Elite"
+    Grupo:
+      - "cacador_elite:2"
+      - "atirador:2"
+    Distancia: 10
+    Tempo limite: 180
+    Efeitos no alvo:
+      - "DARKNESS:0:4"
+      - "SLOWNESS:1:3"
+    Anunciar no servidor: true
+    Recompensa:
+      Dinheiro: 1500
+      XP: 120
+      Itens:
+        - "DIAMOND 5"
+      Comandos: []

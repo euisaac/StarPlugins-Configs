@@ -1,0 +1,156 @@
+# ============================================================================
+#  StarMaldicao - cacadores de recompensas
+#
+#  Cada cacador e um mob de verdade, com IA, que persegue SO o alvo dele.
+#  Ele nao derruba os drops normais do mob e some quando o tempo acaba, o
+#  alvo foge para longe, sai do servidor ou entra numa area segura.
+#
+#  Entidade: um ou mais tipos separados por | (o primeiro que existir na
+#    versao do servidor): ZOMBIE, HUSK, DROWNED, SKELETON, STRAY,
+#    WITHER_SKELETON, PILLAGER, VINDICATOR, PIGLIN_BRUTE, ZOMBIFIED_PIGLIN...
+#  Cabeca: textura (hash, URL ou base64) de uma cabeca de jogador; vazio usa o
+#    Capacete do Equipamento.
+#  Equipamento: "MATERIAL" ou "MATERIAL;ENCANTAMENTO:NIVEL;...";
+#    "cor=#RRGGBB" pinta couro. O editor grava o item exato que voce estiver
+#    vestindo (comeca com "item:").
+#  Velocidade: multiplica a velocidade normal do mob (1.0 = igual).
+#  Roubo: chance (%) de, a cada golpe que acerta, tirar o item mais valioso
+#    do alvo. O ladrao foge com ele; mate-o para recuperar.
+#  Recompensa: para quem mata o cacador.
+#  Efeitos: "EFEITO:NIVEL" permanentes (SPEED:0 = Velocidade I).
+# ============================================================================
+
+Versao do modelo: 1
+
+Cacadores:
+  batedor:
+    Nome: "&8[&cCacador&8] &7Batedor"
+    Entidade: "ZOMBIE"
+    Cabeca: ""
+    Vida: 30
+    Dano: 4
+    Velocidade: 1.1
+    Duracao: 120
+    Brilho: false
+    Equipamento:
+      Capacete: "LEATHER_HELMET;cor=#4B3621"
+      Peitoral: "LEATHER_CHESTPLATE;cor=#4B3621"
+      Calca: "LEATHER_LEGGINGS;cor=#4B3621"
+      Botas: "CHAINMAIL_BOOTS"
+      Mao: "STONE_SWORD"
+      Mao secundaria: ""
+    Efeitos: []
+    Roubo:
+      Chance: 0
+      Itens: 1
+    Recompensa:
+      Dinheiro: 40
+      XP: 10
+      Itens: []
+      Comandos: []
+
+  mercenario:
+    Nome: "&8[&cCacador&8] &fMercenario"
+    Entidade: "ZOMBIE"
+    Cabeca: ""
+    Vida: 50
+    Dano: 6
+    Velocidade: 1.15
+    Duracao: 150
+    Brilho: false
+    Equipamento:
+      Capacete: "IRON_HELMET"
+      Peitoral: "IRON_CHESTPLATE"
+      Calca: "CHAINMAIL_LEGGINGS"
+      Botas: "IRON_BOOTS"
+      Mao: "IRON_SWORD;SHARPNESS:1"
+      Mao secundaria: ""
+    Efeitos: []
+    Roubo:
+      Chance: 0
+      Itens: 1
+    Recompensa:
+      Dinheiro: 90
+      XP: 20
+      Itens: []
+      Comandos: []
+
+  atirador:
+    Nome: "&8[&cCacador&8] &eAtirador"
+    Entidade: "PILLAGER|SKELETON"
+    Cabeca: ""
+    Vida: 40
+    Dano: 5
+    Velocidade: 1.0
+    Duracao: 150
+    Brilho: false
+    Equipamento:
+      Capacete: "CHAINMAIL_HELMET"
+      Peitoral: "CHAINMAIL_CHESTPLATE"
+      Calca: ""
+      Botas: "LEATHER_BOOTS;cor=#2F2F2F"
+      Mao: "CROSSBOW|BOW;POWER:1"
+      Mao secundaria: ""
+    Efeitos: []
+    Roubo:
+      Chance: 0
+      Itens: 1
+    Recompensa:
+      Dinheiro: 110
+      XP: 25
+      Itens: []
+      Comandos: []
+
+  ladrao:
+    Nome: "&8[&cCacador&8] &aLadrao"
+    Entidade: "ZOMBIE"
+    Cabeca: ""
+    Vida: 26
+    Dano: 2
+    Velocidade: 1.35
+    Duracao: 90
+    Brilho: false
+    Equipamento:
+      Capacete: "LEATHER_HELMET;cor=#1E1E1E"
+      Peitoral: "LEATHER_CHESTPLATE;cor=#1E1E1E"
+      Calca: "LEATHER_LEGGINGS;cor=#1E1E1E"
+      Botas: "LEATHER_BOOTS;cor=#1E1E1E"
+      Mao: "SHEARS"
+      Mao secundaria: ""
+    Efeitos:
+      - "SPEED:0"
+    Roubo:
+      Chance: 35
+      Itens: 1
+    Recompensa:
+      Dinheiro: 150
+      XP: 20
+      Itens: []
+      Comandos: []
+
+  cacador_elite:
+    Nome: "&8[&4Cacador de Elite&8] &c{alvo}"
+    Entidade: "WITHER_SKELETON|SKELETON"
+    Cabeca: ""
+    Vida: 90
+    Dano: 9
+    Velocidade: 1.2
+    Duracao: 180
+    Brilho: true
+    Equipamento:
+      Capacete: "NETHERITE_HELMET|DIAMOND_HELMET;PROTECTION:2"
+      Peitoral: "DIAMOND_CHESTPLATE;PROTECTION:2"
+      Calca: "DIAMOND_LEGGINGS"
+      Botas: "DIAMOND_BOOTS"
+      Mao: "NETHERITE_SWORD|DIAMOND_SWORD;SHARPNESS:3"
+      Mao secundaria: "SHIELD"
+    Efeitos: []
+    Roubo:
+      Chance: 10
+      Itens: 1
+    Recompensa:
+      Dinheiro: 400
+      XP: 60
+      Itens:
+        - "DIAMOND 2"
+      Comandos: []
