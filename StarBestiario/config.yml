@@ -1,0 +1,114 @@
+# ==========================================================================
+#  StarBestiario - config.yml
+# --------------------------------------------------------------------------
+#  As colecoes (o que conta, niveis, recompensas e drops) ficam no
+#  colecoes.yml ou no editor: /bestiarioadmin editor
+#  Textos em mensagens.yml; telas em menus.yml.
+# ==========================================================================
+
+Versao do modelo: 1
+
+Debug: false
+
+Banco:
+  # SQLITE (arquivo em dados/bestiario.db) ou MYSQL (MariaDB tambem serve).
+  Tipo: SQLITE
+  Host: localhost
+  Porta: 3306
+  Banco: minecraft
+  Usuario: root
+  Senha: ''
+  Prefixo: 'starbestiario_'
+  # De quantos em quantos segundos o progresso de quem esta online vai para o
+  # banco (sair do servidor tambem grava).
+  Gravar a cada: 60
+
+# Economia das recompensas "dinheiro: valor" (moeda: <id> <valor> escolhe outra).
+#   vault                  a economia do Vault (padrao)
+#   stareconomia           a moeda principal do StarEconomia
+#   stareconomia-<moeda>   uma moeda do StarEconomia (ex.: stareconomia-gemas)
+Economia: vault
+
+Contagem:
+  # Mundos onde nada conta.
+  Mundos bloqueados: []
+  Contar no criativo: false
+  # Mobs nascidos de spawner contam?
+  Mobs de spawner: true
+  # Com o StarSpawners: quando a pilha inteira morre de uma vez (agachado),
+  # conta cada mob da pilha. false = conta 1 por morte.
+  Pilha inteira conta: true
+  # Bloco colocado por um jogador conta ao ser quebrado? (false evita
+  # "colocar e quebrar" o mesmo minerio). Plantacao nunca e barrada por isso,
+  # mas so conta madura.
+  Blocos colocados por jogadores: false
+  # Quebrar minerio com Toque de Seda conta?
+  Toque de seda conta: true
+  # Blocos minerados nas minas do StarMinas (mina:<id> e o bloco do golpe).
+  Blocos das minas: true
+  # Peixe do StarPesca tambem conta como o item do jogo (peixe:COD)?
+  Peixe do StarPesca conta como peixe: false
+
+Bonus:
+  # Teto do bonus de dano e de drop (em %), somando tudo.
+  Dano maximo: 50
+  Drop maximo: 50
+  # O mesmo alvo em varias colecoes (zumbi em "Zumbi" e "Mortos-vivos"):
+  # MAIOR = vale o maior bonus; SOMAR = somam.
+  Varias colecoes: MAIOR
+  Dano em bosses: true
+  # O bonus de drop dobra os drops do jogo com aquela chance.
+  Drop dos mobs: true
+  Drop dos blocos: true
+  Drop da pesca: true
+  # Drops extras das colecoes de mina (vao direto para o inventario).
+  Drops extras nas minas: false
+
+Recompensas:
+  # AUTOMATICO = entregues na hora que o nivel sobe.
+  # RESGATAR   = o jogador clica no nivel, no menu da colecao.
+  Modo: AUTOMATICO
+
+Avisos:
+  Actionbar ao contar: true
+  Titulo ao subir de nivel: true
+  Anunciar colecao completa: true
+  Som ao contar: ''
+  Som ao subir: ENTITY_PLAYER_LEVELUP
+  Som da colecao completa: UI_TOAST_CHALLENGE_COMPLETE
+
+Titulos:
+  # Como o titulo aparece em %starbestiario_titulo_formatado%.
+  Formato: '&8[{titulo}&8] '
+
+Top:
+  # Segundos entre uma leitura do top e outra.
+  Atualizar a cada: 300
+  Posicoes: 10
+  # Nicks que nunca aparecem no top (staff de teste, por exemplo).
+  Ignorar: []
+
+Livro:
+  # O livro abre o /bestiario com o clique direito (/bestiarioadmin livro).
+  Ativar: true
+  Dar na primeira entrada: false
+  Material: BOOK
+  Nome: '&6&lBestiario'
+  Lore:
+    - '&7Suas colecoes de mobs,'
+    - '&7minerios e peixes.'
+    - ''
+    - '&eClique direito para abrir.'
+  Brilho: true
+
+Menus:
+  Som do clique: UI_BUTTON_CLICK
+  Som de erro: ENTITY_VILLAGER_NO
+  Som da pagina: ITEM_BOOK_PAGE_TURN
+  # Milissegundos minimos entre dois cliques (defesa contra clique duplo).
+  Intervalo entre cliques: 150
+  # A barra de progresso ({barra}).
+  Barra:
+    Tamanho: 20
+    Cheia: '&a|'
+    Vazia: '&7|'

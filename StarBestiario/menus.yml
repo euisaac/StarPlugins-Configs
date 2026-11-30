@@ -1,0 +1,396 @@
+# ==========================================================================
+#  StarBestiario - menus
+# --------------------------------------------------------------------------
+#  Cada tela: Titulo, Linhas (1 a 6), Enfeite (vidro de fundo), Slots (onde
+#  entra o conteudo da lista, quando a tela tem lista) e Itens (botoes).
+#
+#  Botao: Material, Slot ou Slots, Nome, Lore, Brilho, Quantidade,
+#         Textura (hash/URL/base64 de cabeca) ou Dono (nick),
+#         Permissao (+ "Esconder sem permissao"), Condicao e Acoes.
+#  Condicao: nome da condicao da tela; '!' na frente nega. Ex.: '!resgatar'.
+#  Acoes (uma por linha; [esquerdo] [direito] [shift] [shift_direito] [meio]
+#  [q] na frente = so nesse clique):
+#    principal, categoria: <id>, colecao: <id>, titulos, top: <tipo>,
+#    voltar, fechar, anterior, proxima, atualizar, proprias da tela (abaixo),
+#    comando: <cmd>, console: <cmd>, mensagem: <texto>, som: <SOM>,
+#    titulo: <titulo<nl>subtitulo>, actionbar: <texto>
+#
+#  Variaveis de todas as telas: {jogador} {dono} (de quem e o bestiario)
+#  {niveis} {niveis_possiveis} {total} {completas} {colecoes} {descobertas}
+#  {titulo} {posicao} {pagina} {paginas}
+#
+#  Variaveis de colecao: {nome} {colecao_id} {nivel} {nivel_romano}
+#  {nivel_maximo} {quantidade} {proximo} {faltam} {barra} {porcentagem}
+#  {bonus_dano} {bonus_drop} {para_resgatar} {status}
+#
+#  Botao de fechar/voltar e RED_DYE (corante vermelho) em todas as telas.
+# ==========================================================================
+
+Versao do modelo: 1
+
+# --------------------------------------------------------------------------
+# /bestiario - a capa. As categorias entram no Slot de cada uma (colecoes.yml
+# > Categorias); a secao "Categoria" diz como o icone delas aparece.
+#  Variaveis da categoria: {categoria} {colecoes_categoria}
+#  {descobertas_categoria} {completas_categoria} {niveis_categoria}
+#  {maximo_categoria} {porcentagem_categoria}, e {descricao} na lore.
+# --------------------------------------------------------------------------
+Principal:
+  Titulo: '&8Bestiario de {dono}'
+  Linhas: 6
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Categoria:
+    Nome: '{categoria}'
+    Lore:
+      - '{descricao}'
+      - ''
+      - ' &7Descobertas: &f{descobertas_categoria}&7/&f{colecoes_categoria}'
+      - ' &7Completas: &6{completas_categoria}'
+      - ' &7Niveis: &f{niveis_categoria}&7/&f{maximo_categoria} &8({porcentagem_categoria}%)'
+      - ''
+      - '&eClique para abrir'
+  Itens:
+    Perfil:
+      Slot: 4
+      Material: PLAYER_HEAD
+      Dono: '{dono}'
+      Nome: '&6&lBestiario de {dono}'
+      Lore:
+        - ''
+        - ' &7Niveis: &f{niveis}&7/&f{niveis_possiveis}'
+        - ' &7Colecoes descobertas: &f{descobertas}&7/&f{colecoes}'
+        - ' &7Colecoes completas: &6{completas}'
+        - ' &7Total juntado: &f{total}'
+        - ' &7Posicao no top: &e{posicao}'
+        - ' &7Titulo: {titulo}'
+        - ''
+        - '&7Mate mobs, minere e pesque para'
+        - '&7subir de nivel em cada colecao.'
+    Titulos:
+      Slot: 48
+      Material: NAME_TAG
+      Nome: '&eTitulos'
+      Lore:
+        - '&7Os titulos liberados pelos niveis.'
+        - ''
+        - ' &7Em uso: {titulo}'
+      Acoes: [ titulos ]
+    Fechar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cFechar'
+      Acoes: [ fechar ]
+    Top:
+      Slot: 50
+      Material: GOLD_INGOT
+      Nome: '&6Top do bestiario'
+      Lore:
+        - '&7Quem mais subiu de nivel.'
+      Acoes: [ 'top: niveis' ]
+
+# --------------------------------------------------------------------------
+# As colecoes de uma categoria.
+#  Conteudo: "Colecao" (em andamento), "Completa" e "Secreta" (ainda nao
+#  descoberta). {descricao} na lore vira a descricao da colecao.
+# --------------------------------------------------------------------------
+Categoria:
+  Titulo: '&8{categoria} &8({pagina}/{paginas})'
+  Linhas: 6
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Colecao:
+    Nome: '{nome} &7{nivel_romano}'
+    Lore:
+      - '{descricao}'
+      - ''
+      - ' &7Nivel: &f{nivel}&7/&f{nivel_maximo}'
+      - ' &7Juntado: &f{quantidade}&7/&f{proximo}'
+      - ' {barra} &7{porcentagem}%'
+      - ' &7Bonus de dano: &c+{bonus_dano}%'
+      - ' &7Bonus de drop: &a+{bonus_drop}%'
+      - ''
+      - '&eClique para ver niveis e drops'
+  Completa:
+    Nome: '{nome} &6&l{nivel_romano}'
+    Brilho: true
+    Lore:
+      - '{descricao}'
+      - ''
+      - ' {status}'
+      - ' &7Juntado: &f{quantidade}'
+      - ' &7Bonus de dano: &c+{bonus_dano}%'
+      - ' &7Bonus de drop: &a+{bonus_drop}%'
+      - ''
+      - '&eClique para ver niveis e drops'
+  Secreta:
+    Material: GRAY_DYE
+    Nome: '&8???'
+    Lore:
+      - '&7Uma colecao secreta.'
+      - '&7Descubra o que ela pede.'
+  Itens:
+    Anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+    Proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+
+# --------------------------------------------------------------------------
+# Uma colecao: niveis (Slots, com paginas se passar de 10) e drops.
+#  Estados do nivel: "Nivel liberado" (recompensa ja recebida), "Nivel para
+#  resgatar", "Nivel proximo" e "Nivel bloqueado".
+#  Variaveis do nivel: {numero} {numero_romano} {requer} {faltam_nivel} e
+#  {recompensas} na lore (vira a lista do que o nivel da).
+#  Drops: "Revelado" e "Oculto" (antes do nivel da linha), "Sem drops".
+#  Variaveis do drop: {drop} {chance} {chance_bonus} {quantidade_drop}
+#  {nivel_drop} {origem}
+#  Acoes proprias: resgatar (tudo o que estiver pendente), top_colecao
+#  Condicao: resgatar (tem nivel com recompensa pendente)
+# --------------------------------------------------------------------------
+Colecao:
+  Titulo: '&8{nome} &8- &7{nivel}/{nivel_maximo}'
+  Linhas: 6
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 21, 22, 23 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Informacao:
+    Slot: 4
+    Nome: '{nome} &7{nivel_romano}'
+    Lore:
+      - '{descricao}'
+      - ''
+      - ' {status}'
+      - ' &7Nivel: &f{nivel}&7/&f{nivel_maximo}'
+      - ' &7Juntado: &f{quantidade}&7/&f{proximo} &8(faltam {faltam})'
+      - ' {barra} &7{porcentagem}%'
+      - ' &7Bonus de dano: &c+{bonus_dano}%'
+      - ' &7Bonus de drop: &a+{bonus_drop}%'
+  Nivel liberado:
+    Material: LIME_DYE
+    Nome: '&aNivel {numero_romano}'
+    Lore:
+      - ' &7Requer: &f{requer}'
+      - ''
+      - '{recompensas}'
+      - ''
+      - '&aRecebido'
+  Nivel para resgatar:
+    Material: ORANGE_DYE
+    Brilho: true
+    Nome: '&6Nivel {numero_romano} &e(resgatar)'
+    Lore:
+      - ' &7Requer: &f{requer}'
+      - ''
+      - '{recompensas}'
+      - ''
+      - '&eClique para resgatar'
+  Nivel proximo:
+    Material: YELLOW_DYE
+    Nome: '&eNivel {numero_romano}'
+    Lore:
+      - ' &7Requer: &f{requer} &8(faltam {faltam_nivel})'
+      - ' {barra}'
+      - ''
+      - '{recompensas}'
+  Nivel bloqueado:
+    Material: GRAY_DYE
+    Nome: '&8Nivel {numero_romano}'
+    Lore:
+      - ' &7Requer: &f{requer}'
+      - ''
+      - '{recompensas}'
+  Drops:
+    Slots: [ 37, 38, 39, 40, 41, 42, 43 ]
+    Revelado:
+      Nome: '{drop}'
+      Lore:
+        - ' &7Quantidade: &f{quantidade_drop}'
+        - ' &7Chance: &f{chance}%'
+        - ' &7Com seu bonus: &a{chance_bonus}%'
+        - ' {origem}'
+    Oculto:
+      Material: GRAY_STAINED_GLASS_PANE
+      Nome: '&8???'
+      Lore:
+        - '&7Chegue ao nivel &f{nivel_drop}'
+        - '&7para revelar este drop.'
+    Sem drops:
+      Material: PAPER
+      Nome: '&7Sem tabela de drops'
+      Lore:
+        - '&7Esta colecao nao tem drops listados.'
+  Itens:
+    Resgatar:
+      Slot: 47
+      Material: CHEST
+      Brilho: true
+      Nome: '&6Resgatar recompensas'
+      Lore:
+        - '&7Pega tudo o que estiver pendente.'
+      Condicao: resgatar
+      Acoes: [ resgatar ]
+    Anterior:
+      Slot: 18
+      Material: ARROW
+      Nome: '&eNiveis anteriores'
+      Acoes: [ anterior ]
+    Proxima:
+      Slot: 26
+      Material: ARROW
+      Nome: '&eProximos niveis'
+      Acoes: [ proxima ]
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+    Top:
+      Slot: 51
+      Material: GOLD_INGOT
+      Nome: '&6Top desta colecao'
+      Acoes: [ top_colecao ]
+
+# --------------------------------------------------------------------------
+# Titulos. Estados: "Liberado", "Em uso" e "Bloqueado" (ainda nao liberado;
+# "Mostrar bloqueados: false" esconde). Clique usa / tira o titulo.
+#  Variaveis: {titulo_item} {colecao} {nivel_titulo} {nivel_titulo_romano}
+#  Acao propria: remover_titulo
+# --------------------------------------------------------------------------
+Titulos:
+  Titulo: '&8Titulos &8({pagina}/{paginas})'
+  Linhas: 6
+  Mostrar bloqueados: true
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Liberado:
+    Material: NAME_TAG
+    Nome: '{titulo_item}'
+    Lore:
+      - ' &7De: {colecao} &7nivel &f{nivel_titulo_romano}'
+      - ''
+      - '&eClique para usar'
+  Em uso:
+    Material: NAME_TAG
+    Brilho: true
+    Nome: '{titulo_item}'
+    Lore:
+      - ' &7De: {colecao} &7nivel &f{nivel_titulo_romano}'
+      - ''
+      - '&aEm uso &7- clique para tirar'
+  Bloqueado:
+    Material: PAPER
+    Nome: '&8???'
+    Lore:
+      - ' &7Chegue ao nivel &f{nivel_titulo_romano}'
+      - ' &7de {colecao}&7.'
+  Itens:
+    Anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Remover:
+      Slot: 48
+      Material: BARRIER
+      Nome: '&7Ficar sem titulo'
+      Acoes: [ remover_titulo ]
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+    Proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+
+# --------------------------------------------------------------------------
+# Top. {tipo} = o que o top mede; {atualizado} = ha quanto tempo foi lido.
+#  Conteudo: "Posicao" ({posicao_top} {nome_top} {valor_top}) e "Vazio".
+#  Acao propria: tipo (passa por niveis/total/completas) ou 'tipo: <id>'.
+# --------------------------------------------------------------------------
+Top:
+  Titulo: '&8Top: {tipo}'
+  Linhas: 5
+  Slots: [ 13, 21, 22, 23, 29, 30, 31, 32, 33, 40 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Posicao:
+    Nome: '&e#{posicao_top} &f{nome_top}'
+    Lore:
+      - ' &7{tipo}: &f{valor_top}'
+  Vazio:
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: '&8#{posicao_top} ---'
+  Itens:
+    Tipo:
+      Slot: 38
+      Material: HOPPER
+      Nome: '&eTrocar o top'
+      Lore:
+        - ' &7Agora: &f{tipo}'
+        - ' &7Lido ha &f{atualizado}'
+        - ''
+        - '&7Clique: niveis, total, completas'
+      Acoes: [ tipo ]
+    Voltar:
+      Slot: 36
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+    Sua posicao:
+      Slot: 42
+      Material: PLAYER_HEAD
+      Dono: '{jogador}'
+      Nome: '&7Voce'
+      Lore:
+        - ' &7Posicao em niveis: &e{posicao}'
+        - ' &7Seus niveis: &f{niveis}'
+
+# --------------------------------------------------------------------------
+# Confirmacao (editor). Acoes: confirmar, cancelar. {acao} = o que vai acontecer.
+# --------------------------------------------------------------------------
+Confirmar:
+  Titulo: '&8Confirmar'
+  Linhas: 3
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    Confirmar:
+      Slot: 11
+      Material: LIME_DYE
+      Nome: '&aConfirmar'
+      Lore:
+        - '&7{acao}'
+      Acoes: [ confirmar ]
+    Cancelar:
+      Slot: 15
+      Material: RED_DYE
+      Nome: '&cCancelar'
+      Acoes: [ cancelar ]

@@ -1,0 +1,139 @@
+# ==========================================================================
+#  StarBestiario - mensagens
+# --------------------------------------------------------------------------
+#  Cores: &a, &l... e hex &#RRGGBB (1.16+). {prefixo} poe o prefixo onde voce
+#  quiser; sem ele, a mensagem de uma linha ja sai com o prefixo na frente.
+#  Mensagem vazia ('') nao e enviada: e assim que se desliga um aviso.
+#  Mensagem de varias linhas: use o bloco | do YAML (cada linha sai sozinha).
+#  Aceita placeholders do PlaceholderAPI, quando ele esta instalado.
+# ==========================================================================
+
+Versao do modelo: 1
+
+Prefixo: '&#C0392B&lBESTIARIO &8> &7'
+
+Geral:
+  Sem permissao: '&cVoce nao tem permissao para isso.'
+  So jogador: '&cSo um jogador pode usar isso.'
+  Carregando: '&eSeu bestiario ainda esta sendo carregado, tente de novo em instantes.'
+  Inativo: '&cO bestiario esta desligado (veja o console).'
+  Uso: '&cUso: &f{uso}'
+  Subcomando desconhecido: '&cSubcomando desconhecido. Use &f/{comando} ajuda&c.'
+  Colecao nao existe: '&cA colecao &f{colecao} &cnao existe.'
+
+Contagem:
+  # {colecao} {nivel} {nivel_romano} {nivel_maximo} {quantidade} {proximo} {ganho} {barra}
+  Actionbar: '{colecao} &8| &f{quantidade}&7/&f{proximo} {barra} &8(+{ganho})'
+  Actionbar completa: '{colecao} &8| &6&lCOMPLETA &8(&f{quantidade}&8)'
+  Nivel subiu: '&aVoce chegou ao nivel &f{nivel_romano} &ade {colecao}&a! &7(/bestiario {colecao_id})'
+  # Titulo<nl>Subtitulo
+  Titulo nivel: '&a&lNIVEL {nivel_romano}<nl>{colecao}'
+  Titulo completa: '&6&lCOLECAO COMPLETA<nl>{colecao}'
+  Anuncio completa: '&6&l[Bestiario] &e{jogador} &7completou a colecao {colecao}&7!'
+
+Recompensas:
+  Recebidas: '&7Recompensas do nivel &f{nivel_romano} &7entregues.'
+  Para resgatar: '&eTem recompensa esperando: abra &f/bestiario {colecao_id} &ee clique no nivel.'
+  Nada para resgatar: '&7Nao ha recompensa para resgatar nesta colecao.'
+  # Como cada recompensa aparece no menu. Tipo sem linha aqui nao aparece
+  # (ex.: console) - para ele use a "Descricao" do nivel no colecoes.yml.
+  Formato:
+    dinheiro: '&8+ &a{valor}'
+    money: '&8+ &a{valor}'
+    moeda: '&8+ &e{valor} &7{moeda}'
+    xp: '&8+ &b{valor} de XP'
+    niveis: '&8+ &b{valor} niveis de XP'
+    item: '&8+ &f{quantidade}x {item}'
+    item serializado: '&8+ &f{quantidade}x {item}'
+
+Titulos:
+  Liberado: '&7Titulo liberado: {titulo}&7. Use em &f/bestiario titulos&7.'
+  Escolhido: '&aAgora voce usa o titulo {titulo}&a.'
+  Removido: '&7Voce tirou o titulo.'
+  Nao liberado: '&cVoce nao liberou o titulo &f{titulo}&c.'
+
+Top:
+  Tipo desconhecido: '&cTop desconhecido: &f{tipo}&c. Use niveis, total, completas ou o id de uma colecao.'
+  Ninguem: '---'
+  Sem posicao: '-'
+  Tipos:
+    niveis: 'Niveis'
+    total: 'Total juntado'
+    completas: 'Colecoes completas'
+
+Menus:
+  Status completa: '&6&lCOMPLETA'
+  Status em andamento: '&eEm andamento'
+  Status nao descoberta: '&8Nao descoberta'
+  Sem proximo: 'maximo'
+  Colecao secreta: '&8Colecao secreta: descubra primeiro o que ela pede.'
+  Sem recompensas:
+    - '&8Nenhuma'
+  Bonus de dano: '&8+ &c{valor}% &7de dano'
+  Bonus de drop: '&8+ &a{valor}% &7de drop'
+  Titulo do nivel: '&8+ &7titulo {titulo}'
+  Revela drops: '&8+ &7revela &f{quantos} &7drop(s) no menu'
+  Drop extra: '&aExtra do bestiario'
+  Drop do jogo: '&7Do proprio jogo'
+
+Ajuda:
+  Cabecalho: '&8&m------&r &c&lBestiario &8&m------'
+  Linha: '&f{comando} &8- &7{descricao}'
+  # Uma descricao por subcomando. Subcomando novo aparece sozinho com o texto
+  # padrao; escreva aqui para trocar.
+  Descricoes:
+    Abrir: 'Abre o seu bestiario'
+    colecao: 'Abre uma colecao direto'
+    titulos: 'Seus titulos liberados'
+    titulo: 'Usa um titulo (ex.: zumbi:5) ou remover'
+    top: 'O ranking do bestiario'
+    ajuda: 'Esta ajuda'
+
+Ajuda de admin:
+  Cabecalho: '&8&m------&r &c&lBestiario &7(staff) &8&m------'
+  Linha: '&f{comando} &8- &7{descricao}'
+  Descricoes:
+    editor: 'Editor no jogo das colecoes, niveis, recompensas e drops'
+    ver: 'Abre o bestiario de um jogador (so leitura)'
+    dar: 'Soma progresso numa colecao'
+    definir: 'Define o progresso numa colecao'
+    zerar: 'Zera uma colecao (ou todas) do jogador'
+    livro: 'Entrega o livro do bestiario'
+    top: 'Atualiza o top agora'
+    info: 'Colecoes carregadas e integracoes ligadas'
+    recarregar: 'Recarrega config, colecoes, mensagens e menus'
+    ajuda: 'Esta ajuda'
+
+Admin:
+  Jogador sem bestiario: '&cO jogador &f{jogador} &cnunca usou o bestiario neste servidor.'
+  Jogador offline: '&cO jogador &f{jogador} &cnao esta online.'
+  Quantidade invalida: '&cQuantidade invalida: &f{valor}&c.'
+  Progresso definido: '&a{jogador} &7agora tem &f{quantidade} &7em {colecao} &7(nivel &f{nivel}&7).'
+  Zerado: '&a{jogador} &7teve {colecao} &7zerada(s).'
+  Todas: 'todas as colecoes'
+  Livro entregue: '&aLivro do bestiario entregue para &f{jogador}&a.'
+  Top atualizando: '&7Atualizando o top...'
+  Recarregado: '&aArquivos recarregados: &f{colecoes} &acolecao(oes).'
+  Ligado: '&aligado'
+  Desligado: '&8nao'
+  Info: |-
+    &8&m------&r &c&lStarBestiario &7{versao} &8&m------
+    &7Colecoes ativas: &f{colecoes} &8| &7categorias: &f{categorias} &8| &7com drops extras: &f{com_extras}
+    &7Perfis online: &f{online} &8| &7banco: &f{banco}
+    &7Economia: &f{economia}
+    &7StarSpawners: {spawners} &8| &7StarBosses: {bosses} &8| &7StarMinas: {minas} &8| &7StarPesca: {pesca}
+
+Entrada:
+  Como cancelar: '&7Digite &fcancelar &7para desistir.'
+  Cancelado: '&eCancelado.'
+  Tempo esgotado: '&eO tempo acabou; nada foi alterado.'
+
+Editor:
+  Digite: '&eDigite no chat o novo valor de &f{campo}&e. &7Atual: &f{atual}&7. "-" limpa.'
+  Texto livre: '&e{texto}'
+
+Etiquetas:
+  Dia: 'd'
+  Hora: 'h'
+  Minuto: 'min'
+  Segundo: 's'

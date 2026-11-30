@@ -1,0 +1,4078 @@
+# ============================================================================
+#  StarBestiario - colecoes.yml
+# ----------------------------------------------------------------------------
+#  Cada colecao junta um tipo de coisa (mob, minerio, peixe, boss...) e tem
+#  niveis. O nivel sai da quantidade TOTAL juntada contra o "Requer" de cada
+#  nivel: mudou a exigencia aqui, o nivel de todo mundo acompanha.
+#
+#  Alvos (tipo:valor, o valor aceita * no comeco/fim):
+#    mob:ZOMBIE            mob morto pelo jogador (nome moderno, vale na 1.8)
+#    boss:<id>             boss do StarBosses (boss:* = todos)
+#    bloco:DIAMOND_ORE     bloco quebrado (bloco posto por jogador nao conta;
+#                          plantacao so conta madura)
+#    mina:<id>             blocos minerados numa mina do StarMinas (mina:* = todas)
+#    peixe:COD             item pescado pelo jogo (peixe, tesouro ou lixo)
+#    pesca:<id>            peixe do StarPesca pelo id; pesca:raridade_<id> pela raridade
+#
+#  Niveis.<n>:
+#    Requer          quantidade total para chegar ao nivel
+#    Bonus de dano   % de dano a mais contra os alvos (soma com os niveis de baixo)
+#    Bonus de drop   pontos % de chance a mais: dobra os drops do jogo e soma
+#                    na chance dos drops extras desta colecao
+#    Titulo          titulo liberado (o jogador escolhe em /bestiario titulos)
+#    Recompensas     dinheiro: 500 | moeda: stareconomia-gemas 10 | xp: 250 |
+#                    niveis: 2 | item: DIAMOND 3 | console: <comando> |
+#                    comando: <comando do jogador> | mensagem/anuncio/titulo/som
+#    Descricao       (opcional) o texto do menu no lugar da lista automatica
+#
+#  Drops.<id>: a tabela que o menu revela conforme o nivel.
+#    Material / Item serializado, Nome, Quantidade (1, 0-2), Chance (%),
+#    Nivel (nivel que revela a linha), Extra (true = o bestiario sorteia e
+#    entrega; false = so informa o que o jogo ja da), So depois do nivel.
+#
+#  Tudo isso tambem se edita no jogo: /bestiarioadmin editor
+# ============================================================================
+
+Categorias:
+  mobs:
+    Nome: '&c&lMobs'
+    Icone: ZOMBIE_HEAD
+    Slot: 20
+    Descricao:
+      - '&7Monstros mortos por voce.'
+  animais:
+    Nome: '&a&lAnimais'
+    Icone: WHEAT
+    Slot: 21
+    Descricao:
+      - '&7Criacao e caca.'
+  chefes:
+    Nome: '&5&lChefes'
+    Icone: DRAGON_HEAD
+    Slot: 22
+    Descricao:
+      - '&7Wither, dragao, warden'
+      - '&7e os bosses do servidor.'
+  minerios:
+    Nome: '&b&lMinerios'
+    Icone: DIAMOND_PICKAXE
+    Slot: 23
+    Descricao:
+      - '&7Tudo o que voce minerou.'
+  coleta:
+    Nome: '&6&lColeta'
+    Icone: IRON_AXE
+    Slot: 24
+    Descricao:
+      - '&7Madeira e plantacoes.'
+  pesca:
+    Nome: '&3&lPesca'
+    Icone: FISHING_ROD
+    Slot: 31
+    Descricao:
+      - '&7Peixes e tesouros da agua.'
+
+Colecoes:
+  zumbi:
+    Nome: '&2Zumbi'
+    Categoria: mobs
+    Icone: ZOMBIE_HEAD
+    Descricao:
+      - '&7Os mortos-vivos mais comuns da noite.'
+    Alvos:
+      - 'mob:ZOMBIE'
+      - 'mob:HUSK'
+      - 'mob:DROWNED'
+      - 'mob:ZOMBIE_VILLAGER'
+    Niveis:
+      1:
+        Requer: 10
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 100'
+      2:
+        Requer: 25
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 250'
+      3:
+        Requer: 50
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 500'
+      4:
+        Requer: 100
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 1000'
+      5:
+        Requer: 250
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&2Cacador de Zumbis'
+        Recompensas:
+          - 'dinheiro: 2500'
+          - 'niveis: 5'
+      6:
+        Requer: 500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 5000'
+      7:
+        Requer: 1000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 10000'
+      8:
+        Requer: 2500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 25000'
+      9:
+        Requer: 5000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 50000'
+      10:
+        Requer: 10000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&2&lPesadelo dos Mortos'
+        Recompensas:
+          - 'dinheiro: 100000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: ROTTEN_FLESH
+        Quantidade: '0-2'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: IRON_INGOT
+        Quantidade: '1'
+        Chance: 2.5
+        Nivel: 3
+        Extra: false
+      d3:
+        Material: CARROT
+        Quantidade: '1'
+        Chance: 2.5
+        Nivel: 4
+        Extra: false
+      d4:
+        Material: POTATO
+        Quantidade: '1'
+        Chance: 2.5
+        Nivel: 5
+        Extra: false
+      d5:
+        Material: ZOMBIE_HEAD
+        Quantidade: '1'
+        Chance: 0.5
+        Nivel: 7
+        Extra: true
+  esqueleto:
+    Nome: '&fEsqueleto'
+    Categoria: mobs
+    Icone: SKELETON_SKULL
+    Descricao:
+      - '&7Arqueiros que nao erram de noite.'
+    Alvos:
+      - 'mob:SKELETON'
+      - 'mob:STRAY'
+      - 'mob:BOGGED'
+    Niveis:
+      1:
+        Requer: 10
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 100'
+      2:
+        Requer: 25
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 250'
+      3:
+        Requer: 50
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 500'
+      4:
+        Requer: 100
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 1000'
+      5:
+        Requer: 250
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&fQuebra-Ossos'
+        Recompensas:
+          - 'dinheiro: 2500'
+          - 'niveis: 5'
+      6:
+        Requer: 500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 5000'
+      7:
+        Requer: 1000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 10000'
+      8:
+        Requer: 2500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 25000'
+      9:
+        Requer: 5000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 50000'
+      10:
+        Requer: 10000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&f&lSenhor dos Ossos'
+        Recompensas:
+          - 'dinheiro: 100000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: BONE
+        Quantidade: '0-2'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: ARROW
+        Quantidade: '0-2'
+        Chance: 100
+        Nivel: 2
+        Extra: false
+      d3:
+        Material: BOW
+        Quantidade: '1'
+        Chance: 8.5
+        Nivel: 4
+        Extra: false
+      d4:
+        Material: SKELETON_SKULL
+        Quantidade: '1'
+        Chance: 0.5
+        Nivel: 7
+        Extra: true
+  creeper:
+    Nome: '&aCreeper'
+    Categoria: mobs
+    Icone: CREEPER_HEAD
+    Descricao:
+      - '&7Silencioso ate o ultimo segundo.'
+    Alvos:
+      - 'mob:CREEPER'
+    Niveis:
+      1:
+        Requer: 10
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 120'
+      2:
+        Requer: 25
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 300'
+      3:
+        Requer: 50
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 600'
+      4:
+        Requer: 100
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 1200'
+      5:
+        Requer: 250
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&aDesarmador'
+        Recompensas:
+          - 'dinheiro: 3000'
+          - 'niveis: 5'
+      6:
+        Requer: 500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 6000'
+      7:
+        Requer: 1000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 12000'
+      8:
+        Requer: 2500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 30000'
+      9:
+        Requer: 5000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 60000'
+      10:
+        Requer: 10000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&a&lAnti-Explosao'
+        Recompensas:
+          - 'dinheiro: 120000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: GUNPOWDER
+        Quantidade: '0-2'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: TNT
+        Quantidade: '1'
+        Chance: 1
+        Nivel: 6
+        Extra: true
+      d3:
+        Material: CREEPER_HEAD
+        Quantidade: '1'
+        Chance: 0.5
+        Nivel: 8
+        Extra: true
+  aranha:
+    Nome: '&8Aranha'
+    Categoria: mobs
+    Icone: SPIDER_EYE
+    Descricao:
+      - '&7Sobem paredes e caem do teto.'
+    Alvos:
+      - 'mob:SPIDER'
+      - 'mob:CAVE_SPIDER'
+    Niveis:
+      1:
+        Requer: 10
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 100'
+      2:
+        Requer: 25
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 250'
+      3:
+        Requer: 50
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 500'
+      4:
+        Requer: 100
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 1000'
+      5:
+        Requer: 250
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&8Tecelao'
+        Recompensas:
+          - 'dinheiro: 2500'
+          - 'niveis: 5'
+      6:
+        Requer: 500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 5000'
+      7:
+        Requer: 1000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 10000'
+      8:
+        Requer: 2500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 25000'
+      9:
+        Requer: 5000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 50000'
+      10:
+        Requer: 10000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&8&lRainha das Teias'
+        Recompensas:
+          - 'dinheiro: 100000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: STRING
+        Quantidade: '0-2'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: SPIDER_EYE
+        Quantidade: '1'
+        Chance: 33
+        Nivel: 3
+        Extra: false
+      d3:
+        Material: COBWEB
+        Quantidade: '1-2'
+        Chance: 5
+        Nivel: 6
+        Extra: true
+  enderman:
+    Nome: '&5Enderman'
+    Categoria: mobs
+    Icone: ENDER_PEARL
+    Descricao:
+      - '&7Nao olhe nos olhos dele.'
+    Alvos:
+      - 'mob:ENDERMAN'
+    Niveis:
+      1:
+        Requer: 5
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 150'
+      2:
+        Requer: 10
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 375'
+      3:
+        Requer: 25
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 750'
+      4:
+        Requer: 50
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 1500'
+      5:
+        Requer: 100
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&5Viajante do Fim'
+        Recompensas:
+          - 'dinheiro: 3750'
+          - 'niveis: 5'
+      6:
+        Requer: 250
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 7500'
+      7:
+        Requer: 500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 15000'
+      8:
+        Requer: 1000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 37500'
+      9:
+        Requer: 2500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 75000'
+      10:
+        Requer: 5000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&5&lOlhar Vazio'
+        Recompensas:
+          - 'dinheiro: 150000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: ENDER_PEARL
+        Quantidade: '0-1'
+        Chance: 50
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: ENDER_EYE
+        Quantidade: '1'
+        Chance: 2
+        Nivel: 6
+        Extra: true
+  bruxa:
+    Nome: '&dBruxa'
+    Categoria: mobs
+    Icone: POTION
+    Descricao:
+      - '&7Joga pocoes e bebe as dela.'
+    Alvos:
+      - 'mob:WITCH'
+    Niveis:
+      1:
+        Requer: 5
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 150'
+      2:
+        Requer: 10
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 375'
+      3:
+        Requer: 25
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 750'
+      4:
+        Requer: 50
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 1500'
+      5:
+        Requer: 100
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&dCaca-Bruxas'
+        Recompensas:
+          - 'dinheiro: 3750'
+          - 'niveis: 5'
+      6:
+        Requer: 250
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 7500'
+      7:
+        Requer: 500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 15000'
+      8:
+        Requer: 1000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 37500'
+      9:
+        Requer: 2500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 75000'
+      10:
+        Requer: 5000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&d&lInquisidor'
+        Recompensas:
+          - 'dinheiro: 150000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: REDSTONE
+        Quantidade: '0-6'
+        Chance: 12.5
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: GLOWSTONE_DUST
+        Quantidade: '0-6'
+        Chance: 12.5
+        Nivel: 2
+        Extra: false
+      d3:
+        Material: SUGAR
+        Quantidade: '0-6'
+        Chance: 12.5
+        Nivel: 3
+        Extra: false
+      d4:
+        Material: GUNPOWDER
+        Quantidade: '0-6'
+        Chance: 12.5
+        Nivel: 4
+        Extra: false
+      d5:
+        Material: EXPERIENCE_BOTTLE
+        Quantidade: '1-2'
+        Chance: 5
+        Nivel: 6
+        Extra: true
+  slime:
+    Nome: '&aSlime'
+    Categoria: mobs
+    Icone: SLIME_BALL
+    Descricao:
+      - '&7Pula, divide e divide de novo.'
+    Alvos:
+      - 'mob:SLIME'
+    Niveis:
+      1:
+        Requer: 10
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 100'
+      2:
+        Requer: 25
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 250'
+      3:
+        Requer: 50
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 500'
+      4:
+        Requer: 100
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 1000'
+      5:
+        Requer: 250
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&aGosmento'
+        Recompensas:
+          - 'dinheiro: 2500'
+          - 'niveis: 5'
+      6:
+        Requer: 500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 5000'
+      7:
+        Requer: 1000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 10000'
+      8:
+        Requer: 2500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 25000'
+      9:
+        Requer: 5000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 50000'
+      10:
+        Requer: 10000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&a&lRei da Gosma'
+        Recompensas:
+          - 'dinheiro: 100000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: SLIME_BALL
+        Quantidade: '0-2'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: SLIME_BALL
+        Quantidade: '2-4'
+        Chance: 3
+        Nivel: 6
+        Extra: true
+  magma:
+    Nome: '&6Cubo de Magma'
+    Categoria: mobs
+    Icone: MAGMA_CREAM
+    Descricao:
+      - '&7O slime do Nether.'
+    Alvos:
+      - 'mob:MAGMA_CUBE'
+    Niveis:
+      1:
+        Requer: 10
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 120'
+      2:
+        Requer: 25
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 300'
+      3:
+        Requer: 50
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 600'
+      4:
+        Requer: 100
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 1200'
+      5:
+        Requer: 250
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&6Mergulhador de Lava'
+        Recompensas:
+          - 'dinheiro: 3000'
+          - 'niveis: 5'
+      6:
+        Requer: 500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 6000'
+      7:
+        Requer: 1000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 12000'
+      8:
+        Requer: 2500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 30000'
+      9:
+        Requer: 5000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 60000'
+      10:
+        Requer: 10000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&6&lCoracao de Magma'
+        Recompensas:
+          - 'dinheiro: 120000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: MAGMA_CREAM
+        Quantidade: '0-1'
+        Chance: 25
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: MAGMA_CREAM
+        Quantidade: '1-2'
+        Chance: 4
+        Nivel: 6
+        Extra: true
+  blaze:
+    Nome: '&eBlaze'
+    Categoria: mobs
+    Icone: BLAZE_ROD
+    Descricao:
+      - '&7Guardas das fortalezas do Nether.'
+    Alvos:
+      - 'mob:BLAZE'
+    Niveis:
+      1:
+        Requer: 5
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 150'
+      2:
+        Requer: 10
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 375'
+      3:
+        Requer: 25
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 750'
+      4:
+        Requer: 50
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 1500'
+      5:
+        Requer: 100
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&eApaga-Fogo'
+        Recompensas:
+          - 'dinheiro: 3750'
+          - 'niveis: 5'
+      6:
+        Requer: 250
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 7500'
+      7:
+        Requer: 500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 15000'
+      8:
+        Requer: 1000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 37500'
+      9:
+        Requer: 2500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 75000'
+      10:
+        Requer: 5000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&e&lSenhor das Chamas'
+        Recompensas:
+          - 'dinheiro: 150000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: BLAZE_ROD
+        Quantidade: '0-1'
+        Chance: 50
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: BLAZE_POWDER
+        Quantidade: '1-2'
+        Chance: 8
+        Nivel: 5
+        Extra: true
+  ghast:
+    Nome: '&fGhast'
+    Categoria: mobs
+    Icone: GHAST_TEAR
+    Descricao:
+      - '&7Chora bolas de fogo no Nether.'
+    Alvos:
+      - 'mob:GHAST'
+    Niveis:
+      1:
+        Requer: 5
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 150'
+      2:
+        Requer: 10
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 375'
+      3:
+        Requer: 25
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 750'
+      4:
+        Requer: 50
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 1500'
+      5:
+        Requer: 100
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&fEnxuga-Lagrimas'
+        Recompensas:
+          - 'dinheiro: 3750'
+          - 'niveis: 5'
+      6:
+        Requer: 250
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 7500'
+      7:
+        Requer: 500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 15000'
+      8:
+        Requer: 1000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 37500'
+      9:
+        Requer: 2500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 75000'
+      10:
+        Requer: 5000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&f&lSilencio do Nether'
+        Recompensas:
+          - 'dinheiro: 150000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: GHAST_TEAR
+        Quantidade: '0-1'
+        Chance: 50
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: GUNPOWDER
+        Quantidade: '0-2'
+        Chance: 100
+        Nivel: 2
+        Extra: false
+      d3:
+        Material: GHAST_TEAR
+        Quantidade: '1'
+        Chance: 5
+        Nivel: 7
+        Extra: true
+  esqueleto_wither:
+    Nome: '&8Esqueleto Wither'
+    Categoria: mobs
+    Icone: WITHER_SKELETON_SKULL
+    Descricao:
+      - '&7O cranio dele invoca o Wither.'
+    Alvos:
+      - 'mob:WITHER_SKELETON'
+    Niveis:
+      1:
+        Requer: 5
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 200'
+      2:
+        Requer: 10
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 500'
+      3:
+        Requer: 25
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 1000'
+      4:
+        Requer: 50
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 2000'
+      5:
+        Requer: 100
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&8Coletor de Cranios'
+        Recompensas:
+          - 'dinheiro: 5000'
+          - 'niveis: 5'
+      6:
+        Requer: 250
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 10000'
+      7:
+        Requer: 500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 20000'
+      8:
+        Requer: 1000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 50000'
+      9:
+        Requer: 2500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 100000'
+      10:
+        Requer: 5000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&8&lMestre do Wither'
+        Recompensas:
+          - 'dinheiro: 200000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: BONE
+        Quantidade: '0-2'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: COAL
+        Quantidade: '0-1'
+        Chance: 33
+        Nivel: 2
+        Extra: false
+      d3:
+        Material: WITHER_SKELETON_SKULL
+        Quantidade: '1'
+        Chance: 2.5
+        Nivel: 4
+        Extra: false
+      d4:
+        Material: WITHER_SKELETON_SKULL
+        Quantidade: '1'
+        Chance: 1
+        Nivel: 9
+        Extra: true
+  porco_zumbi:
+    Nome: '&dPiglin Zumbi'
+    Categoria: mobs
+    Icone: GOLD_NUGGET
+    Descricao:
+      - '&7Anda em bando: bateu em um, vem todos.'
+    Alvos:
+      - 'mob:ZOMBIFIED_PIGLIN'
+    Niveis:
+      1:
+        Requer: 10
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 120'
+      2:
+        Requer: 25
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 300'
+      3:
+        Requer: 50
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 600'
+      4:
+        Requer: 100
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 1200'
+      5:
+        Requer: 250
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&dGarimpeiro do Nether'
+        Recompensas:
+          - 'dinheiro: 3000'
+          - 'niveis: 5'
+      6:
+        Requer: 500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 6000'
+      7:
+        Requer: 1000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 12000'
+      8:
+        Requer: 2500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 30000'
+      9:
+        Requer: 5000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 60000'
+      10:
+        Requer: 10000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&d&lPorco de Ouro'
+        Recompensas:
+          - 'dinheiro: 120000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: ROTTEN_FLESH
+        Quantidade: '0-1'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: GOLD_NUGGET
+        Quantidade: '0-1'
+        Chance: 100
+        Nivel: 2
+        Extra: false
+      d3:
+        Material: GOLD_INGOT
+        Quantidade: '1'
+        Chance: 2.5
+        Nivel: 4
+        Extra: false
+      d4:
+        Material: GOLD_INGOT
+        Quantidade: '1'
+        Chance: 1
+        Nivel: 7
+        Extra: true
+  guardiao:
+    Nome: '&3Guardiao'
+    Categoria: mobs
+    Icone: PRISMARINE_SHARD
+    Descricao:
+      - '&7Protege os templos do oceano.'
+    Alvos:
+      - 'mob:GUARDIAN'
+      - 'mob:ELDER_GUARDIAN'
+    Niveis:
+      1:
+        Requer: 5
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 150'
+      2:
+        Requer: 10
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 375'
+      3:
+        Requer: 25
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 750'
+      4:
+        Requer: 50
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 1500'
+      5:
+        Requer: 100
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&3Mergulhador'
+        Recompensas:
+          - 'dinheiro: 3750'
+          - 'niveis: 5'
+      6:
+        Requer: 250
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 7500'
+      7:
+        Requer: 500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 15000'
+      8:
+        Requer: 1000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 37500'
+      9:
+        Requer: 2500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 75000'
+      10:
+        Requer: 5000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&3&lSaqueador de Templos'
+        Recompensas:
+          - 'dinheiro: 150000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: PRISMARINE_SHARD
+        Quantidade: '0-2'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: PRISMARINE_CRYSTALS
+        Quantidade: '0-1'
+        Chance: 40
+        Nivel: 2
+        Extra: false
+      d3:
+        Material: COD
+        Quantidade: '1'
+        Chance: 40
+        Nivel: 3
+        Extra: false
+      d4:
+        Material: SPONGE
+        Quantidade: '1'
+        Chance: 2
+        Nivel: 7
+        Extra: true
+  phantom:
+    Nome: '&9Phantom'
+    Categoria: mobs
+    Icone: PHANTOM_MEMBRANE
+    Descricao:
+      - '&7Aparece para quem nao dorme.'
+    Alvos:
+      - 'mob:PHANTOM'
+    Niveis:
+      1:
+        Requer: 5
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 150'
+      2:
+        Requer: 10
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 375'
+      3:
+        Requer: 25
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 750'
+      4:
+        Requer: 50
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 1500'
+      5:
+        Requer: 100
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&9Insone'
+        Recompensas:
+          - 'dinheiro: 3750'
+          - 'niveis: 5'
+      6:
+        Requer: 250
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 7500'
+      7:
+        Requer: 500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 15000'
+      8:
+        Requer: 1000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 37500'
+      9:
+        Requer: 2500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 75000'
+      10:
+        Requer: 5000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&9&lDono da Madrugada'
+        Recompensas:
+          - 'dinheiro: 150000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: PHANTOM_MEMBRANE
+        Quantidade: '0-1'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: PHANTOM_MEMBRANE
+        Quantidade: '1'
+        Chance: 5
+        Nivel: 6
+        Extra: true
+  saqueadores:
+    Nome: '&7Saqueadores'
+    Categoria: mobs
+    Icone: CROSSBOW
+    Descricao:
+      - '&7Pillagers, vindicators, evokers e cia.'
+    Alvos:
+      - 'mob:PILLAGER'
+      - 'mob:VINDICATOR'
+      - 'mob:EVOKER'
+      - 'mob:RAVAGER'
+      - 'mob:VEX'
+      - 'mob:ILLUSIONER'
+    Niveis:
+      1:
+        Requer: 5
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 150'
+      2:
+        Requer: 10
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 375'
+      3:
+        Requer: 25
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 750'
+      4:
+        Requer: 50
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 1500'
+      5:
+        Requer: 100
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&7Defensor da Vila'
+        Recompensas:
+          - 'dinheiro: 3750'
+          - 'niveis: 5'
+      6:
+        Requer: 250
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 7500'
+      7:
+        Requer: 500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 15000'
+      8:
+        Requer: 1000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 37500'
+      9:
+        Requer: 2500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 75000'
+      10:
+        Requer: 5000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&7&lHeroi da Vila'
+        Recompensas:
+          - 'dinheiro: 150000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: EMERALD
+        Quantidade: '0-1'
+        Chance: 50
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: CROSSBOW
+        Quantidade: '1'
+        Chance: 8.5
+        Nivel: 2
+        Extra: false
+      d3:
+        Material: TOTEM_OF_UNDYING
+        Quantidade: '1'
+        Chance: 100
+        Nivel: 4
+        Extra: false
+      d4:
+        Material: EMERALD
+        Quantidade: '1-2'
+        Chance: 5
+        Nivel: 5
+        Extra: true
+  piglin:
+    Nome: '&6Piglins e Hoglins'
+    Categoria: mobs
+    Icone: GOLD_INGOT
+    Descricao:
+      - '&7Os moradores do Nether que amam ouro.'
+    Alvos:
+      - 'mob:PIGLIN'
+      - 'mob:PIGLIN_BRUTE'
+      - 'mob:HOGLIN'
+      - 'mob:ZOGLIN'
+    Niveis:
+      1:
+        Requer: 5
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 150'
+      2:
+        Requer: 10
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 375'
+      3:
+        Requer: 25
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 750'
+      4:
+        Requer: 50
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 1500'
+      5:
+        Requer: 100
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&6Caca-Piglins'
+        Recompensas:
+          - 'dinheiro: 3750'
+          - 'niveis: 5'
+      6:
+        Requer: 250
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 7500'
+      7:
+        Requer: 500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 15000'
+      8:
+        Requer: 1000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 37500'
+      9:
+        Requer: 2500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 75000'
+      10:
+        Requer: 5000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&6&lTerror dos Bastioes'
+        Recompensas:
+          - 'dinheiro: 150000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: PORKCHOP
+        Quantidade: '2-4'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: LEATHER
+        Quantidade: '0-1'
+        Chance: 100
+        Nivel: 2
+        Extra: false
+      d3:
+        Material: GOLD_NUGGET
+        Quantidade: '1-3'
+        Chance: 10
+        Nivel: 4
+        Extra: true
+  pragas:
+    Nome: '&7Pragas'
+    Categoria: mobs
+    Icone: STONE_BRICKS
+    Descricao:
+      - '&7Silverfish e endermites.'
+    Alvos:
+      - 'mob:SILVERFISH'
+      - 'mob:ENDERMITE'
+    Niveis:
+      1:
+        Requer: 10
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 100'
+      2:
+        Requer: 25
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 250'
+      3:
+        Requer: 50
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 500'
+      4:
+        Requer: 100
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 1000'
+      5:
+        Requer: 250
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&7Dedetizador'
+        Recompensas:
+          - 'dinheiro: 2500'
+          - 'niveis: 5'
+      6:
+        Requer: 500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 5000'
+      7:
+        Requer: 1000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 10000'
+      8:
+        Requer: 2500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 25000'
+      9:
+        Requer: 5000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 50000'
+      10:
+        Requer: 10000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&7&lExterminador'
+        Recompensas:
+          - 'dinheiro: 100000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: EXPERIENCE_BOTTLE
+        Quantidade: '1'
+        Chance: 3
+        Nivel: 5
+        Extra: true
+  shulker:
+    Nome: '&5Shulker'
+    Categoria: mobs
+    Icone: SHULKER_SHELL
+    Descricao:
+      - '&7Escondido nas cidades do Fim.'
+    Alvos:
+      - 'mob:SHULKER'
+    Niveis:
+      1:
+        Requer: 5
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 200'
+      2:
+        Requer: 10
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 500'
+      3:
+        Requer: 25
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 1000'
+      4:
+        Requer: 50
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 2000'
+      5:
+        Requer: 100
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&5Abridor de Conchas'
+        Recompensas:
+          - 'dinheiro: 5000'
+          - 'niveis: 5'
+      6:
+        Requer: 250
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 10000'
+      7:
+        Requer: 500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 20000'
+      8:
+        Requer: 1000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 50000'
+      9:
+        Requer: 2500
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Recompensas:
+          - 'dinheiro: 100000'
+      10:
+        Requer: 5000
+        Bonus de dano: 1
+        Bonus de drop: 0.5
+        Titulo: '&5&lColecionador do Fim'
+        Recompensas:
+          - 'dinheiro: 200000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: SHULKER_SHELL
+        Quantidade: '0-1'
+        Chance: 50
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: SHULKER_SHELL
+        Quantidade: '1'
+        Chance: 3
+        Nivel: 7
+        Extra: true
+  vaca:
+    Nome: '&fVacas'
+    Categoria: animais
+    Icone: LEATHER
+    Descricao:
+      - '&7Vacas e coguvacas.'
+    Alvos:
+      - 'mob:COW'
+      - 'mob:MOOSHROOM'
+    Niveis:
+      1:
+        Requer: 10
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 50'
+      2:
+        Requer: 25
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 125'
+      3:
+        Requer: 50
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 250'
+      4:
+        Requer: 100
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 500'
+      5:
+        Requer: 250
+        Bonus de drop: 1
+        Titulo: '&fVaqueiro'
+        Recompensas:
+          - 'dinheiro: 1250'
+          - 'niveis: 5'
+      6:
+        Requer: 500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 2500'
+      7:
+        Requer: 1000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 5000'
+      8:
+        Requer: 2500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 12500'
+      9:
+        Requer: 5000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 25000'
+      10:
+        Requer: 10000
+        Bonus de drop: 1
+        Titulo: '&f&lRei do Curral'
+        Recompensas:
+          - 'dinheiro: 50000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: LEATHER
+        Quantidade: '0-2'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: BEEF
+        Quantidade: '1-3'
+        Chance: 100
+        Nivel: 2
+        Extra: false
+      d3:
+        Material: LEATHER
+        Quantidade: '1-2'
+        Chance: 5
+        Nivel: 6
+        Extra: true
+  porco:
+    Nome: '&dPorcos'
+    Categoria: animais
+    Icone: PORKCHOP
+    Descricao:
+      - '&7Bacon para o servidor inteiro.'
+    Alvos:
+      - 'mob:PIG'
+    Niveis:
+      1:
+        Requer: 10
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 50'
+      2:
+        Requer: 25
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 125'
+      3:
+        Requer: 50
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 250'
+      4:
+        Requer: 100
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 500'
+      5:
+        Requer: 250
+        Bonus de drop: 1
+        Titulo: '&dCriador de Porcos'
+        Recompensas:
+          - 'dinheiro: 1250'
+          - 'niveis: 5'
+      6:
+        Requer: 500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 2500'
+      7:
+        Requer: 1000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 5000'
+      8:
+        Requer: 2500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 12500'
+      9:
+        Requer: 5000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 25000'
+      10:
+        Requer: 10000
+        Bonus de drop: 1
+        Titulo: '&d&lMestre do Chiqueiro'
+        Recompensas:
+          - 'dinheiro: 50000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: PORKCHOP
+        Quantidade: '1-3'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+  ovelha:
+    Nome: '&fOvelhas'
+    Categoria: animais
+    Icone: WHITE_WOOL
+    Descricao:
+      - '&7La e carne de carneiro.'
+    Alvos:
+      - 'mob:SHEEP'
+    Niveis:
+      1:
+        Requer: 10
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 50'
+      2:
+        Requer: 25
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 125'
+      3:
+        Requer: 50
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 250'
+      4:
+        Requer: 100
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 500'
+      5:
+        Requer: 250
+        Bonus de drop: 1
+        Titulo: '&fPastor'
+        Recompensas:
+          - 'dinheiro: 1250'
+          - 'niveis: 5'
+      6:
+        Requer: 500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 2500'
+      7:
+        Requer: 1000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 5000'
+      8:
+        Requer: 2500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 12500'
+      9:
+        Requer: 5000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 25000'
+      10:
+        Requer: 10000
+        Bonus de drop: 1
+        Titulo: '&f&lSenhor da La'
+        Recompensas:
+          - 'dinheiro: 50000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: WHITE_WOOL
+        Quantidade: '1'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: MUTTON
+        Quantidade: '1-2'
+        Chance: 100
+        Nivel: 2
+        Extra: false
+  galinha:
+    Nome: '&fGalinhas'
+    Categoria: animais
+    Icone: FEATHER
+    Descricao:
+      - '&7Penas, frango e ovos.'
+    Alvos:
+      - 'mob:CHICKEN'
+    Niveis:
+      1:
+        Requer: 10
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 50'
+      2:
+        Requer: 25
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 125'
+      3:
+        Requer: 50
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 250'
+      4:
+        Requer: 100
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 500'
+      5:
+        Requer: 250
+        Bonus de drop: 1
+        Titulo: '&fGranjeiro'
+        Recompensas:
+          - 'dinheiro: 1250'
+          - 'niveis: 5'
+      6:
+        Requer: 500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 2500'
+      7:
+        Requer: 1000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 5000'
+      8:
+        Requer: 2500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 12500'
+      9:
+        Requer: 5000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 25000'
+      10:
+        Requer: 10000
+        Bonus de drop: 1
+        Titulo: '&f&lDono do Galinheiro'
+        Recompensas:
+          - 'dinheiro: 50000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: CHICKEN
+        Quantidade: '1'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: FEATHER
+        Quantidade: '0-2'
+        Chance: 100
+        Nivel: 2
+        Extra: false
+      d3:
+        Material: EGG
+        Quantidade: '1-2'
+        Chance: 5
+        Nivel: 5
+        Extra: true
+  coelho:
+    Nome: '&eCoelhos'
+    Categoria: animais
+    Icone: RABBIT_FOOT
+    Descricao:
+      - '&7Rapidos e dificeis de pegar.'
+    Alvos:
+      - 'mob:RABBIT'
+    Niveis:
+      1:
+        Requer: 10
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 50'
+      2:
+        Requer: 25
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 125'
+      3:
+        Requer: 50
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 250'
+      4:
+        Requer: 100
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 500'
+      5:
+        Requer: 250
+        Bonus de drop: 1
+        Titulo: '&eCacador de Coelhos'
+        Recompensas:
+          - 'dinheiro: 1250'
+          - 'niveis: 5'
+      6:
+        Requer: 500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 2500'
+      7:
+        Requer: 1000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 5000'
+      8:
+        Requer: 2500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 12500'
+      9:
+        Requer: 5000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 25000'
+      10:
+        Requer: 10000
+        Bonus de drop: 1
+        Titulo: '&e&lPe de Coelho'
+        Recompensas:
+          - 'dinheiro: 50000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: RABBIT
+        Quantidade: '0-1'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: RABBIT_HIDE
+        Quantidade: '0-1'
+        Chance: 100
+        Nivel: 2
+        Extra: false
+      d3:
+        Material: RABBIT_FOOT
+        Quantidade: '1'
+        Chance: 10
+        Nivel: 4
+        Extra: false
+  wither:
+    Nome: '&8&lWither'
+    Categoria: chefes
+    Icone: NETHER_STAR
+    Descricao:
+      - '&7O chefe de tres cabecas.'
+    Alvos:
+      - 'mob:WITHER'
+    Niveis:
+      1:
+        Requer: 1
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 1000'
+      2:
+        Requer: 2
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 2500'
+      3:
+        Requer: 3
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 5000'
+      4:
+        Requer: 5
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 10000'
+      5:
+        Requer: 10
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Titulo: '&8Destruidor do Wither'
+        Recompensas:
+          - 'dinheiro: 25000'
+          - 'niveis: 5'
+      6:
+        Requer: 15
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 50000'
+      7:
+        Requer: 25
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 100000'
+      8:
+        Requer: 50
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 250000'
+      9:
+        Requer: 75
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 500000'
+      10:
+        Requer: 100
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Titulo: '&8&lCaca-Estrelas'
+        Recompensas:
+          - 'dinheiro: 1000000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: NETHER_STAR
+        Quantidade: '1'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: NETHER_STAR
+        Quantidade: '1'
+        Chance: 5
+        Nivel: 8
+        Extra: true
+  dragao:
+    Nome: '&5&lDragao do Fim'
+    Categoria: chefes
+    Icone: DRAGON_HEAD
+    Descricao:
+      - '&7O guardiao do Fim.'
+    Alvos:
+      - 'mob:ENDER_DRAGON'
+    Niveis:
+      1:
+        Requer: 1
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 1500'
+      2:
+        Requer: 2
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 3750'
+      3:
+        Requer: 3
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 7500'
+      4:
+        Requer: 5
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 15000'
+      5:
+        Requer: 10
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Titulo: '&5Matador de Dragoes'
+        Recompensas:
+          - 'dinheiro: 37500'
+          - 'niveis: 5'
+      6:
+        Requer: 15
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 75000'
+      7:
+        Requer: 25
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 150000'
+      8:
+        Requer: 50
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 375000'
+      9:
+        Requer: 75
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 750000'
+      10:
+        Requer: 100
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Titulo: '&5&lLenda do Fim'
+        Recompensas:
+          - 'dinheiro: 1500000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: DRAGON_EGG
+        Quantidade: '1'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: DRAGON_HEAD
+        Quantidade: '1'
+        Chance: 10
+        Nivel: 8
+        Extra: true
+  warden:
+    Nome: '&3&lWarden'
+    Categoria: chefes
+    Icone: SCULK_CATALYST
+    Descricao:
+      - '&7Cego, mas ouve tudo.'
+    Alvos:
+      - 'mob:WARDEN'
+    Niveis:
+      1:
+        Requer: 1
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 1000'
+      2:
+        Requer: 2
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 2500'
+      3:
+        Requer: 3
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 5000'
+      4:
+        Requer: 5
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 10000'
+      5:
+        Requer: 10
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Titulo: '&3Silencioso'
+        Recompensas:
+          - 'dinheiro: 25000'
+          - 'niveis: 5'
+      6:
+        Requer: 15
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 50000'
+      7:
+        Requer: 25
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 100000'
+      8:
+        Requer: 50
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 250000'
+      9:
+        Requer: 75
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 500000'
+      10:
+        Requer: 100
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Titulo: '&3&lEco das Profundezas'
+        Recompensas:
+          - 'dinheiro: 1000000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: SCULK_CATALYST
+        Quantidade: '1'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: ECHO_SHARD
+        Quantidade: '1'
+        Chance: 10
+        Nivel: 6
+        Extra: true
+  bosses:
+    Nome: '&c&lBosses do servidor'
+    Categoria: chefes
+    Icone: DIAMOND_SWORD
+    Descricao:
+      - '&7Todo boss do servidor conta aqui.'
+      - '&8(bosses do StarBosses)'
+    Alvos:
+      - 'boss:*'
+    Niveis:
+      1:
+        Requer: 1
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 1000'
+      2:
+        Requer: 3
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 2500'
+      3:
+        Requer: 5
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 5000'
+      4:
+        Requer: 10
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 10000'
+      5:
+        Requer: 25
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Titulo: '&cCaca-Bosses'
+        Recompensas:
+          - 'dinheiro: 25000'
+          - 'niveis: 5'
+      6:
+        Requer: 50
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 50000'
+      7:
+        Requer: 100
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 100000'
+      8:
+        Requer: 250
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 250000'
+      9:
+        Requer: 500
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 500000'
+      10:
+        Requer: 1000
+        Bonus de dano: 2
+        Bonus de drop: 1
+        Titulo: '&c&lLenda da Arena'
+        Recompensas:
+          - 'dinheiro: 1000000'
+          - 'niveis: 15'
+  carvao:
+    Nome: '&8Carvao'
+    Categoria: minerios
+    Icone: COAL_ORE
+    Descricao:
+      - '&7O minerio que acende tudo.'
+    Alvos:
+      - 'bloco:COAL_ORE'
+      - 'bloco:DEEPSLATE_COAL_ORE'
+    Niveis:
+      1:
+        Requer: 25
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 50'
+      2:
+        Requer: 50
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 125'
+      3:
+        Requer: 100
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 250'
+      4:
+        Requer: 250
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 500'
+      5:
+        Requer: 500
+        Bonus de drop: 1
+        Titulo: '&8Carvoeiro'
+        Recompensas:
+          - 'dinheiro: 1250'
+          - 'niveis: 5'
+      6:
+        Requer: 1000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 2500'
+      7:
+        Requer: 2500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 5000'
+      8:
+        Requer: 5000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 12500'
+      9:
+        Requer: 10000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 25000'
+      10:
+        Requer: 25000
+        Bonus de drop: 1
+        Titulo: '&8&lFornalha Viva'
+        Recompensas:
+          - 'dinheiro: 50000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: COAL
+        Quantidade: '1'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: COAL_BLOCK
+        Quantidade: '1'
+        Chance: 0.5
+        Nivel: 7
+        Extra: true
+  ferro:
+    Nome: '&fFerro'
+    Categoria: minerios
+    Icone: IRON_ORE
+    Descricao:
+      - '&7Base de toda armadura.'
+    Alvos:
+      - 'bloco:IRON_ORE'
+      - 'bloco:DEEPSLATE_IRON_ORE'
+    Niveis:
+      1:
+        Requer: 25
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 80'
+      2:
+        Requer: 50
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 200'
+      3:
+        Requer: 100
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 400'
+      4:
+        Requer: 250
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 800'
+      5:
+        Requer: 500
+        Bonus de drop: 1
+        Titulo: '&fFerreiro'
+        Recompensas:
+          - 'dinheiro: 2000'
+          - 'niveis: 5'
+      6:
+        Requer: 1000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 4000'
+      7:
+        Requer: 2500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 8000'
+      8:
+        Requer: 5000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 20000'
+      9:
+        Requer: 10000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 40000'
+      10:
+        Requer: 25000
+        Bonus de drop: 1
+        Titulo: '&f&lPunho de Ferro'
+        Recompensas:
+          - 'dinheiro: 80000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: IRON_ORE
+        Quantidade: '1'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: IRON_INGOT
+        Quantidade: '1'
+        Chance: 1
+        Nivel: 6
+        Extra: true
+  cobre:
+    Nome: '&6Cobre'
+    Categoria: minerios
+    Icone: COPPER_ORE
+    Descricao:
+      - '&7Fica verde com o tempo.'
+    Alvos:
+      - 'bloco:COPPER_ORE'
+      - 'bloco:DEEPSLATE_COPPER_ORE'
+    Niveis:
+      1:
+        Requer: 25
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 50'
+      2:
+        Requer: 50
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 125'
+      3:
+        Requer: 100
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 250'
+      4:
+        Requer: 250
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 500'
+      5:
+        Requer: 500
+        Bonus de drop: 1
+        Titulo: '&6Eletricista'
+        Recompensas:
+          - 'dinheiro: 1250'
+          - 'niveis: 5'
+      6:
+        Requer: 1000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 2500'
+      7:
+        Requer: 2500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 5000'
+      8:
+        Requer: 5000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 12500'
+      9:
+        Requer: 10000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 25000'
+      10:
+        Requer: 25000
+        Bonus de drop: 1
+        Titulo: '&6&lFio Desencapado'
+        Recompensas:
+          - 'dinheiro: 50000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: RAW_COPPER
+        Quantidade: '2-5'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+  ouro:
+    Nome: '&eOuro'
+    Categoria: minerios
+    Icone: GOLD_ORE
+    Descricao:
+      - '&7Brilha, mas e mole.'
+    Alvos:
+      - 'bloco:GOLD_ORE'
+      - 'bloco:DEEPSLATE_GOLD_ORE'
+      - 'bloco:NETHER_GOLD_ORE'
+    Niveis:
+      1:
+        Requer: 5
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 150'
+      2:
+        Requer: 10
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 375'
+      3:
+        Requer: 25
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 750'
+      4:
+        Requer: 50
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 1500'
+      5:
+        Requer: 100
+        Bonus de drop: 1
+        Titulo: '&eGarimpeiro'
+        Recompensas:
+          - 'dinheiro: 3750'
+          - 'niveis: 5'
+      6:
+        Requer: 250
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 7500'
+      7:
+        Requer: 500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 15000'
+      8:
+        Requer: 1000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 37500'
+      9:
+        Requer: 2500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 75000'
+      10:
+        Requer: 5000
+        Bonus de drop: 1
+        Titulo: '&e&lFebre do Ouro'
+        Recompensas:
+          - 'dinheiro: 150000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: GOLD_ORE
+        Quantidade: '1'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: GOLD_INGOT
+        Quantidade: '1'
+        Chance: 1
+        Nivel: 6
+        Extra: true
+  redstone:
+    Nome: '&cRedstone'
+    Categoria: minerios
+    Icone: REDSTONE_ORE
+    Descricao:
+      - '&7Energia em po.'
+    Alvos:
+      - 'bloco:REDSTONE_ORE'
+      - 'bloco:DEEPSLATE_REDSTONE_ORE'
+    Niveis:
+      1:
+        Requer: 25
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 80'
+      2:
+        Requer: 50
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 200'
+      3:
+        Requer: 100
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 400'
+      4:
+        Requer: 250
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 800'
+      5:
+        Requer: 500
+        Bonus de drop: 1
+        Titulo: '&cEngenheiro'
+        Recompensas:
+          - 'dinheiro: 2000'
+          - 'niveis: 5'
+      6:
+        Requer: 1000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 4000'
+      7:
+        Requer: 2500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 8000'
+      8:
+        Requer: 5000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 20000'
+      9:
+        Requer: 10000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 40000'
+      10:
+        Requer: 25000
+        Bonus de drop: 1
+        Titulo: '&c&lMestre dos Circuitos'
+        Recompensas:
+          - 'dinheiro: 80000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: REDSTONE
+        Quantidade: '4-5'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: REDSTONE_BLOCK
+        Quantidade: '1'
+        Chance: 0.5
+        Nivel: 7
+        Extra: true
+  lapis:
+    Nome: '&9Lapis-Lazuli'
+    Categoria: minerios
+    Icone: LAPIS_ORE
+    Descricao:
+      - '&7Sem ele, nada de encantar.'
+    Alvos:
+      - 'bloco:LAPIS_ORE'
+      - 'bloco:DEEPSLATE_LAPIS_ORE'
+    Niveis:
+      1:
+        Requer: 25
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 100'
+      2:
+        Requer: 50
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 250'
+      3:
+        Requer: 100
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 500'
+      4:
+        Requer: 250
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 1000'
+      5:
+        Requer: 500
+        Bonus de drop: 1
+        Titulo: '&9Encantador'
+        Recompensas:
+          - 'dinheiro: 2500'
+          - 'niveis: 5'
+      6:
+        Requer: 1000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 5000'
+      7:
+        Requer: 2500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 10000'
+      8:
+        Requer: 5000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 25000'
+      9:
+        Requer: 10000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 50000'
+      10:
+        Requer: 25000
+        Bonus de drop: 1
+        Titulo: '&9&lAzul Profundo'
+        Recompensas:
+          - 'dinheiro: 100000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: LAPIS_LAZULI
+        Quantidade: '4-9'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: LAPIS_BLOCK
+        Quantidade: '1'
+        Chance: 0.5
+        Nivel: 7
+        Extra: true
+  diamante:
+    Nome: '&bDiamante'
+    Categoria: minerios
+    Icone: DIAMOND_ORE
+    Descricao:
+      - '&7O sonho de todo minerador.'
+    Alvos:
+      - 'bloco:DIAMOND_ORE'
+      - 'bloco:DEEPSLATE_DIAMOND_ORE'
+    Niveis:
+      1:
+        Requer: 5
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 300'
+      2:
+        Requer: 10
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 750'
+      3:
+        Requer: 25
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 1500'
+      4:
+        Requer: 50
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 3000'
+      5:
+        Requer: 100
+        Bonus de drop: 1
+        Titulo: '&bCacador de Diamantes'
+        Recompensas:
+          - 'dinheiro: 7500'
+          - 'niveis: 5'
+      6:
+        Requer: 250
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 15000'
+      7:
+        Requer: 500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 30000'
+      8:
+        Requer: 1000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 75000'
+      9:
+        Requer: 2500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 150000'
+      10:
+        Requer: 5000
+        Bonus de drop: 1
+        Titulo: '&b&lCoracao de Diamante'
+        Recompensas:
+          - 'dinheiro: 300000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: DIAMOND
+        Quantidade: '1'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: DIAMOND
+        Quantidade: '1'
+        Chance: 1
+        Nivel: 6
+        Extra: true
+      d3:
+        Material: EMERALD
+        Quantidade: '1'
+        Chance: 0.5
+        Nivel: 9
+        Extra: true
+  esmeralda:
+    Nome: '&aEsmeralda'
+    Categoria: minerios
+    Icone: EMERALD_ORE
+    Descricao:
+      - '&7So nas montanhas.'
+    Alvos:
+      - 'bloco:EMERALD_ORE'
+      - 'bloco:DEEPSLATE_EMERALD_ORE'
+    Niveis:
+      1:
+        Requer: 5
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 300'
+      2:
+        Requer: 10
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 750'
+      3:
+        Requer: 25
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 1500'
+      4:
+        Requer: 50
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 3000'
+      5:
+        Requer: 100
+        Bonus de drop: 1
+        Titulo: '&aMercador'
+        Recompensas:
+          - 'dinheiro: 7500'
+          - 'niveis: 5'
+      6:
+        Requer: 250
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 15000'
+      7:
+        Requer: 500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 30000'
+      8:
+        Requer: 1000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 75000'
+      9:
+        Requer: 2500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 150000'
+      10:
+        Requer: 5000
+        Bonus de drop: 1
+        Titulo: '&a&lOlho Verde'
+        Recompensas:
+          - 'dinheiro: 300000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: EMERALD
+        Quantidade: '1'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: EMERALD
+        Quantidade: '1'
+        Chance: 2
+        Nivel: 6
+        Extra: true
+  quartzo:
+    Nome: '&fQuartzo'
+    Categoria: minerios
+    Icone: NETHER_QUARTZ_ORE
+    Descricao:
+      - '&7O minerio branco do Nether.'
+    Alvos:
+      - 'bloco:NETHER_QUARTZ_ORE'
+    Niveis:
+      1:
+        Requer: 25
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 80'
+      2:
+        Requer: 50
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 200'
+      3:
+        Requer: 100
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 400'
+      4:
+        Requer: 250
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 800'
+      5:
+        Requer: 500
+        Bonus de drop: 1
+        Titulo: '&fLapidador'
+        Recompensas:
+          - 'dinheiro: 2000'
+          - 'niveis: 5'
+      6:
+        Requer: 1000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 4000'
+      7:
+        Requer: 2500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 8000'
+      8:
+        Requer: 5000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 20000'
+      9:
+        Requer: 10000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 40000'
+      10:
+        Requer: 25000
+        Bonus de drop: 1
+        Titulo: '&f&lCristal do Nether'
+        Recompensas:
+          - 'dinheiro: 80000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: QUARTZ
+        Quantidade: '1'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: QUARTZ
+        Quantidade: '1-2'
+        Chance: 2
+        Nivel: 6
+        Extra: true
+  detritos:
+    Nome: '&4Detritos Ancestrais'
+    Categoria: minerios
+    Icone: ANCIENT_DEBRIS
+    Descricao:
+      - '&7Resiste ate a lava.'
+    Alvos:
+      - 'bloco:ANCIENT_DEBRIS'
+    Niveis:
+      1:
+        Requer: 1
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 600'
+      2:
+        Requer: 3
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 1500'
+      3:
+        Requer: 5
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 3000'
+      4:
+        Requer: 10
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 6000'
+      5:
+        Requer: 25
+        Bonus de drop: 1
+        Titulo: '&4Arqueologo'
+        Recompensas:
+          - 'dinheiro: 15000'
+          - 'niveis: 5'
+      6:
+        Requer: 50
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 30000'
+      7:
+        Requer: 100
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 60000'
+      8:
+        Requer: 250
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 150000'
+      9:
+        Requer: 500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 300000'
+      10:
+        Requer: 1000
+        Bonus de drop: 1
+        Titulo: '&4&lForjado em Netherita'
+        Recompensas:
+          - 'dinheiro: 600000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: ANCIENT_DEBRIS
+        Quantidade: '1'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: NETHERITE_SCRAP
+        Quantidade: '1'
+        Chance: 1
+        Nivel: 8
+        Extra: true
+  pedra:
+    Nome: '&7Pedra'
+    Categoria: minerios
+    Icone: COBBLESTONE
+    Descricao:
+      - '&7Pedra, pedregulho, ardosia e netherrack.'
+    Alvos:
+      - 'bloco:STONE'
+      - 'bloco:COBBLESTONE'
+      - 'bloco:DEEPSLATE'
+      - 'bloco:COBBLED_DEEPSLATE'
+      - 'bloco:NETHERRACK'
+    Niveis:
+      1:
+        Requer: 100
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 50'
+      2:
+        Requer: 250
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 125'
+      3:
+        Requer: 500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 250'
+      4:
+        Requer: 1000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 500'
+      5:
+        Requer: 2500
+        Bonus de drop: 1
+        Titulo: '&7Britador'
+        Recompensas:
+          - 'dinheiro: 1250'
+          - 'niveis: 5'
+      6:
+        Requer: 5000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 2500'
+      7:
+        Requer: 10000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 5000'
+      8:
+        Requer: 25000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 12500'
+      9:
+        Requer: 50000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 25000'
+      10:
+        Requer: 100000
+        Bonus de drop: 1
+        Titulo: '&7&lMontanha Viva'
+        Recompensas:
+          - 'dinheiro: 50000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: COBBLESTONE
+        Quantidade: '1'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: COAL
+        Quantidade: '1'
+        Chance: 1
+        Nivel: 4
+        Extra: true
+      d3:
+        Material: IRON_INGOT
+        Quantidade: '1'
+        Chance: 0.2
+        Nivel: 8
+        Extra: true
+  minas:
+    Nome: '&6&lMinas do servidor'
+    Categoria: minerios
+    Icone: IRON_PICKAXE
+    Descricao:
+      - '&7Todo bloco quebrado nas minas conta.'
+      - '&8(minas do StarMinas)'
+    Alvos:
+      - 'mina:*'
+    Niveis:
+      1:
+        Requer: 250
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 100'
+      2:
+        Requer: 500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 250'
+      3:
+        Requer: 1000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 500'
+      4:
+        Requer: 2500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 1000'
+      5:
+        Requer: 5000
+        Bonus de drop: 1
+        Titulo: '&6Minerador'
+        Recompensas:
+          - 'dinheiro: 2500'
+          - 'niveis: 5'
+      6:
+        Requer: 10000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 5000'
+      7:
+        Requer: 25000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 10000'
+      8:
+        Requer: 50000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 25000'
+      9:
+        Requer: 100000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 50000'
+      10:
+        Requer: 250000
+        Bonus de drop: 1
+        Titulo: '&6&lLenda das Minas'
+        Recompensas:
+          - 'dinheiro: 100000'
+          - 'niveis: 15'
+  madeira:
+    Nome: '&6Madeira'
+    Categoria: coleta
+    Icone: OAK_LOG
+    Descricao:
+      - '&7Troncos de qualquer arvore (nao vale'
+      - '&7tronco que alguem colocou).'
+    Alvos:
+      - 'bloco:*_LOG'
+      - 'bloco:*_STEM'
+    Niveis:
+      1:
+        Requer: 25
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 50'
+      2:
+        Requer: 50
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 125'
+      3:
+        Requer: 100
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 250'
+      4:
+        Requer: 250
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 500'
+      5:
+        Requer: 500
+        Bonus de drop: 1
+        Titulo: '&6Lenhador'
+        Recompensas:
+          - 'dinheiro: 1250'
+          - 'niveis: 5'
+      6:
+        Requer: 1000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 2500'
+      7:
+        Requer: 2500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 5000'
+      8:
+        Requer: 5000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 12500'
+      9:
+        Requer: 10000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 25000'
+      10:
+        Requer: 25000
+        Bonus de drop: 1
+        Titulo: '&6&lMachado de Ouro'
+        Recompensas:
+          - 'dinheiro: 50000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: OAK_LOG
+        Quantidade: '1'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: APPLE
+        Quantidade: '1'
+        Chance: 1
+        Nivel: 5
+        Extra: true
+  plantacoes:
+    Nome: '&ePlantacoes'
+    Categoria: coleta
+    Icone: WHEAT
+    Descricao:
+      - '&7Trigo, cenoura, batata e beterraba'
+      - '&7(so contam maduras).'
+    Alvos:
+      - 'bloco:WHEAT'
+      - 'bloco:CARROTS'
+      - 'bloco:POTATOES'
+      - 'bloco:BEETROOTS'
+      - 'bloco:NETHER_WART'
+    Niveis:
+      1:
+        Requer: 25
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 50'
+      2:
+        Requer: 50
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 125'
+      3:
+        Requer: 100
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 250'
+      4:
+        Requer: 250
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 500'
+      5:
+        Requer: 500
+        Bonus de drop: 1
+        Titulo: '&eFazendeiro'
+        Recompensas:
+          - 'dinheiro: 1250'
+          - 'niveis: 5'
+      6:
+        Requer: 1000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 2500'
+      7:
+        Requer: 2500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 5000'
+      8:
+        Requer: 5000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 12500'
+      9:
+        Requer: 10000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 25000'
+      10:
+        Requer: 25000
+        Bonus de drop: 1
+        Titulo: '&e&lCeleiro Cheio'
+        Recompensas:
+          - 'dinheiro: 50000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: WHEAT
+        Quantidade: '1'
+        Chance: 100
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: WHEAT_SEEDS
+        Quantidade: '0-3'
+        Chance: 100
+        Nivel: 2
+        Extra: false
+      d3:
+        Material: GOLDEN_CARROT
+        Quantidade: '1'
+        Chance: 0.5
+        Nivel: 8
+        Extra: true
+  bacalhau:
+    Nome: '&6Bacalhau'
+    Categoria: pesca
+    Icone: COD
+    Descricao:
+      - '&7O peixe mais comum da agua.'
+    Alvos:
+      - 'peixe:COD'
+    Niveis:
+      1:
+        Requer: 5
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 50'
+      2:
+        Requer: 10
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 125'
+      3:
+        Requer: 25
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 250'
+      4:
+        Requer: 50
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 500'
+      5:
+        Requer: 100
+        Bonus de drop: 1
+        Titulo: '&6Pescador'
+        Recompensas:
+          - 'dinheiro: 1250'
+          - 'niveis: 5'
+      6:
+        Requer: 250
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 2500'
+      7:
+        Requer: 500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 5000'
+      8:
+        Requer: 1000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 12500'
+      9:
+        Requer: 2500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 25000'
+      10:
+        Requer: 5000
+        Bonus de drop: 1
+        Titulo: '&6&lMar Aberto'
+        Recompensas:
+          - 'dinheiro: 50000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: COD
+        Quantidade: '1'
+        Chance: 60
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: COD
+        Quantidade: '1'
+        Chance: 5
+        Nivel: 5
+        Extra: true
+  salmao:
+    Nome: '&cSalmao'
+    Categoria: pesca
+    Icone: SALMON
+    Descricao:
+      - '&7Nada contra a corrente.'
+    Alvos:
+      - 'peixe:SALMON'
+    Niveis:
+      1:
+        Requer: 5
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 60'
+      2:
+        Requer: 10
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 150'
+      3:
+        Requer: 25
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 300'
+      4:
+        Requer: 50
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 600'
+      5:
+        Requer: 100
+        Bonus de drop: 1
+        Titulo: '&cCacador de Salmao'
+        Recompensas:
+          - 'dinheiro: 1500'
+          - 'niveis: 5'
+      6:
+        Requer: 250
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 3000'
+      7:
+        Requer: 500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 6000'
+      8:
+        Requer: 1000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 15000'
+      9:
+        Requer: 2500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 30000'
+      10:
+        Requer: 5000
+        Bonus de drop: 1
+        Titulo: '&c&lCorrenteza'
+        Recompensas:
+          - 'dinheiro: 60000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: SALMON
+        Quantidade: '1'
+        Chance: 25
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: SALMON
+        Quantidade: '1'
+        Chance: 5
+        Nivel: 5
+        Extra: true
+  tropical:
+    Nome: '&bPeixe Tropical'
+    Categoria: pesca
+    Icone: TROPICAL_FISH
+    Descricao:
+      - '&7Colorido e raro.'
+    Alvos:
+      - 'peixe:TROPICAL_FISH'
+    Niveis:
+      1:
+        Requer: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 100'
+      2:
+        Requer: 5
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 250'
+      3:
+        Requer: 10
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 500'
+      4:
+        Requer: 25
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 1000'
+      5:
+        Requer: 50
+        Bonus de drop: 1
+        Titulo: '&bAquarista'
+        Recompensas:
+          - 'dinheiro: 2500'
+          - 'niveis: 5'
+      6:
+        Requer: 100
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 5000'
+      7:
+        Requer: 250
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 10000'
+      8:
+        Requer: 500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 25000'
+      9:
+        Requer: 1000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 50000'
+      10:
+        Requer: 2500
+        Bonus de drop: 1
+        Titulo: '&b&lRecife de Coral'
+        Recompensas:
+          - 'dinheiro: 100000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: TROPICAL_FISH
+        Quantidade: '1'
+        Chance: 2
+        Nivel: 1
+        Extra: false
+  baiacu:
+    Nome: '&eBaiacu'
+    Categoria: pesca
+    Icone: PUFFERFISH
+    Descricao:
+      - '&7Nao coma cru.'
+    Alvos:
+      - 'peixe:PUFFERFISH'
+    Niveis:
+      1:
+        Requer: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 100'
+      2:
+        Requer: 5
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 250'
+      3:
+        Requer: 10
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 500'
+      4:
+        Requer: 25
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 1000'
+      5:
+        Requer: 50
+        Bonus de drop: 1
+        Titulo: '&eSem Medo de Veneno'
+        Recompensas:
+          - 'dinheiro: 2500'
+          - 'niveis: 5'
+      6:
+        Requer: 100
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 5000'
+      7:
+        Requer: 250
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 10000'
+      8:
+        Requer: 500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 25000'
+      9:
+        Requer: 1000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 50000'
+      10:
+        Requer: 2500
+        Bonus de drop: 1
+        Titulo: '&e&lBaiacu de Ouro'
+        Recompensas:
+          - 'dinheiro: 100000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: PUFFERFISH
+        Quantidade: '1'
+        Chance: 13
+        Nivel: 1
+        Extra: false
+  tesouros:
+    Nome: '&dTesouros da Agua'
+    Categoria: pesca
+    Icone: NAME_TAG
+    Descricao:
+      - '&7O que sai da agua e nao e peixe.'
+    Alvos:
+      - 'peixe:ENCHANTED_BOOK'
+      - 'peixe:NAME_TAG'
+      - 'peixe:SADDLE'
+      - 'peixe:NAUTILUS_SHELL'
+      - 'peixe:BOW'
+      - 'peixe:FISHING_ROD'
+    Niveis:
+      1:
+        Requer: 1
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 200'
+      2:
+        Requer: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 500'
+      3:
+        Requer: 5
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 1000'
+      4:
+        Requer: 10
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 2000'
+      5:
+        Requer: 25
+        Bonus de drop: 1
+        Titulo: '&dCacador de Tesouros'
+        Recompensas:
+          - 'dinheiro: 5000'
+          - 'niveis: 5'
+      6:
+        Requer: 50
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 10000'
+      7:
+        Requer: 100
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 20000'
+      8:
+        Requer: 250
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 50000'
+      9:
+        Requer: 500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 100000'
+      10:
+        Requer: 1000
+        Bonus de drop: 1
+        Titulo: '&d&lFundo do Mar'
+        Recompensas:
+          - 'dinheiro: 200000'
+          - 'niveis: 15'
+    Drops:
+      d1:
+        Material: ENCHANTED_BOOK
+        Quantidade: '1'
+        Chance: 0.8
+        Nivel: 1
+        Extra: false
+      d2:
+        Material: NAME_TAG
+        Quantidade: '1'
+        Chance: 0.8
+        Nivel: 2
+        Extra: false
+      d3:
+        Material: SADDLE
+        Quantidade: '1'
+        Chance: 0.8
+        Nivel: 3
+        Extra: false
+      d4:
+        Material: NAUTILUS_SHELL
+        Quantidade: '1'
+        Chance: 0.8
+        Nivel: 4
+        Extra: false
+  peixes_servidor:
+    Nome: '&3&lPeixes do servidor'
+    Categoria: pesca
+    Icone: FISHING_ROD
+    Descricao:
+      - '&7Todo peixe do sistema de pesca conta.'
+      - '&8(peixes do StarPesca)'
+    Alvos:
+      - 'pesca:*'
+    Niveis:
+      1:
+        Requer: 10
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 100'
+      2:
+        Requer: 25
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 250'
+      3:
+        Requer: 50
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 500'
+      4:
+        Requer: 100
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 1000'
+      5:
+        Requer: 250
+        Bonus de drop: 1
+        Titulo: '&3Pescador Profissional'
+        Recompensas:
+          - 'dinheiro: 2500'
+          - 'niveis: 5'
+      6:
+        Requer: 500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 5000'
+      7:
+        Requer: 1000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 10000'
+      8:
+        Requer: 2500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 25000'
+      9:
+        Requer: 5000
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 50000'
+      10:
+        Requer: 10000
+        Bonus de drop: 1
+        Titulo: '&3&lLenda do Lago'
+        Recompensas:
+          - 'dinheiro: 100000'
+          - 'niveis: 15'
+  peixes_lendarios:
+    Nome: '&6&lPeixes lendarios'
+    Categoria: pesca
+    Icone: PRISMARINE_CRYSTALS
+    Descricao:
+      - '&7So os peixes lendarios para cima.'
+      - '&8(raridades do StarPesca)'
+    Alvos:
+      - 'pesca:raridade_lendario'
+      - 'pesca:raridade_mitico'
+      - 'pesca:raridade_ancestral'
+      - 'pesca:raridade_divino'
+    Niveis:
+      1:
+        Requer: 1
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 500'
+      2:
+        Requer: 2
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 1250'
+      3:
+        Requer: 5
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 2500'
+      4:
+        Requer: 10
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 5000'
+      5:
+        Requer: 25
+        Bonus de drop: 1
+        Titulo: '&6Mito do Anzol'
+        Recompensas:
+          - 'dinheiro: 12500'
+          - 'niveis: 5'
+      6:
+        Requer: 50
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 25000'
+      7:
+        Requer: 100
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 50000'
+      8:
+        Requer: 250
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 125000'
+      9:
+        Requer: 500
+        Bonus de drop: 1
+        Recompensas:
+          - 'dinheiro: 250000'
+      10:
+        Requer: 1000
+        Bonus de drop: 1
+        Titulo: '&6&lPescador de Lendas'
+        Recompensas:
+          - 'dinheiro: 500000'
+          - 'niveis: 15'
