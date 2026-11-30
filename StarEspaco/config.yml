@@ -1,0 +1,100 @@
+# ============================================================================
+#  StarEspaco - configuracao geral
+#  Planetas: planetas.yml | Foguetes: foguetes.yml
+#  Trajes, tanques e geradores de oxigenio: equipamentos.yml
+#  Meteoros: meteoros.yml | Textos: mensagens.yml | Telas: menus.yml
+#  Quase tudo tambem se edita em jogo: /espacoadmin editor
+# ============================================================================
+Versao do modelo: 1
+
+# Moeda usada quando um preco nao diz qual. Aceita:
+#   vault                 -> a economia principal do servidor (Vault)
+#   stareconomia          -> a moeda principal do StarEconomia
+#   stareconomia-<moeda>  -> uma moeda extra do StarEconomia (ex.: stareconomia-gemas)
+economia: vault
+
+# Mostra detalhes de erros no console (so ligue para investigar um problema).
+Debug: false
+
+Modelos:
+  # Como os foguetes e meteoros sao desenhados no mundo:
+  #   AUTO     -> entidades de exibicao na 1.19.4+ e suportes de armadura antes disso
+  #   EXIBICAO -> sempre entidades de exibicao (so funciona na 1.19.4+)
+  #   SUPORTE  -> sempre suportes de armadura com o bloco na cabeca (todas as versoes)
+  Modo: AUTO
+  # Distancia (em blocos) de onde os jogadores enxergam os foguetes desenhados
+  # por entidades de exibicao.
+  Distancia de visao: 96
+
+Foguetes:
+  # Quantos foguetes cada jogador pode ter no mundo (os de permissao ficam em Limites).
+  Limite padrao: 2
+  # Mundos onde ninguem coloca foguete (o planeta continua aceitando pouso).
+  Mundos bloqueados:
+    - exemplo_mundo_sem_foguete
+  # Nenhum bloco pode estar acima do foguete ate esta altura para a decolagem
+  # comecar (o foguete iria bater no teto).
+  Exigir ceu livre: true
+  # Quem esta perto ve a contagem regressiva no titulo, nao so o piloto.
+  Raio da contagem para quem esta perto: 24
+  # Se o piloto sair do servidor no meio do voo, ele volta no planeta de destino.
+  Concluir viagem de quem sair: true
+  # Se a vida do jogador estiver abaixo disto o foguete nao decola (0 desliga).
+  Vida minima para decolar: 0
+
+Oxigenio:
+  # Onde a barra de oxigenio aparece: BOSSBAR (1.9+), ACTIONBAR ou NENHUMA.
+  # Na 1.8 a BOSSBAR vira ACTIONBAR sozinha.
+  Barra: BOSSBAR
+  # Cores e estilo da BOSSBAR (BLUE, GREEN, PINK, PURPLE, RED, WHITE, YELLOW).
+  Cor cheia: BLUE
+  Cor pela metade: YELLOW
+  Cor acabando: RED
+  # Abaixo desta porcentagem a barra fica com a "Cor acabando" e o aviso sai.
+  Porcentagem de aviso: 20
+  # Mostra a barra tambem enquanto o jogador respira numa bolha.
+  Mostrar dentro da bolha: true
+  # Criativo e espectador nunca precisam de oxigenio.
+  Ignorar criativo: true
+
+Gravidade:
+  # Como a gravidade reduzida e feita:
+  #   AUTO     -> atributo de gravidade na 1.20.5+ e efeitos antes disso
+  #   ATRIBUTO -> so o atributo (1.20.5+); antes da 1.20.5 nao muda nada
+  #   EFEITOS  -> sempre efeitos (salto + queda lenta na 1.13+)
+  Modo: AUTO
+  # O dano de queda nos planetas e multiplicado pela gravidade do planeta
+  # (0.16 na Lua = 16% do dano). Desligue se outro plugin ja cuida disso.
+  Reduzir dano de queda: true
+
+Limites:
+  # Permissao -> quantos foguetes e geradores. Vale o maior que o jogador tiver.
+  Por permissao:
+    vip:
+      Permissao: starespaco.limite.vip
+      Foguetes: 3
+      Geradores: 4
+    mvp:
+      Permissao: starespaco.limite.mvp
+      Foguetes: 5
+      Geradores: 8
+  Geradores padrao: 2
+
+Menus:
+  # Intervalo minimo entre dois cliques (milissegundos): evita compra dupla.
+  Intervalo entre cliques: 250
+
+Sons:
+  Clique: UI_BUTTON_CLICK;0.6;1.2
+  Erro: ENTITY_VILLAGER_NO;0.8;1
+  Pagina: ITEM_BOOK_PAGE_TURN;0.8;1
+  Compra: ENTITY_EXPERIENCE_ORB_PICKUP;1;1
+  Contagem: BLOCK_NOTE_BLOCK_PLING;1;1.4
+  Ignicao: ENTITY_GENERIC_EXPLODE;0.8;0.6
+  Motor: ENTITY_BLAZE_SHOOT;0.6;0.5
+  Pouso: BLOCK_ANVIL_LAND;0.6;0.7
+  Abastecer: ITEM_BUCKET_FILL_LAVA;1;1
+  Oxigenio acabando: BLOCK_NOTE_BLOCK_BASS;1;0.6
+  Recarga: BLOCK_BREWING_STAND_BREW;0.7;1.4
+  Meteoro chegando: ENTITY_GHAST_WARN;1;0.6
+  Meteoro impacto: ENTITY_GENERIC_EXPLODE;1.4;0.8

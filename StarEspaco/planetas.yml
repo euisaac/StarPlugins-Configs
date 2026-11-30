@@ -1,0 +1,393 @@
+# ============================================================================
+#  StarEspaco - planetas
+#
+#  Cada planeta e um mundo. Os mundos com "Gerar mundo: true" sao criados pelo
+#  proprio plugin com o terreno descrito em "Terreno" (o gerador fica guardado
+#  no plugin, entao chunk novo sempre nasce do jeito certo, mesmo depois de
+#  reiniciar). Os com "Gerar mundo: false" usam um mundo que ja existe (a Terra
+#  de fabrica aponta para o "world").
+#
+#  Para criar um planeta novo, copie um bloco inteiro e troque o nome da chave
+#  (ex.: "venus:") e o "Mundo". Tambem da para criar e editar tudo em jogo:
+#  /espacoadmin editor
+#
+#  Materiais: use o nome moderno (ex.: LIGHT_GRAY_TERRACOTTA). Na 1.8 o plugin
+#  traduz sozinho; o que nao existir na versao do servidor e ignorado e o peso
+#  dele e dividido entre os outros da lista.
+#  Listas de blocos: 'MATERIAL peso'. Minerios: 'MATERIAL chance% alturaMin-alturaMax'.
+# ============================================================================
+Versao do modelo: 1
+
+Planetas:
+
+  terra:
+    Nome: '&aTerra'
+    Descricao:
+      - '&7O nosso lar: ar de verdade e'
+      - '&7gravidade normal.'
+    Icone: GRASS_BLOCK
+    Modelo: 0
+    Ordem: 1
+    Mundo: world
+    Gerar mundo: false
+    Gravidade: 1.0
+    Oxigenio:
+      Ar natural: true
+      Recarga do traje por segundo: 10
+    Viagem:
+      Combustivel: 20
+      Preco: 0
+      Moeda: ''
+      Permissao: ''
+      Nivel do foguete: 1
+      Exigir traje: false
+    Chegada:
+      # ORIGEM    -> pousa onde o foguete decolou da ultima vez neste mundo
+      #              (se nunca decolou daqui, usa o Spawn)
+      # SPAWN     -> pousa no ponto de Spawn (vazio = spawn do mundo)
+      # ALEATORIA -> pousa num ponto sorteado ate "Raio" blocos do Spawn
+      Modo: ORIGEM
+      Raio: 0
+      Spawn: ''
+      Altura da descida: 40
+    Comandos ao chegar: []
+    Meteoros:
+      Ligado: false
+
+  lua:
+    Nome: '&fLua'
+    Descricao:
+      - '&7Poeira cinza, crateras para todo'
+      - '&7lado e quase nenhuma gravidade.'
+      - ''
+      - '&cSem ar: leve um traje espacial.'
+    Icone: END_STONE
+    Modelo: 0
+    Ordem: 2
+    Mundo: starespaco_lua
+    Gerar mundo: true
+    # NORMAL ou NETHER. Com NORMAL e o horario fixo de meia-noite o ceu fica
+    # preto e estrelado.
+    Ambiente: NORMAL
+    # -1 deixa o dia passar normal; 18000 = meia-noite; 12500 = por do sol.
+    Horario fixo: 18000
+    Clima: false
+    Mobs: false
+    Gravidade: 0.16
+    Oxigenio:
+      Ar natural: false
+      Consumo por segundo: 1
+      Dano sem oxigenio: 2
+      Efeitos sem oxigenio:
+        - 'SLOWNESS 1'
+        - 'NAUSEA 0'
+      Recarga do traje por segundo: 5
+      # Lugares com ar o tempo todo: 'x y z raio'
+      Bolhas fixas: []
+    Viagem:
+      Combustivel: 40
+      Preco: 0
+      Moeda: ''
+      Permissao: ''
+      Nivel do foguete: 1
+      Exigir traje: true
+    Chegada:
+      Modo: ALEATORIA
+      Raio: 300
+      Spawn: ''
+      Altura da descida: 40
+    Comandos ao chegar: []
+    Terreno:
+      # RELEVO     -> chao com morros, crateras, dunas e canions
+      # ASTEROIDES -> vazio cheio de rochas flutuando
+      # ESTACAO    -> vazio com uma estacao espacial no centro
+      # VAZIO      -> so o vazio e a plataforma de pouso
+      Tipo: RELEVO
+      Altura: 64
+      Variacao: 9
+      Escala: 0.011
+      Superficie:
+        - 'LIGHT_GRAY_CONCRETE_POWDER 6'
+        - 'ANDESITE 3'
+        - 'GRAVEL 1'
+      Espessura da superficie: 3
+      Subsolo:
+        - 'STONE 6'
+        - 'ANDESITE 3'
+        - 'TUFF 1'
+      Fundo: BEDROCK
+      Crateras:
+        Chance: 40
+        Tamanho da celula: 64
+        Raio minimo: 6
+        Raio maximo: 20
+        Profundidade: 0.45
+        Fundo da cratera:
+          - 'GRAY_CONCRETE_POWDER 3'
+          - 'GRAVEL 2'
+          - 'COBBLESTONE 1'
+      Dunas:
+        Intensidade: 0
+      Canions:
+        Chance: 0
+      Minerios:
+        - 'IRON_ORE 0.9 4-60'
+        - 'GOLD_ORE 0.3 4-40'
+        - 'REDSTONE_ORE 0.4 4-30'
+        - 'LAPIS_ORE 0.2 4-30'
+        - 'DIAMOND_ORE 0.06 4-18'
+        - 'EMERALD_ORE 0.03 4-30'
+      # Coisas soltas na superficie: 'MATERIAL chance%'
+      Enfeites:
+        - 'COBBLESTONE 0.25'
+        - 'ANDESITE_WALL 0.15'
+      Pouso:
+        Bloco: IRON_BLOCK
+        Tamanho: 5
+    Meteoros:
+      Ligado: true
+      # Segundos entre um meteoro e outro (sorteado na faixa).
+      Intervalo: 240-480
+      Minimo de jogadores: 1
+      # Distancia do jogador sorteado ate o ponto de queda.
+      Distancia do jogador: 16-48
+      Tipos:
+        - 'comum 70'
+        - 'raro 25'
+        - 'lendario 5'
+
+  marte:
+    Nome: '&cMarte'
+    Descricao:
+      - '&7Dunas vermelhas, canions fundos'
+      - '&7e um por do sol que nunca acaba.'
+      - ''
+      - '&cSem ar: leve um traje espacial.'
+    Icone: RED_SAND
+    Modelo: 0
+    Ordem: 3
+    Mundo: starespaco_marte
+    Gerar mundo: true
+    Ambiente: NORMAL
+    Horario fixo: 12800
+    Clima: false
+    Mobs: false
+    Gravidade: 0.38
+    Oxigenio:
+      Ar natural: false
+      Consumo por segundo: 1
+      Dano sem oxigenio: 2
+      Efeitos sem oxigenio:
+        - 'SLOWNESS 1'
+        - 'NAUSEA 0'
+      Recarga do traje por segundo: 5
+      Bolhas fixas: []
+    Viagem:
+      Combustivel: 60
+      Preco: 0
+      Moeda: ''
+      Permissao: ''
+      Nivel do foguete: 1
+      Exigir traje: true
+    Chegada:
+      Modo: ALEATORIA
+      Raio: 300
+      Spawn: ''
+      Altura da descida: 40
+    Comandos ao chegar: []
+    Terreno:
+      Tipo: RELEVO
+      Altura: 66
+      Variacao: 14
+      Escala: 0.008
+      Superficie:
+        - 'RED_SAND 6'
+        - 'RED_TERRACOTTA 2'
+        - 'ORANGE_TERRACOTTA 1'
+      Espessura da superficie: 4
+      Subsolo:
+        - 'TERRACOTTA 4'
+        - 'RED_SANDSTONE 4'
+        - 'BROWN_TERRACOTTA 1'
+      Fundo: BEDROCK
+      Crateras:
+        Chance: 12
+        Tamanho da celula: 96
+        Raio minimo: 8
+        Raio maximo: 16
+        Profundidade: 0.35
+        Fundo da cratera:
+          - 'RED_SANDSTONE 2'
+          - 'TERRACOTTA 1'
+      Dunas:
+        # Altura extra das cristas de duna (0 desliga).
+        Intensidade: 7
+        Escala: 0.035
+      Canions:
+        # Chance de canion (0 desliga) e o quanto ele afunda.
+        Chance: 45
+        Profundidade: 28
+        Largura: 0.09
+        Escala: 0.004
+      Minerios:
+        - 'IRON_ORE 1.2 4-64'
+        - 'COPPER_ORE 0.8 4-64'
+        - 'GOLD_ORE 0.5 4-40'
+        - 'REDSTONE_ORE 0.5 4-30'
+        - 'DIAMOND_ORE 0.07 4-18'
+      Enfeites:
+        - 'RED_SANDSTONE 0.2'
+        - 'DEAD_BUSH 0.3'
+      Pouso:
+        Bloco: IRON_BLOCK
+        Tamanho: 5
+    Meteoros:
+      Ligado: true
+      Intervalo: 300-600
+      Minimo de jogadores: 1
+      Distancia do jogador: 16-48
+      Tipos:
+        - 'comum 70'
+        - 'raro 25'
+        - 'lendario 5'
+
+  estacao:
+    Nome: '&bEstacao Espacial'
+    Descricao:
+      - '&7Uma estacao em orbita com cupula,'
+      - '&7corredores e um anel de pouso.'
+      - ''
+      - '&aTem ar dentro da estacao.'
+    Icone: BEACON
+    Modelo: 0
+    Ordem: 4
+    Mundo: starespaco_estacao
+    Gerar mundo: true
+    Ambiente: NORMAL
+    Horario fixo: 18000
+    Clima: false
+    Mobs: false
+    Gravidade: 0.6
+    Oxigenio:
+      Ar natural: false
+      Consumo por segundo: 1
+      Dano sem oxigenio: 3
+      Efeitos sem oxigenio:
+        - 'SLOWNESS 1'
+      Recarga do traje por segundo: 8
+      # A estacao inteira tem ar (centro 0 100 0, raio 42).
+      Bolhas fixas:
+        - '0 100 0 42'
+    Viagem:
+      Combustivel: 30
+      Preco: 0
+      Moeda: ''
+      Permissao: ''
+      Nivel do foguete: 1
+      Exigir traje: false
+    Chegada:
+      Modo: SPAWN
+      Raio: 0
+      # Pousa no anel de pouso da estacao.
+      Spawn: '34 101 0'
+      Altura da descida: 30
+    Comandos ao chegar: []
+    Terreno:
+      Tipo: ESTACAO
+      Estacao:
+        Altura: 100
+        Raio da cupula: 10
+        Comprimento dos corredores: 20
+        Largura do anel: 8
+        Piso: QUARTZ_BLOCK
+        Parede: IRON_BLOCK
+        Vidro: LIGHT_BLUE_STAINED_GLASS
+        Luz: SEA_LANTERN
+        Grade: IRON_BARS
+        Painel: BLUE_STAINED_GLASS
+      Pouso:
+        Bloco: IRON_BLOCK
+        Tamanho: 5
+    Meteoros:
+      Ligado: false
+
+  asteroides:
+    Nome: '&6Cinturao de Asteroides'
+    Descricao:
+      - '&7Rochas soltas no vazio, recheadas'
+      - '&7de minerios. Cuidado com a queda!'
+      - ''
+      - '&cSem ar: leve um traje espacial.'
+      - '&eExige foguete nivel 2.'
+    Icone: COBBLESTONE
+    Modelo: 0
+    Ordem: 5
+    Mundo: starespaco_asteroides
+    Gerar mundo: true
+    Ambiente: NORMAL
+    Horario fixo: 18000
+    Clima: false
+    Mobs: false
+    Gravidade: 0.08
+    Oxigenio:
+      Ar natural: false
+      Consumo por segundo: 1
+      Dano sem oxigenio: 2
+      Efeitos sem oxigenio:
+        - 'SLOWNESS 1'
+        - 'NAUSEA 0'
+      Recarga do traje por segundo: 5
+      Bolhas fixas: []
+    Viagem:
+      Combustivel: 80
+      Preco: 0
+      Moeda: ''
+      Permissao: ''
+      Nivel do foguete: 2
+      Exigir traje: true
+    Chegada:
+      Modo: SPAWN
+      Raio: 0
+      Spawn: ''
+      Altura da descida: 30
+    Comandos ao chegar: []
+    Terreno:
+      Tipo: ASTEROIDES
+      Asteroides:
+        Espacamento: 36
+        Chance: 60
+        Raio minimo: 3
+        Raio maximo: 10
+        Altura minima: 50
+        Altura maxima: 170
+        Casca:
+          - 'COBBLESTONE 4'
+          - 'STONE 3'
+          - 'ANDESITE 2'
+          - 'TUFF 1'
+        Nucleo:
+          - 'STONE 5'
+          - 'DEEPSLATE 3'
+          - 'MAGMA_BLOCK 1'
+        # A rocha do spawn (onde o foguete pousa), sempre no 0 0.
+        Altura do spawn: 100
+        Raio do spawn: 12
+      Minerios:
+        - 'COAL_ORE 2.0 0-256'
+        - 'IRON_ORE 1.5 0-256'
+        - 'GOLD_ORE 0.8 0-256'
+        - 'DIAMOND_ORE 0.25 0-256'
+        - 'EMERALD_ORE 0.15 0-256'
+        - 'ANCIENT_DEBRIS 0.03 0-256'
+      Pouso:
+        Bloco: IRON_BLOCK
+        Tamanho: 5
+    Meteoros:
+      Ligado: true
+      Intervalo: 180-360
+      Minimo de jogadores: 1
+      Distancia do jogador: 12-36
+      Tipos:
+        - 'comum 50'
+        - 'raro 40'
+        - 'lendario 10'

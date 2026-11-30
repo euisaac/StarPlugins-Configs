@@ -1,0 +1,116 @@
+# ============================================================================
+#  StarEspaco - meteoros
+#
+#  Os planetas sorteiam os meteoros pela lista "Tipos" (planetas.yml). O
+#  meteoro cai perto de um jogador do planeta, abre uma cratera e deixa um
+#  nucleo com minerios raros.
+#
+#  A cratera so tira os blocos do proprio terreno do planeta (superficie,
+#  subsolo, fundo de cratera): construcoes dos jogadores nao sao quebradas.
+#
+#  Recompensas: 'MATERIAL quantidade chance%' (caem no chao no impacto).
+#  Comandos: rodam pelo console no impacto. Variaveis: {mundo} {x} {y} {z}
+#  {planeta} {jogador} (o jogador que estava mais perto). Da para chamar um
+#  boss do StarBosses aqui, por exemplo.
+# ============================================================================
+Versao do modelo: 1
+
+Meteoros:
+
+  comum:
+    Nome: '&7Meteoro'
+    Segundos de aviso: 4
+    Visual:
+      Bloco: MAGMA_BLOCK|NETHERRACK
+      # Escala do bloco que cai (so na 1.19.4+; antes disso e um bloco normal).
+      Tamanho: 2.0
+      Particulas:
+        - FLAME
+        - LARGE_SMOKE
+    Queda:
+      Altura: 70
+      Velocidade: 1.3
+      # Quanto ele anda de lado por bloco de queda (0 = cai reto).
+      Inclinacao: 0.6
+    Impacto:
+      Dano: 8
+      Raio do dano: 4
+      Empurrao: 1.0
+      Raio da cratera: 3
+      Fogo: false
+    Nucleo:
+      Raio: 1
+      Blocos:
+        - 'MAGMA_BLOCK 5'
+        - 'OBSIDIAN 2'
+        - 'IRON_ORE 3'
+        - 'GOLD_ORE 1'
+    Recompensas:
+      - 'IRON_NUGGET 6 60%'
+    Comandos: []
+
+  raro:
+    Nome: '&bMeteoro Raro'
+    Segundos de aviso: 5
+    Visual:
+      Bloco: CRYING_OBSIDIAN|OBSIDIAN
+      Tamanho: 2.6
+      Particulas:
+        - FLAME
+        - LARGE_SMOKE
+        - PORTAL
+    Queda:
+      Altura: 80
+      Velocidade: 1.4
+      Inclinacao: 0.6
+    Impacto:
+      Dano: 10
+      Raio do dano: 5
+      Empurrao: 1.3
+      Raio da cratera: 4
+      Fogo: false
+    Nucleo:
+      Raio: 2
+      Blocos:
+        - 'OBSIDIAN 4'
+        - 'MAGMA_BLOCK 3'
+        - 'DIAMOND_ORE 2'
+        - 'EMERALD_ORE 1'
+        - 'GOLD_ORE 2'
+    Recompensas:
+      - 'DIAMOND 1 35%'
+      - 'GOLD_INGOT 3 60%'
+    Comandos: []
+
+  lendario:
+    Nome: '&5&lMeteoro Lendario'
+    Segundos de aviso: 6
+    Visual:
+      Bloco: AMETHYST_BLOCK|PURPLE_STAINED_GLASS
+      Tamanho: 3.4
+      Particulas:
+        - FLAME
+        - LARGE_SMOKE
+        - DRAGON_BREATH
+    Queda:
+      Altura: 90
+      Velocidade: 1.5
+      Inclinacao: 0.5
+    Impacto:
+      Dano: 14
+      Raio do dano: 6
+      Empurrao: 1.6
+      Raio da cratera: 5
+      Fogo: false
+    Nucleo:
+      Raio: 2
+      Blocos:
+        - 'CRYING_OBSIDIAN|OBSIDIAN 4'
+        - 'ANCIENT_DEBRIS|OBSIDIAN 2'
+        - 'DIAMOND_ORE 3'
+        - 'EMERALD_ORE 2'
+        - 'AMETHYST_BLOCK|PURPLE_STAINED_GLASS 2'
+    Recompensas:
+      - 'DIAMOND 2 70%'
+      - 'NETHERITE_SCRAP|DIAMOND 1 25%'
+    Comandos: []

@@ -1,0 +1,437 @@
+# ==========================================================================
+#  StarEspaco - menus
+# --------------------------------------------------------------------------
+#  Cada tela: Titulo, Linhas (1 a 6), Enfeite (vidro de fundo), Slots (onde
+#  entra o conteudo da lista, quando a tela tem lista) e Itens (botoes).
+#
+#  Botao: Material, Slot ou Slots, Nome, Lore, Brilho, Quantidade,
+#         Textura (hash/URL/base64 de cabeca) ou Dono (nick),
+#         Permissao (+ "Esconder sem permissao"), Condicao e Acoes.
+#  Condicao: nome da condicao da tela; '!' na frente nega. Ex.: '!ligado'.
+#  Acoes (uma por linha; [esquerdo] [direito] [shift] [shift_direito] [meio]
+#  [q] na frente = so nesse clique):
+#    proprias da tela (abaixo), voltar, fechar, principal, planetas, loja,
+#    foguetes, anterior, proxima, atualizar,
+#    comando: <cmd>, console: <cmd>, mensagem: <texto>, som: <SOM>,
+#    titulo: <titulo<nl>subtitulo>, actionbar: <texto>
+#
+#  Variaveis de toda tela: {jogador} {planeta} {gravidade} {oxigenio}
+#  {oxigenio_maximo} {foguetes} {limite_foguetes} {geradores}
+#  {limite_geradores} {pagina} {paginas}
+#
+#  Botao de fechar/voltar e RED_DYE (corante vermelho) em todas as telas.
+# ==========================================================================
+
+Versao do modelo: 1
+
+# --------------------------------------------------------------------------
+# /espaco - painel principal
+#  "Traje" aparece com capacete espacial na cabeca; "Sem traje" sem ele.
+# --------------------------------------------------------------------------
+Principal:
+  Titulo: '&8Exploracao Espacial'
+  Linhas: 4
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Traje:
+    Slot: 13
+    Nome: '&bSeu traje'
+    Lore:
+      - '&7Voce esta em: &f{planeta}'
+      - '&7Gravidade: &f{gravidade}x'
+      - ''
+      - '&7Oxigenio: &b{oxigenio}&7/&b{oxigenio_maximo}s'
+  Sem traje:
+    Slot: 13
+    Nome: '&7Sem traje espacial'
+    Lore:
+      - '&7Voce esta em: &f{planeta}'
+      - '&7Gravidade: &f{gravidade}x'
+      - ''
+      - '&7Compre um traje na loja para'
+      - '&7respirar nos planetas sem ar.'
+  Itens:
+    Planetas:
+      Slot: 20
+      Material: END_STONE
+      Nome: '&fPlanetas'
+      Lore:
+        - '&7Veja os planetas, a gravidade,'
+        - '&7o ar e o custo de cada viagem.'
+      Acoes: [ planetas ]
+    Foguetes:
+      Slot: 22
+      Material: FIREWORK_ROCKET
+      Nome: '&fMeus foguetes'
+      Lore:
+        - '&7Voce tem &f{foguetes}&7/&f{limite_foguetes} &7foguetes.'
+        - ''
+        - '&7Para viajar: coloque o foguete'
+        - '&7no chao e clique nele.'
+      Acoes: [ foguetes ]
+    Loja:
+      Slot: 24
+      Material: EMERALD
+      Nome: '&aLoja espacial'
+      Lore:
+        - '&7Foguetes, trajes, tanques'
+        - '&7e geradores de oxigenio.'
+      Acoes: [ loja ]
+    Fechar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cFechar'
+      Acoes: [ fechar ]
+
+# --------------------------------------------------------------------------
+# Planetas (so para ver)
+#  "Planeta": molde de cada planeta. {descricao} vira as linhas da descricao.
+#  Variaveis: {nome} {id} {gravidade} {gravidade_porcentagem} {ar}
+#  {combustivel} {nivel} {preco} {jogadores} {meteoros}
+# --------------------------------------------------------------------------
+Planetas:
+  Titulo: '&8Planetas'
+  Linhas: 4
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Planeta:
+    Nome: '{nome}'
+    Lore:
+      - '{descricao}'
+      - ''
+      - '&7Gravidade: &f{gravidade_porcentagem}% &7da Terra'
+      - '&7Ar: {ar}'
+      - '&7Viagem: &e{combustivel} L &7de combustivel'
+      - '&7Foguete: &fnivel {nivel}+'
+      - '&7Preco: {preco}'
+      - '&7Meteoros: &f{meteoros}'
+      - '&7Jogadores la: &f{jogadores}'
+  Itens:
+    Anterior:
+      Slot: 27
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Voltar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+    Proxima:
+      Slot: 35
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+
+# --------------------------------------------------------------------------
+# Destinos do foguete: o clique comeca a contagem.
+#  "Destino": molde de cada planeta, com {situacao} (pronto ou o que falta).
+#  Variaveis extras: {foguete} {combustivel}
+# --------------------------------------------------------------------------
+Destinos:
+  Titulo: '&8Para onde vamos?'
+  Linhas: 4
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Destino:
+    Nome: '{nome}'
+    Lore:
+      - '{descricao}'
+      - ''
+      - '&7Gravidade: &f{gravidade_porcentagem}% &7da Terra'
+      - '&7Ar: {ar}'
+      - '&7Combustivel: &e{combustivel} L'
+      - '&7Foguete: &fnivel {nivel}+'
+      - '&7Preco: {preco}'
+      - ''
+      - '{situacao}'
+      - '&eClique para decolar'
+  Itens:
+    Combustivel:
+      Slot: 4
+      Material: COAL
+      Nome: '&e{foguete}'
+      Lore:
+        - '&7No tanque: &e{combustivel} L'
+    Anterior:
+      Slot: 27
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Voltar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+    Proxima:
+      Slot: 35
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+
+# --------------------------------------------------------------------------
+# Painel do foguete colocado
+#  Acoes proprias: abastecer, destinos, guardar
+#  Variaveis: {foguete} {nivel} {combustivel} {tanque} {dono} {onde} {x} {y} {z}
+#  Na "Informacao": {combustiveis} vira a lista de itens aceitos e
+#  {descricao} a descricao do foguete.
+# --------------------------------------------------------------------------
+Foguete:
+  Titulo: '&8{foguete}'
+  Linhas: 4
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Informacao:
+    Slot: 13
+    Nome: '{foguete} &8(nivel {nivel})'
+    Lore:
+      - '{descricao}'
+      - ''
+      - '&7Dono: &f{dono}'
+      - '&7Onde: &f{onde} &8({x} {y} {z})'
+      - '&7Combustivel: &e{combustivel}&7/&e{tanque} L'
+      - ''
+      - '&7Combustiveis aceitos:'
+      - '{combustiveis}'
+  Itens:
+    Abastecer:
+      Slot: 20
+      Material: COAL_BLOCK
+      Nome: '&eAbastecer'
+      Lore:
+        - '&7Usa os combustiveis do seu'
+        - '&7inventario ate encher o tanque.'
+        - ''
+        - '&7Tanque: &e{combustivel}&7/&e{tanque} L'
+      Acoes: [ abastecer ]
+    Decolar:
+      Slot: 22
+      Material: FIREWORK_ROCKET
+      Nome: '&a&lEscolher destino'
+      Lore:
+        - '&7Escolha o planeta e decole!'
+      Brilho: true
+      Acoes: [ destinos ]
+    Guardar:
+      Slot: 24
+      Material: CHEST
+      Nome: '&6Guardar foguete'
+      Lore:
+        - '&7Volta para o seu inventario'
+        - '&7com o combustivel que tiver.'
+      Acoes: [ guardar ]
+    Fechar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cFechar'
+      Acoes: [ fechar ]
+
+# --------------------------------------------------------------------------
+# Loja espacial
+#  "Produto": molde de cada item a venda. Variaveis: {nome} {categoria}
+#  {preco} {itens}; {descricao} vira a descricao (foguetes).
+# --------------------------------------------------------------------------
+Loja:
+  Titulo: '&8Loja Espacial'
+  Linhas: 4
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Produto:
+    Nome: '{nome}'
+    Lore:
+      - '&8{categoria}'
+      - '{descricao}'
+      - ''
+      - '&7Preco: &a{preco}'
+      - ''
+      - '&eClique para comprar'
+  Itens:
+    Anterior:
+      Slot: 27
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Voltar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+    Proxima:
+      Slot: 35
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+
+# --------------------------------------------------------------------------
+# Meus foguetes
+#  "Foguete": molde. Variaveis: {foguete} {onde} {mundo} {x} {y} {z}
+#  {combustivel} {tanque} {situacao}. Clique = coordenadas no chat.
+#  Condicao: vazio
+# --------------------------------------------------------------------------
+Meus foguetes:
+  Titulo: '&8Meus foguetes &7({foguetes}/{limite_foguetes})'
+  Linhas: 4
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Foguete:
+    Nome: '{foguete}'
+    Lore:
+      - '&7Onde: &f{onde}'
+      - '&7Posicao: &f{x} {y} {z}'
+      - '&7Combustivel: &e{combustivel}&7/&e{tanque} L'
+      - '&7Situacao: {situacao}'
+      - ''
+      - '&eClique para ver no chat'
+  Itens:
+    Nenhum:
+      Slot: 4
+      Material: FIREWORK_STAR
+      Nome: '&7Voce nao tem foguetes'
+      Lore:
+        - '&7Compre um na loja e coloque no chao.'
+      Condicao: vazio
+    Loja:
+      Slot: 29
+      Material: EMERALD
+      Nome: '&aLoja espacial'
+      Acoes: [ loja ]
+    Voltar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+    Anterior:
+      Slot: 27
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Proxima:
+      Slot: 35
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+
+# --------------------------------------------------------------------------
+# Painel do gerador de oxigenio
+#  Acoes proprias: abastecer, ligar, borda, analisar, guardar
+#  Condicoes: ligado, borda, bolha
+#  Variaveis: {gerador} {modo} {estado} {raio} {area} {combustivel} {tanque}
+#  {tempo} {dono}; {combustiveis} na "Informacao" vira a lista aceita.
+# --------------------------------------------------------------------------
+Gerador:
+  Titulo: '&8{gerador}'
+  Linhas: 4
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Informacao:
+    Slot: 13
+    Nome: '{gerador}'
+    Lore:
+      - '&7Estado: {estado}'
+      - '&7Modo: &f{modo} &8(raio {raio})'
+      - '&7Combustivel: &e{combustivel}&7/&e{tanque}'
+      - '&7Dura mais: &f{tempo} &8(com gente dentro)'
+      - '&7Dono: &f{dono}'
+      - ''
+      - '&7Combustiveis aceitos:'
+      - '{combustiveis}'
+  Itens:
+    Abastecer:
+      Slot: 19
+      Material: ICE
+      Nome: '&bAbastecer'
+      Lore:
+        - '&7Usa o gelo, a neve e a agua'
+        - '&7do seu inventario.'
+      Acoes: [ abastecer ]
+    Desligar:
+      Slot: 21
+      Material: LIME_DYE
+      Nome: '&aLigado'
+      Lore:
+        - '&7Clique para desligar.'
+      Condicao: ligado
+      Acoes: [ ligar ]
+    Ligar:
+      Slot: 21
+      Material: GRAY_DYE
+      Nome: '&cDesligado'
+      Lore:
+        - '&7Clique para ligar.'
+      Condicao: '!ligado'
+      Acoes: [ ligar ]
+    Borda ligada:
+      Slot: 23
+      Material: END_ROD
+      Nome: '&eBorda: &avisivel'
+      Lore:
+        - '&7Particulas mostram onde a bolha acaba.'
+      Condicao: [ bolha, borda ]
+      Acoes: [ borda ]
+    Borda desligada:
+      Slot: 23
+      Material: STICK
+      Nome: '&eBorda: &cescondida'
+      Condicao: [ bolha, '!borda' ]
+      Acoes: [ borda ]
+    Analisar:
+      Slot: 23
+      Material: COMPASS
+      Nome: '&eConferir a vedacao'
+      Lore:
+        - '&7Refaz a busca pelo comodo fechado.'
+        - '&7Blocos com ar: &f{area}'
+      Condicao: '!bolha'
+      Acoes: [ analisar ]
+    Guardar:
+      Slot: 25
+      Material: CHEST
+      Nome: '&6Guardar gerador'
+      Lore:
+        - '&7Volta para o inventario com o'
+        - '&7combustivel que tiver.'
+      Acoes: [ guardar ]
+    Fechar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cFechar'
+      Acoes: [ fechar ]
+
+Confirmar:
+  Titulo: '&8Tem certeza?'
+  Linhas: 3
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    Sim:
+      Slot: 11
+      Material: LIME_WOOL
+      Nome: '&aConfirmar'
+      Lore:
+        - '&7{acao}'
+      Acoes: [ confirmar ]
+    Nao:
+      Slot: 15
+      Material: RED_DYE
+      Nome: '&cCancelar'
+      Acoes: [ cancelar ]

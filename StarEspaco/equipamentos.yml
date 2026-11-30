@@ -1,0 +1,189 @@
+# ============================================================================
+#  StarEspaco - trajes, tanques e geradores de oxigenio
+#
+#  Traje: o oxigenio fica guardado no CAPACETE (cada capacete tem o seu). Para
+#  vestir, segure o capacete e clique com o botao direito. O ar recarrega
+#  sozinho onde ha ar (Terra, bolhas, geradores) e com os tanques.
+#
+#  Tanque: item de uso unico que enche o capacete que voce esta usando.
+#
+#  Gerador: bloco que faz ar em volta dele. Modo BOLHA = esfera com o raio
+#  escolhido. Modo SELADO = enche o comodo fechado em que ele esta; se o
+#  comodo tiver um buraco (ar vazando para fora) ele nao funciona.
+#
+#  "Modelo" e o CustomModelData do item (para pacotes de textura, como os do
+#  StarResourcePacks). 0 = item normal.
+# ============================================================================
+Versao do modelo: 1
+
+Trajes:
+
+  basico:
+    Nome: '&fTraje Espacial'
+    # Segundos de ar que cabem no capacete.
+    Oxigenio: 180
+    Capacete:
+      Material: GLASS
+      Modelo: 0
+      Nome: '&bCapacete Espacial'
+      Lore:
+        - '&7Vista com o botao direito.'
+        - ''
+        - '&7Oxigenio: &b{oxigenio}&7/&b{maximo}s'
+    # Pecas opcionais; com o conjunto completo o ar dura mais.
+    Pecas:
+      Peitoral:
+        Material: LEATHER_CHESTPLATE
+        Cor: 'EEEEEE'
+        Modelo: 0
+        Nome: '&fPeitoral Espacial'
+      Calca:
+        Material: LEATHER_LEGGINGS
+        Cor: 'EEEEEE'
+        Modelo: 0
+        Nome: '&fCalca Espacial'
+      Botas:
+        Material: LEATHER_BOOTS
+        Cor: '555555'
+        Modelo: 0
+        Nome: '&fBotas Espaciais'
+    Conjunto completo:
+      # Multiplica o consumo de ar (0.6 = gasta 40% menos).
+      Consumo: 0.6
+    Loja:
+      Ligado: true
+      Ordem: 1
+      Preco: 15000
+      Moeda: ''
+
+  avancado:
+    Nome: '&6Traje Espacial Avancado'
+    Oxigenio: 480
+    Capacete:
+      Material: ORANGE_STAINED_GLASS
+      Modelo: 0
+      Nome: '&6Capacete Espacial Avancado'
+      Lore:
+        - '&7Vista com o botao direito.'
+        - ''
+        - '&7Oxigenio: &b{oxigenio}&7/&b{maximo}s'
+    Pecas:
+      Peitoral:
+        Material: LEATHER_CHESTPLATE
+        Cor: 'F2A33A'
+        Modelo: 0
+        Nome: '&6Peitoral Espacial Avancado'
+      Calca:
+        Material: LEATHER_LEGGINGS
+        Cor: 'F2A33A'
+        Modelo: 0
+        Nome: '&6Calca Espacial Avancada'
+      Botas:
+        Material: LEATHER_BOOTS
+        Cor: '333333'
+        Modelo: 0
+        Nome: '&6Botas Espaciais Avancadas'
+    Conjunto completo:
+      Consumo: 0.5
+    Loja:
+      Ligado: true
+      Ordem: 2
+      Preco: 45000
+      Moeda: ''
+
+Tanques:
+
+  pequeno:
+    Nome: '&bTanque de Oxigenio'
+    # Segundos de ar que o tanque poe no capacete.
+    Oxigenio: 60
+    Item:
+      Material: LIGHT_BLUE_DYE
+      Modelo: 0
+      Nome: '&bTanque de Oxigenio &7(60s)'
+      Lore:
+        - '&7Clique com o botao direito para'
+        - '&7encher o capacete que esta usando.'
+    Loja:
+      Ligado: true
+      Ordem: 3
+      Preco: 1500
+      Moeda: ''
+
+  grande:
+    Nome: '&3Tanque de Oxigenio Grande'
+    Oxigenio: 240
+    Item:
+      Material: CYAN_DYE
+      Modelo: 0
+      Nome: '&3Tanque de Oxigenio Grande &7(240s)'
+      Lore:
+        - '&7Clique com o botao direito para'
+        - '&7encher o capacete que esta usando.'
+    Loja:
+      Ligado: true
+      Ordem: 4
+      Preco: 5000
+      Moeda: ''
+
+Geradores:
+
+  bolha:
+    Nome: '&bGerador de Bolha'
+    # BOLHA = esfera com o raio abaixo | SELADO = enche o comodo fechado
+    Modo: BOLHA
+    Raio: 8
+    # Litros de combustivel que cabem no gerador; gasta "Consumo por segundo"
+    # so enquanto tem alguem dentro da bolha.
+    Tanque: 900
+    Consumo por segundo: 1
+    Combustivel:
+      - 'ICE 30'
+      - 'PACKED_ICE 270'
+      - 'BLUE_ICE 2400'
+      - 'SNOW_BLOCK 20'
+      - 'WATER_BUCKET 60'
+    # Desenha a borda da bolha com particulas de vez em quando.
+    Mostrar borda: true
+    Particula da borda: END_ROD
+    Item:
+      Material: BEACON
+      Modelo: 0
+      Nome: '&bGerador de Bolha de Oxigenio'
+      Lore:
+        - '&7Coloque e abasteca com gelo: faz'
+        - '&7uma bolha de ar de &f{raio} &7blocos.'
+    Loja:
+      Ligado: true
+      Ordem: 5
+      Preco: 30000
+      Moeda: ''
+
+  selado:
+    Nome: '&aGerador de Base Selada'
+    Modo: SELADO
+    Raio: 24
+    # Maximo de blocos de ar que ele enche; passou disso = vazamento.
+    Volume maximo: 4000
+    Tanque: 1800
+    Consumo por segundo: 1
+    Combustivel:
+      - 'ICE 30'
+      - 'PACKED_ICE 270'
+      - 'BLUE_ICE 2400'
+      - 'SNOW_BLOCK 20'
+      - 'WATER_BUCKET 60'
+    Mostrar borda: false
+    Particula da borda: END_ROD
+    Item:
+      Material: SEA_LANTERN
+      Modelo: 0
+      Nome: '&aGerador de Base Selada'
+      Lore:
+        - '&7Coloque dentro de uma base fechada'
+        - '&7(sem buracos): ela inteira ganha ar.'
+    Loja:
+      Ligado: true
+      Ordem: 6
+      Preco: 60000
+      Moeda: ''

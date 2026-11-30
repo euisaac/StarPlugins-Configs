@@ -1,0 +1,215 @@
+# ============================================================================
+#  StarEspaco - foguetes
+#
+#  O jogador recebe (ou compra) o item do foguete, coloca no chao e clica nele:
+#  abastece, escolhe o planeta e decola. O foguete vai junto e pousa no
+#  destino, pronto para a volta.
+#
+#  Modelo: cada linha e um cubo do foguete -> 'x y z MATERIAL'
+#    x e z = posicao em volta do centro, y = andar (0 e o de baixo).
+#    Cada cubo mede 0.625 bloco (o tamanho de um bloco na cabeca de um suporte
+#    de armadura), entao o mesmo modelo sai igual na 1.8 e na 1.21.
+#    Na 1.19.4+ da para acrescentar a escala do cubo no fim: 'x y z MATERIAL 1.2'
+#    Use 'A|B' para trocar de material quando A nao existir na versao.
+#    O jeito mais facil de montar um: construa com blocos no mundo e use
+#    /espacoadmin pos1, pos2 e capturar <foguete>.
+# ============================================================================
+Versao do modelo: 1
+
+Foguetes:
+
+  explorador:
+    Nome: '&fFoguete Explorador'
+    Nivel: 1
+    Descricao:
+      - '&7O primeiro foguete: leva voce'
+      - '&7a Lua, Marte e a Estacao.'
+    # Vazio = qualquer planeta que o nivel do foguete alcance.
+    Destinos: []
+    Combustivel:
+      Tanque: 100
+      # Item e quantos litros ele da. Balde volta vazio.
+      Itens:
+        - 'COAL 2'
+        - 'CHARCOAL 2'
+        - 'COAL_BLOCK 18'
+        - 'BLAZE_ROD 6'
+        - 'LAVA_BUCKET 25'
+    Voo:
+      # Segundos de contagem regressiva antes da ignicao.
+      Contagem: 5
+      # Quantos blocos o foguete sobe antes de sair da atmosfera.
+      Subida: 90
+      Velocidade maxima: 1.1
+      Aceleracao: 0.025
+      Particulas do motor:
+        - FLAME
+        - LARGE_SMOKE
+      Particulas da contagem:
+        - CLOUD
+    # Altura (em blocos, acima da base) onde o piloto senta.
+    Assento: 1.2
+    Item:
+      Material: FIREWORK_ROCKET
+      Modelo: 0
+      Nome: '&fFoguete Explorador &8(Nivel 1)'
+      Lore:
+        - '&7Coloque no chao e clique nele.'
+        - ''
+        - '&7Combustivel: &e{combustivel}&7/&e{tanque} L'
+        - '&7Nivel: &f{nivel}'
+    Loja:
+      Ligado: true
+      Ordem: 1
+      Preco: 25000
+      Moeda: ''
+    Modelo:
+      # motor
+      - '0 0 0 COAL_BLOCK'
+      # aletas
+      - '2 0 0 RED_TERRACOTTA'
+      - '-2 0 0 RED_TERRACOTTA'
+      - '0 0 2 RED_TERRACOTTA'
+      - '0 0 -2 RED_TERRACOTTA'
+      - '2 1 0 RED_TERRACOTTA'
+      - '-2 1 0 RED_TERRACOTTA'
+      - '0 1 2 RED_TERRACOTTA'
+      - '0 1 -2 RED_TERRACOTTA'
+      # corpo
+      - '1 0 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '-1 0 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '0 0 1 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '0 0 -1 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '0 1 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '1 1 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '-1 1 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '0 1 1 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '0 1 -1 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '0 2 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '1 2 0 RED_TERRACOTTA'
+      - '-1 2 0 RED_TERRACOTTA'
+      - '0 2 1 RED_TERRACOTTA'
+      - '0 2 -1 RED_TERRACOTTA'
+      - '0 3 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '1 3 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '-1 3 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '0 3 1 LIGHT_BLUE_STAINED_GLASS'
+      - '0 3 -1 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '0 4 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '1 4 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '-1 4 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '0 4 1 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '0 4 -1 WHITE_CONCRETE|QUARTZ_BLOCK'
+      # ponta
+      - '0 5 0 RED_TERRACOTTA'
+      - '1 5 0 RED_TERRACOTTA'
+      - '-1 5 0 RED_TERRACOTTA'
+      - '0 5 1 RED_TERRACOTTA'
+      - '0 5 -1 RED_TERRACOTTA'
+      - '0 6 0 RED_TERRACOTTA'
+      - '0 7 0 IRON_BLOCK'
+
+  pioneiro:
+    Nome: '&6Foguete Pioneiro'
+    Nivel: 2
+    Descricao:
+      - '&7Mais tanque e mais forca: chega'
+      - '&7ate o Cinturao de Asteroides.'
+    Destinos: []
+    Combustivel:
+      Tanque: 250
+      Itens:
+        - 'COAL 2'
+        - 'CHARCOAL 2'
+        - 'COAL_BLOCK 18'
+        - 'BLAZE_ROD 6'
+        - 'LAVA_BUCKET 25'
+    Voo:
+      Contagem: 5
+      Subida: 110
+      Velocidade maxima: 1.5
+      Aceleracao: 0.035
+      Particulas do motor:
+        - FLAME
+        - LARGE_SMOKE
+        - LAVA
+      Particulas da contagem:
+        - CLOUD
+    Assento: 1.8
+    Item:
+      Material: FIREWORK_ROCKET
+      Modelo: 0
+      Nome: '&6Foguete Pioneiro &8(Nivel 2)'
+      Lore:
+        - '&7Coloque no chao e clique nele.'
+        - ''
+        - '&7Combustivel: &e{combustivel}&7/&e{tanque} L'
+        - '&7Nivel: &f{nivel}'
+    Loja:
+      Ligado: true
+      Ordem: 2
+      Preco: 80000
+      Moeda: ''
+    Modelo:
+      # motores
+      - '0 0 0 COAL_BLOCK'
+      - '2 0 2 COAL_BLOCK'
+      - '-2 0 2 COAL_BLOCK'
+      - '2 0 -2 COAL_BLOCK'
+      - '-2 0 -2 COAL_BLOCK'
+      # foguetes laterais
+      - '2 1 2 ORANGE_TERRACOTTA'
+      - '-2 1 2 ORANGE_TERRACOTTA'
+      - '2 1 -2 ORANGE_TERRACOTTA'
+      - '-2 1 -2 ORANGE_TERRACOTTA'
+      - '2 2 2 ORANGE_TERRACOTTA'
+      - '-2 2 2 ORANGE_TERRACOTTA'
+      - '2 2 -2 ORANGE_TERRACOTTA'
+      - '-2 2 -2 ORANGE_TERRACOTTA'
+      - '2 3 2 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '-2 3 2 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '2 3 -2 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '-2 3 -2 WHITE_CONCRETE|QUARTZ_BLOCK'
+      # corpo
+      - '1 0 0 LIGHT_GRAY_CONCRETE|IRON_BLOCK'
+      - '-1 0 0 LIGHT_GRAY_CONCRETE|IRON_BLOCK'
+      - '0 0 1 LIGHT_GRAY_CONCRETE|IRON_BLOCK'
+      - '0 0 -1 LIGHT_GRAY_CONCRETE|IRON_BLOCK'
+      - '0 1 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '1 1 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '-1 1 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '0 1 1 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '0 1 -1 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '0 2 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '1 2 0 GOLD_BLOCK'
+      - '-1 2 0 GOLD_BLOCK'
+      - '0 2 1 GOLD_BLOCK'
+      - '0 2 -1 GOLD_BLOCK'
+      - '0 3 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '1 3 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '-1 3 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '0 3 1 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '0 3 -1 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '0 4 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '1 4 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '-1 4 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '0 4 1 LIGHT_BLUE_STAINED_GLASS'
+      - '0 4 -1 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '0 5 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '1 5 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '-1 5 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '0 5 1 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '0 5 -1 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '0 6 0 WHITE_CONCRETE|QUARTZ_BLOCK'
+      - '1 6 0 GOLD_BLOCK'
+      - '-1 6 0 GOLD_BLOCK'
+      - '0 6 1 GOLD_BLOCK'
+      - '0 6 -1 GOLD_BLOCK'
+      # ponta
+      - '0 7 0 ORANGE_TERRACOTTA'
+      - '1 7 0 ORANGE_TERRACOTTA'
+      - '-1 7 0 ORANGE_TERRACOTTA'
+      - '0 7 1 ORANGE_TERRACOTTA'
+      - '0 7 -1 ORANGE_TERRACOTTA'
+      - '0 8 0 ORANGE_TERRACOTTA'
+      - '0 9 0 GOLD_BLOCK'
