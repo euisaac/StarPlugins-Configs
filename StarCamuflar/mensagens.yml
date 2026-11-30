@@ -5,7 +5,7 @@
 # ==========================================================
 
 # Nao mexa: e por ele que o plugin sabe completar o arquivo nas atualizacoes.
-Versao do modelo: 2
+Versao do modelo: 3
 
 Prefixo: '&8[&bCamuflar&8] &7'
 
@@ -36,11 +36,16 @@ Vestir:
   Escondendo: '&eSeus cosmeticos estao escondidos (todos veem as pecas de verdade).'
   Vendo outros: '&aVoce voltou a ver os cosmeticos dos outros jogadores.'
   Sem ver outros: '&eVoce nao ve mais os cosmeticos dos outros jogadores.'
+  Previa: '&aProvando &f{oque} &apor {segundos}s: abra o inventario ou aperte F5 para se ver.'
+  Previa titulo: '&b{oque}<nl>&7abra o inventario ou aperte F5'
+  Previa no criativo: '&cSaia do modo criativo para provar.'
+  Nada para provar: '&7Voce nao esta vestindo nada. Use &f/camuflar provar <cosmetico>&7.'
 
 Sons:
   Vestir: 'ITEM_ARMOR_EQUIP_GENERIC;1;1.2'
   Tirar: 'ENTITY_ITEM_PICKUP;0.8;0.8'
   Bloqueado: 'ENTITY_VILLAGER_NO;1;1'
+  Previa: 'ENTITY_EXPERIENCE_ORB_PICKUP;0.7;1.4'
 
 Entrada:
   Como cancelar: '&7Digite &fcancelar &7para desistir.'
@@ -76,6 +81,7 @@ Ajuda:
     vestir: 'veste um cosmetico que voce tem'
     conjunto: 'veste um conjunto inteiro'
     tirar: 'tira o cosmetico de uma parte (ou tudo)'
+    provar: 'mostra por alguns segundos como voce fica (inventario ou F5)'
     mostrar: 'mostra ou esconde os seus cosmeticos'
     ver: 'liga ou desliga ver os cosmeticos dos outros'
     ajuda: 'mostra esta ajuda'
@@ -103,6 +109,7 @@ Etiquetas:
   Automatico: '&7automatico'
   Definida: '&adefinida'
   Varios: '&f{quantidade} vestidos'
+  O que veste: 'o que voce veste'
   Pacote ligado: '&aStarResourcePacks ligado'
   Pacotes ligados: '&aLigados: {lista}'
   Nenhum pacote: '&cNenhum plugin de pacote de texturas instalado'
@@ -194,6 +201,13 @@ Menus:
         - '&7Agora: {estado}'
         - ''
         - '&eClique para trocar'
+    Ver em mim:
+      Nome: '&bVer em mim'
+      Lore:
+        - '&7Por {segundos}s voce se ve com o que'
+        - '&7esta vestindo: abra o inventario ou'
+        - '&7aperte F5.'
+        - '&8Na lista, clique direito prova um.'
     Editor:
       Nome: '&6Editor (staff)'
       Lore: ['&7Cria e edita cosmeticos e conjuntos.']
@@ -215,10 +229,12 @@ Menus:
       - ''
       - '&7Parte: &f{parte}'
       - '&eClique para vestir'
+      - '&bDireito: provar'
     Estado bloqueado:
       - ''
       - '&7Parte: &f{parte}'
       - '&c&lBLOQUEADO'
+      - '&bDireito: provar'
     Conjunto vestido:
       - ''
       - '&7Pecas:'
@@ -230,11 +246,13 @@ Menus:
       - '&7Pecas:'
       - '{pecas}'
       - '&eClique para vestir tudo'
+      - '&bDireito: provar'
     Conjunto bloqueado:
       - ''
       - '&7Pecas:'
       - '{pecas}'
       - '&c&lBLOQUEADO'
+      - '&bDireito: provar'
 
 Editor:
   Pedir id: '&eDigite o id do cosmetico novo (letras, numeros e _). Segure o item que vai dar a cara dele!'
