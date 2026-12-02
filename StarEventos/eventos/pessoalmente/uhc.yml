@@ -1,0 +1,442 @@
+# ---------------------------------------------------------------------------
+#  UHC -- sem regeneracao natural, coletando o que o mapa da
+#
+#  Este arquivo e um evento. Copie-o com outro nome, mude o Comando e a arena,
+#  e voce tem um segundo UHC rodando em outro lugar.
+#
+#  Os lugares da arena NAO ficam aqui: eles sao marcados no jogo e gravados no
+#  arenas.yml. Use /stareventos editor uhc ou /uhc setloc.
+#
+#  Marcadores que valem nos textos deste arquivo:
+#    {evento} {comando} {jogador} {jogadores} {restantes} {tempo} {atual} {total}
+#    {abates} {borda} {protecao} {matador}
+#  Um pedaco pode virar botao: <click:run_command:/uhc>ENTRAR</click>
+#
+#  A vida NAO volta sozinha: so maca dourada e pocao curam. O mapa tem
+#  arvores e minerios -- minere, faca fornalha, derreta o ferro e o ouro.
+#  A borda fecha aos poucos e quem cai solta tudo para quem o derrubou.
+# ---------------------------------------------------------------------------
+
+Versao do modelo: 1
+
+# NAO ALTERE: e o tipo que decide como o evento funciona.
+Tipo: UHC
+
+Nome: 'UHC'
+
+# Use "comando|apelido|apelido" para dar mais de um nome ao comando.
+Comando: 'uhc'
+
+# Desligue para o plugin nem carregar este evento.
+Ativar: true
+
+# Segundos ate o evento se encerrar sozinho. 0 = sem limite.
+Tempo maximo: 1500
+
+Minimo de jogadores: 2
+# 0 = sem limite.
+Maximo de jogadores: 0
+
+#
+# ═════════════════════════════════  ANUNCIOS  ═══════════════════════════════
+#
+# Quantos convites saem no chat antes das inscricoes fecharem.
+Anuncios:
+  Quantidade: 4
+  # Segundos entre um convite e outro.
+  Intervalo: 60
+
+# A contagem depois de todos ja teleportados.
+Aquecimento:
+  Intervalo: 10
+  # Deixar o jogador andar durante a contagem.
+  Pode andar: false
+
+#
+# ══════════════════════════════════  NO MENU  ═══════════════════════════════
+#
+Menu:
+  # Posicao na lista do /eventos (menor aparece antes).
+  Ordem: 56
+  Aparecer: true
+  Aparecer no TOP: true
+
+  Item:
+    Material: 'GOLDEN_APPLE'
+    Nome: '&c&lUHC'
+    Lore:
+      - '&7Sem regeneracao natural: so maca'
+      - '&7dourada e pocao curam. Minere,'
+      - '&7crafte e seja o ultimo de pe.'
+      - ''
+      - ' &8» &fSuas vitorias: &7{vitorias}'
+      - ' &8» &fEstado: {estado}'
+      - ' &8» &fEntrada: &7{entrada}'
+
+#
+# ══════════════════════════════  COMPRAR A ATIVACAO  ════════════════════════
+#
+# Deixa o jogador pagar para o evento comecar na hora, pelo menu.
+Comprar:
+  Ativar: true
+  # Vazio = qualquer um pode comprar.
+  Permissao: ''
+  # Segundos ate o mesmo jogador poder comprar de novo.
+  Espera: 900
+  Economias:
+    dinheiro: 5000.0
+
+#
+# ═══════════════════════════════  ENTRAR CUSTA  ═════════════════════════════
+#
+Custos:
+  # Segundos de tempo online exigidos. 0 = sem exigencia.
+  Tempo online: 0
+  # Deixe vazio para entrar de graca.
+  Economias: {}
+
+#
+# ════════════════════════════════════  REGRAS  ══════════════════════════════
+#
+Regras:
+  # Tag que o vencedor carrega ate o proximo evento (%stareventos_tag%).
+  Tag: '&c[UHC]'
+
+  PvP: true
+  # Dano de queda, fogo, afogamento... no UHC tudo machuca.
+  Dano natural: true
+  # A regra do UHC: a vida NAO volta sozinha. So maca dourada e pocao curam.
+  Regeneracao natural: false
+  # A fome vale: coma o que achar ou fizer.
+  Fome: true
+  # Deixar jogar itens no chao e vestir/tirar armadura (o que achar no mapa).
+  Largar itens: true
+  Trocar armadura: true
+  # Quem cai solta tudo o que carregava no chao.
+  Soltar itens ao morrer: true
+  # Macas douradas extras soltas junto (a "cabeca dourada" de outros UHCs).
+  Macas douradas ao morrer: 1
+  # Exigir mochila vazia. Com "Guardar o inventario" ligado no config, o
+  # plugin guarda e devolve sozinho -- ninguem precisa esvaziar nada.
+  Inventario vazio: true
+  Manter XP: true
+  Dropar ao morrer: false
+
+  # Efeitos durante o evento inteiro. Formato: EFEITO:nivel-segundos
+  Efeitos: []
+  # Efeitos ao pisar num bloco. Formato: BLOCO,EFEITO:nivel-segundos
+  Efeitos por bloco: []
+
+#
+# ══════════════════════════════════════  KIT  ═══════════════════════════════
+#
+# O que o jogador veste e carrega dentro do evento. Tudo isto e devolvido ao
+# normal quando ele sai.
+Kit:
+  Armadura: {}
+  Itens:
+    espada:
+      Material: 'STONE_SWORD'
+      Slot: 0
+    picareta:
+      Material: 'STONE_PICKAXE'
+      Slot: 1
+    machado:
+      Material: 'STONE_AXE'
+      Slot: 2
+    pa:
+      Material: 'STONE_SHOVEL'
+      Slot: 3
+    comida:
+      Material: 'COOKED_BEEF'
+      Quantidade: 8
+      Slot: 8
+
+#
+# ═════════════════════════════════════  PLACAR  ═════════════════════════════
+#
+Placar:
+  Ativar: true
+  Titulo: '&c&lUHC'
+  Linhas:
+    - '&8&m                    '
+    - '&fVivos: &e{restantes}'
+    - '&fAbates: &e{abates}'
+    - '&fBorda: &e{borda}'
+    - '&fPvP em: &e{protecao}'
+    - '&fTempo: &e{tempo}'
+    - '&8&m                    '
+    - '&6starplugins.com.br'
+
+#
+# ═══════════════════════════════  PROTECAO INICIAL  ═════════════════════════
+#
+Protecao:
+  # Segundos do comeco sem PvP: ninguem nasce apanhando.
+  Segundos: 180
+
+#
+# ═════════════════════════════════════  BORDA  ══════════════════════════════
+#
+# Borda virtual: so desta arena, desenhada com particulas para quem esta perto
+# e com dano para quem fica de fora. Comeca do tamanho da area marcada.
+Borda:
+  Ativar: true
+  # Segundos depois do comeco para ela comecar a fechar.
+  Comecar apos: 420
+  # Quanto tempo ela leva fechando ate o tamanho final.
+  Duracao: 600
+  # Lado do quadrado final, em blocos.
+  Tamanho final: 24
+  # Coracoes/2 por segundo para quem esta fora.
+  Dano: 1.0
+  Particulas: true
+
+#
+# ══════════════════════════════════════  BAUS  ══════════════════════════════
+#
+# Os baus que ja estao dentro da area sao enchidos no comeco e esvaziados no
+# fim. Cada linha: MATERIAL quantidade peso [ENCANTAMENTO:nivel ...]
+#   - quantidade aceita faixa: 2-5
+#   - peso: quanto maior, mais aparece (nao precisa somar 100)
+Baus:
+  Ativar: false
+  Itens por bau: '3-6'
+  # Segundos entre um reabastecimento e outro. 0 = nunca.
+  Reabastecer: 0
+  Itens:
+    - 'APPLE 1-3 20'
+    - 'GOLD_INGOT 1-4 10'
+    - 'IRON_INGOT 2-5 12'
+    - 'BREAD 2-4 15'
+    - 'ARROW 4-12 10'
+    - 'BOW 1 4'
+    - 'BOOK 1 4'
+    - 'COAL 3-8 12'
+
+#
+# ══════════════════════════════════════  AREA  ══════════════════════════════
+#
+Area:
+  Ativar: true
+  # Nao deixar o evento comecar sem a area marcada. A area e o mapa inteiro:
+  # a borda nasce do tamanho dela.
+  Exigir: true
+  # Quebrar e colocar blocos dentro da area. Tudo volta ao normal no fim.
+  Quebrar: true
+  Colocar: true
+  # O bloco quebrado vira item (minerar, cortar arvore...).
+  Recolher: true
+  # Vazio = todos os blocos da area.
+  Blocos: []
+
+#
+# ═══════════════════════════════════  VITORIA  ══════════════════════════════
+#
+# Como se ganha chegando a algum lugar.
+Vitoria:
+  Ativar: true
+  # Tempo esgotado com mais de um vivo: os vivos dividem a vitoria.
+  # false = acaba sem vencedor.
+  Ao acabar o tempo: true
+  # Ganhar ao cair no vazio (o Dropper invertido).
+  No vazio: false
+  # Blocos que, ao serem pisados, dao a vitoria.
+  Blocos: []
+  # Placa em que se clica para ganhar. A primeira linha e o identificador.
+  Placa:
+    Linha 1: '&3[UHC]'
+    Linha 2: '&aClique aqui'
+    Linha 3: '&apara ganhar'
+    Linha 4: '&ao evento.'
+
+#
+# ═════════════════════════════════  CHECKPOINT  ═════════════════════════════
+#
+Checkpoint:
+  Marcar:
+    Ativar: false
+    Blocos: []
+    Placa:
+      Linha 1: '&3[UHC]'
+      Linha 2: '&aClique para'
+      Linha 3: '&amarcar seu'
+      Linha 4: '&acheckpoint.'
+  Voltar:
+    Ativar: false
+    # Voltar ao checkpoint ao cair no vazio, em vez de ser eliminado.
+    No vazio: false
+    Blocos: []
+    Placa:
+      Linha 1: '&3[UHC]'
+      Linha 2: '&aClique para'
+      Linha 3: '&avoltar ao'
+      Linha 4: '&acheckpoint.'
+
+#
+# ══════════════════════════════  DESCLASSIFICAR  ════════════════════════════
+#
+Desclassificar:
+  No vazio: true
+  Blocos: []
+
+#
+# ══════════════════════════════════════  TIMES  ═════════════════════════════
+#
+Times:
+  Ativar: false
+  # Quantos jogadores por time. "2v2" = dois em cada.
+  Modo: '2v2'
+  Minimo de times: 2
+  # 0 = sem limite.
+  Maximo de times: 0
+  Formacao automatica: true
+  Fogo amigo: false
+  # true = o time inteiro sai quando o ultimo membro cai.
+  Eliminacao por time: true
+  Cores: [ 'RED', 'BLUE', 'GREEN', 'YELLOW', 'LIGHT_PURPLE', 'AQUA', 'GOLD', 'WHITE' ]
+  Spawns:
+    # Exigir um spawn por time para o evento poder comecar.
+    Exigir: false
+  Selecao:
+    Ativar: true
+    # Abrir a tela de escolha assim que o jogador entra.
+    Abrir ao entrar: true
+
+#
+# ═════════════════════════════════  MENSAGENS  ══════════════════════════════
+#
+# Mensagens diretas, so para o jogador. Vazio ('') nao envia nada.
+Mensagens:
+  Entrou: '&aVoce entrou no evento &f{evento}&a. Boa sorte!'
+  Saiu: '&cVoce saiu do evento &f{evento}&c.'
+  Ja esta dentro: '&cVoce ja esta neste evento.'
+  Ja esta em outro: '&cVoce ja esta participando de outro evento.'
+  Nao esta dentro: '&cVoce nao esta neste evento.'
+  Nao esta aberto: '&cAs inscricoes do &f{evento} &cnao estao abertas.'
+  Lotado: '&cO evento &f{evento} &cja esta cheio.'
+  Sem permissao: '&cVoce nao tem permissao para isso.'
+  Sem saldo: '&cVoce precisa de &f{custo} &cpara entrar.'
+  Inventario cheio: '&cEsvazie seu inventario para entrar no evento.'
+  Limite de ip: '&cJa ha {quantidade} jogador(es) deste IP no evento. Limite: {maximo}.'
+  Morreu: '&cVoce foi eliminado!'
+  Caiu: '&cVoce caiu e foi eliminado!'
+  Desclassificado: '&cVoce foi desclassificado!'
+  Checkpoint marcado: '&aCheckpoint marcado.'
+  Voltou ao checkpoint: '&eVoce voltou ao ultimo checkpoint.'
+  Entrou no camarote: '&aVoce esta assistindo ao evento. Use &f/{comando} sair &apara voltar.'
+  Sem camarote: '&cEste evento nao tem camarote.'
+
+  Ajuda: |
+    &8&m----------------------------------------
+    &6&l{evento}
+    &e/{comando} &8- &7entrar no evento
+    &e/{comando} sair &8- &7sair do evento
+    &e/{comando} assistir &8- &7ir para o camarote
+    &8&m----------------------------------------
+  Ajuda staff: |
+    &8&m----------------------------------------
+    &6&l{evento} &7- administracao
+    &e/{comando} &8- &7entrar no evento
+    &e/{comando} iniciar &8- &7comecar agora
+    &e/{comando} parar &8- &7derrubar o evento
+    &e/{comando} forcar &8- &7pular os anuncios
+    &e/{comando} locais &8- &7abrir o editor
+    &e/{comando} setloc <local> &8- &7marcar um lugar
+    &e/{comando} addloc &8- &7marcar uma entrada
+    &e/{comando} varinha &8- &7pegar a varinha da area
+    &e/{comando} definir &8- &7usar a selecao como area
+    &8&m----------------------------------------
+
+#
+# ══════════════════════════════  ANUNCIOS DE TEXTO  ═════════════════════════
+#
+# Mensagens para o servidor inteiro. Vazio ('') nao envia nada.
+Anuncios de texto:
+  Convite: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &fEntre clicando &e&l<click:run_command:/{comando}>AQUI</click>&f ou digitando &e/{comando}&f.
+    &fJogadores: &e{jogadores} &8| &fAviso &e{atual}&f/&e{total}
+    &8&m----------------------------------------
+
+  Actionbar convite: '&6{evento} &8» &fentre com &e/{comando}'
+  Titulo convite: '&6&l{evento}<nl>&fentre com &e/{comando}'
+
+  Aquecimento: |
+
+    &6&l{evento}
+    &fOs jogadores foram teleportados. Comeca em &e{tempo}&f.
+    &fParticipando: &e{jogadores}&f.
+
+  Actionbar aquecimento: '&eComeca em {tempo}...'
+  Barra aquecimento: '&e{evento} &7- comeca em {tempo}'
+
+  Comecou: |
+
+    &6&l{evento}
+    &a&lCOMECOU! &fBoa sorte aos &e{jogadores} &fparticipantes.
+
+  Titulo comecou: '&a&lVALENDO!<nl>&f{evento}'
+  Actionbar jogo: '&fRestam &e{jogadores} &8| &f{tempo}'
+  Barra jogo: '&6{evento} &7- {tempo}'
+
+  Vitoria: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &e&l{jogador} &fvenceu o evento!
+    &8&m----------------------------------------
+
+  Eliminado: '&8» &e{jogador} &ffoi eliminado. Restam &e{restantes}&f.'
+  Abatido: '&8» &e{jogador} &ffoi derrubado por &c{matador}&f. Restam &e{restantes}&f.'
+  Protecao acabou: |
+
+    &6&l{evento}
+    &c&lPvP LIGADO! &fA protecao inicial acabou.
+
+  Actionbar protecao: '&eProtecao inicial: &f{tempo}'
+  Borda encolhendo: |
+
+    &6&l{evento}
+    &cA borda comecou a fechar! &fEm &e{tempo} &fela fica com &e{borda} &fblocos.
+
+  Actionbar fora da borda: '&c&lVOCE ESTA FORA DA BORDA! &fVolte para dentro.'
+  Baus reabastecidos: '&8» &fOs baus foram &areabastecidos&f!'
+  Sobreviventes: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &fO tempo acabou! Os &e{jogadores} &fque sobraram dividem a vitoria.
+    &8&m----------------------------------------
+
+  Time eliminado: '&8» &fO {time} &ffoi eliminado.'
+  Time venceu: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &fO {time} &fvenceu o evento!
+    &8&m----------------------------------------
+
+  Sem jogadores: |
+
+    &6&l{evento}
+    &cNao teve gente suficiente; o evento foi cancelado.
+
+  Sem vencedor: |
+
+    &6&l{evento}
+    &cO evento acabou sem vencedor.
+
+  Cancelado: |
+
+    &6&l{evento}
+    &cO evento foi cancelado pela equipe.
+
+  Tempo esgotado: |
+
+    &6&l{evento}
+    &cO tempo acabou.
+
+  Actionbar entrou: '&e{jogador} &fentrou no {evento}'
