@@ -11,6 +11,8 @@
 #  Os tipos que fazem sentido aqui:
 #
 #    COMANDO      sorteia comandos, sementes e dinheiro a cada colheita
+#    CRESCIMENTO  acelera o crescimento das plantas em volta de quem segura a
+#                 enxada (nao colhe nada: so empurra o estagio para frente)
 #    LINEAR       colhe em linha reta, para onde o jogador esta olhando
 #    LASER        colhe a linha inteira, para os dois lados do bloco
 #    EXPLOSAO     colhe um quadrado ao redor do bloco
@@ -20,7 +22,8 @@
 #
 #    Chance por nivel     chance, em %, de o encantamento disparar na colheita
 #                         (sem ela vale o "Bonus por nivel")
-#    Alcance              quantos blocos o desenho pega. Na LINEAR e o
+#    Alcance              quantos blocos o desenho pega. No CRESCIMENTO e o
+#                         raio em volta do JOGADOR. Na LINEAR e o
 #                         comprimento; no LASER e no BUMERANGUE e o comprimento
 #                         para CADA lado; na EXPLOSAO e o raio do quadrado
 #                         (Alcance 1 = 3x3, Alcance 2 = 5x5)
@@ -249,6 +252,43 @@ Encantamentos:
         - '&7Nivel: &f{nivel}&7/&f{maximo}'
         - '&7Chance atual: &f{chance}%'
         - '&7Alcance: &f{alcance} blocos para cada ponta'
+        - ''
+        - '&7Custo: &a{preco} {moeda}'
+        - ''
+        - '{status}'
+
+  crescimento:
+    Ordem: 10
+    Tipo: CRESCIMENTO
+    Display: '&2Crescimento'
+    Nivel inicial: 0
+    Nivel maximo: 20
+    # Chance, por nivel, de CADA planta do raio andar um estagio a cada passada
+    # (o intervalo esta em config.yml -> Crescimento -> Conferir a cada).
+    Chance por nivel: 0.5
+    # Raio em volta do jogador, nao do bloco.
+    Alcance: 4
+    Permissao: ''
+    Preco:
+      Base: 1500
+      Por nivel: 1000
+    Mostrar no menu: true
+    Mostrar na lore: true
+    Item:
+      Slot: 21
+      CustomSkull: false
+      URL: ''
+      Material: BONE_MEAL
+      Data: 0
+      Nome: '&2Crescimento &7[{nivel}/{maximo}]'
+      Lore:
+        - '&7As plantacoes em volta crescem'
+        - '&7mais depressa enquanto voce'
+        - '&7esta com a enxada na mao.'
+        - ''
+        - '&7Nivel: &f{nivel}&7/&f{maximo}'
+        - '&7Chance por planta: &f{chance}%'
+        - '&7Raio: &f{alcance} blocos'
         - ''
         - '&7Custo: &a{preco} {moeda}'
         - ''

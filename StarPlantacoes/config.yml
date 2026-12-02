@@ -109,6 +109,40 @@ Enxada:
     # O que aparece no lugar do proximo requisito quando a enxada esta no teto.
     Nivel maximo texto: 'MAX'
 
+# O holograma que aparece em cima da plantacao que o jogador esta MIRANDO,
+# dizendo em que pe ela esta e quanto falta.
+#
+# E um holograma por JOGADOR, nao um por planta: um em cada bloco de uma roca
+# grande derrubaria o servidor e ninguem conseguiria ler nada. Ele segue a mira.
+#
+# Quem desenha e o servico de holograma do loader -- vale o que estiver em
+# "hologram" no config do StarPlugins (StarHologramas, DecentHolograms, ou o
+# ArmorStand de reserva).
+Holograma:
+  Ativar: true
+  # Ate quantos blocos a mira procura uma plantacao.
+  Alcance da mira: 6
+  # Em TIQUES (20 = 1 segundo). Curto de proposito: ele acompanha o olhar.
+  Conferir a cada: 5
+  # Quanto ele ainda fica depois de o jogador desviar o olhar, para nao piscar
+  # a cada passo.
+  Segundos visivel: 3
+  Barra:
+    Tamanho: 10
+    Cheio: '&a|'
+    Vazio: '&7|'
+  # Valem {planta} {estagio} {maximo} {progresso} {barra} {tempo}.
+  # O {tempo} sai do "Tempo de crescimento" da plantacao (plantacoes.yml); sem
+  # ele a linha mostra o texto de "nao sei" do mensagens.yml.
+  Linhas:
+    Crescendo:
+      - '&e{planta}'
+      - '&7{barra} &f{progresso}%'
+      - '&7Falta: &f{tempo}'
+    Pronta:
+      - '&a{planta}'
+      - '&a&lPRONTA PARA COLHER'
+
 Economia:
   # De onde sai o "dinheiro do servidor" -- o que compra a enxada e o que a
   # venda automatica do drop credita.
@@ -133,6 +167,11 @@ Economia:
   Placeholder de saldo: '%vault_eco_balance%'
   Comando de retirar: 'money take {jogador} {valor}'
   Comando de dar: 'money give {jogador} {valor}'
+
+Crescimento:
+  # Segundos entre as passadas do encantamento Crescimento, que empurra o
+  # estagio das plantas em volta de quem esta com a enxada na mao.
+  Conferir a cada: 3
 
 Eficiencia:
   # O encantamento Eficiencia vira Pressa (Haste) enquanto a enxada esta na mao.
