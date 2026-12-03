@@ -1,0 +1,210 @@
+# ============================================================================
+#  StarSkyGrid - o mundo em grade
+#
+#  Cada dimensao e um mundo gerado pelo plugin: um bloco a cada
+#  "Espacamento" blocos (na horizontal) e "Espacamento vertical" (na altura),
+#  com o vazio no meio. O bloco de cada ponto sai da CAMADA daquela altura,
+#  sorteado pelos pesos ('MATERIAL peso': peso maior = aparece mais).
+#
+#  'A|B' = usa A, e B nas versoes em que A nao existe (ex.: DEEPSLATE|STONE).
+#  CHEST vira um bau com loot (tabela do loot.yml) e SPAWNER um spawner com
+#  um mob sorteado da lista "Spawners".
+#
+#  Mudancas valem nos chunks NOVOS na hora. Para refazer um mundo inteiro:
+#  /sgadmin regenerar <dimensao> confirmar (o mundo antigo fica guardado).
+#  Tudo aqui se edita em jogo: /sgadmin painel > Dimensoes do grid.
+# ============================================================================
+Versao do modelo: 1
+
+Dimensoes:
+  # --------------------------------------------------------------------------
+  #  O grid principal (onde os jogadores vivem e protegem as bases)
+  # --------------------------------------------------------------------------
+  normal:
+    Ativar: true
+    Nome: '&aSkyGrid'
+    # Pasta do mundo.
+    Mundo: skygrid
+    # NORMAL, NETHER ou THE_END (ceu, nevoa e mobs naturais).
+    Ambiente: NORMAL
+    Espacamento: 4
+    Espacamento vertical: 4
+    Altura minima: 0
+    Altura maxima: 128
+    # 0 = todo ponto da grade tem bloco. 0.25 = um quarto dos pontos vazios.
+    Chance de vazio: 0
+    # Plataforma no 0,0 onde todo mundo nasce.
+    Spawn:
+      Altura: 100
+      Plataforma: BEDROCK
+      Tamanho: 3
+    # Perto do spawn nao nasce nada que machuque (raio em blocos).
+    Zona segura:
+      Raio: 48
+      Sem: [ LAVA, TNT, CACTUS, MAGMA_BLOCK, FIRE, SPAWNER, COBWEB ]
+    # Aneis de portal do End (sem os olhos) espalhados pela grade.
+    Portal do End:
+      Ativar: true
+      Distancia: 1000
+      Altura: 20
+    # Tabela do loot.yml para os baus das camadas sem "Bau".
+    Bau: normal
+    Spawners:
+      - 'ZOMBIE 30'
+      - 'SKELETON 25'
+      - 'SPIDER 20'
+      - 'CREEPER 10'
+      - 'CAVE_SPIDER 10'
+      - 'ENDERMAN 5'
+    Camadas:
+      # Cada camada vai do fim da anterior ate "Ate" (inclusive).
+      fundo:
+        Ate: 32
+        Bau: profunda
+        Blocos:
+          - 'STONE 40'
+          - 'DEEPSLATE|STONE 15'
+          - 'COBBLESTONE 15'
+          - 'GRAVEL 6'
+          - 'COAL_ORE 12'
+          - 'IRON_ORE 9'
+          - 'COPPER_ORE|IRON_ORE 4'
+          - 'GOLD_ORE 4'
+          - 'REDSTONE_ORE 6'
+          - 'LAPIS_ORE 4'
+          - 'DIAMOND_ORE 2'
+          - 'EMERALD_ORE 1'
+          - 'OBSIDIAN 3'
+          - 'LAVA 2'
+          - 'CHEST 1.5'
+          - 'SPAWNER 0.8'
+      meio:
+        Ate: 96
+        Blocos:
+          - 'GRASS_BLOCK 30'
+          - 'DIRT 25'
+          - 'STONE 20'
+          - 'SAND 10'
+          - 'GRAVEL 6'
+          - 'CLAY 3'
+          - 'OAK_LOG 10'
+          - 'BIRCH_LOG 4'
+          - 'SPRUCE_LOG 4'
+          - 'JUNGLE_LOG 2'
+          - 'OAK_LEAVES 6'
+          - 'COAL_ORE 6'
+          - 'IRON_ORE 4'
+          - 'PUMPKIN 1'
+          - 'MELON 1'
+          - 'WHITE_WOOL 2'
+          - 'BOOKSHELF 1'
+          - 'WATER 2'
+          - 'LAVA 1'
+          - 'TNT 0.5'
+          - 'CHEST 1.5'
+          - 'SPAWNER 0.5'
+      ceu:
+        Ate: 128
+        Blocos:
+          - 'GRASS_BLOCK 25'
+          - 'DIRT 20'
+          - 'OAK_LOG 12'
+          - 'OAK_LEAVES 10'
+          - 'SNOW_BLOCK 6'
+          - 'ICE 4'
+          - 'WHITE_WOOL 5'
+          - 'GLASS 3'
+          - 'SAND 6'
+          - 'CHEST 1'
+
+  # --------------------------------------------------------------------------
+  #  Nether do grid (portais do Nether feitos no grid levam para ca)
+  # --------------------------------------------------------------------------
+  nether:
+    Ativar: true
+    Nome: '&cNether do SkyGrid'
+    Mundo: skygrid_nether
+    Ambiente: NETHER
+    Espacamento: 4
+    Espacamento vertical: 4
+    Altura minima: 0
+    Altura maxima: 120
+    Chance de vazio: 0
+    Spawn:
+      Altura: 64
+      Plataforma: OBSIDIAN
+      Tamanho: 3
+    Zona segura:
+      Raio: 24
+      Sem: [ LAVA, MAGMA_BLOCK, FIRE, SPAWNER ]
+    Portal do End:
+      Ativar: false
+      Distancia: 1000
+      Altura: 64
+    Bau: nether
+    Spawners:
+      - 'BLAZE 40'
+      - 'ZOMBIFIED_PIGLIN|PIG_ZOMBIE 25'
+      - 'MAGMA_CUBE 20'
+      - 'WITHER_SKELETON|SKELETON 10'
+      - 'GHAST 5'
+    Camadas:
+      tudo:
+        Ate: 120
+        Blocos:
+          - 'NETHERRACK 50'
+          - 'SOUL_SAND 15'
+          - 'GLOWSTONE 10'
+          - 'NETHER_QUARTZ_ORE 10'
+          - 'GRAVEL 5'
+          - 'NETHER_BRICKS 8'
+          - 'MAGMA_BLOCK|NETHERRACK 4'
+          - 'NETHER_GOLD_ORE|NETHERRACK 4'
+          - 'NETHER_WART_BLOCK|NETHERRACK 3'
+          - 'CRIMSON_STEM|NETHERRACK 2'
+          - 'WARPED_STEM|NETHERRACK 2'
+          - 'BLACKSTONE|NETHERRACK 4'
+          - 'BASALT|NETHERRACK 3'
+          - 'ANCIENT_DEBRIS|NETHERRACK 0.4'
+          - 'LAVA 3'
+          - 'CHEST 1.2'
+          - 'SPAWNER 1'
+
+  # --------------------------------------------------------------------------
+  #  End do grid (os aneis de portal do End do grid levam para ca)
+  # --------------------------------------------------------------------------
+  end:
+    Ativar: true
+    Nome: '&dEnd do SkyGrid'
+    Mundo: skygrid_end
+    Ambiente: THE_END
+    Espacamento: 4
+    Espacamento vertical: 4
+    Altura minima: 0
+    Altura maxima: 128
+    Chance de vazio: 0.1
+    Spawn:
+      Altura: 64
+      Plataforma: OBSIDIAN
+      Tamanho: 3
+    Zona segura:
+      Raio: 16
+      Sem: [ SPAWNER ]
+    Portal do End:
+      Ativar: false
+      Distancia: 1000
+      Altura: 64
+    Bau: end
+    Spawners:
+      - 'ENDERMAN 70'
+      - 'ENDERMITE 30'
+    Camadas:
+      tudo:
+        Ate: 128
+        Blocos:
+          - 'END_STONE 60'
+          - 'OBSIDIAN 10'
+          - 'PURPUR_BLOCK|END_STONE 8'
+          - 'END_STONE_BRICKS|END_STONE 6'
+          - 'CHEST 1'
+          - 'SPAWNER 0.6'

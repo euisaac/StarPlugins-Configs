@@ -1,0 +1,582 @@
+# ==========================================================================
+#  StarSkyGrid - menus dos jogadores
+# --------------------------------------------------------------------------
+#  Cada tela: Titulo, Linhas (1 a 6), Enfeite (vidro de fundo), Slots (onde
+#  entra o conteudo da lista, quando a tela tem lista) e Itens (botoes).
+#
+#  Botao: Material, Slot ou Slots, Nome, Lore, Brilho, Quantidade,
+#         Textura (hash/URL/base64 de cabeca) ou Dono (nick),
+#         Permissao (+ "Esconder sem permissao"), Condicao e Acoes.
+#  Condicao: nome da condicao da tela; '!' na frente nega. Ex.: '!dono'.
+#  Acoes (uma por linha; [esquerdo] [direito] [shift] [shift_direito] [meio]
+#  [q] na frente = so nesse clique):
+#    proprias da tela (abaixo), voltar, fechar, principal, terrenos, loja,
+#    jogar, spawn, base, nether, end, terreno_atual, anterior, proxima,
+#    atualizar, comando: <cmd>, console: <cmd>, mensagem: <texto>,
+#    som: <SOM>, titulo: <titulo<nl>subtitulo>, actionbar: <texto>
+#
+#  Variaveis de toda tela: {jogador} {terrenos} {limite_terrenos}
+#  {terreno_atual} {dono_atual} {dimensao} {pagina} {paginas}
+#
+#  O painel da staff (/sgadmin painel) tem texto fixo e nao passa por aqui.
+#  Botao de fechar/voltar e RED_DYE (corante vermelho) em todas as telas.
+# ==========================================================================
+
+Versao do modelo: 1
+
+# --------------------------------------------------------------------------
+# /skygrid - painel principal
+#  Condicoes: tem_terreno, no_terreno (pisando num terreno seu ou em que e
+#  membro), nether, end (a dimensao existe e esta ligada).
+# --------------------------------------------------------------------------
+Principal:
+  Titulo: '&8SkyGrid'
+  Linhas: 5
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    Perfil:
+      Slot: 4
+      Material: PLAYER_HEAD
+      Dono: '{jogador}'
+      Nome: '&b{jogador}'
+      Lore:
+        - '&7Voce esta em: &f{dimensao}'
+        - '&7Terreno aqui: &f{terreno_atual}'
+        - ''
+        - '&7Seus terrenos: &e{terrenos}&7/&e{limite_terrenos}'
+    Jogar:
+      Slot: 20
+      Material: GRASS_BLOCK
+      Nome: '&aJogar'
+      Lore:
+        - '&7Tem terreno: vai para a casa dele.'
+        - '&7Nao tem: cai num bloco seguro do grid.'
+        - ''
+        - '&eClique para jogar'
+      Acoes: [ jogar ]
+    Base:
+      Slot: 21
+      Material: RED_BED
+      Condicao: tem_terreno
+      Nome: '&6Sua base'
+      Lore:
+        - '&7Vai para a casa do seu terreno.'
+        - ''
+        - '&eClique para ir'
+      Acoes: [ base ]
+    Sem base:
+      Slot: 21
+      Material: GRAY_BED
+      Condicao: '!tem_terreno'
+      Nome: '&7Sem base ainda'
+      Lore:
+        - '&7Coloque uma &eesponja de protecao'
+        - '&7no grid para criar o seu terreno.'
+    Spawn:
+      Slot: 22
+      Material: BEACON
+      Nome: '&bSpawn do grid'
+      Lore:
+        - '&7A plataforma do centro do grid.'
+        - ''
+        - '&eClique para ir'
+      Acoes: [ spawn ]
+    Terrenos:
+      Slot: 23
+      Material: SPONGE
+      Nome: '&eSeus terrenos'
+      Lore:
+        - '&7Os terrenos que voce tem ou'
+        - '&7em que e membro.'
+        - ''
+        - '&eClique para ver'
+      Acoes: [ terrenos ]
+    Loja:
+      Slot: 24
+      Material: EMERALD
+      Nome: '&aLoja de esponjas'
+      Lore:
+        - '&7Compre esponjas para proteger'
+        - '&7novos terrenos (ou maiores).'
+        - ''
+        - '&eClique para abrir'
+      Permissao: starskygrid.loja
+      Acoes: [ loja ]
+    Nether:
+      Slot: 30
+      Material: NETHERRACK
+      Condicao: nether
+      Permissao: starskygrid.viajar
+      Nome: '&cNether do grid'
+      Lore:
+        - '&7Vai direto ao spawn do nether.'
+        - '&7(Ou monte um portal no grid.)'
+        - ''
+        - '&eClique para ir'
+      Acoes: [ nether ]
+    Terreno atual:
+      Slot: 31
+      Material: OAK_SIGN
+      Condicao: no_terreno
+      Nome: '&eConfigurar este terreno'
+      Lore:
+        - '&7Membros, regras, casa e nome'
+        - '&7do terreno onde voce esta.'
+        - ''
+        - '&eClique para abrir'
+      Acoes: [ terreno_atual ]
+    End:
+      Slot: 32
+      Material: END_STONE
+      Condicao: end
+      Permissao: starskygrid.viajar
+      Nome: '&dEnd do grid'
+      Lore:
+        - '&7Vai direto ao spawn do end.'
+        - '&7(Ou ache um portal do End no grid.)'
+        - ''
+        - '&eClique para ir'
+      Acoes: [ end ]
+    Fechar:
+      Slot: 40
+      Material: RED_DYE
+      Nome: '&cFechar'
+      Acoes: [ fechar ]
+
+# --------------------------------------------------------------------------
+# Seus terrenos
+#  "Modelo": molde de cada terreno. Variaveis: {terreno} {id} {dono} {cargo}
+#  {tamanho} {raio} {altura} {mundo} {x} {y} {z} {membros} {banidos}
+#  {esponja} {idade} {criado} {pvp} {visitantes}
+# --------------------------------------------------------------------------
+Terrenos:
+  Titulo: '&8Seus terrenos'
+  Linhas: 4
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Modelo:
+    Nome: '&e{terreno}'
+    Lore:
+      - '&7Dono: &f{dono} &8({cargo}&8)'
+      - '&7Tamanho: &f{tamanho} &8- &7altura: &f{altura}'
+      - '&7Local: &f{mundo} {x}, {y}, {z}'
+      - '&7Membros: &f{membros}  &7PvP: {pvp}'
+      - '&7Criado ha &f{idade}'
+      - ''
+      - '&aEsquerdo &7configurar'
+      - '&eDireito &7ir para a casa'
+  Vazio:
+    Slot: 13
+    Material: BARRIER
+    Nome: '&7Nenhum terreno'
+    Lore:
+      - '&7Coloque uma &eesponja de protecao'
+      - '&7no grid e ela vira o seu terreno.'
+      - '&7Compre esponjas na loja.'
+  Itens:
+    Anterior:
+      Slot: 27
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Voltar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+    Loja:
+      Slot: 32
+      Material: EMERALD
+      Nome: '&aComprar esponjas'
+      Permissao: starskygrid.loja
+      Acoes: [ loja ]
+    Proxima:
+      Slot: 35
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+
+# --------------------------------------------------------------------------
+# Todos os terrenos do servidor (staff: /sgadmin terrenos)
+# --------------------------------------------------------------------------
+Todos os terrenos:
+  Titulo: '&8Terrenos do servidor ({pagina}/{paginas})'
+  Linhas: 6
+  Slots: [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 ]
+  Modelo:
+    Nome: '&e{terreno} &8#{id}'
+    Lore:
+      - '&7Dono: &f{dono}'
+      - '&7Tamanho: &f{tamanho} &8({esponja}&8)'
+      - '&7Local: &f{mundo} {x}, {y}, {z}'
+      - '&7Membros: &f{membros}  &7Banidos: &f{banidos}'
+      - '&7Criado em &f{criado}'
+      - ''
+      - '&aEsquerdo &7abrir o menu do terreno'
+      - '&eDireito &7teleportar'
+  Vazio:
+    Slot: 22
+    Material: BARRIER
+    Nome: '&7Nenhum terreno no servidor'
+  Itens:
+    Anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+    Proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+
+# --------------------------------------------------------------------------
+# Menu do terreno (clique direito na esponja ou /terreno)
+#  Condicoes: gerente (dono, gerente ou staff), dono, admin, dentro.
+#  "Informacao": a cabeca do dono com os dados (slot 13).
+#  Acoes proprias: casa, definir_casa, membros, banidos, bandeiras, bordas,
+#  renomear, expulsar, transferir, recolher, apagar (staff).
+# --------------------------------------------------------------------------
+Terreno:
+  Titulo: '&8{terreno}'
+  Linhas: 5
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Informacao:
+    Slot: 13
+    Nome: '&e{terreno} &8#{id}'
+    Lore:
+      - '&7Dono: &f{dono}'
+      - '&7Seu cargo: {cargo}'
+      - ''
+      - '&7Tamanho: &f{tamanho} &8- &7altura: &f{altura}'
+      - '&7Centro: &f{x}, {y}, {z} &8({mundo})'
+      - '&7Esponja: {esponja}'
+      - '&7Membros: &f{membros}  &7Banidos: &f{banidos}'
+      - '&7PvP: {pvp}  &7Visitantes: {visitantes}'
+      - '&7Criado ha &f{idade}'
+  Itens:
+    Casa:
+      Slot: 19
+      Material: RED_BED
+      Nome: '&aIr para a casa'
+      Lore:
+        - '&7Teleporta para a casa do terreno.'
+      Acoes: [ casa ]
+    Definir casa:
+      Slot: 20
+      Material: COMPASS
+      Condicao: gerente
+      Nome: '&eDefinir a casa aqui'
+      Lore:
+        - '&7A casa passa a ser onde voce'
+        - '&7esta (precisa estar dentro).'
+      Acoes: [ definir_casa ]
+    Membros:
+      Slot: 21
+      Material: PLAYER_HEAD
+      Nome: '&bMembros'
+      Lore:
+        - '&7Quem pode construir, abrir baus'
+        - '&7e usar tudo no terreno.'
+        - '&7Membros: &f{membros}'
+      Acoes: [ membros ]
+    Regras:
+      Slot: 22
+      Material: WHITE_BANNER
+      Condicao: gerente
+      Nome: '&fRegras do terreno'
+      Lore:
+        - '&7PvP, visitantes, baus, portas,'
+        - '&7explosoes, fogo, mobs...'
+      Acoes: [ bandeiras ]
+    Bordas:
+      Slot: 23
+      Material: GLASS
+      Nome: '&dVer as bordas'
+      Lore:
+        - '&7Mostra o limite do terreno'
+        - '&7com particulas por alguns segundos.'
+      Acoes: [ bordas ]
+    Renomear:
+      Slot: 24
+      Material: NAME_TAG
+      Condicao: gerente
+      Nome: '&eRenomear'
+      Lore:
+        - '&7Nome atual: &f{terreno}'
+      Acoes: [ renomear ]
+    Banidos:
+      Slot: 25
+      Material: IRON_BARS
+      Condicao: gerente
+      Nome: '&cBanidos'
+      Lore:
+        - '&7Quem nao pode nem entrar.'
+        - '&7Banidos: &f{banidos}'
+      Acoes: [ banidos ]
+    Expulsar:
+      Slot: 29
+      Material: IRON_BOOTS
+      Condicao: gerente
+      Nome: '&6Expulsar visitantes'
+      Lore:
+        - '&7Tira do terreno quem nao e membro.'
+      Acoes: [ expulsar ]
+    Transferir:
+      Slot: 31
+      Material: GOLDEN_HELMET
+      Condicao: dono
+      Nome: '&6Transferir o terreno'
+      Lore:
+        - '&7Passa o terreno para outro jogador'
+        - '&7(voce vira gerente dele).'
+      Acoes: [ transferir ]
+    Recolher:
+      Slot: 33
+      Material: SPONGE
+      Condicao: dono
+      Nome: '&cRecolher a esponja'
+      Lore:
+        - '&7Desfaz o terreno e devolve a'
+        - '&7esponja para o seu inventario.'
+        - '&7(Ou quebre a esponja agachado.)'
+      Acoes: [ recolher ]
+    Apagar:
+      Slot: 35
+      Material: TNT
+      Condicao: admin
+      Nome: '&4Apagar (staff)'
+      Lore:
+        - '&7Apaga o terreno sem devolver'
+        - '&7a esponja ao dono.'
+      Acoes: [ apagar ]
+    Voltar:
+      Slot: 40
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# Membros do terreno
+#  "Modelo": {membro} {cargo_membro} {online} + as variaveis do terreno.
+#  Condicoes: gerente, dono.
+# --------------------------------------------------------------------------
+Membros:
+  Titulo: '&8Membros de {terreno}'
+  Linhas: 4
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Modelo:
+    Nome: '&b{membro}'
+    Lore:
+      - '&7Cargo: {cargo_membro}'
+      - '&7Agora: {online}'
+      - ''
+      - '&aEsquerdo &7promover/rebaixar (dono)'
+      - '&cDireito &7tirar do terreno'
+      - '&4Shift+direito &7tirar e banir'
+  Vazio:
+    Slot: 13
+    Material: BARRIER
+    Nome: '&7Nenhum membro'
+    Lore:
+      - '&7Adicione amigos para construirem'
+      - '&7com voce.'
+  Itens:
+    Anterior:
+      Slot: 27
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Voltar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+    Adicionar:
+      Slot: 32
+      Material: LIME_DYE
+      Condicao: gerente
+      Nome: '&aAdicionar membro'
+      Lore:
+        - '&7Digite o nick no chat'
+        - '&7(o jogador precisa estar online).'
+      Acoes: [ adicionar ]
+    Proxima:
+      Slot: 35
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+
+# --------------------------------------------------------------------------
+# Banidos do terreno. "Modelo": {banido} + as variaveis do terreno.
+# --------------------------------------------------------------------------
+Banidos:
+  Titulo: '&8Banidos de {terreno}'
+  Linhas: 4
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Modelo:
+    Nome: '&c{banido}'
+    Lore:
+      - '&7Nao pode entrar no terreno.'
+      - ''
+      - '&eClique para desbanir'
+  Vazio:
+    Slot: 13
+    Material: BARRIER
+    Nome: '&7Ninguem banido'
+  Itens:
+    Anterior:
+      Slot: 27
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Voltar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+    Banir:
+      Slot: 32
+      Material: IRON_BARS
+      Nome: '&cBanir jogador'
+      Lore:
+        - '&7Digite o nick no chat.'
+      Acoes: [ banir ]
+    Proxima:
+      Slot: 35
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+
+# --------------------------------------------------------------------------
+# Regras (bandeiras) do terreno: clique liga/desliga.
+#  "Modelo ligada"/"Modelo desligada": {bandeira} {estado} {descricao}
+#  (o nome, o icone e a descricao de cada regra ficam no esponjas.yml).
+# --------------------------------------------------------------------------
+Bandeiras:
+  Titulo: '&8Regras de {terreno}'
+  Linhas: 4
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Modelo ligada:
+    Nome: '{bandeira}'
+    Lore:
+      - '{descricao}'
+      - ''
+      - '&7Agora: {estado}'
+      - '&eClique para desligar'
+  Modelo desligada:
+    Nome: '{bandeira}'
+    Lore:
+      - '{descricao}'
+      - ''
+      - '&7Agora: {estado}'
+      - '&eClique para ligar'
+  Itens:
+    Voltar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# Loja de esponjas
+#  "Modelo"/"Modelo sem permissao": {esponja} {tamanho} {raio} {lado}
+#  {altura} {preco} {preco_numero} {id}
+#  "Pacote": quantas o clique direito compra.
+# --------------------------------------------------------------------------
+Loja:
+  Titulo: '&8Esponjas de Protecao'
+  Linhas: 4
+  Pacote: 4
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Modelo:
+    Nome: '{esponja}'
+    Lore:
+      - '&7Terreno: &f{tamanho}'
+      - '&7Altura: &f{altura}'
+      - '&7Preco: &a{preco}'
+      - ''
+      - '&aEsquerdo &7comprar 1'
+      - '&eDireito &7comprar 4'
+  Modelo sem permissao:
+    Nome: '{esponja}'
+    Lore:
+      - '&7Terreno: &f{tamanho}'
+      - '&7Altura: &f{altura}'
+      - '&7Preco: &a{preco}'
+      - ''
+      - '&cSo para VIP.'
+  Vazio:
+    Slot: 13
+    Material: BARRIER
+    Nome: '&7Nada a venda'
+  Itens:
+    Anterior:
+      Slot: 27
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Voltar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+    Proxima:
+      Slot: 35
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+
+# --------------------------------------------------------------------------
+# Confirmacao (recolher, apagar, transferir)
+# --------------------------------------------------------------------------
+Confirmar:
+  Titulo: '&8Tem certeza?'
+  Linhas: 3
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    Sim:
+      Slot: 11
+      Material: LIME_WOOL
+      Nome: '&aConfirmar'
+      Lore:
+        - '&7{acao}'
+      Acoes: [ confirmar ]
+    Nao:
+      Slot: 15
+      Material: RED_DYE
+      Nome: '&cCancelar'
+      Acoes: [ cancelar ]

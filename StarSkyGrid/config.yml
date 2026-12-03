@@ -1,0 +1,130 @@
+# ============================================================================
+#  StarSkyGrid - configuracao geral
+#
+#  O mundo em grade (blocos, camadas, baus, spawners) fica no grade.yml,
+#  o loot dos baus no loot.yml e as esponjas de protecao no esponjas.yml.
+#  Quase tudo daqui tambem se edita em jogo: /sgadmin painel
+# ============================================================================
+Versao do modelo: 1
+
+# Mostra detalhes de erro no console.
+Debug: false
+
+# Economia da loja de esponjas: vault, stareconomia, stareconomia-<moeda>,
+# yeconomy ou yeconomias-<moeda>. Cada esponja pode ter a sua (esponjas.yml).
+Economia: vault
+
+# ----------------------------------------------------------------------------
+#  Entrada no grid
+# ----------------------------------------------------------------------------
+Entrada:
+  # Quem entra no servidor pela PRIMEIRA vez:
+  #   NADA      fica onde o servidor colocar (use /skygrid jogar depois)
+  #   SPAWN     vai para a plataforma do spawn do grid
+  #   ALEATORIO cai num bloco seguro sorteado da grade, longe dos outros
+  Primeira vez: ALEATORIO
+  # O que o /skygrid jogar faz: SPAWN ou ALEATORIO (quem ja tem terreno vai para a casa dele).
+  Comando jogar: ALEATORIO
+  # Raio (em blocos, a partir do 0,0) do sorteio do modo ALEATORIO.
+  Raio do sorteio: 2000
+  # Distancia minima do 0,0 no sorteio (fora da zona do spawn).
+  Distancia minima: 120
+  # Distancia minima entre o ponto sorteado e um terreno que ja existe.
+  Longe de terrenos: 64
+  # Kit entregue so uma vez, na primeira entrada no grid.
+  Kit inicial:
+    Ativar: true
+    # 'MATERIAL quantidade'
+    Itens:
+      - 'BREAD 6'
+      - 'OAK_SAPLING 2'
+      - 'WATER_BUCKET 1'
+    # 'id-da-esponja quantidade' (do esponjas.yml)
+    Esponjas:
+      - 'basica 1'
+
+# ----------------------------------------------------------------------------
+#  Morte e vazio
+# ----------------------------------------------------------------------------
+Renascer:
+  # Onde renasce quem morreu no grid e nao tem cama:
+  #   BASE      na casa do primeiro terreno (sem terreno: spawn do grid)
+  #   SPAWN     na plataforma do spawn do grid
+  #   SERVIDOR  deixa o servidor decidir (spawn do mundo principal)
+  Destino: BASE
+
+Vazio:
+  # O que acontece com quem cai no vazio dentro do grid:
+  #   VOLTAR  volta para a base/spawn sem morrer (perde um pouco de vida)
+  #   MORRER  morre normal, como no jogo
+  Modo: VOLTAR
+  # Dano ao voltar (2 = um coracao). 0 = nenhum.
+  Dano: 6
+  # Quem esta voando em modo criativo/espectador nunca e puxado.
+
+# ----------------------------------------------------------------------------
+#  Fisica do grid
+# ----------------------------------------------------------------------------
+Fisica:
+  # Areia, cascalho, concreto em po e bigorna ficam parados no ar, como no
+  # grid original (senao caem no vazio no primeiro toque).
+  Blocos com gravidade flutuam: true
+  # false = agua e lava nao escorrem no grid (blocos de liquido ficam parados).
+  Liquidos escorrem: true
+
+# ----------------------------------------------------------------------------
+#  Portais entre as dimensoes do grid
+# ----------------------------------------------------------------------------
+Portais:
+  # Portal do Nether no grid leva para o nether DO GRID (coordenada / 8) e
+  # vice-versa; o portal do End leva para o end do grid.
+  Ativar: true
+  # Bloco da plataforma que aparece embaixo de quem chega.
+  Plataforma: OBSIDIAN
+  # Monta um portal do Nether aceso na chegada, para a volta.
+  Construir portal de volta: true
+  # Itens e mobs nao atravessam portais no grid (iriam para o nether comum).
+  Bloquear entidades: true
+
+# ----------------------------------------------------------------------------
+#  Protecao (esponjas)
+# ----------------------------------------------------------------------------
+Protecao:
+  # Mundos em que a esponja funciona. Vazio = so os mundos do grid.
+  Mundos: []
+  # Distancia minima (blocos) entre a esponja e o 0,0 do mundo.
+  Distancia do spawn: 48
+  # Blocos livres obrigatorios entre dois terrenos.
+  Espaco entre terrenos: 1
+  # Quebrar a esponja so recolhe o terreno se o dono estiver agachado
+  # (sem agachar, o menu explica como fazer). Evita perder a protecao sem querer.
+  Agachar para recolher: true
+  # Clique direito na esponja abre o menu do terreno.
+  Clique abre o menu: true
+  # Mostra as bordas por alguns segundos depois de criar o terreno.
+  Mostrar bordas ao criar: true
+  Segundos de bordas: 12
+  Particula das bordas: HAPPY_VILLAGER
+  # Titulo/actionbar ao entrar e sair de um terreno.
+  Avisar entrada: true
+  # Quantos terrenos cada jogador pode ter (0 = sem limite). Os de permissao valem pelo MAIOR.
+  # Formato: 'permissao quantidade' (a permissao e criada sozinha, sem padrao).
+  Limites:
+    Padrao: 2
+    Por permissao:
+      - 'starskygrid.limite.vip 4'
+      - 'starskygrid.limite.mvp 8'
+
+Menus:
+  # Intervalo minimo entre dois cliques (milissegundos).
+  Intervalo entre cliques: 250
+
+Sons:
+  Clique: UI_BUTTON_CLICK;0.6;1.2
+  Erro: ENTITY_VILLAGER_NO;0.8;1
+  Pagina: ITEM_BOOK_PAGE_TURN;0.8;1
+  Compra: ENTITY_EXPERIENCE_ORB_PICKUP;1;1
+  Terreno criado: BLOCK_BEACON_ACTIVATE;1;1.2
+  Terreno removido: BLOCK_BEACON_DEACTIVATE;1;1
+  Teleporte: ENTITY_ENDERMAN_TELEPORT;0.8;1
+  Bloqueado: BLOCK_NOTE_BLOCK_BASS;0.8;0.6

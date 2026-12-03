@@ -1,0 +1,185 @@
+# ============================================================================
+#  StarSkyGrid - esponjas de protecao e regras dos terrenos
+#
+#  O jogador coloca a esponja e ela vira o CENTRO do terreno. Quebrar a
+#  esponja agachado (o dono) recolhe o terreno e devolve a esponja.
+#
+#  Cada esponja: Nome, Material, Lore, Brilho, Raio (blocos para cada lado
+#  do centro: raio 10 = terreno 21x21), Altura (blocos acima e abaixo do
+#  centro; -1 = do fundo ao topo do mundo), Preco, Moeda (vazio = a do
+#  config.yml), Permissao (vazio = todos), Na loja e Slot (-1 = automatico).
+#  Variaveis na lore: {tamanho} {raio} {lado} {altura} {preco}
+#
+#  Em jogo: /sgadmin painel > Esponjas de protecao.
+# ============================================================================
+Versao do modelo: 1
+
+# Membros por terreno (0 = sem limite).
+Membros maximos: 15
+
+Esponjas:
+  basica:
+    Nome: '&eEsponja de Protecao'
+    Material: SPONGE
+    Lore:
+      - '&7Coloque no grid para proteger'
+      - '&7um terreno de &f{tamanho}&7.'
+      - '&7Altura: &f{altura}'
+      - ''
+      - '&8Quebre agachado para recolher.'
+    Brilho: true
+    Raio: 10
+    Altura: -1
+    Preco: 500
+    Moeda: ''
+    Permissao: ''
+    Na loja: true
+    Slot: -1
+  media:
+    Nome: '&aEsponja de Protecao Media'
+    Material: SPONGE
+    Lore:
+      - '&7Protege um terreno de &f{tamanho}&7.'
+      - '&7Altura: &f{altura}'
+      - ''
+      - '&8Quebre agachado para recolher.'
+    Brilho: true
+    Raio: 20
+    Altura: -1
+    Preco: 2000
+    Moeda: ''
+    Permissao: ''
+    Na loja: true
+    Slot: -1
+  grande:
+    Nome: '&bEsponja de Protecao Grande'
+    Material: WET_SPONGE|SPONGE
+    Lore:
+      - '&7Protege um terreno de &f{tamanho}&7.'
+      - '&7Altura: &f{altura}'
+      - ''
+      - '&8Quebre agachado para recolher.'
+    Brilho: true
+    Raio: 35
+    Altura: -1
+    Preco: 6000
+    Moeda: ''
+    Permissao: ''
+    Na loja: true
+    Slot: -1
+  enorme:
+    Nome: '&dEsponja de Protecao Enorme'
+    Material: WET_SPONGE|SPONGE
+    Lore:
+      - '&7Protege um terreno de &f{tamanho}&7.'
+      - '&7Altura: &f{altura}'
+      - '&dExclusiva para VIP.'
+      - ''
+      - '&8Quebre agachado para recolher.'
+    Brilho: true
+    Raio: 50
+    Altura: -1
+    Preco: 15000
+    Moeda: ''
+    Permissao: starskygrid.esponja.enorme
+    Na loja: true
+    Slot: -1
+
+# ----------------------------------------------------------------------------
+#  Regras dos terrenos
+#   Padrao: valor num terreno novo (true = todo mundo pode / esta ligado).
+#   Mostrar: o jogador pode mudar no menu do terreno.
+#   Permissao: so quem tem pode mudar esta regra (vazio = todos).
+#  Membros sempre constroem, abrem baus e usam tudo no terreno deles.
+# ----------------------------------------------------------------------------
+Bandeiras:
+  pvp:
+    Nome: '&cPvP'
+    Material: IRON_SWORD
+    Padrao: false
+    Mostrar: true
+    Permissao: ''
+    Descricao:
+      - '&7Jogadores podem se atacar'
+      - '&7dentro do terreno.'
+  entrar:
+    Nome: '&aVisitantes entram'
+    Material: OAK_DOOR
+    Padrao: true
+    Mostrar: true
+    Permissao: ''
+    Descricao:
+      - '&7Desligado, so membros entram'
+      - '&7(os outros sao empurrados para fora).'
+  construir:
+    Nome: '&6Visitantes constroem'
+    Material: BRICKS
+    Padrao: false
+    Mostrar: true
+    Permissao: ''
+    Descricao:
+      - '&7Visitantes podem colocar e'
+      - '&7quebrar blocos.'
+  baus:
+    Nome: '&6Visitantes abrem baus'
+    Material: CHEST
+    Padrao: false
+    Mostrar: true
+    Permissao: ''
+    Descricao:
+      - '&7Baus, fornalhas, funis e'
+      - '&7outros recipientes.'
+  usar:
+    Nome: '&eVisitantes usam'
+    Material: LEVER
+    Padrao: false
+    Mostrar: true
+    Permissao: ''
+    Descricao:
+      - '&7Portas, alavancas, botoes,'
+      - '&7camas, bigornas e mesas.'
+  animais:
+    Nome: '&fVisitantes mexem nos animais'
+    Material: WHITE_WOOL
+    Padrao: false
+    Mostrar: true
+    Permissao: ''
+    Descricao:
+      - '&7Bater, tosquiar, montar e'
+      - '&7usar itens nos animais.'
+  explosoes:
+    Nome: '&4Explosoes'
+    Material: TNT
+    Padrao: false
+    Mostrar: true
+    Permissao: ''
+    Descricao:
+      - '&7TNT e creeper quebram blocos'
+      - '&7dentro do terreno.'
+  fogo:
+    Nome: '&cFogo se espalha'
+    Material: FLINT_AND_STEEL
+    Padrao: false
+    Mostrar: true
+    Permissao: ''
+    Descricao:
+      - '&7O fogo queima e se espalha'
+      - '&7pelos blocos do terreno.'
+  mobs:
+    Nome: '&2Monstros nascem'
+    Material: ZOMBIE_HEAD|SKELETON_SKULL
+    Padrao: true
+    Mostrar: true
+    Permissao: ''
+    Descricao:
+      - '&7Monstros nascem naturalmente'
+      - '&7no terreno (spawners sempre funcionam).'
+  liquidos:
+    Nome: '&9Liquidos de fora entram'
+    Material: WATER_BUCKET
+    Padrao: false
+    Mostrar: true
+    Permissao: ''
+    Descricao:
+      - '&7Agua e lava de fora escorrem'
+      - '&7para dentro do terreno.'
