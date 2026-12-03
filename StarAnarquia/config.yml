@@ -1,0 +1,402 @@
+# ============================================================================
+#  StarAnarquia - regras e ferramentas para servidor de anarquia.
+#
+#  Tudo aqui tambem se edita em jogo: /staranarquia abre o menu da staff,
+#  com cada modulo para ligar, desligar, ajustar valores e escolher mundos.
+#  O menu grava neste arquivo sem apagar os comentarios.
+#
+#  Cada modulo e independente: 'ativado: false' desliga so ele.
+#  Modulo que nao existe na versao do servidor (cristal, ancora, elytra,
+#  totem e shulker nao existem na 1.8) se desliga sozinho e o menu avisa.
+#
+#  'mundos' de cada modulo: VAZIO = usa a lista de 'geral.mundos'.
+# ============================================================================
+
+# Numero do modelo deste arquivo. NAO mexa: e por ele que o plugin traz as
+# opcoes novas de uma atualizacao sem perder o que voce ja configurou.
+versao-do-modelo: 1
+
+geral:
+  # Mostra no console o que o plugin esta aplicando (util para depurar).
+  debug: false
+  # Mundos onde as regras valem. VAZIO = todos os mundos.
+  # Ex.:
+  #   mundos:
+  #     - world
+  #     - world_nether
+  mundos: []
+  # Quem tem esta permissao recebe os avisos da staff (TPS baixo, item
+  # ilegal, redstone pausada, modo panico).
+  permissao-alertas: staranarquia.alertas
+
+# ============================================================================
+#  COMBATE
+# ============================================================================
+
+# ------------------------------------------------------------- Cristal do fim
+# Existe da 1.9 em diante.
+cristal-do-fim:
+  ativado: true
+  mundos: []
+  # Dano fixo que a explosao do cristal causa nos jogadores.
+  # -1 = nao mexer (dano do jogo, que cai com a distancia).
+  dano: 60.0
+  # Multiplicador do dano do jogo. So vale quando 'dano' = -1.
+  multiplicador: 1.0
+  # O cristal pode ser detonado no MESMO tique em que e colocado (tira a
+  # invulnerabilidade inicial que atrapalha o "1-tap").
+  explosao-instantanea: true
+  # A explosao do cristal quebra blocos? false = PvP de cristal SEM grief.
+  quebrar-blocos: true
+  # Anti auto-crystal: limita a velocidade de quem usa mod de cristal.
+  anti-auto-crystal:
+    # Cristais que um jogador pode COLOCAR por segundo. 0 = sem limite.
+    colocar-por-segundo: 0
+    # Cristais que um jogador pode EXPLODIR por segundo. 0 = sem limite.
+    explodir-por-segundo: 0
+    # Tempo minimo (ms) entre o cristal nascer e poder ser explodido.
+    # 0 = livre. Com 'explosao-instantanea' ligado, use 0.
+    atraso-minimo-ms: 0
+    # Avisa a staff quando alguem passa do limite.
+    avisar-staff: true
+
+# ------------------------------------------- Explosao de blocos (ancora e cama)
+explosao-de-blocos:
+  ativado: true
+  mundos: []
+  # Dano fixo da explosao (ancora / cama) nos jogadores. -1 = nao mexer.
+  dano: 60.0
+  # Multiplicador do dano do jogo. So vale quando 'dano' = -1.
+  multiplicador: 1.0
+  # A explosao quebra blocos? false = sem grief.
+  quebrar-blocos: true
+
+# -------------------------------------------------------------------- Ancora
+# Existe da 1.16 em diante.
+ancora:
+  ativado: true
+  mundos: []
+  # Ancora vira arma instantanea em QUALQUER dimensao: um clique ja detona,
+  # sem precisar carregar nem definir spawn.
+  arma-instantanea: true
+  # Forca da explosao da ancora quando detonada como arma (jogo: 5.0).
+  poder: 5.0
+  # A explosao da ancora ateia fogo?
+  causar-fogo: false
+
+# ----------------------------------------------------------------- Cooldowns
+# Tempo de espera (segundos) entre usos. 0 = sem espera (jogo normal).
+cooldowns:
+  ativado: false
+  mundos: []
+  perola: 0
+  maca-dourada-encantada: 0
+  maca-dourada: 0
+  chorus: 0
+  # Depois que um totem salva o jogador, outro totem so funciona apos este
+  # tempo (o jogador morre se cair de novo antes). Existe da 1.11 em diante.
+  totem: 0
+  # Mostra a animacao de espera no proprio item (1.11.2+).
+  mostrar-no-item: true
+
+# ------------------------------------------------------------ Limite de dano
+limite-de-dano:
+  ativado: false
+  mundos: []
+  # Dano maximo que um golpe pode causar num jogador. 0 = sem limite.
+  dano-maximo-por-golpe: 0
+  # O limite acima tambem vale para explosoes (cristal, ancora, cama, TNT)?
+  aplicar-em-explosoes: false
+  # Golpes corpo a corpo que um jogador pode dar por segundo. 0 = sem limite.
+  golpes-por-segundo: 0
+
+# ---------------------------------------------------------------- Knockback
+knockback:
+  ativado: false
+  mundos: []
+  # Multiplicadores do empurrao do golpe. 1.0 = jogo normal.
+  horizontal: 1.0
+  vertical: 1.0
+  # true = so golpes de jogador em jogador.
+  so-entre-jogadores: true
+
+# ============================================================================
+#  ITENS E EXPLOITS
+# ============================================================================
+
+# ------------------------------------------------------------- Itens ilegais
+itens-ilegais:
+  ativado: false
+  mundos: []
+  # O que fazer com o item ilegal:
+  #   CORRIGIR - baixa o encantamento/pilha para o normal (item de criativo
+  #              ou bloqueado nao tem conserto: e removido)
+  #   REMOVER  - tira o item
+  #   AVISAR   - so avisa a staff, nao mexe no item
+  acao: CORRIGIR
+  # Encantamento acima do nivel maximo do jogo (ex.: afiacao 6).
+  encantamento-acima-do-maximo: true
+  # Niveis a mais tolerados acima do maximo do jogo (0 = nenhum).
+  niveis-tolerados: 0
+  # Item "32k": qualquer encantamento neste nivel ou acima e sempre ilegal,
+  # mesmo com a opcao de cima desligada.
+  nivel-32k: 255
+  # Pilha acima do normal (ex.: 64 totens num slot).
+  pilha-acima-do-normal: true
+  # Itens de criativo (lista abaixo).
+  itens-de-criativo: true
+  lista-criativo:
+    - BEDROCK
+    - BARRIER
+    - COMMAND_BLOCK
+    - CHAIN_COMMAND_BLOCK
+    - REPEATING_COMMAND_BLOCK
+    - COMMAND_BLOCK_MINECART
+    - STRUCTURE_BLOCK
+    - STRUCTURE_VOID
+    - JIGSAW
+    - LIGHT
+    - DEBUG_STICK
+    - KNOWLEDGE_BOOK
+    - SPAWNER
+    - END_PORTAL_FRAME
+    - REINFORCED_DEEPSLATE
+    - PETRIFIED_OAK_SLAB
+  # Itens proibidos no servidor (qualquer material). Tratados como ilegais.
+  itens-bloqueados: []
+  # Quando conferir:
+  verificar-ao-entrar: true
+  verificar-ao-pegar: true
+  verificar-ao-abrir-bau: true
+  # Varredura dos inventarios online a cada N segundos. 0 = desligada.
+  varredura-segundos: 30
+  # Avisa a staff (permissao de alertas) a cada item encontrado.
+  avisar-staff: true
+  # Quem tem 'staranarquia.bypass.itens' escrita por extenso nao e conferido
+  # (o '*' da staff nao conta).
+
+# ------------------------------------------------------- Anti book-ban (livros)
+livros:
+  ativado: false
+  mundos: []
+  # Limites ao escrever um livro.
+  paginas-maximas: 50
+  caracteres-por-pagina: 320
+  # Tamanho total do livro em bytes (o que derruba o jogador e o tamanho).
+  bytes-maximos: 12000
+  # true = so letras sem acento e simbolos comuns (bloqueia livro de unicode).
+  apenas-ascii: false
+
+# --------------------------------------------------------------- Ender Chest
+enderchest:
+  ativado: true
+  mundos: []
+  # Impede guardar Shulker Box dentro do Ender Chest (anti cofre movel).
+  # Shulker existe da 1.11 em diante.
+  bloquear-shulker: true
+  # Outros itens que nao podem entrar no Ender Chest (ex.: BUNDLE).
+  outros-itens: []
+
+# ============================================================================
+#  MUNDO
+# ============================================================================
+
+# ----------------------------------------------------------- Teto do nether
+teto-do-nether:
+  ativado: false
+  mundos: []
+  # Altura (Y) a partir da qual o jogador esta no teto. Jogo: 128.
+  altura: 128
+  # O que acontece com quem sobe no teto:
+  #   EMPURRAR - volta para baixo do teto, no mesmo X/Z
+  #   DANO     - leva 'dano-por-segundo' enquanto estiver la
+  acao: EMPURRAR
+  dano-por-segundo: 4.0
+  # Impede colocar blocos no teto.
+  bloquear-construcao: true
+  # Impede perola de ender cair no teto.
+  bloquear-perolas: true
+
+# -------------------------------------------------------------------- Elytra
+# Existe da 1.9 em diante.
+elytra:
+  ativado: false
+  mundos: []
+  # Velocidade maxima voando (blocos por segundo). 0 = sem limite.
+  # Referencia: elytra com fogos chega perto de 33.
+  velocidade-maxima: 0
+  # Raio (em blocos, a partir de X 0 / Z 0) onde a elytra nao funciona.
+  # 0 = desligado. Ajuda a espalhar quem acabou de nascer.
+  raio-sem-elytra: 0
+  # Impede usar fogos de artificio para acelerar o voo.
+  bloquear-fogos: false
+
+# ---------------------------------------------------------- Limites do mundo
+limites-do-mundo:
+  ativado: false
+  mundos: []
+  # Altura maxima para colocar blocos. 0 = a do jogo.
+  altura-maxima-construcao: 0
+  # Borda quadrada: o jogador nao passa de X/Z = +-raio. 0 = sem borda.
+  raio-padrao: 0
+  # Raio proprio de um mundo (vale mais que o padrao). Ex.:
+  #   raios:
+  #     world_nether: 3750
+  raios: {}
+
+# ------------------------------------------------------------ Anti lag redstone
+redstone:
+  ativado: false
+  mundos: []
+  # Mudancas de sinal de redstone permitidas por chunk a cada segundo.
+  # Passou disso, a redstone daquele chunk fica parada por 'pausa-segundos'.
+  ativacoes-por-segundo: 300
+  pausa-segundos: 10
+  avisar-staff: true
+
+# ============================================================================
+#  SPAWN E NOVATOS
+# ============================================================================
+
+# ----------------------------------------------------------- Spawn aleatorio
+spawn-aleatorio:
+  ativado: false
+  # Mundo do spawn. Vazio = mundo principal.
+  mundo: ''
+  centro-x: 0
+  centro-z: 0
+  # O jogador nasce entre estes dois raios (blocos) a partir do centro.
+  raio-minimo: 0
+  raio-maximo: 1000
+  # Usar na primeira entrada no servidor.
+  primeira-entrada: true
+  # Usar ao renascer sem cama nem ancora.
+  ao-renascer: true
+  # Quantas posicoes tentar ate achar chao seguro.
+  tentativas: 20
+
+# ------------------------------------------------------- Protecao de novato
+protecao-de-novato:
+  ativado: false
+  mundos: []
+  # Minutos de protecao contra jogadores na primeira entrada (conta so o
+  # tempo online). 0 = sem protecao de primeira entrada.
+  minutos: 10
+  # Segundos de protecao depois de cada renascimento. 0 = nenhuma.
+  apos-renascer-segundos: 0
+  # A protecao acaba se o novato atacar outro jogador.
+  acaba-ao-atacar: true
+  # Tambem protege de explosoes (cristal, ancora, cama, TNT).
+  proteger-de-explosoes: true
+  # Mostra o tempo restante na barra de acao.
+  mostrar-barra: true
+
+# --------------------------------------------------------------- Kit inicial
+# Os itens do kit ficam em dados/kit.yml: monte o kit no seu inventario e
+# use "Salvar meu inventario" no menu (ou /staranarquia kit salvar).
+kit-inicial:
+  ativado: false
+  # Entregar tambem a cada renascimento.
+  ao-renascer: false
+  # Comandos rodados pelo console na primeira entrada. {jogador} = nick.
+  # Ex.: kit inicial de outro plugin: 'kit novato {jogador}'
+  comandos: []
+
+# ============================================================================
+#  VIDA NO SERVIDOR
+# ============================================================================
+
+# ---------------------------------------------------------------------- /kill
+kill:
+  ativado: true
+  # Espera (segundos) entre um /kill e outro. 0 = sem espera.
+  cooldown: 0
+  # Bloqueia o /kill por N segundos depois de levar dano de jogador
+  # (evita fugir da morte). 0 = nunca bloqueia.
+  bloquear-em-combate: 0
+
+# -------------------------------------------------------- Mensagens de morte
+# Os textos ficam no mensagens.yml (secao 'mortes').
+mensagens-de-morte:
+  ativado: false
+  mundos: []
+  # Raio (blocos) de quem ve a mensagem. 0 = servidor inteiro.
+  raio: 0
+  # Mostra o nome do item usado ({arma}).
+  mostrar-arma: true
+
+# -------------------------------------------------------------- Estatisticas
+# Kills, mortes, sequencia e kills por cristal/ancora. Placeholders:
+# %staranarquia_kills%, _mortes, _kdr, _sequencia, _maior_sequencia,
+# _kills_cristal, _kills_ancora, _protecao, _top_kills_<1-10>_nome/_valor
+estatisticas:
+  ativado: true
+  mundos: []
+  # Anuncia a sequencia de kills a cada N kills seguidas. 0 = nao anuncia.
+  anunciar-sequencia-a-cada: 5
+  # Com o StarRankMortes instalado, nao anuncia sequencias (ele ja anuncia).
+  respeitar-starrankmortes: true
+  # Kill repetida no mesmo jogador dentro deste tempo (segundos) nao conta.
+  # 0 = conta sempre. Evita farm de kill entre amigos.
+  kill-repetida-segundos: 60
+  # Envia kills, mortes e sequencias ao StarTops (se instalado).
+  enviar-ao-startops: true
+
+# --------------------------------------------------- /tell, /r e /ignorar
+privado:
+  ativado: false
+  # Com o StarChat instalado este modulo fica desligado (ele ja tem
+  # /tell, /r e /ignorar).
+  desligar-com-starchat: true
+  # Quem voce ignora tambem some do seu chat publico.
+  ignorar-tambem-no-chat: true
+
+# ---------------------------------------------------- TPS e modo panico
+tps:
+  ativado: true
+  # Avisa a staff quando o TPS (media de 1 minuto) cai abaixo disto.
+  aviso-abaixo: 15.0
+  # Intervalo minimo entre dois avisos (segundos).
+  aviso-intervalo: 60
+  panico:
+    # Modo panico: acoes automaticas quando o TPS despenca.
+    ativado: false
+    # Entra quando o TPS (media de 10 s) fica abaixo disto ...
+    entrar-abaixo: 12.0
+    # ... por este tempo (segundos).
+    entrar-apos: 10
+    # Sai quando o TPS volta acima disto por 'sair-apos' segundos.
+    sair-acima: 17.0
+    sair-apos: 30
+    # Velocidade maxima da elytra durante o panico (blocos/s). 0 = nao muda.
+    elytra-velocidade-maxima: 20
+    # Limpa itens no chao, flechas e orbes de experiencia ao entrar.
+    limpar-itens-no-chao: true
+    # Limpa mobs hostis sem nome ao entrar.
+    limpar-mobs: false
+    # Pausa toda a redstone enquanto durar.
+    pausar-redstone: true
+    # Impede nascer Wither enquanto durar.
+    bloquear-wither: true
+    # Anuncia a entrada e a saida para todos.
+    anunciar: true
+    # Comandos do console ao entrar e ao sair.
+    comandos-ao-entrar: []
+    comandos-ao-sair: []
+
+# ============================================================================
+#  COMANDOS DOS JOGADORES
+# ============================================================================
+# Nome e apelidos de cada comando. Lista vazia = o comando nao e registrado.
+# O comando so responde com o modulo dele ligado.
+comandos:
+  # true = toma o nome mesmo que outro plugin (ou o jogo) ja use, e devolve
+  # o original quando o StarAnarquia desliga.
+  assumir: true
+  kill: [kill, suicidio]
+  tell: [tell, msg, w, pm]
+  responder: [r, responder]
+  ignorar: [ignorar, ignore]
+  protecao: [protecao]
+  estatisticas: [stats, kd, estatisticas]
+  topkills: [topkills, topk]
