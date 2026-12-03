@@ -1,0 +1,126 @@
+# ==========================================================================
+#  StarFarmXP - mensagens
+# --------------------------------------------------------------------------
+#  Cores: &a, &l... e hex &#RRGGBB (1.16+). {prefixo} poe o prefixo onde voce
+#  quiser; sem ele, a mensagem de uma linha ja sai com o prefixo na frente.
+#  Mensagem vazia ('') nao e enviada: e assim que se desliga um aviso.
+#  Mensagem de varias linhas: use o bloco | do YAML (cada linha sai sozinha).
+#  Titulos: "titulo<nl>subtitulo".
+#  Aceita placeholders do PlaceholderAPI, quando ele esta instalado.
+# ==========================================================================
+
+Versao do modelo: 1
+
+Prefixo: '&#7CB342&lFARM&#FFD54F&lXP &8» &7'
+
+Geral:
+  Sem permissao: '&cVoce nao tem permissao para isso.'
+  So jogador: '&cSo um jogador pode usar isso.'
+  Inativo: '&cO StarFarmXP esta inativo (veja o console: provavelmente o banco de dados nao abriu).'
+  Subcomando desconhecido: '&cNao conheco esse comando. Use &f/{comando} ajuda&c.'
+  Uso: '&cUse: &f{uso}'
+  Jogador offline: '&cO jogador &f{jogador} &cnao esta online.'
+
+# --------------------------------------------------------------------------
+#  Ganho de XP em cada colheita (onde aparece: Avisos.Ganho no config.yml)
+#  {xp} {planta} {combo} {extra} = os pedacos de combo e booster abaixo
+# --------------------------------------------------------------------------
+Ganho:
+  Texto: '&a+{xp} XP &8• &f{planta}{extra}'
+  Titulo: '&a+{xp} XP<nl>&7{planta}'
+  Extra combo: ' &8• &6Combo x{combo} &7(+{bonus}%)'
+  Extra booster: ' &8• &dBooster {multiplicador}x'
+
+Critico:
+  Titulo: '&6&lCOLHEITA CRITICA!<nl>&e+{xp} XP &7({multiplicador}x)'
+  Chat: ''
+
+Maestria:
+  Subiu: '&aSua maestria em {planta} &asubiu para o nivel &f{nivel}&a! &7(+{bonus}% de XP nela)'
+  Desligada: '&cA maestria esta desligada neste servidor.'
+  Vazia: '&7Voce ainda nao colheu nada. Bora para a plantacao!'
+  Cabecalho: '&a&lSua maestria por planta:'
+  Linha: ' &8• {planta} &7nivel &f{nivel} &8(&7{colheitas}/{proximo}&8) &a+{bonus}%'
+  Linha maxima: ' &8• {planta} &7nivel &6&lMAX &8(&7{colheitas}&8) &a+{bonus}%'
+
+Limite:
+  Atingido: '&cVoce chegou no limite de &f{limite} XP &cpor hora colhendo. Volta a ganhar em &f{tempo}&c.'
+
+Booster:
+  Geral ligado: '&d&lBOOSTER! &fXP das plantacoes em &d{multiplicador}x &fpor &d{tempo}&f. Bora colher!'
+  Geral acabou: '&7O booster de XP das plantacoes acabou.'
+  Pessoal ligado: '&dVoce ganhou um booster de &f{multiplicador}x &dno XP das plantacoes por &f{tempo}&d!'
+  Pessoal acabou: '&7Seu booster de XP das plantacoes acabou.'
+  Geral confirmado: '&aBooster geral de &f{multiplicador}x &aligado por &f{tempo}&a.'
+  Pessoal confirmado: '&aBooster de &f{multiplicador}x &adado para &f{jogador} &apor &f{tempo}&a.'
+  Geral parado: '&7Booster geral parado.'
+  Pessoal parado: '&7Booster de &f{jogador} &7parado.'
+  Nenhum: '&cNao ha booster ligado para parar.'
+  Multiplicador invalido: '&cO multiplicador tem que ser maior que 1 e no maximo &f{maximo}&c.'
+  Tempo invalido: '&cTempo invalido: &f{valor}&c. Exemplos: &f30m&c, &f1h&c, &f1h30m&c, &f2d&c.'
+
+Status:
+  Texto: |-
+    &8&m
+    &a&lStarFarmXP &8- &f{jogador}
+    &7Colheitas: &f{colheitas} &8| &7XP ganho: &a{xp}
+    &7Colheitas criticas: &e{criticos} &8| &7Maior combo: &6{maior_combo}
+    &7Combo agora: &6{combo}
+    &7Bonus da ferramenta: &f+{bonus_ferramenta}% &8| &7Bonus VIP: &f+{bonus_vip}%
+    &7Booster: &d{booster} &8| &7Limite da hora: &f{limite}
+    &7Veja tambem: &f/farmxp maestria &7e &f/farmxp top
+    &8&m
+  Sem limite: 'sem limite'
+  Sem booster: 'nenhum'
+
+Top:
+  Cabecalho xp: '&a&lTop XP das plantacoes:'
+  Cabecalho colheitas: '&a&lTop colheitas:'
+  Vazio: '&7Ninguem colheu ainda (o top atualiza a cada 5 minutos).'
+  Linha: ' &e{posicao}. &f{jogador} &8- &a{valor}'
+
+Admin:
+  Recarregado: '&aArquivos recarregados. &f{plantas} &aplantacao(oes) dando XP.'
+  Nunca colheu: '&cNao achei &f{jogador} &cnas estatisticas (ele nunca colheu).'
+  Zerado: '&7Estatisticas e maestria de &f{jogador} &7zeradas.'
+  Ver: |-
+    &a&l{jogador}&7: &f{colheitas} &7colheitas, &a{xp} XP&7, &e{criticos} &7criticas, maior combo &6{maior_combo}
+
+Entrada:
+  Como cancelar: '&8(Digite &7cancelar &8para desistir.)'
+  Tempo esgotado: '&cTempo esgotado. Nada foi alterado.'
+  Cancelado: '&7Cancelado.'
+
+Editor:
+  Digite: '&eDigite no chat o novo valor de &f{campo}&e. &7(Atual: &f{atual}&7)'
+  Nova planta: '&eDigite no chat o nome (id) da nova planta. &7Ex.: &fcogumelo_vermelho'
+  Novo bonus: '&eDigite a permissao e o bonus em %. &7Ex.: &fstarfarmxp.bonus.elite 75'
+  Booster: '&eDigite o multiplicador e o tempo. &7Ex.: &f2.5 45m &7ou &f2 1h30m'
+
+Etiquetas:
+  Dia: 'd'
+  Hora: 'h'
+  Minuto: 'min'
+  Segundo: 's'
+
+# --------------------------------------------------------------------------
+#  Ajuda: montada da lista real de comandos. Cada um tem a sua linha aqui;
+#  deixe vazia ('') para esconder um comando da ajuda.
+# --------------------------------------------------------------------------
+Ajuda:
+  Cabecalho: '&a&lStarFarmXP &8- &7comandos'
+  Cabecalho admin: '&a&lStarFarmXP &8- &7comandos da staff'
+  Linha: ' &f/{comando} &8- &7{descricao}'
+  Jogador:
+    status: 'Suas colheitas, XP ganho e bonus de agora'
+    maestria: 'Seu nivel de maestria em cada planta'
+    top: 'Quem mais ganhou XP (ou mais colheu)'
+    ajuda: 'Esta lista'
+  Admin:
+    menu: 'Menu para configurar tudo em jogo'
+    booster: 'Liga um booster de XP (todos ou um jogador)'
+    pararbooster: 'Para o booster geral ou o de um jogador'
+    ver: 'Estatisticas e maestria de um jogador'
+    zerar: 'Zera as estatisticas e a maestria de um jogador'
+    recarregar: 'Le de novo os arquivos de configuracao'
+    ajuda: 'Esta lista'

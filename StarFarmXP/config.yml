@@ -1,0 +1,153 @@
+# ============================================================
+#  StarFarmXP - XP de experiencia ao colher plantacoes
+# ============================================================
+#  Quase tudo daqui tambem se muda EM JOGO, sem abrir arquivo:
+#    /farmxpadmin menu
+#  As plantacoes ficam no plantas.yml.
+# ============================================================
+
+# Nao mexa: e por este numero que o plugin sabe completar o arquivo
+# numa atualizacao sem perder o que voce personalizou.
+Versao do modelo: 1
+
+# Mostra no console os detalhes de erros (deixe desligado no dia a dia).
+Debug: false
+
+# ------------------------------------------------------------
+#  Banco de dados (estatisticas, maestria e top)
+# ------------------------------------------------------------
+Banco:
+  # SQLITE (arquivo na pasta do plugin) ou MYSQL (para rede de servidores)
+  Tipo: SQLITE
+  Host: localhost
+  Porta: 3306
+  Nome: minecraft
+  Usuario: root
+  Senha: ''
+  Prefixo: starfarmxp_
+
+# ------------------------------------------------------------
+#  Como o XP chega no jogador
+# ------------------------------------------------------------
+Entrega:
+  # ORBE_NO_BLOCO   -> a bolinha de XP nasce na plantacao (como no vanilla;
+  #                    o encantamento Remendo conserta os itens sozinho)
+  # ORBE_NO_JOGADOR -> a bolinha nasce no pe do jogador e e pega na hora
+  # DIRETO          -> o XP vai direto para a barra, sem bolinha
+  Modo: ORBE_NO_BLOCO
+  # So no modo DIRETO: o XP passa antes pelos itens com Remendo (mao e
+  # armadura), do mesmo jeito que a bolinha faria.
+  Consertar com Remendo: true
+  # Quem esta no criativo ou no espectador nao ganha XP colhendo.
+  Ignorar criativo: true
+
+# ------------------------------------------------------------
+#  Avisos, sons e particulas
+# ------------------------------------------------------------
+Avisos:
+  # Onde aparece o "+3 XP" de cada colheita:
+  # ACTIONBAR, CHAT, TITULO ou NENHUM
+  Ganho: ACTIONBAR
+  # Formato: SOM;volume;tom  (vazio = sem som). Vale o nome novo ou o antigo.
+  Sons:
+    Ganho: 'ENTITY_EXPERIENCE_ORB_PICKUP;0.3;1.4'
+    Critico: 'ENTITY_PLAYER_LEVELUP;0.8;1.6'
+    Combo: 'BLOCK_NOTE_BLOCK_PLING;0.7;1.8'
+    Maestria: 'UI_TOAST_CHALLENGE_COMPLETE;0.8;1'
+    Limite: 'ENTITY_VILLAGER_NO;0.8;1'
+    Clique: 'UI_BUTTON_CLICK;0.5;1'
+    Erro: 'ENTITY_VILLAGER_NO;0.6;1'
+  Particulas:
+    Ativar: true
+    Ganho: HAPPY_VILLAGER
+    Critico: FIREWORK
+
+# ------------------------------------------------------------
+#  Mundos
+# ------------------------------------------------------------
+Mundos:
+  # LISTA_NEGRA  -> da XP em todos os mundos, MENOS nos da lista
+  # LISTA_BRANCA -> da XP SO nos mundos da lista
+  Modo: LISTA_NEGRA
+  Lista: []
+
+# ------------------------------------------------------------
+#  Combo: colher sem parar aumenta o XP
+# ------------------------------------------------------------
+Combo:
+  Ativar: true
+  # Segundos sem colher ate o combo zerar.
+  Janela: 4
+  # A cada quantas colheitas seguidas o combo sobe um nivel.
+  A cada: 10
+  # XP a mais (%) por nivel de combo, e o maximo que ele chega.
+  Bonus por nivel: 5
+  Bonus maximo: 50
+
+# ------------------------------------------------------------
+#  Colheita critica: de vez em quando o XP sai multiplicado
+# ------------------------------------------------------------
+Critico:
+  Ativar: true
+  # Chance (%) de cada colheita ser critica.
+  Chance: 3
+  Multiplicador: 3
+
+# ------------------------------------------------------------
+#  Maestria: quanto mais o jogador colhe uma planta, mais XP ela da
+# ------------------------------------------------------------
+Maestria:
+  Ativar: true
+  # Colheitas da mesma planta para subir um nivel de maestria nela.
+  Colheitas por nivel: 250
+  # XP a mais (%) por nivel, e o nivel maximo.
+  Bonus por nivel: 2
+  Nivel maximo: 25
+
+# ------------------------------------------------------------
+#  Ferramentas
+# ------------------------------------------------------------
+Ferramentas:
+  # So ganha XP quem colhe com uma enxada na mao.
+  Exigir enxada: false
+  # XP a mais (%) por ferramenta na mao (nome do item, de qualquer versao).
+  Bonus:
+    WOODEN_HOE: 0
+    STONE_HOE: 5
+    IRON_HOE: 10
+    GOLDEN_HOE: 15
+    DIAMOND_HOE: 20
+    NETHERITE_HOE: 30
+  # XP a mais (%) por nivel de Fortuna na ferramenta.
+  Fortuna por nivel: 5
+
+# ------------------------------------------------------------
+#  Bonus por permissao (VIPs)
+# ------------------------------------------------------------
+Multiplicadores:
+  # permissao: XP a mais (%). Vale o MAIOR que o jogador tiver.
+  # De a permissao por extenso no seu plugin de permissoes: o '*' da
+  # staff nao conta, senao todo admin testaria com o maior bonus.
+  Por permissao:
+    starfarmxp.bonus.vip: 25
+    starfarmxp.bonus.mvp: 50
+
+# ------------------------------------------------------------
+#  Limites
+# ------------------------------------------------------------
+Limites:
+  # XP maximo que um jogador ganha colhendo a cada hora (0 = sem limite).
+  # Quem tem starfarmxp.semlimite (por extenso) nao tem limite.
+  XP por hora: 0
+
+# ------------------------------------------------------------
+#  Booster (/farmxpadmin booster)
+# ------------------------------------------------------------
+Booster:
+  # Maior multiplicador aceito no comando e no menu.
+  Maximo: 10
+  # Avisa todo o servidor quando um booster geral liga e acaba.
+  Anunciar: true
+
+# Milissegundos minimos entre dois cliques nos menus.
+Intervalo entre cliques: 150
