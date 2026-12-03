@@ -1,0 +1,224 @@
+# ============================================================================
+#  StarMinionsV2 - config geral
+#  Quase tudo daqui tambem se edita no jogo: /minionsadmin editor -> Config.
+#  Os tipos de minion ficam na pasta minions/ (um arquivo por tipo).
+# ============================================================================
+Versao do modelo: 1
+Debug: false
+
+# SQLITE (arquivo local) ou MYSQL.
+Banco:
+  Tipo: SQLITE
+  Host: localhost
+  Porta: 3306
+  Banco: minecraft
+  Usuario: root
+  Senha: ''
+  Prefixo: 'starminionsv2_'
+
+# Economia padrao: vault, ou o id de uma moeda do StarEconomia.
+Economia: vault
+
+Colocar:
+  # Blocos entre dois minions.
+  Distancia minima: 2
+  # Pergunta aos plugins de terreno se o jogador pode construir ali.
+  Respeitar protecoes: true
+  Mundos bloqueados: []
+
+Limites:
+  # Minions por jogador. -1 = sem limite.
+  Padrao: 5
+  # Quem tem a permissao pode colocar ate o numero (vale o maior).
+  Por permissao:
+    - "starminionsv2.limite.vip 10"
+    - "starminionsv2.limite.mvp 15"
+    - "starminionsv2.limite.elite 25"
+
+Funcionamento:
+  # Os minions trabalham com o dono offline.
+  Dono offline: true
+  Producao offline:
+    # Chunk descarregado: quando volta, o minion recebe de uma vez o que
+    # teria produzido (sem mexer no mundo).
+    Ativar: true
+    Porcentagem: 100
+    Maximo de horas: 12
+    # Conta o tempo com o servidor desligado como producao offline.
+    Contar servidor desligado: false
+  Modo leve:
+    # Sem jogador por perto o minion trabalha sem mexer no mundo (zero lag).
+    Ativar: true
+    Distancia: 48
+  # Teto de acoes por volta (meio segundo); o resto fica para a proxima.
+  Acoes por tique: 40
+  # PARAR (para e avisa), CHAO (solta ao lado) ou PERDER (descarta).
+  Estoque cheio: PARAR
+  # Bau encostado no minion recebe o que nao cabe no estoque.
+  Bau ao lado: true
+  # Intervalo menor por permissao (porcentagem; vale a maior).
+  Reducao por permissao:
+    - "starminionsv2.rapido.vip 10"
+    - "starminionsv2.rapido.mvp 20"
+
+Venda:
+  # Vazio = a economia de cima.
+  Moeda: ''
+  # Porcentagem a mais na venda por permissao (vale a maior).
+  Bonus por permissao:
+    - "starminionsv2.venda.vip 10"
+    - "starminionsv2.venda.mvp 25"
+  # Segundos entre os resumos da venda automatica no chat (0 desliga).
+  Resumo da venda automatica: 60
+
+Evoluir:
+  # Os itens do custo podem sair do estoque do proprio minion.
+  Usar estoque do minion: true
+
+Combustivel:
+  # Quantas unidades do mesmo combustivel podem ficar empilhadas (0 = sem teto).
+  Maximo empilhado: 64
+
+Aprimoramentos:
+  # Permite dois aprimoramentos iguais no mesmo minion.
+  Repetir o mesmo: false
+
+Perks:
+  # Perks por minion (0 = sem teto).
+  Maximo por minion: 0
+  # Os perks com preco aparecem tambem na loja, como item.
+  Vender item na loja: true
+
+Guardar:
+  # Shift + clique direito no minion guarda direto (sem abrir o menu).
+  Com shift e clique: false
+  # Ao guardar, o que nao couber no inventario cai no chao.
+  Sobra no chao: true
+
+Renomear:
+  Maximo de letras: 32
+
+Amigos:
+  Maximo: 10
+  # O que os amigos podem fazer: ABRIR, COLETAR, VENDER, COMBUSTIVEL,
+  # APRIMORAMENTOS, EVOLUIR (ou * para tudo).
+  Podem:
+    - ABRIR
+    - COLETAR
+    - COMBUSTIVEL
+
+Mobs:
+  # Jogadores podem bater nos mobs dos minions.
+  Jogador pode bater: false
+
+Falas:
+  Ativar: true
+  # Segundos que o balao fica em cima do minion.
+  Duracao: 4
+  Mandar no chat do dono: false
+  # Fala solta a cada N segundos (0 desliga).
+  Aleatoria a cada: 240
+  Formato do balao: '&f“{fala}&f”'
+  Saudacao:
+    # O minion cumprimenta o dono que chega perto.
+    Distancia: 5
+    Intervalo: 180
+
+Visual:
+  Animacao: true
+  Distancia da animacao: 32
+  Particulas de trabalho: true
+  Particula da area: HAPPY_VILLAGER
+  # Esconde a linha com {estado} enquanto o minion trabalha normalmente.
+  Esconder estado quando trabalhando: true
+  Tamanho da barra: 10
+  Barra cheia: '&a|'
+  Barra vazia: '&7|'
+  # Linhas do holograma quando o tipo nao define as suas.
+  Holograma padrao:
+    - '{nome} &7{nivel_romano}'
+    - '&f{estoque}&7/&f{estoque_max} {barra_estoque}'
+    - '{estado}'
+
+Menus:
+  # Distancia maxima para abrir o painel pela lista (sem a permissao de painel remoto).
+  Distancia do painel: 8
+  Intervalo entre cliques: 150
+
+Item do minion:
+  Nome: '{nome} &7{nivel_romano}'
+  Lore:
+    - '{descricao}'
+    - ''
+    - ' &7Nivel: &e{nivel_romano} &8(max. {nivel_max_romano})'
+    - ' &7Trabalho: &f{trabalho}'
+    - ' &7Intervalo: &f{intervalo}s'
+    - ' &7Estoque: &f{estoque_max}'
+    - ' &7Area: &f{area}'
+    - ' &7Aprimoramentos: &f{slots}'
+    - '{extras}'
+    - ''
+    - '&eClique direito num bloco para colocar.'
+  # Entra no lugar de {extras} quando o item ja foi um minion colocado.
+  Linhas de usado:
+    - ' &7Skin: &f{skin}'
+    - ' &7Produziu: &f{produzido} itens'
+
+# Como aparecem os itens de combustivel, aprimoramento, skin e perk.
+# Variaveis: {nome} {id} {duracao} {tipos} {nivel_minimo} {efeitos}; {descricao} vira as linhas do item.
+Item extra:
+  COMBUSTIVEL:
+    Nome: '{nome}'
+    Lore:
+      - '{descricao}'
+      - ''
+      - ' &7Efeitos: &f{efeitos}'
+      - ' &7Duracao: &f{duracao}'
+      - ' &7Serve para: &f{tipos}'
+      - ''
+      - '&8Combustivel de minion'
+      - '&eClique no minion ou arraste no painel.'
+  APRIMORAMENTO:
+    Nome: '{nome}'
+    Lore:
+      - '{descricao}'
+      - ''
+      - ' &7Efeitos: &f{efeitos}'
+      - ' &7Serve para: &f{tipos}'
+      - ' &7Nivel minimo: &f{nivel_minimo}'
+      - ''
+      - '&8Aprimoramento de minion'
+      - '&eClique no minion ou arraste no painel.'
+  SKIN:
+    Nome: '{nome}'
+    Lore:
+      - '{descricao}'
+      - ''
+      - ' &7Serve para: &f{tipos}'
+      - ''
+      - '&8Skin de minion'
+      - '&eClique no minion para liberar e vestir.'
+  PERK:
+    Nome: '{nome}'
+    Lore:
+      - '{descricao}'
+      - ''
+      - ' &7Efeitos: &f{efeitos}'
+      - ' &7Serve para: &f{tipos}'
+      - ' &7Nivel minimo: &f{nivel_minimo}'
+      - ''
+      - '&8Perk permanente de minion'
+      - '&eClique no minion para aplicar.'
+
+# Formato: SOM;volume;tom (vazio = sem som).
+Sons:
+  Clique: 'UI_BUTTON_CLICK;0.6;1.2'
+  Erro: 'ENTITY_VILLAGER_NO;0.8;1'
+  Pagina: 'ITEM_BOOK_PAGE_TURN;0.8;1'
+  Colocar: 'ENTITY_ITEM_PICKUP;0.8;0.6'
+  Guardar: 'ENTITY_ITEM_PICKUP;0.8;0.8'
+  Evoluir: 'ENTITY_PLAYER_LEVELUP;0.8;1.2'
+  Vender: 'ENTITY_EXPERIENCE_ORB_PICKUP;0.8;1'
+  Colocar item: 'BLOCK_ANVIL_USE;0.4;1.6'
+  Comprar: 'ENTITY_PLAYER_LEVELUP;0.6;1.6'
+  Trabalho: ''

@@ -1,0 +1,712 @@
+# ============================================================================
+#  StarMinionsV2 - menus
+#
+#  Cada tela tem: Titulo, Linhas, Enfeite (vidro de fundo), Slots (onde entra
+#  o conteudo com paginas) e Itens (botoes fixos).
+#
+#  Botao: Slot ou Slots, Material, Nome, Lore, Brilho, Quantidade,
+#         Textura (cabeca: Value base64, URL ou hash) ou Dono (nick),
+#         Permissao, Esconder sem permissao, Condicao e Acoes.
+#  Condicao: um nome ou uma lista; '!' na frente nega (ex.: '!maximo').
+#  Acoes: uma por linha; [esquerdo] [direito] [shift] [shift_esquerdo]
+#         [shift_direito] [meio] [q] na frente limitam ao clique.
+#         Comuns: voltar, fechar, anterior, proxima, atualizar, meus_minions,
+#         loja, skins, amigos, comando <cmd>, console <cmd>, mensagem <texto>,
+#         som <SOM;vol;tom>.
+# ============================================================================
+Versao do modelo: 1
+
+# ---------------------------------------------------------------- painel do minion
+# Variaveis: todas do minion ({nome} {nivel_romano} {estoque} {estoque_max}
+# {barra_estoque} {estado} {intervalo} {velocidade} {multiplicador} {area}
+# {cofre} {xp} {combustivel} {combustivel_tempo} {skin} {perks} {producao_hora}
+# {prox_nivel_romano} {prox_intervalo} {prox_estoque} {prox_raio} {prox_slots}...)
+# mais {custo_dinheiro}; nas lores, {custo} e {lista_perks} viram varias linhas.
+# Condicoes: dono, gerenciar, maximo, tem_combustivel, tem_xp, tem_cofre,
+#            holograma, falas, renomear, tem_skins, tem_perks, estoque_cheio.
+# Acoes: estoque, evoluir, coletar, vender, coletar_xp, coletar_cofre, skins,
+#        perks, tirar_combustivel, holograma, falas, area, renomear, guardar.
+Minion:
+  Titulo: '&8{nome} &8{nivel_romano}'
+  Linhas: 6
+  Enfeite:
+    Ativar: true
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Linha de custo: ' &8- {cor}{quantidade}x {item} &7({tem}/{quantidade})'
+  Linha de perk: ' &8- &d{perk}'
+  Informacao:
+    Slot: 4
+    Nome: '{nome} &7{nivel_romano}'
+    Lore:
+      - '&7{trabalho}'
+      - ''
+      - ' &7Estado: {estado}'
+      - ' &7Intervalo: &f{intervalo}s &8({velocidade})'
+      - ' &7Producao: &f{producao_hora}&7/h'
+      - ' &7Area: &f{area}'
+      - ' &7Estoque: &f{estoque}&7/&f{estoque_max}'
+      - ' &7Skin: &f{skin}'
+      - ''
+      - ' &7Produziu: &f{produzido} &7| Vendido: &f{vendido}'
+      - ' &7Dono: &f{dono}'
+  Combustivel:
+    Slot: 19
+    Vazio:
+      Material: RED_STAINED_GLASS_PANE
+      Nome: '&cSem combustivel'
+      Lore:
+        - '&7O minion trabalha no ritmo normal.'
+        - ''
+        - '&eClique com um combustivel do seu'
+        - '&einventario para colocar.'
+    Com combustivel:
+      Lore:
+        - ''
+        - ' &7Restante: &f{combustivel_tempo}'
+        - ' &7Unidades: &f{combustivel_qtd}'
+        - ''
+        - '&cClique para retirar.'
+  Aprimoramentos:
+    Slots: [21, 22, 23, 24, 25]
+    Bloqueado:
+      Material: BLACK_STAINED_GLASS_PANE
+      Nome: '&8Slot {slot} bloqueado'
+      Lore:
+        - '&7Libera no nivel &e{nivel_libera_romano}&7.'
+    Vazio:
+      Material: WHITE_STAINED_GLASS_PANE
+      Nome: '&fSlot {slot} livre'
+      Lore:
+        - '&7Clique com um aprimoramento do'
+        - '&7seu inventario para colocar.'
+    Ocupado:
+      Lore adicional:
+        - ''
+        - '&cClique para retirar.'
+  Itens:
+    rotulo_combustivel:
+      Slot: 10
+      Material: COAL
+      Nome: '&6Combustivel'
+      Lore:
+        - '&7Acelera o minion enquanto dura.'
+        - '&7Comida, carvao, lava e mais.'
+    rotulo_aprimoramentos:
+      Slot: 14
+      Material: REDSTONE
+      Nome: '&bAprimoramentos'
+      Lore:
+        - '&7Mais estoque, compactador, venda'
+        - '&7automatica... Os slots liberam'
+        - '&7conforme o minion evolui.'
+    estoque:
+      Slot: 28
+      Material: CHEST
+      Nome: '&eEstoque'
+      Lore:
+        - ' &f{estoque}&7/&f{estoque_max}'
+        - ' {barra_estoque}'
+        - ''
+        - '&eClique para abrir.'
+    coletar:
+      Slot: 30
+      Material: HOPPER
+      Nome: '&aColetar tudo'
+      Lore:
+        - '&7Leva o estoque, a XP e o cofre.'
+        - ''
+        - '&aEsquerdo &7coletar'
+        - '&6Direito &7vender o estoque'
+      Acoes:
+        - '[direito] vender'
+        - 'coletar'
+    estoque_cheio:
+      Slot: 30
+      Material: HOPPER
+      Brilho: true
+      Condicao: estoque_cheio
+      Nome: '&c&lColetar tudo &7(cheio!)'
+      Lore:
+        - '&7O minion parou: o estoque encheu.'
+        - ''
+        - '&aEsquerdo &7coletar'
+        - '&6Direito &7vender o estoque'
+      Acoes:
+        - '[direito] vender'
+        - 'coletar'
+    evoluir:
+      Slot: 32
+      Material: EXPERIENCE_BOTTLE
+      Condicao: '!maximo'
+      Nome: '&aEvoluir para o nivel &e{prox_nivel_romano}'
+      Lore:
+        - ' &7Intervalo: &f{intervalo}s &8-> &a{prox_intervalo}s'
+        - ' &7Estoque: &f{estoque_max} &8-> &a{prox_estoque}'
+        - ' &7Area: &f{raio} &8-> &a{prox_raio}'
+        - ' &7Aprimoramentos: &f{slots} &8-> &a{prox_slots}'
+        - ''
+        - '&7Custo:'
+        - ' &8- &f{custo_dinheiro}'
+        - '{custo}'
+        - ''
+        - '&eClique para evoluir.'
+      Acoes:
+        - 'evoluir'
+    maximo:
+      Slot: 32
+      Material: NETHER_STAR
+      Condicao: maximo
+      Nome: '&6Nivel maximo'
+      Lore:
+        - '&7Este minion ja esta no topo.'
+    skins:
+      Slot: 34
+      Material: LEATHER_CHESTPLATE
+      Condicao: [gerenciar, tem_skins]
+      Nome: '&dSkins'
+      Lore:
+        - ' &7Atual: &f{skin}'
+        - ''
+        - '&eClique para trocar o visual.'
+      Acoes:
+        - 'skins'
+    xp:
+      Slot: 37
+      Material: EXPERIENCE_BOTTLE
+      Condicao: tem_xp
+      Nome: '&aExperiencia guardada'
+      Lore:
+        - ' &f{xp} &7de XP'
+        - ''
+        - '&eClique para coletar.'
+      Acoes:
+        - 'coletar_xp'
+    cofre:
+      Slot: 38
+      Material: GOLD_INGOT
+      Condicao: tem_cofre
+      Nome: '&6Cofre'
+      Lore:
+        - ' &f{cofre}'
+        - ''
+        - '&eClique para coletar.'
+      Acoes:
+        - 'coletar_cofre'
+    perks:
+      Slot: 40
+      Material: NETHER_STAR
+      Condicao: [gerenciar, tem_perks]
+      Nome: '&dPerks'
+      Lore:
+        - '&7Melhorias permanentes deste minion:'
+        - '{lista_perks}'
+        - ''
+        - '&eClique para ver todos.'
+      Acoes:
+        - 'perks'
+    holograma:
+      Slot: 42
+      Material: NAME_TAG
+      Condicao: gerenciar
+      Nome: '&bHolograma: {holograma}'
+      Lore:
+        - '&eClique para ligar/desligar.'
+      Acoes:
+        - 'holograma'
+    falas:
+      Slot: 43
+      Material: WRITABLE_BOOK
+      Condicao: gerenciar
+      Nome: '&bFalas: {falas}'
+      Lore:
+        - '&7O minion comenta o que acontece.'
+        - '&eClique para ligar/desligar.'
+      Acoes:
+        - 'falas'
+    area:
+      Slot: 45
+      Material: COMPASS
+      Nome: '&aVer area'
+      Lore:
+        - '&7Mostra a area de trabalho ({area}).'
+      Acoes:
+        - 'area'
+    renomear:
+      Slot: 46
+      Material: NAME_TAG
+      Condicao: [dono, renomear]
+      Nome: '&eRenomear'
+      Lore:
+        - '&7Da um nome so deste minion.'
+      Acoes:
+        - 'renomear'
+    amigos:
+      Slot: 48
+      Material: PLAYER_HEAD
+      Condicao: dono
+      Nome: '&aAmigos'
+      Lore:
+        - '&7Quem pode ajudar nos seus minions.'
+      Acoes:
+        - 'amigos'
+    fechar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cFechar'
+      Acoes:
+        - 'fechar'
+    todos:
+      Slot: 50
+      Material: BOOK
+      Nome: '&eMeus minions'
+      Lore:
+        - '&7Todos os seus minions ({minions}/{limite}).'
+      Acoes:
+        - 'meus_minions'
+    guardar:
+      Slot: 53
+      Material: BARRIER
+      Condicao: gerenciar
+      Nome: '&cGuardar minion'
+      Lore:
+        - '&7Volta para o seu inventario com'
+        - '&7nivel, skin, combustivel e extras.'
+      Acoes:
+        - 'guardar'
+
+# ---------------------------------------------------------------- estoque
+# Item: {item} {material} {quantidade} {preco} {total}. Tela: {valor_total} + do minion.
+# Esquerdo coleta o item, direito vende o item.
+Estoque:
+  Titulo: '&8Estoque de {nome}'
+  Linhas: 6
+  Enfeite:
+    Ativar: true
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+  Item:
+    Nome: '&f{item}'
+    Lore:
+      - ' &7Quantidade: &f{quantidade}'
+      - ' &7Preco: &f{preco} &7(total &f{total}&7)'
+      - ''
+      - '&aEsquerdo &7coletar'
+      - '&6Direito &7vender'
+  Itens:
+    info:
+      Slot: 4
+      Material: CHEST
+      Nome: '&e{estoque}&7/&e{estoque_max}'
+      Lore:
+        - ' {barra_estoque}'
+        - ' &7Vale: &f{valor_total}'
+    vazio:
+      Slot: 22
+      Material: BARRIER
+      Condicao: vazio
+      Nome: '&7Estoque vazio'
+    voltar:
+      Slot: 45
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes:
+        - 'voltar'
+    anterior:
+      Slot: 48
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes:
+        - 'anterior'
+    coletar_tudo:
+      Slot: 49
+      Material: HOPPER
+      Nome: '&aColetar tudo'
+      Acoes:
+        - 'coletar_tudo'
+    proxima:
+      Slot: 50
+      Material: ARROW
+      Nome: '&eProxima pagina &7({pagina}/{paginas})'
+      Acoes:
+        - 'proxima'
+    vender_tudo:
+      Slot: 51
+      Material: GOLD_INGOT
+      Condicao: vender
+      Nome: '&6Vender tudo'
+      Lore:
+        - ' &7Vale: &f{valor_total}'
+      Acoes:
+        - 'vender_tudo'
+    xp:
+      Slot: 52
+      Material: EXPERIENCE_BOTTLE
+      Condicao: tem_xp
+      Nome: '&aColetar XP &7({xp})'
+      Acoes:
+        - 'coletar_xp'
+    cofre:
+      Slot: 53
+      Material: SUNFLOWER
+      Condicao: tem_cofre
+      Nome: '&6Coletar cofre &7({cofre})'
+      Acoes:
+        - 'coletar_cofre'
+
+# ---------------------------------------------------------------- meus minions
+# Minion: variaveis do minion. Tela: {total_estoque} {total_cofre} {total_hora} {quantidade}.
+# Esquerdo abre o painel, direito teleporta (com permissao), shift+esquerdo coleta.
+Meus minions:
+  Titulo: '&8Meus minions &7({minions}/{limite})'
+  Linhas: 6
+  Enfeite:
+    Ativar: true
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+  Minion:
+    Nome: '{nome} &7{nivel_romano}'
+    Lore:
+      - ' {estado}'
+      - ' &7Estoque: &f{estoque}&7/&f{estoque_max} {barra_estoque}'
+      - ' &7Combustivel: &f{combustivel}'
+      - ' &7Local: &f{mundo} {x}, {y}, {z}'
+      - ''
+      - '&aEsquerdo &7abrir painel'
+      - '&eShift+esquerdo &7coletar'
+      - '&bDireito &7teleportar'
+  Itens:
+    info:
+      Slot: 4
+      Material: BOOK
+      Nome: '&6Seus minions &7({minions}/{limite})'
+      Lore:
+        - ' &7No estoque: &f{total_estoque} &7itens'
+        - ' &7Nos cofres: &f{total_cofre}'
+        - ' &7Producao: &f{total_hora}&7/h'
+    sem_minions:
+      Slot: 22
+      Material: BARRIER
+      Condicao: sem_minions
+      Nome: '&7Voce ainda nao tem minions'
+      Lore:
+        - '&7Compre um na loja!'
+    voltar:
+      Slot: 45
+      Material: RED_DYE
+      Nome: '&cFechar'
+      Acoes:
+        - 'voltar'
+    loja:
+      Slot: 46
+      Material: EMERALD
+      Nome: '&aLoja'
+      Acoes:
+        - 'loja'
+    anterior:
+      Slot: 48
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes:
+        - 'anterior'
+    coletar_tudo:
+      Slot: 49
+      Material: HOPPER
+      Nome: '&aColetar de todos'
+      Acoes:
+        - 'coletar_tudo'
+    proxima:
+      Slot: 50
+      Material: ARROW
+      Nome: '&eProxima pagina &7({pagina}/{paginas})'
+      Acoes:
+        - 'proxima'
+    vender_tudo:
+      Slot: 51
+      Material: GOLD_INGOT
+      Nome: '&6Vender de todos'
+      Acoes:
+        - 'vender_tudo'
+    skins:
+      Slot: 52
+      Material: LEATHER_CHESTPLATE
+      Nome: '&dSkins'
+      Acoes:
+        - 'skins'
+    amigos:
+      Slot: 53
+      Material: PLAYER_HEAD
+      Condicao: proprio
+      Nome: '&aAmigos'
+      Acoes:
+        - 'amigos'
+
+# ---------------------------------------------------------------- skins
+# Skin: {skin} {preco} {estado}; {descricao} vira as linhas da skin.
+# Condicoes: de_minion (aberta pelo painel de um minion), com_skin.
+Skins:
+  Titulo: '&8Skins'
+  Linhas: 6
+  Enfeite:
+    Ativar: true
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+  Skin:
+    Nome: '{skin}'
+    Lore:
+      - '{descricao}'
+      - ''
+      - ' &7Estado: {estado}'
+      - ' &7Preco: &f{preco}'
+  Itens:
+    voltar:
+      Slot: 45
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes:
+        - 'voltar'
+    anterior:
+      Slot: 48
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes:
+        - 'anterior'
+    tirar:
+      Slot: 49
+      Material: BARRIER
+      Condicao: com_skin
+      Nome: '&cVoltar a skin padrao'
+      Acoes:
+        - 'tirar_skin'
+    proxima:
+      Slot: 50
+      Material: ARROW
+      Nome: '&eProxima pagina &7({pagina}/{paginas})'
+      Acoes:
+        - 'proxima'
+
+# ---------------------------------------------------------------- perks
+# Perk: {perk} {preco} {estado}; {descricao} vira as linhas do perk.
+Perks:
+  Titulo: '&8Perks de {nome}'
+  Linhas: 6
+  Enfeite:
+    Ativar: true
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+  Perk:
+    Nome: '{perk}'
+    Lore:
+      - '{descricao}'
+      - ''
+      - ' &7Estado: {estado}'
+      - ' &7Preco: &f{preco}'
+  Itens:
+    voltar:
+      Slot: 45
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes:
+        - 'voltar'
+    anterior:
+      Slot: 48
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes:
+        - 'anterior'
+    proxima:
+      Slot: 50
+      Material: ARROW
+      Nome: '&eProxima pagina &7({pagina}/{paginas})'
+      Acoes:
+        - 'proxima'
+
+# ---------------------------------------------------------------- loja
+# Abas: MINIONS, COMBUSTIVEL, APRIMORAMENTO, SKIN, PERK (acao 'aba X';
+# condicao aba_x). Minion: {nome} {categoria} {preco} {trabalho} {nivel_max}.
+# Extra: {nome} {preco} {preco_direito} {quantidade_direito} {efeitos} {duracao} {tipos}.
+Loja:
+  Titulo: '&8Loja &7- {aba}'
+  Linhas: 6
+  Compra no direito: 16
+  Enfeite:
+    Ativar: true
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Slots: [19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+  Minion:
+    Nome: '{nome}'
+    Lore:
+      - '{descricao}'
+      - ''
+      - ' &7Categoria: &f{categoria}'
+      - ' &7Trabalho: &f{trabalho}'
+      - ' &7Niveis: &f{nivel_max}'
+      - ''
+      - ' &7Preco: &a{preco}'
+      - ''
+      - '&eClique para comprar.'
+  Extra:
+    Nome: '{nome}'
+    Lore:
+      - '{descricao}'
+      - ''
+      - ' &7Efeitos: &f{efeitos}'
+      - ' &7Serve para: &f{tipos}'
+      - ''
+      - ' &7Preco: &a{preco}'
+      - ''
+      - '&aEsquerdo &7comprar 1'
+      - '&6Direito &7comprar {quantidade_direito} &8({preco_direito})'
+  Itens:
+    aba_minions:
+      Slot: 2
+      Material: ARMOR_STAND
+      Nome: '&eMinions'
+      Acoes:
+        - 'aba MINIONS'
+    aba_minions_ativa:
+      Slot: 2
+      Material: ARMOR_STAND
+      Brilho: true
+      Condicao: aba_minions
+      Nome: '&a&lMinions'
+    aba_combustiveis:
+      Slot: 3
+      Material: COAL
+      Nome: '&eCombustiveis'
+      Acoes:
+        - 'aba COMBUSTIVEL'
+    aba_combustiveis_ativa:
+      Slot: 3
+      Material: COAL
+      Brilho: true
+      Condicao: aba_combustivel
+      Nome: '&a&lCombustiveis'
+    aba_aprimoramentos:
+      Slot: 4
+      Material: REDSTONE
+      Nome: '&eAprimoramentos'
+      Acoes:
+        - 'aba APRIMORAMENTO'
+    aba_aprimoramentos_ativa:
+      Slot: 4
+      Material: REDSTONE
+      Brilho: true
+      Condicao: aba_aprimoramento
+      Nome: '&a&lAprimoramentos'
+    aba_skins:
+      Slot: 5
+      Material: LEATHER_CHESTPLATE
+      Nome: '&eSkins'
+      Acoes:
+        - 'aba SKIN'
+    aba_skins_ativa:
+      Slot: 5
+      Material: LEATHER_CHESTPLATE
+      Brilho: true
+      Condicao: aba_skin
+      Nome: '&a&lSkins'
+    aba_perks:
+      Slot: 6
+      Material: NETHER_STAR
+      Nome: '&ePerks'
+      Acoes:
+        - 'aba PERK'
+    aba_perks_ativa:
+      Slot: 6
+      Material: NETHER_STAR
+      Brilho: true
+      Condicao: aba_perk
+      Nome: '&a&lPerks'
+    vazia:
+      Slot: 31
+      Material: BARRIER
+      Condicao: vazia
+      Nome: '&7Nada a venda aqui'
+    voltar:
+      Slot: 45
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes:
+        - 'voltar'
+    anterior:
+      Slot: 48
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes:
+        - 'anterior'
+    meus:
+      Slot: 49
+      Material: BOOK
+      Nome: '&eMeus minions &7({minions}/{limite})'
+      Acoes:
+        - 'meus_minions'
+    proxima:
+      Slot: 50
+      Material: ARROW
+      Nome: '&eProxima pagina &7({pagina}/{paginas})'
+      Acoes:
+        - 'proxima'
+
+# ---------------------------------------------------------------- amigos
+# Amigo: {amigo} {status}. Tela: {amigos} {maximo}. Clique no amigo remove.
+Amigos:
+  Titulo: '&8Amigos &7({amigos}/{maximo})'
+  Linhas: 4
+  Enfeite:
+    Ativar: true
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25]
+  Amigo:
+    Nome: '&f{amigo}'
+    Lore:
+      - ' {status}'
+      - ''
+      - '&cClique para remover.'
+  Itens:
+    voltar:
+      Slot: 27
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes:
+        - 'voltar'
+    adicionar:
+      Slot: 31
+      Material: EMERALD
+      Nome: '&aAdicionar amigo'
+      Lore:
+        - '&7Amigos podem abrir, coletar e'
+        - '&7abastecer os seus minions.'
+      Acoes:
+        - 'adicionar_amigo'
+
+# ---------------------------------------------------------------- confirmar
+# {acao}: o que vai acontecer.
+Confirmar:
+  Titulo: '&8Confirmar?'
+  Linhas: 3
+  Enfeite:
+    Ativar: true
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    confirmar:
+      Slot: 11
+      Material: LIME_WOOL
+      Nome: '&aConfirmar'
+      Lore:
+        - '&7{acao}'
+      Acoes:
+        - 'confirmar'
+    cancelar:
+      Slot: 15
+      Material: RED_DYE
+      Nome: '&cCancelar'
+      Acoes:
+        - 'cancelar'
