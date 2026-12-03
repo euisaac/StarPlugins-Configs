@@ -5,7 +5,7 @@
 # ==========================================================
 
 # Nao mexa: e por ele que o plugin sabe completar o arquivo nas atualizacoes.
-Versao do modelo: 3
+Versao do modelo: 4
 
 Prefixo: '&8[&bCamuflar&8] &7'
 
@@ -52,6 +52,14 @@ Entrada:
   Cancelado: '&7Cancelado.'
   Tempo esgotado: '&7O tempo para digitar acabou.'
 
+Slots:
+  Desligados: '&cOs slots cosmeticos estao desligados neste servidor.'
+  Parte desligada: '&cO slot de {parte} esta desligado.'
+  Item recusado: '&cEsse item nao pode ir para os slots cosmeticos.'
+  Item ilegivel: '&cO item guardado em {parte} nao pode ser lido nesta versao do servidor; ele continua guardado.'
+  Colocou: '&aItem colocado em {parte}. Os outros jogadores ja veem.'
+  Devolveu: '&eItem de {parte} devolvido ao seu inventario.'
+
 Pacote:
   Sem StarResourcePacks: '&cO StarResourcePacks nao esta instalado (ou esta desligado no config.yml).'
   Erro: '&cNao foi possivel gerar o pacote: &f{erro}'
@@ -71,6 +79,7 @@ Admin:
   Tirou: '&eCosmeticos de &f{jogador} &etirados.'
   Info topo: '&b{jogador}&7: mostra os seus: &f{mostrar}&7, ve os dos outros: &f{ver}&7, liberados: &f{liberados}'
   Info linha: '&8- &7{parte}: &f{id}'
+  Info fisico: '&8- &7{parte} (item no slot): &f{item}'
   Recarregado: '&aStarCamuflar recarregado: {cosmeticos} cosmetico(s), {conjuntos} conjunto(s).'
 
 Ajuda:
@@ -78,6 +87,7 @@ Ajuda:
   Jogador:
     Topo: '&b&lStarCamuflar &8- &7guarda-roupa'
     abrir: 'abre o guarda-roupa'
+    slots: 'abre os slots onde voce coloca os seus itens cosmeticos'
     vestir: 'veste um cosmetico que voce tem'
     conjunto: 'veste um conjunto inteiro'
     tirar: 'tira o cosmetico de uma parte (ou tudo)'
@@ -201,6 +211,13 @@ Menus:
         - '&7Agora: {estado}'
         - ''
         - '&eClique para trocar'
+    Meus itens:
+      Nome: '&dMeus itens cosmeticos'
+      Lore:
+        - '&7Coloque os seus itens (de caixas,'
+        - '&7eventos...) na cabeca, peito, calca'
+        - '&7e botas: e isso que os outros veem.'
+        - '&eClique para abrir  &8(/camuflar slots)'
     Ver em mim:
       Nome: '&bVer em mim'
       Lore:
@@ -211,6 +228,42 @@ Menus:
     Editor:
       Nome: '&6Editor (staff)'
       Lore: ['&7Cria e edita cosmeticos e conjuntos.']
+  Slots:
+    Titulo: '&8Meus itens cosmeticos'
+    Como funciona:
+      Nome: '&bComo funciona'
+      Lore:
+        - '&7Clique num item do SEU inventario:'
+        - '&7ele vai para o slot da parte dele'
+        - '&7(peca de armadura na dela, o resto na'
+        - '&7cabeca). Para escolher o slot, clique'
+        - '&7nele antes. Clique no slot cheio para'
+        - '&7pegar o item de volta.'
+        - ''
+        - '&7Sua armadura de verdade continua no'
+        - '&7corpo; o item do slot e so a aparencia.'
+    Vazio:
+      Nome: '&7{parte}: vazio'
+      Lore: ['&7Clique num item do seu inventario', '&7ou aqui para escolher este slot.']
+    Escolhido:
+      Nome: '&a{parte}: escolhido'
+      Lore: ['&7Agora clique no item do seu inventario.', '&7Clique aqui de novo para desistir.']
+    Cheio:
+      - ''
+      - '&7Slot: &f{parte}'
+      - '&eClique para pegar de volta'
+    Ilegivel:
+      Nome: '&c{parte}: item guardado ilegivel'
+      Lore: ['&7O item foi guardado numa versao', '&7diferente do servidor e continua salvo.']
+    Desligado:
+      Nome: '&8{parte}: desligado'
+      Lore: []
+    Guarda-roupa:
+      Nome: '&6Cosmeticos do servidor'
+      Lore: ['&7Conjuntos, chapeus, armaduras e skins', '&7de ferramentas prontos.', '&8(/camuflar)']
+    Criar:
+      Nome: '&aCriar cosmetico (staff)'
+      Lore: ['&7Abre o editor para criar cosmeticos', '&7exclusivos do servidor.']
   Lista:
     Titulo: '&8{categoria} &7({pagina}/{paginas})'
     Vazia:
