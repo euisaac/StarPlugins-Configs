@@ -1,0 +1,159 @@
+# ============================================================
+#                     Produtos da loja
+# ============================================================
+# Da para criar e editar tudo pelo jogo: /lojaadmin produto criar <id> <preco>
+# (o item da sua mao vira o icone) e /lojaadmin produto editar <id>.
+#
+# Campos:
+#   Nome                    como aparece nos menus, mensagens, e-mail e Discord
+#   Categoria               id do categorias.yml
+#   Preco                   em reais (ou na moeda do config.yml)
+#   Promocao.Preco/Ate      preco promocional ate a data ('dd/MM/yyyy HH:mm'; vazio = sem fim)
+#   Gateways                formas de pagamento aceitas (vazio = todas as ativas)
+#   Permissao               quem pode comprar (vazio = todos)
+#   Limite por jogador      quantas vezes cada jogador pode receber (0 = sem limite)
+#   Quantidade maxima       quantas unidades numa compra (1 = sem escolher quantidade)
+#   Presente                pode ser comprado de presente para outro jogador?
+#   Cupom bloqueado         formas de pagamento onde cupom nao vale (ex.: [ pix ])
+#   Entrega                 PADRAO (a do config), AUTOMATICA ou COLETA
+#   Icone                   Material, Lore, Brilho, Textura (os slots ficam no categorias.yml)
+#   Recompensas.Comandos    rodados pelo console ({jogador} = quem recebe, {quantidade}, {comprador})
+#   Recompensas.Itens       itens entregues (o editor do jogo grava o item completo aqui)
+#   Ao reembolsar           comandos quando a compra e reembolsada ou contestada (tirar o VIP, por ex.)
+#   Anuncio                 texto para o servidor quando a compra e aprovada (vazio = o padrao do mensagens.yml)
+#
+# Variaveis da lore: {preco} {preco_antigo} {promocao_ate} {comprados} {limite} {categoria}
+
+Versao do modelo: 1
+
+Produtos:
+  vip:
+    Nome: '&6VIP &7(30 dias)'
+    Categoria: vips
+    Preco: 20.0
+    Promocao:
+      Preco: 0
+      Ate: ''
+    Gateways: []
+    Permissao: ''
+    Limite por jogador: 0
+    Quantidade maxima: 1
+    Presente: true
+    Cupom bloqueado: []
+    Entrega: PADRAO
+    Icone:
+      Material: 'GOLD_INGOT'
+      Brilho: true
+      Lore:
+        - '&7Tag &6[VIP]&7, kit semanal e'
+        - '&7acesso a areas exclusivas.'
+        - ''
+        - '&7Preco: {preco}'
+        - ''
+        - '&eClique para comprar'
+    Recompensas:
+      Comandos:
+        - 'lp user {jogador} parent addtemp vip 30d'
+      Itens: []
+    Ao reembolsar:
+      - 'lp user {jogador} parent removetemp vip'
+    Anuncio: ''
+
+  vipplus:
+    Nome: '&bVIP+ &7(30 dias)'
+    Categoria: vips
+    Preco: 35.0
+    Promocao:
+      Preco: 29.9
+      Ate: '31/12/2026 23:59'
+    Gateways: []
+    Permissao: ''
+    Limite por jogador: 0
+    Quantidade maxima: 1
+    Presente: true
+    Cupom bloqueado: []
+    Entrega: PADRAO
+    Icone:
+      Material: 'DIAMOND'
+      Brilho: true
+      Lore:
+        - '&7Tudo do VIP e mais:'
+        - '&7/fly no spawn e kit diario.'
+        - ''
+        - '&7De &c&m{preco_antigo}&7 por {preco}'
+        - '&7Promocao ate &f{promocao_ate}'
+        - ''
+        - '&eClique para comprar'
+    Recompensas:
+      Comandos:
+        - 'lp user {jogador} parent addtemp vipplus 30d'
+      Itens: []
+    Ao reembolsar:
+      - 'lp user {jogador} parent removetemp vipplus'
+    Anuncio: ''
+
+  moedas:
+    Nome: '&a10.000 moedas'
+    Categoria: dinheiro
+    Preco: 5.0
+    Promocao:
+      Preco: 0
+      Ate: ''
+    Gateways: []
+    Permissao: ''
+    Limite por jogador: 0
+    # Pode comprar ate 10 pacotes de uma vez ({quantidade} nos comandos).
+    Quantidade maxima: 10
+    Presente: true
+    Cupom bloqueado: []
+    Entrega: PADRAO
+    Icone:
+      Material: 'GOLD_NUGGET'
+      Lore:
+        - '&7Cada pacote: &a10.000 moedas'
+        - ''
+        - '&7Preco por pacote: {preco}'
+        - ''
+        - '&eClique para comprar'
+    Recompensas:
+      Comandos:
+        - 'eco give {jogador} {quantidade}0000'
+      Itens: []
+    Ao reembolsar: []
+    Anuncio: ''
+
+  kitguerreiro:
+    Nome: '&cKit Guerreiro'
+    Categoria: itens
+    Preco: 10.0
+    Promocao:
+      Preco: 0
+      Ate: ''
+    # Este so aceita PIX e o teste.
+    Gateways: [ pix, pixmanual, asaas, teste ]
+    Permissao: ''
+    # Cada jogador recebe no maximo 3 vezes.
+    Limite por jogador: 3
+    Quantidade maxima: 1
+    Presente: false
+    Cupom bloqueado: []
+    Entrega: COLETA
+    Icone:
+      Material: 'DIAMOND_SWORD'
+      Lore:
+        - '&7Espada e armadura de diamante.'
+        - ''
+        - '&7Preco: {preco}'
+        - '&7Voce ja recebeu: &f{comprados}/{limite}'
+        - ''
+        - '&eClique para comprar'
+    Recompensas:
+      Comandos: []
+      Itens:
+        - 'DIAMOND_SWORD:1'
+        - 'DIAMOND_HELMET:1'
+        - 'DIAMOND_CHESTPLATE:1'
+        - 'DIAMOND_LEGGINGS:1'
+        - 'DIAMOND_BOOTS:1'
+    Ao reembolsar: []
+    Anuncio: '&c{comprador} &7equipou o &cKit Guerreiro&7!'

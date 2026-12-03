@@ -1,0 +1,229 @@
+# ============================================================
+#              Formas de pagamento (gateways)
+# ============================================================
+# Cada bloco e uma forma de pagamento que aparece na tela de compra.
+# O nome do bloco (pix, mercadopago...) e o que os produtos usam em "Gateways".
+#
+# Tipos disponiveis:
+#   MERCADOPAGO_PIX   - PIX do Mercado Pago (QR code no mapa + copia e cola + e-mail)
+#   MERCADOPAGO_LINK  - link do Mercado Pago (cartao, boleto, saldo, PIX pelo site)
+#   PICPAY            - PicPay (QR code + link; exige nome, CPF, e-mail e telefone do jogador)
+#   ASAAS             - PIX do Asaas, cobranca no nome do jogador (o Asaas avisa ele por e-mail/SMS/WhatsApp)
+#   PAYPAL            - PayPal (link)
+#   STRIPE            - Stripe Checkout (cartao, Google/Apple Pay e PIX se ligado na sua conta)
+#   PIX_MANUAL        - PIX com a SUA chave, sem API: o jogador paga, clica em "Ja paguei" e a staff confirma
+#   TESTE             - nao cobra nada: aprova sozinho depois de alguns segundos (para testar a loja)
+#
+# Campos comuns a todos:
+#   Ativar, Nome, Icone (Material/Slot/Lore), Desconto (% a menos), Acrescimo (% a mais, ex.: taxa do cartao),
+#   Valor minimo, Permissao (vazio = todos)
+#
+# Confira se esta tudo certo com: /lojaadmin gateway testar <nome>
+
+Versao do modelo: 1
+
+Gateways:
+  pix:
+    Tipo: MERCADOPAGO_PIX
+    Ativar: false
+    Nome: '&b&lPIX'
+    # Mercado Pago > Seu negocio > Configuracoes > Credenciais > Access token de PRODUCAO (APP_USR-...)
+    Access token: ''
+    # E-mail do pagador quando o jogador nao cadastrou o dele (o Mercado Pago exige um).
+    Email padrao: '{jogador}@email.com'
+    Desconto: 5.0
+    Acrescimo: 0.0
+    Valor minimo: 0.0
+    Permissao: ''
+    Icone:
+      Material: 'PAPER'
+      Slot: 29
+      Brilho: true
+      Lore:
+        - '&7Pague na hora com o app do'
+        - '&7seu banco: QR code no mapa,'
+        - '&7copia e cola e por e-mail.'
+        - ''
+        - '{desconto_linha}'
+        - '&7Total: &a{total}'
+        - ''
+        - '&eClique para gerar o PIX'
+
+  mercadopago:
+    Tipo: MERCADOPAGO_LINK
+    Ativar: false
+    Nome: '&9&lMercado Pago'
+    Access token: ''
+    Email padrao: '{jogador}@email.com'
+    # Para onde o jogador volta depois de pagar no site (opcional).
+    Voltar para: ''
+    Desconto: 0.0
+    Acrescimo: 0.0
+    Valor minimo: 0.0
+    Permissao: ''
+    Icone:
+      Material: 'GOLD_INGOT'
+      Slot: 30
+      Lore:
+        - '&7Cartao de credito, boleto,'
+        - '&7saldo do Mercado Pago e PIX'
+        - '&7pelo site.'
+        - ''
+        - '{desconto_linha}'
+        - '&7Total: &a{total}'
+        - ''
+        - '&eClique para receber o link'
+
+  picpay:
+    Tipo: PICPAY
+    Ativar: false
+    Nome: '&a&lPicPay'
+    # PicPay Empresas > Integracoes > Gateway de pagamento
+    Token: ''
+    Seller token: ''
+    # O PicPay exige um endereco de retorno; qualquer pagina sua serve.
+    Url de retorno: 'https://seusite.com.br'
+    Desconto: 0.0
+    Acrescimo: 0.0
+    Valor minimo: 0.0
+    Permissao: ''
+    Icone:
+      Material: 'EMERALD'
+      Slot: 31
+      Lore:
+        - '&7Pague com o app do PicPay.'
+        - '&8Pede seu nome, CPF e telefone.'
+        - ''
+        - '{desconto_linha}'
+        - '&7Total: &a{total}'
+        - ''
+        - '&eClique para gerar'
+
+  asaas:
+    Tipo: ASAAS
+    Ativar: false
+    Nome: '&3&lPIX no seu nome'
+    # Asaas > Integracoes > Chave de API ($aact_...)
+    Chave: ''
+    # true = conta de testes (sandbox.asaas.com)
+    Sandbox: false
+    # O Asaas avisa o jogador da cobranca por e-mail/SMS/WhatsApp (conforme o seu plano no Asaas).
+    Avisar o jogador pelo Asaas: true
+    Desconto: 5.0
+    Acrescimo: 0.0
+    Valor minimo: 5.0
+    Permissao: ''
+    Icone:
+      Material: 'NAME_TAG'
+      Slot: 32
+      Lore:
+        - '&7PIX emitido no SEU nome: a'
+        - '&7cobranca chega no seu e-mail,'
+        - '&7SMS ou WhatsApp.'
+        - '&8Pede seu nome e CPF.'
+        - ''
+        - '{desconto_linha}'
+        - '&7Total: &a{total}'
+        - ''
+        - '&eClique para gerar'
+
+  paypal:
+    Tipo: PAYPAL
+    Ativar: false
+    Nome: '&1&lPay&b&lPal'
+    # developer.paypal.com > Apps & Credentials (use as de "Live")
+    Client id: ''
+    Secret: ''
+    Sandbox: false
+    Voltar para: 'https://seusite.com.br'
+    Desconto: 0.0
+    Acrescimo: 0.0
+    Valor minimo: 0.0
+    Permissao: ''
+    Icone:
+      Material: 'LAPIS_BLOCK'
+      Slot: 33
+      Lore:
+        - '&7Pague com a sua conta PayPal'
+        - '&7ou cartao internacional.'
+        - ''
+        - '{desconto_linha}'
+        - '&7Total: &a{total}'
+        - ''
+        - '&eClique para receber o link'
+
+  stripe:
+    Tipo: STRIPE
+    Ativar: false
+    Nome: '&5&lStripe'
+    # dashboard.stripe.com > Developers > API keys > Secret key (sk_live_...)
+    Chave secreta: ''
+    Voltar para: 'https://seusite.com.br'
+    Desconto: 0.0
+    Acrescimo: 0.0
+    # O Stripe nao aceita menos de R$ 0,50.
+    Valor minimo: 0.5
+    Permissao: ''
+    Icone:
+      Material: 'DIAMOND'
+      Slot: 34
+      Lore:
+        - '&7Cartao de credito, Google Pay,'
+        - '&7Apple Pay e outros.'
+        - ''
+        - '{desconto_linha}'
+        - '&7Total: &a{total}'
+        - ''
+        - '&eClique para receber o link'
+
+  pixmanual:
+    Tipo: PIX_MANUAL
+    Ativar: false
+    Nome: '&b&lPIX direto'
+    # A sua chave PIX (CPF, CNPJ, e-mail, telefone com +55 ou chave aleatoria).
+    Chave PIX: ''
+    # Como aparece no app do banco de quem paga (sem acento, ate 25 letras).
+    Nome do recebedor: 'MEU SERVIDOR'
+    Cidade do recebedor: 'SAO PAULO'
+    # O pagamento so e aprovado quando a staff confirma (/lojaadmin aprovar <referencia> ou pelo painel).
+    # Quem paga clica em "Ja paguei" e a staff recebe o aviso (jogo + Discord).
+    Desconto: 0.0
+    Acrescimo: 0.0
+    Valor minimo: 0.0
+    Permissao: ''
+    Icone:
+      Material: 'PRISMARINE_CRYSTALS'
+      Slot: 38
+      Lore:
+        - '&7PIX direto para a chave da loja.'
+        - '&8A entrega acontece quando a'
+        - '&8staff confirmar o pagamento.'
+        - ''
+        - '{desconto_linha}'
+        - '&7Total: &a{total}'
+        - ''
+        - '&eClique para gerar o PIX'
+
+  teste:
+    Tipo: TESTE
+    Ativar: true
+    Nome: '&e&lTESTE &7(sem cobrar)'
+    # Segundos ate aprovar sozinho.
+    Aprovar em: 15
+    # Gera um codigo PIX de exemplo para voce ver o mapa e o e-mail (nao da para pagar).
+    Desconto: 0.0
+    Acrescimo: 0.0
+    Valor minimo: 0.0
+    # So quem tem esta permissao ve esta opcao.
+    Permissao: 'starpagamentos.teste'
+    Icone:
+      Material: 'COMMAND_BLOCK'
+      Slot: 40
+      Lore:
+        - '&7So a staff ve esta opcao.'
+        - '&7Simula o pagamento inteiro: mapa,'
+        - '&7e-mail, aprovacao e entrega.'
+        - ''
+        - '&7Total: &a{total}'
+        - ''
+        - '&eClique para testar'

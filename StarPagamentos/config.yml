@@ -1,0 +1,243 @@
+# ============================================================
+#                      StarPagamentos
+#      Loja do servidor com pagamento de verdade (PIX e cia)
+# ============================================================
+#
+# Arquivos:
+#   config.yml      - este: regras gerais, entrega, e-mail, dados do jogador, meta, Discord
+#   gateways.yml    - as formas de pagamento (PIX, Mercado Pago, PicPay, PayPal, Stripe, Asaas...)
+#   produtos.yml    - o que se vende (tambem da para criar e editar pelo jogo: /lojaadmin produto)
+#   categorias.yml  - as categorias da loja
+#   menus.yml       - todas as telas
+#   mensagens.yml   - todos os textos
+#   emails/         - os e-mails (so quando o envio e pelo SEU servidor de e-mail, modo SMTP)
+#
+# Comece por aqui: /lojaadmin painel  (mostra o que falta configurar)
+
+Versao do modelo: 1
+
+Debug: false
+
+# Nome deste servidor. Aparece no e-mail e no Discord. Com o banco MySQL
+# dividido entre varios servidores, cada um precisa de um nome diferente:
+# quem gerou a cobranca e quem confere e entrega.
+Servidor:
+  Nome: 'Meu Servidor'
+  # Moeda das cobrancas (BRL, USD, EUR...). O PIX so aceita BRL.
+  Moeda: 'BRL'
+  # Simbolo usado nos textos.
+  Simbolo: 'R$'
+
+Banco de dados:
+  # SQLITE (arquivo na pasta do plugin) ou MYSQL (MySQL/MariaDB, para dividir entre servidores)
+  Tipo: SQLITE
+  Host: 'localhost'
+  Porta: 3306
+  Banco: 'minecraft'
+  Usuario: 'root'
+  Senha: ''
+  Prefixo das tabelas: 'starpagamentos_'
+
+Compra:
+  # Segundos entre uma cobranca e a proxima do mesmo jogador (permissao starpagamentos.semintervalo ignora).
+  Intervalo entre compras: 30
+  # Quantas cobrancas em aberto (esperando pagamento) um jogador pode ter ao mesmo tempo.
+  Cobrancas abertas por jogador: 2
+  # Minutos ate a cobranca vencer. O PIX do Mercado Pago aceita de 30 min a 30 dias.
+  Vencimento em minutos: 30
+  # Valor minimo de uma compra (depois do cupom e do desconto da forma de pagamento).
+  Valor minimo: 1.0
+  # Pedir confirmacao antes de gerar a cobranca.
+  Confirmar antes de gerar: false
+  # Entregar o mapa com o QR code logo que a cobranca PIX sai.
+  Dar mapa ao gerar: true
+  # Mandar o "copia e cola" no chat ao gerar (clicavel: copia sozinho da 1.15 em diante).
+  Codigo no chat ao gerar: true
+
+Verificacao:
+  # Segundos entre uma conferencia e outra das cobrancas em aberto.
+  Intervalo: 10
+  # Quantas cobrancas, no maximo, sao conferidas em cada volta (protege o limite das APIs).
+  Por volta: 20
+  # Conferir reembolsos e contestacoes das compras ja aprovadas?
+  Reembolsos:
+    Ativar: true
+    # Por quantos dias depois da aprovacao a compra continua sendo conferida.
+    Dias: 30
+    # Minutos entre conferencias de cada compra aprovada.
+    A cada minutos: 60
+
+Entrega:
+  # AUTOMATICA: entrega na hora se o jogador estiver online e com espaco; senao vai para o correio.
+  # COLETA: tudo vai para o correio (/pagamentos coletar), o jogador pega quando quiser.
+  Modo: AUTOMATICA
+  # Rodar os comandos do produto mesmo com o jogador offline? (ex.: dar VIP pelo LuckPerms funciona offline)
+  # false = os comandos esperam ele entrar (vao junto com a coleta).
+  Comandos com o jogador offline: true
+  # Itens que nao cabem no inventario: CORREIO (ficam guardados) ou CHAO (caem aos pes dele).
+  Sem espaco: CORREIO
+  # Fogos de artificio quando a compra e entregue a quem esta online.
+  Fogos: true
+
+Mapa:
+  # O mapa com o QR code do PIX.
+  Ativar: true
+  # Escrever o valor no topo do mapa (quando o QR code deixa espaco).
+  Mostrar valor: true
+  # Se a mao estiver ocupada, o item dela vai para outro lugar do inventario e o mapa entra na mao.
+  Colocar na mao: true
+  # O mapa some sozinho quando a cobranca e paga, cancelada ou vence (e nunca cai no chao, bau ou moldura).
+  Nome: '&a&lPIX &8- &f{valor}'
+  Lore:
+    - '&7Abra o app do seu banco e leia'
+    - '&7o QR code deste mapa.'
+    - ''
+    - '&7Produto: &f{produto}'
+    - '&7Referencia: &f{referencia}'
+    - '&7Vence em: &f{vence}'
+    - ''
+    - '&8Some sozinho quando o pagamento cair.'
+
+# Jogadores do Bedrock (Geyser/Floodgate) e do celular nem sempre conseguem
+# ler o mapa: para eles o plugin oferece o e-mail e manda o codigo escrito.
+Bedrock:
+  # Sugerir cadastrar o e-mail quando um jogador do Bedrock compra sem e-mail.
+  Sugerir e-mail: true
+  # Mandar o codigo PIX sempre no chat para quem joga no Bedrock.
+  Codigo no chat: true
+
+# ------------------------------------------------------------------
+# E-MAIL: a cobranca (com o QR code), o comprovante e o codigo de confirmacao.
+# ------------------------------------------------------------------
+Email:
+  Ativar: true
+  # STARPLUGINS: quem envia e a StarPlugins, sem configurar nada (usa a licenca do servidor).
+  # SMTP: envia pela sua conta de e-mail (Gmail, Outlook, Zoho, Hostinger...) - configure abaixo.
+  Modo: STARPLUGINS
+  # Exigir que o jogador confirme o e-mail com um codigo antes de receber cobrancas.
+  # No modo STARPLUGINS a confirmacao e sempre exigida (protege contra spam).
+  Confirmar e-mail: true
+  # Mandar a cobranca por e-mail sozinho, sempre que um jogador com e-mail confirmado gerar um PIX.
+  Enviar cobranca sozinho: true
+  # Mandar o comprovante quando o pagamento for aprovado.
+  Enviar comprovante: true
+  # Cor de destaque dos e-mails (hexadecimal).
+  Cor: '#7c3aed'
+  # Limites por jogador (protegem a sua conta e a do jogador).
+  Codigos por hora: 3
+  Envios por hora: 10
+  SMTP:
+    Host: 'smtp.gmail.com'
+    # 587 = STARTTLS | 465 = SSL direto
+    Porta: 587
+    Usuario: ''
+    # No Gmail e no Outlook use uma "senha de app", nao a senha normal.
+    Senha: ''
+    Remetente: 'Loja do Meu Servidor <seuemail@gmail.com>'
+
+# ------------------------------------------------------------------
+# DADOS DO JOGADOR: nome, CPF e telefone para a cobranca ir no nome dele.
+# ------------------------------------------------------------------
+# Com os dados, a cobranca e criada no nome do jogador: o Asaas manda a
+# cobranca por e-mail/SMS/WhatsApp para ele, o PicPay exige os dados para
+# gerar o pagamento e o Mercado Pago identifica o pagador. Os dados ficam
+# CRIPTOGRAFADOS no banco (AES-GCM) e o jogador apaga quando quiser
+# (/pagamentos dados apagar). Ninguem ve o CPF inteiro, nem a staff.
+Dados do jogador:
+  Ativar: false
+  # Cada campo: NAO_PEDIR, OPCIONAL (pede, mas da para pular) ou OBRIGATORIO.
+  # Formas de pagamento que precisam do dado (PicPay, Asaas) sempre pedem o que falta.
+  Nome completo: OPCIONAL
+  CPF: OPCIONAL
+  Telefone: OPCIONAL
+  # Pedir os dados na primeira compra (senao so quando o jogador abrir "Meus dados").
+  Pedir na primeira compra: true
+  # Chave da criptografia. Vazio = o plugin cria uma (dados/chave.key).
+  # Com MySQL dividido entre servidores, copie a MESMA chave aqui em todos.
+  Chave: ''
+
+# ------------------------------------------------------------------
+# META DA LOJA: uma barra de progresso do que entrou no periodo.
+# ------------------------------------------------------------------
+Meta:
+  Ativar: true
+  # Valor a atingir no periodo.
+  Objetivo: 500.0
+  # MENSAL, SEMANAL ou MANUAL (so zera com /lojaadmin meta zerar)
+  Periodo: MENSAL
+  # Anunciar no chat a cada quantos % (0 desliga).
+  Anunciar a cada: 25
+  # Comandos quando a meta e batida ({jogadores_online} = todos online; um comando por jogador com {jogador}).
+  Recompensas:
+    Comandos de console:
+      - 'say A meta da loja foi batida! Obrigado a todos!'
+    Comandos para cada jogador online:
+      - 'give {jogador} diamond 1'
+
+Top:
+  # Quantos aparecem no /pagamentos top.
+  Tamanho: 10
+  # Minutos entre recalculos.
+  Atualizar a cada: 5
+
+Avisos:
+  # Lembrar quem tem compra para coletar (minutos, 0 desliga).
+  Lembrar coleta a cada: 10
+  # Anunciar para o servidor as compras aprovadas (cada produto pode trocar o texto).
+  Anunciar compras: true
+  # Esconder o nome de quem escolheu ficar anonimo no top/anuncios.
+  Respeitar anonimato: true
+
+# Discord: um webhook por canal (Configuracoes do canal > Integracoes > Webhooks).
+Discord:
+  Ativar: false
+  Webhooks:
+    aprovado:
+      Url: ''
+      Nome: 'Loja do Servidor'
+      Titulo: 'Nova compra!'
+      Cor: '#22c55e'
+      Descricao: '**{comprador}** comprou **{produto}** por **{valor}**'
+      Campos:
+        - 'Para|{destino}'
+        - 'Pagamento|{gateway}'
+        - 'Cupom|{cupom}'
+        - 'Referencia|{referencia}'
+    reembolso:
+      Url: ''
+      Nome: 'Loja do Servidor'
+      Titulo: 'Reembolso / contestacao'
+      Cor: '#ef4444'
+      Descricao: 'A compra **{referencia}** de **{comprador}** ficou **{status}**'
+      Campos:
+        - 'Produto|{produto}'
+        - 'Valor|{valor}'
+    conferir:
+      Url: ''
+      Nome: 'Loja do Servidor'
+      Titulo: 'PIX para conferir'
+      Cor: '#eab308'
+      Descricao: '**{comprador}** diz que pagou **{valor}** ({produto}). Confira no banco e use /lojaadmin aprovar {referencia}'
+      Campos: []
+
+NPC:
+  # /lojaadmin npc criar [categoria] cria um aldeao parado que abre a loja (ou a categoria).
+  # /lojaadmin npc vincular [categoria] (olhando) faz qualquer entidade/NPC (Citizens incluso) abrir a loja.
+  # A primeira linha e o nome do aldeao criado pelo plugin.
+  Linhas:
+    - '&a&lLOJA &7(clique)'
+
+Sons:
+  Clique: 'UI_BUTTON_CLICK'
+  Pagina: 'ITEM_BOOK_PAGE_TURN'
+  Erro: 'ENTITY_VILLAGER_NO'
+  Cobranca: 'ENTITY_EXPERIENCE_ORB_PICKUP'
+  Aprovado: 'ENTITY_PLAYER_LEVELUP'
+  Coleta: 'ENTITY_ITEM_PICKUP'
+
+# Milissegundos minimos entre dois cliques num menu (evita compra dupla).
+Intervalo entre cliques: 250
+
+Formato:
+  Data: 'dd/MM/yyyy'
+  Hora: 'HH:mm'

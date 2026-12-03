@@ -1,0 +1,1120 @@
+# ==========================================================================
+#  StarPagamentos - menus
+# --------------------------------------------------------------------------
+#  Cada tela tem Titulo, Linhas, Enfeite (o vidro do fundo) e Itens (botoes).
+#  Botao: Material, Slot (ou Slots), Nome, Lore, Brilho, Textura/Dono (cabeca),
+#  Permissao, Condicao e Acoes.
+#  Slot negativo conta do fim: -1 e o ultimo slot, -5 o meio da linha de baixo.
+#
+#  Acoes (uma por linha; '[esquerdo]', '[direito]', '[shift]' na frente = so nesse clique):
+#    loja, categoria <id>, comprar <produto>, cobrancas, correio, coletar_tudo,
+#    historico, top [periodo], perfil, painel, gateways, produtos,
+#    historico_geral, conferir_manual, voltar, anterior, proxima, atualizar,
+#    fechar, jogador: <comando>, console: <comando>, mensagem: <texto>, som: <som>
+#
+#  Variaveis em todas as telas: {jogador} {gasto} {compras} {coletar} {abertas}
+#  {cupom_escolhido} {servidor} {pagina} {paginas} {meta_atual} {meta_objetivo}
+#  {meta_porcentagem} {meta_barra} {meta_falta}
+# ==========================================================================
+
+Versao do modelo: 1
+
+# ------------------------------------------------------------------ /loja
+Loja:
+  Titulo: '&8Loja do servidor'
+  Linhas: 6
+  Enfeite:
+    Material: 'BLACK_STAINED_GLASS_PANE'
+    Nome: ' '
+  # As categorias entram no slot escolhido no categorias.yml.
+  Itens:
+    perfil:
+      Material: 'PLAYER_HEAD'
+      Dono: '{jogador}'
+      Slot: 4
+      Nome: '&a{jogador}'
+      Lore:
+        - '&7Ja apoiou: &a{gasto}'
+        - '&7Compras: &f{compras}'
+        - ''
+        - '&eClique: &7seus dados e e-mail'
+      Acoes:
+        - 'perfil'
+    meta:
+      Material: 'EXPERIENCE_BOTTLE'
+      Slot: 40
+      Condicao: meta
+      Nome: '&e&lMeta da loja'
+      Lore:
+        - '&7{meta_atual} &8/ &7{meta_objetivo} &8(&f{meta_porcentagem}%&8)'
+        - '{meta_barra}'
+        - ''
+        - '&7Falta &a{meta_falta}&7: quando bater,'
+        - '&7todo mundo online ganha recompensa!'
+    cobrancas:
+      Material: 'PAPER'
+      Slot: 45
+      Nome: '&eMinhas cobrancas'
+      Lore:
+        - '&7Abertas: &f{abertas}'
+        - ''
+        - '&7Veja o QR code e o link de novo,'
+        - '&7confira ou cancele.'
+      Acoes:
+        - 'cobrancas'
+    correio:
+      Material: 'CHEST'
+      Slot: 46
+      Nome: '&6Correio da loja'
+      Lore:
+        - '&7Para coletar: &f{coletar}'
+        - ''
+        - '&7Compras que nao couberam ou'
+        - '&7que ficaram para coletar.'
+      Acoes:
+        - 'correio'
+    historico:
+      Material: 'BOOK'
+      Slot: 47
+      Nome: '&fMinhas compras'
+      Lore:
+        - '&7Todas as suas compras.'
+      Acoes:
+        - 'historico'
+    fechar:
+      Material: 'RED_DYE'
+      Slot: 49
+      Nome: '&cFechar'
+      Acoes:
+        - 'fechar'
+    top:
+      Material: 'DIAMOND'
+      Slot: 51
+      Nome: '&bTop apoiadores'
+      Lore:
+        - '&7Quem mais apoiou o servidor.'
+      Acoes:
+        - 'top'
+    email:
+      Material: 'WRITABLE_BOOK'
+      Slot: 52
+      Condicao: email
+      Nome: '&bReceber por e-mail'
+      Lore:
+        - '&7Cadastre seu e-mail e receba o'
+        - '&7QR code, o PIX copia e cola e o'
+        - '&7comprovante direto la.'
+        - ''
+        - '&7Perfeito para quem joga pelo celular!'
+      Acoes:
+        - 'perfil'
+    painel:
+      Material: 'COMMAND_BLOCK'
+      Slot: 53
+      Permissao: 'starpagamentos.admin'
+      Nome: '&cPainel da staff'
+      Acoes:
+        - 'painel'
+
+# ------------------------------------------------------------------ categoria (titulo, linhas e slots no categorias.yml)
+Categoria:
+  Enfeite:
+    Material: 'BLACK_STAINED_GLASS_PANE'
+    Nome: ' '
+  # Linhas acrescentadas no icone do produto em cada situacao.
+  Avisos:
+    Sem permissao:
+      - ''
+      - '&cVoce nao pode comprar este produto.'
+    Limite atingido:
+      - ''
+      - '&cVoce ja atingiu o limite deste produto.'
+    # Ex.: [ '&c&lPROMOCAO! &7ate {promocao_ate}' ]
+    Promocao: []
+  Vazio:
+    Material: 'BARRIER'
+    Nome: '&cNada aqui ainda'
+  Itens:
+    anterior:
+      Material: 'ARROW'
+      Slot: -9
+      Nome: '&7Pagina anterior'
+      Acoes:
+        - 'anterior'
+    voltar:
+      Material: 'RED_DYE'
+      Slot: -5
+      Nome: '&cVoltar'
+      Acoes:
+        - 'voltar'
+    proxima:
+      Material: 'ARROW'
+      Slot: -1
+      Nome: '&7Proxima pagina'
+      Acoes:
+        - 'proxima'
+
+# ------------------------------------------------------------------ tela de compra
+Comprar:
+  Titulo: '&8Comprar {produto_limpo}'
+  Linhas: 6
+  Enfeite:
+    Material: 'BLACK_STAINED_GLASS_PANE'
+    Nome: ' '
+  Produto:
+    Slot: 13
+    Extras:
+      - ''
+      - '&7Quantidade: &f{quantidade}'
+      - '&7Subtotal: &f{subtotal}'
+      - '&7Cupom: {cupom_estado}'
+      - '&7Para: {presente_estado}'
+  # Onde entram as formas de pagamento sem slot (ou com slot repetido) no gateways.yml.
+  Slots das formas de pagamento: [ 29, 30, 31, 32, 33, 34, 38, 39, 40, 41, 42 ]
+  Textos:
+    Desconto: '&a{porcentagem}% de desconto'
+    Acrescimo: '&c+{porcentagem}% de taxa'
+    Sem cupom: '&7nenhum'
+    Cupom valido: '&a{cupom} &7(-{desconto})'
+    Cupom invalido: '&c{cupom} &7({motivo})'
+    Para voce: '&7voce mesmo'
+    Presente para: '&d{presente} &7(presente)'
+  Itens:
+    como:
+      Material: 'BOOK'
+      Slot: 4
+      Nome: '&eComo funciona'
+      Lore:
+        - '&f1. &7Escolha a forma de pagamento abaixo.'
+        - '&f2. &7PIX: o QR code vai para um mapa na'
+        - '&7   sua mao (e o copia e cola para o chat).'
+        - '&7   Outras: clique no link que aparece.'
+        - '&f3. &7Pagou, recebeu: a entrega e automatica.'
+        - ''
+        - '&bJoga pelo celular? &7Cadastre seu e-mail'
+        - '&7e receba tudo la: &f/pagamentos email'
+    menos10:
+      Material: 'RED_STAINED_GLASS_PANE'
+      Slot: 10
+      Condicao: quantidade
+      Quantidade: 10
+      Nome: '&c-10'
+      Acoes:
+        - 'quantidade -10'
+    menos1:
+      Material: 'RED_STAINED_GLASS_PANE'
+      Slot: 11
+      Condicao: quantidade
+      Nome: '&c-1'
+      Acoes:
+        - 'quantidade -1'
+    mais1:
+      Material: 'LIME_STAINED_GLASS_PANE'
+      Slot: 15
+      Condicao: quantidade
+      Nome: '&a+1'
+      Lore:
+        - '&7Maximo: &f{maximo}'
+      Acoes:
+        - 'quantidade +1'
+    mais10:
+      Material: 'LIME_STAINED_GLASS_PANE'
+      Slot: 16
+      Condicao: quantidade
+      Quantidade: 10
+      Nome: '&a+10'
+      Lore:
+        - '&7Maximo: &f{maximo}'
+      Acoes:
+        - 'quantidade +10'
+    presente:
+      Material: 'CAKE'
+      Slot: 21
+      Condicao: presente
+      Nome: '&dDar de presente'
+      Lore:
+        - '&7Para: {presente_estado}'
+        - ''
+        - '&eEsquerdo: &7escolher o jogador'
+        - '&cDireito: &7comprar para voce'
+      Acoes:
+        - '[esquerdo] presente'
+        - '[direito] presente remover'
+    cupom:
+      Material: 'NAME_TAG'
+      Slot: 23
+      Nome: '&6Cupom de desconto'
+      Lore:
+        - '&7Cupom: {cupom_estado}'
+        - ''
+        - '&eEsquerdo: &7digitar um cupom'
+        - '&cDireito: &7tirar o cupom'
+      Acoes:
+        - '[esquerdo] cupom'
+        - '[direito] cupom remover'
+    sem_gateway:
+      Material: 'BARRIER'
+      Slot: 31
+      Condicao: sem_gateway
+      Nome: '&cNenhuma forma de pagamento'
+      Lore:
+        - '&7A staff ainda nao ligou nenhuma forma'
+        - '&7de pagamento para este produto.'
+    voltar:
+      Material: 'ARROW'
+      Slot: 45
+      Nome: '&7Voltar'
+      Acoes:
+        - 'voltar'
+    fechar:
+      Material: 'RED_DYE'
+      Slot: 49
+      Nome: '&cFechar'
+      Acoes:
+        - 'fechar'
+
+# ------------------------------------------------------------------ cobrancas abertas
+Cobrancas:
+  Titulo: '&8Minhas cobrancas'
+  Linhas: 4
+  Enfeite:
+    Material: 'BLACK_STAINED_GLASS_PANE'
+    Nome: ' '
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25 ]
+  Cobranca:
+    Materiais:
+      Pendente: 'PAPER'
+      Processando: 'CLOCK'
+      Conferir: 'NAME_TAG'
+    Nome: '&e{produto} &7x{quantidade}'
+    Lore:
+      - '&7Status: {status}'
+      - '&7Valor: &a{valor}'
+      - '&7Forma: &f{gateway}'
+      - '&7Vence em: &f{restante}'
+      - '{presente_linha}'
+      - '&8{referencia}'
+      - ''
+    Acoes:
+      - '&aEsquerdo: &7ver o QR code / link de novo'
+      - '&eDireito: &7ja paguei, conferir agora'
+      - '&bShift+esquerdo: &7receber por e-mail'
+      - '&cShift+direito: &7cancelar'
+    Acoes manual:
+      - '&aEsquerdo: &7ver o QR code de novo'
+      - '&eDireito: &7ja paguei (avisar a staff)'
+      - '&bShift+esquerdo: &7receber por e-mail'
+      - '&cShift+direito: &7cancelar'
+  Vazio:
+    Slot: 13
+    Material: 'BARRIER'
+    Nome: '&7Nenhuma cobranca aberta'
+    Lore:
+      - '&7Abra a &f/loja &7para comprar.'
+  Itens:
+    voltar:
+      Material: 'ARROW'
+      Slot: 27
+      Nome: '&7Voltar'
+      Acoes:
+        - 'voltar'
+    loja:
+      Material: 'EMERALD'
+      Slot: 31
+      Nome: '&aIr para a loja'
+      Acoes:
+        - 'loja'
+    anterior:
+      Material: 'ARROW'
+      Slot: 34
+      Nome: '&7Pagina anterior'
+      Acoes:
+        - 'anterior'
+    proxima:
+      Material: 'ARROW'
+      Slot: 35
+      Nome: '&7Proxima pagina'
+      Acoes:
+        - 'proxima'
+
+# ------------------------------------------------------------------ correio
+Coleta:
+  Titulo: '&8Correio da loja'
+  Linhas: 4
+  Enfeite:
+    Material: 'BLACK_STAINED_GLASS_PANE'
+    Nome: ' '
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25 ]
+  Compra:
+    # PRODUTO = o material do icone do produto.
+    Material: 'PRODUTO'
+    Nome: '&a{produto} &7x{quantidade}'
+    Lore:
+      - '&7Aprovada em: &f{aprovado}'
+      - '{presente_linha}'
+      - ''
+      - '&eClique para coletar'
+  Vazio:
+    Slot: 13
+    Material: 'BARRIER'
+    Nome: '&7O correio esta vazio'
+  Itens:
+    voltar:
+      Material: 'ARROW'
+      Slot: 27
+      Nome: '&7Voltar'
+      Acoes:
+        - 'voltar'
+    tudo:
+      Material: 'HOPPER'
+      Slot: 31
+      Condicao: '!vazio'
+      Nome: '&aColetar tudo'
+      Lore:
+        - '&7Coleta tudo o que couber.'
+      Acoes:
+        - 'coletar_tudo'
+    anterior:
+      Material: 'ARROW'
+      Slot: 34
+      Nome: '&7Pagina anterior'
+      Acoes:
+        - 'anterior'
+    proxima:
+      Material: 'ARROW'
+      Slot: 35
+      Nome: '&7Proxima pagina'
+      Acoes:
+        - 'proxima'
+
+# ------------------------------------------------------------------ historico (do jogador e da staff)
+Historico:
+  Titulo: '&8Compras: {dono} &7({pagina}/{paginas})'
+  Linhas: 6
+  Enfeite:
+    Material: 'BLACK_STAINED_GLASS_PANE'
+    Nome: ' '
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43 ]
+  Compra:
+    Materiais:
+      Pendente: 'PAPER'
+      Processando: 'CLOCK'
+      Conferir: 'NAME_TAG'
+      Aprovado: 'EMERALD'
+      Cancelado: 'BARRIER'
+      Expirado: 'GRAY_DYE'
+      Reembolsado: 'REDSTONE'
+      Contestado: 'TNT'
+    Brilho nas aprovadas: false
+    Nome: '&f{produto} &7x{quantidade}'
+    Lore:
+      - '&7Status: {status}'
+      - '&7Valor: &a{valor}'
+      - '&7Forma: &f{gateway}'
+      - '&7Data: &f{data}'
+      - '{presente_linha}'
+      - '&8{referencia}'
+    Lore staff:
+      - '&7Comprador: &f{comprador}'
+      - '&7Servidor: &f{servidor}'
+      - '&7Entrega: {entrega}'
+      - ''
+      - '&eEsquerdo: &7detalhes e acoes no chat'
+      - '&eDireito: &7compras deste jogador'
+  Filtro:
+    Selecionado: '&a> {nome}'
+    Outro: '&7  {nome}'
+  Vazio:
+    Slot: 22
+    Material: 'BARRIER'
+    Nome: '&7Nenhuma compra aqui'
+  Itens:
+    resumo:
+      Material: 'WRITABLE_BOOK'
+      Slot: 4
+      Nome: '&f{dono}'
+      Lore:
+        - '&7Compras na lista: &f{quantidade}'
+        - '&7Filtro: &f{filtro}'
+    anterior:
+      Material: 'ARROW'
+      Slot: 45
+      Nome: '&7Pagina anterior'
+      Acoes:
+        - 'anterior'
+    voltar:
+      Material: 'ARROW'
+      Slot: 48
+      Nome: '&7Voltar'
+      Acoes:
+        - 'voltar'
+    filtro:
+      Material: 'HOPPER'
+      Slot: 49
+      Nome: '&eFiltrar por status'
+      Lore:
+        - '{filtros}'
+        - ''
+        - '&7Esquerdo: proximo &8| &7Direito: anterior'
+      Acoes:
+        - 'filtro'
+    fechar:
+      Material: 'RED_DYE'
+      Slot: 50
+      Nome: '&cFechar'
+      Acoes:
+        - 'fechar'
+    proxima:
+      Material: 'ARROW'
+      Slot: 53
+      Nome: '&7Proxima pagina'
+      Acoes:
+        - 'proxima'
+
+# ------------------------------------------------------------------ top
+Top:
+  Titulo: '&8Top apoiadores - {periodo}'
+  Linhas: 6
+  Enfeite:
+    Material: 'BLACK_STAINED_GLASS_PANE'
+    Nome: ' '
+  # Na ordem: 1o, 2o, 3o...
+  Slots: [ 13, 21, 23, 29, 30, 31, 32, 33, 39, 41 ]
+  Posicao:
+    Material: 'PLAYER_HEAD'
+    Dono: '{dono}'
+    Nome: '&e#{posicao} &f{nome}'
+    Lore:
+      - '&7Apoiou: &a{valor}'
+  Vaga:
+    Material: 'PLAYER_HEAD'
+    Nome: '&8#{posicao} vaga livre'
+  Periodos:
+    Selecionado: '&a> {nome}'
+    Outro: '&7  {nome}'
+  Itens:
+    voltar:
+      Material: 'ARROW'
+      Slot: 45
+      Nome: '&7Voltar'
+      Acoes:
+        - 'voltar'
+    periodo:
+      Material: 'CLOCK'
+      Slot: 49
+      Nome: '&ePeriodo'
+      Lore:
+        - '{periodos}'
+        - ''
+        - '&7Clique para trocar'
+      Acoes:
+        - 'periodo'
+    fechar:
+      Material: 'RED_DYE'
+      Slot: 53
+      Nome: '&cFechar'
+      Acoes:
+        - 'fechar'
+
+# ------------------------------------------------------------------ meus dados
+Perfil:
+  Titulo: '&8Meus dados'
+  Linhas: 4
+  Enfeite:
+    Material: 'BLACK_STAINED_GLASS_PANE'
+    Nome: ' '
+  Itens:
+    resumo:
+      Material: 'PLAYER_HEAD'
+      Dono: '{jogador}'
+      Slot: 4
+      Nome: '&a{jogador}'
+      Lore:
+        - '&7Ja apoiou: &a{gasto}'
+        - '&7Compras: &f{compras}'
+        - ''
+        - '&8Seus dados ficam criptografados e'
+        - '&8so vao para a empresa de pagamento.'
+    email:
+      Material: 'WRITABLE_BOOK'
+      Slot: 10
+      Condicao: email
+      Nome: '&bE-mail'
+      Lore:
+        - '&7Atual: &f{email} &8({email_estado}&8)'
+        - ''
+        - '&7Receba o QR code, o PIX copia e cola'
+        - '&7e o comprovante no seu e-mail.'
+        - '&bIdeal para quem joga pelo celular!'
+        - ''
+        - '&eEsquerdo: &7cadastrar / trocar'
+        - '&cDireito: &7remover'
+      Acoes:
+        - '[esquerdo] editar email'
+        - '[direito] remover email'
+    cobranca_email:
+      Material: 'PAPER'
+      Slot: 11
+      Condicao: email
+      Nome: '&bCobrancas no e-mail'
+      Lore:
+        - '&7Mandar cada cobranca nova para o'
+        - '&7e-mail sozinha: {cobranca_email}'
+        - ''
+        - '&eClique para trocar'
+      Acoes:
+        - 'alternar cobranca_email'
+    nome:
+      Material: 'NAME_TAG'
+      Slot: 13
+      Condicao: nome
+      Nome: '&fNome completo'
+      Lore:
+        - '&7Atual: &f{nome}'
+        - '&7Neste servidor: {pedir_nome}'
+        - ''
+        - '&eEsquerdo: &7informar &8| &cDireito: &7apagar'
+      Acoes:
+        - '[esquerdo] editar nome'
+        - '[direito] remover nome'
+    cpf:
+      Material: 'PAPER'
+      Slot: 14
+      Condicao: cpf
+      Nome: '&fCPF'
+      Lore:
+        - '&7Atual: &f{cpf}'
+        - '&7Neste servidor: {pedir_cpf}'
+        - ''
+        - '&8Usado por algumas formas de pagamento'
+        - '&8para gerar a cobranca no seu nome.'
+        - ''
+        - '&eEsquerdo: &7informar &8| &cDireito: &7apagar'
+      Acoes:
+        - '[esquerdo] editar cpf'
+        - '[direito] remover cpf'
+    telefone:
+      Material: 'COMPASS'
+      Slot: 15
+      Condicao: telefone
+      Nome: '&fCelular'
+      Lore:
+        - '&7Atual: &f{telefone}'
+        - '&7Neste servidor: {pedir_telefone}'
+        - ''
+        - '&8Algumas formas de pagamento avisam'
+        - '&8a cobranca por SMS/WhatsApp.'
+        - ''
+        - '&eEsquerdo: &7informar &8| &cDireito: &7apagar'
+      Acoes:
+        - '[esquerdo] editar telefone'
+        - '[direito] remover telefone'
+    anonimo:
+      Material: 'LEATHER_HELMET'
+      Slot: 16
+      Nome: '&fAnonimo no top'
+      Lore:
+        - '&7Esconder o seu nick no top e nos'
+        - '&7anuncios de compra: {anonimo}'
+        - ''
+        - '&eClique para trocar'
+      Acoes:
+        - 'alternar anonimo'
+    apagar:
+      Material: 'LAVA_BUCKET'
+      Slot: 22
+      Condicao: dados
+      Nome: '&cApagar meus dados'
+      Lore:
+        - '&7Apaga nome, CPF e telefone.'
+      Acoes:
+        - 'apagar_dados'
+    voltar:
+      Material: 'ARROW'
+      Slot: 27
+      Nome: '&7Voltar'
+      Acoes:
+        - 'voltar'
+    fechar:
+      Material: 'RED_DYE'
+      Slot: 31
+      Nome: '&cFechar'
+      Acoes:
+        - 'fechar'
+
+# ------------------------------------------------------------------ painel da staff
+Painel:
+  Titulo: '&8Painel da loja'
+  Linhas: 5
+  Enfeite:
+    Material: 'GRAY_STAINED_GLASS_PANE'
+    Nome: ' '
+  Textos:
+    Linha gateway: '&8- &f{nome}&7: &a{valor}'
+    Linha produto: '&8- &f{nome}&7: &e{vendas}x &a{valor}'
+    Nada ainda: '&8nada ainda'
+    Ok: '&a[OK] &7{texto}'
+    Falta: '&c[!] &7{texto}'
+  Itens:
+    hoje:
+      Material: 'GOLD_NUGGET'
+      Slot: 10
+      Nome: '&eHoje'
+      Lore:
+        - '&7Arrecadado: &a{hoje}'
+        - '&7Vendas: &f{vendas_hoje}'
+    mes:
+      Material: 'GOLD_INGOT'
+      Slot: 11
+      Nome: '&eEste mes'
+      Lore:
+        - '&7Arrecadado: &a{mes}'
+        - '&7Vendas: &f{vendas_mes}'
+        - '&7Ticket medio: &f{ticket_medio}'
+    total:
+      Material: 'GOLD_BLOCK'
+      Slot: 12
+      Nome: '&eDesde sempre'
+      Lore:
+        - '&7Arrecadado: &a{total_geral}'
+        - '&7Vendas: &f{vendas_total}'
+    reembolsos:
+      Material: 'REDSTONE'
+      Slot: 13
+      Nome: '&cReembolsos do mes'
+      Lore:
+        - '&7Valor: &c{desfeito_mes}'
+    abertas:
+      Material: 'PAPER'
+      Slot: 14
+      Nome: '&fCobrancas abertas'
+      Lore:
+        - '&7Neste servidor: &f{abertas_servidor}'
+    conferir:
+      Material: 'NAME_TAG'
+      Slot: 15
+      Condicao: conferir
+      Brilho: true
+      Nome: '&d&lPIX manual para conferir: {conferir}'
+      Lore:
+        - '&7Jogadores que disseram que pagaram.'
+        - '&eClique para conferir'
+      Acoes:
+        - 'conferir_manual'
+    meta:
+      Material: 'EXPERIENCE_BOTTLE'
+      Slot: 16
+      Condicao: meta
+      Nome: '&eMeta'
+      Lore:
+        - '&7{meta_atual} &8/ &7{meta_objetivo} &8({meta_porcentagem}%)'
+        - '{meta_barra}'
+    por_gateway:
+      Material: 'EMERALD'
+      Slot: 20
+      Nome: '&aPor forma de pagamento &7(mes)'
+      Lore:
+        - '{por_gateway}'
+    checklist:
+      Material: 'BOOK'
+      Slot: 22
+      Nome: '&eO que falta configurar'
+      Lore:
+        - '{checklist}'
+    mais_vendidos:
+      Material: 'CHEST'
+      Slot: 24
+      Nome: '&aMais vendidos &7(mes)'
+      Lore:
+        - '{mais_vendidos}'
+    gateways:
+      Material: 'TRIPWIRE_HOOK'
+      Slot: 28
+      Nome: '&bFormas de pagamento'
+      Lore:
+        - '&7Ligar, preencher as credenciais'
+        - '&7e testar, sem abrir arquivo.'
+      Acoes:
+        - 'gateways'
+    produtos:
+      Material: 'ITEM_FRAME'
+      Slot: 29
+      Nome: '&aProdutos'
+      Lore:
+        - '&7Criar, editar e apagar pelo jogo.'
+      Acoes:
+        - 'produtos'
+    historico:
+      Material: 'BOOK'
+      Slot: 30
+      Nome: '&fTodas as compras'
+      Acoes:
+        - 'historico_geral'
+    cupons:
+      Material: 'NAME_TAG'
+      Slot: 31
+      Nome: '&6Cupons'
+      Lore:
+        - '&7Criar: &f/lojaadmin cupom criar'
+        - '&eClique para listar no chat'
+      Acoes:
+        - 'fechar'
+        - 'jogador: lojaadmin cupom lista'
+    email:
+      Material: 'WRITABLE_BOOK'
+      Slot: 32
+      Nome: '&bE-mail: {email_estado}'
+      Lore:
+        - '&7Modo: &f{modo_email}'
+        - '&7Teste: &f/lojaadmin email testar <e-mail>'
+    loja:
+      Material: 'EMERALD_BLOCK'
+      Slot: 33
+      Nome: '&aVer a loja como jogador'
+      Acoes:
+        - 'loja'
+    atualizar:
+      Material: 'CLOCK'
+      Slot: 34
+      Nome: '&7Atualizar numeros'
+      Acoes:
+        - 'atualizar_painel'
+    fechar:
+      Material: 'RED_DYE'
+      Slot: 40
+      Nome: '&cFechar'
+      Acoes:
+        - 'fechar'
+
+# ------------------------------------------------------------------ formas de pagamento (staff)
+Gateways:
+  Titulo: '&8Formas de pagamento'
+  Linhas: 4
+  Enfeite:
+    Material: 'GRAY_STAINED_GLASS_PANE'
+    Nome: ' '
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25 ]
+  Gateway:
+    Nome: '{nome} &8({id})'
+    Falta: '&cFalta: {falta}'
+    Lore:
+      - '&7Tipo: &f{tipo}'
+      - '&7Estado: {estado}'
+      - '{falta_linha}'
+      - '&7Desconto: &f{desconto}% &8| &7Taxa: &f{acrescimo}%'
+      - ''
+    Lore credenciais:
+      - '&eDireito: &7preencher as credenciais'
+    Lore acoes:
+      - '&aEsquerdo: &7ligar ou desligar'
+      - '&bShift+clique: &7testar a conexao'
+  Itens:
+    info:
+      Material: 'BOOK'
+      Slot: 4
+      Nome: '&eFormas de pagamento'
+      Lore:
+        - '&7O que voce digitar no chat aqui nao'
+        - '&7aparece para ninguem e vai direto'
+        - '&7para o gateways.yml.'
+        - ''
+        - '&7Desconto, taxa, icone e valor minimo'
+        - '&7ficam no gateways.yml.'
+    voltar:
+      Material: 'ARROW'
+      Slot: 27
+      Nome: '&7Voltar'
+      Acoes:
+        - 'voltar'
+    fechar:
+      Material: 'RED_DYE'
+      Slot: 31
+      Nome: '&cFechar'
+      Acoes:
+        - 'fechar'
+
+# ------------------------------------------------------------------ produtos (staff)
+Produtos:
+  Titulo: '&8Produtos &7({pagina}/{paginas})'
+  Linhas: 6
+  Enfeite:
+    Material: 'GRAY_STAINED_GLASS_PANE'
+    Nome: ' '
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43 ]
+  Produto:
+    Extras:
+      - ''
+      - '&8id: {id} &8| categoria: {categoria}'
+      - '&eClique: &7editar'
+      - '&cShift+direito: &7apagar'
+  Itens:
+    anterior:
+      Material: 'ARROW'
+      Slot: 45
+      Nome: '&7Pagina anterior'
+      Acoes:
+        - 'anterior'
+    voltar:
+      Material: 'ARROW'
+      Slot: 48
+      Nome: '&7Voltar'
+      Acoes:
+        - 'voltar'
+    novo:
+      Material: 'NETHER_STAR'
+      Slot: 49
+      Nome: '&a&lCriar produto'
+      Lore:
+        - '&7Segure o item que vai ser o icone'
+        - '&7e clique: depois e so digitar'
+        - '&7o id e o preco.'
+      Acoes:
+        - 'novo'
+    fechar:
+      Material: 'RED_DYE'
+      Slot: 50
+      Nome: '&cFechar'
+      Acoes:
+        - 'fechar'
+    proxima:
+      Material: 'ARROW'
+      Slot: 53
+      Nome: '&7Proxima pagina'
+      Acoes:
+        - 'proxima'
+
+# ------------------------------------------------------------------ editor de produto (staff)
+Editor:
+  Titulo: '&8Editar: {id}'
+  Linhas: 6
+  Enfeite:
+    Material: 'GRAY_STAINED_GLASS_PANE'
+    Nome: ' '
+  Icone:
+    Slot: 4
+    Extras:
+      - ''
+      - '&8Clique num item do SEU inventario:'
+      - '&8esquerdo = vira recompensa'
+      - '&8direito = vira o icone'
+  Itens:
+    nome:
+      Material: 'NAME_TAG'
+      Slot: 10
+      Nome: '&fNome'
+      Lore:
+        - '&7Atual: {produto}'
+        - ''
+        - '&eClique para mudar'
+      Acoes:
+        - 'editar nome'
+    preco:
+      Material: 'GOLD_INGOT'
+      Slot: 11
+      Nome: '&fPreco'
+      Lore:
+        - '&7Atual: &a{preco_normal}'
+        - ''
+        - '&eClique para mudar'
+      Acoes:
+        - 'editar preco'
+    promocao:
+      Material: 'BLAZE_POWDER'
+      Slot: 12
+      Nome: '&fPromocao'
+      Lore:
+        - '&7Preco: &a{promocao_preco}'
+        - '&7Ate: &f{promocao_ate}'
+        - ''
+        - '&eClique para mudar'
+      Acoes:
+        - 'editar promocao'
+    categoria:
+      Material: 'BOOKSHELF'
+      Slot: 13
+      Nome: '&fCategoria'
+      Lore:
+        - '&7Atual: {categoria}'
+        - ''
+        - '&eEsquerdo: &7proxima &8| &eDireito: &7anterior'
+      Acoes:
+        - 'proxima categoria'
+    limite:
+      Material: 'HOPPER'
+      Slot: 14
+      Nome: '&fLimite por jogador'
+      Lore:
+        - '&7Atual: &f{limite}'
+        - ''
+        - '&eClique para mudar'
+      Acoes:
+        - 'editar limite'
+    quantidade:
+      Material: 'REPEATER'
+      Slot: 15
+      Nome: '&fQuantidade maxima por compra'
+      Lore:
+        - '&7Atual: &f{maximo}'
+        - ''
+        - '&eClique para mudar'
+      Acoes:
+        - 'editar quantidade'
+    presente:
+      Material: 'CAKE'
+      Slot: 16
+      Nome: '&fPode ser presente'
+      Lore:
+        - '&7Atual: {presente}'
+        - ''
+        - '&eClique para trocar'
+      Acoes:
+        - 'alternar presente'
+    entrega:
+      Material: 'MINECART'
+      Slot: 19
+      Nome: '&fEntrega'
+      Lore:
+        - '&7Atual: &f{entrega}'
+        - ''
+        - '&eEsquerdo: &7proxima &8| &eDireito: &7anterior'
+      Acoes:
+        - 'proxima entrega'
+    permissao:
+      Material: 'TRIPWIRE_HOOK'
+      Slot: 20
+      Nome: '&fPermissao para comprar'
+      Lore:
+        - '&7Atual: &f{permissao}'
+        - ''
+        - '&eClique para mudar'
+      Acoes:
+        - 'editar permissao'
+    gateways:
+      Material: 'EMERALD'
+      Slot: 21
+      Nome: '&fFormas de pagamento aceitas'
+      Lore:
+        - '&7Atual: &f{gateways_produto}'
+        - ''
+        - '&eClique para mudar'
+      Acoes:
+        - 'editar gateways'
+    anuncio:
+      Material: 'PAPER'
+      Slot: 22
+      Nome: '&fAnuncio da compra'
+      Lore:
+        - '&7Atual: &f{anuncio}'
+        - ''
+        - '&eClique para mudar'
+      Acoes:
+        - 'editar anuncio'
+    brilho:
+      Material: 'GLOWSTONE_DUST'
+      Slot: 23
+      Nome: '&fBrilho no icone'
+      Lore:
+        - '&7Atual: {brilho}'
+        - ''
+        - '&eClique para trocar'
+      Acoes:
+        - 'alternar brilho'
+    lore:
+      Material: 'WRITABLE_BOOK'
+      Slot: 24
+      Nome: '&fDescricao do icone'
+      Lore:
+        - '{lore}'
+        - ''
+        - '&eEsquerdo: &7adicionar linha &8| &cDireito: &7tirar a ultima'
+      Acoes:
+        - '[esquerdo] adicionar lore'
+        - '[direito] remover lore'
+    comandos:
+      Material: 'COMMAND_BLOCK'
+      Slot: 29
+      Nome: '&fComandos da entrega &7({comandos_qtd})'
+      Lore:
+        - '{comandos}'
+        - ''
+        - '&eEsquerdo: &7adicionar &8| &cDireito: &7tirar o ultimo'
+      Acoes:
+        - '[esquerdo] adicionar comando'
+        - '[direito] remover comando'
+    itens:
+      Material: 'CHEST'
+      Slot: 31
+      Nome: '&fItens da entrega &7({itens_qtd})'
+      Lore:
+        - '{itens}'
+        - ''
+        - '&7Para adicionar: clique (esquerdo) num'
+        - '&7item do seu inventario.'
+        - '&cDireito: &7tirar o ultimo'
+      Acoes:
+        - '[direito] remover item'
+    reembolso:
+      Material: 'REDSTONE'
+      Slot: 33
+      Nome: '&fComandos ao reembolsar &7({reembolso_qtd})'
+      Lore:
+        - '{reembolso}'
+        - ''
+        - '&eEsquerdo: &7adicionar &8| &cDireito: &7tirar o ultimo'
+      Acoes:
+        - '[esquerdo] adicionar reembolso'
+        - '[direito] remover reembolso'
+    testar:
+      Material: 'ENDER_PEARL'
+      Slot: 40
+      Nome: '&aTestar a entrega'
+      Lore:
+        - '&7Entrega este produto para voce'
+        - '&7agora, sem compra (teste).'
+      Acoes:
+        - 'testar_entrega'
+    voltar:
+      Material: 'ARROW'
+      Slot: 45
+      Nome: '&7Voltar'
+      Acoes:
+        - 'voltar'
+    fechar:
+      Material: 'RED_DYE'
+      Slot: 49
+      Nome: '&cFechar'
+      Acoes:
+        - 'fechar'
+    apagar:
+      Material: 'BARRIER'
+      Slot: 53
+      Nome: '&cApagar produto'
+      Acoes:
+        - 'apagar'
+
+# ------------------------------------------------------------------ confirmacao
+Confirmar:
+  Titulo: '&8Confirmar?'
+  Linhas: 3
+  Enfeite:
+    Material: 'BLACK_STAINED_GLASS_PANE'
+    Nome: ' '
+  Itens:
+    confirmar:
+      Material: 'LIME_STAINED_GLASS_PANE'
+      Slots: [ 10, 11, 12 ]
+      Nome: '&a&lCONFIRMAR'
+      Lore:
+        - '{acao}'
+      Acoes:
+        - 'confirmar'
+    info:
+      Material: 'PAPER'
+      Slot: 13
+      Nome: '{acao}'
+    cancelar:
+      Material: 'RED_STAINED_GLASS_PANE'
+      Slots: [ 14, 15, 16 ]
+      Nome: '&c&lCANCELAR'
+      Acoes:
+        - 'cancelar'
