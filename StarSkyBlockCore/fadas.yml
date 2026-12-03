@@ -1,0 +1,60 @@
+# ==========================================================================
+#  StarSkyBlock CORE - almas de fada
+# --------------------------------------------------------------------------
+#  Espalhe almas pelo mapa: /sbcore -> Fadas -> "colocar aqui", ou
+#  /sbcore fada adicionar. Quem passa perto coleta (uma vez por jogador).
+#  A cada X almas o jogador escolhe uma troca no /sbfadas (bonus permanente).
+#  /sbfadas radar: mostra na barra a direcao da alma mais perto.
+# ==========================================================================
+
+Versao do modelo: 1
+
+Geral:
+  Distancia para coletar: 1.5
+  # Boneco (cabeca flutuando): aparece enquanto alguem perto ainda nao achou a alma.
+  Mostrar boneco: true
+  Distancia para aparecer: 24
+  # Textura base64 da cabeca do boneco (vazio = cabeca padrao).
+  Textura: ''
+  Particula: SPELL_WITCH
+  # Acoes ao achar: mensagem:, console:, titulo:, som:, dinheiro:, item: ...
+  # Variaveis: {jogador} {achadas} {total}
+  Acoes ao achar:
+    - 'som: ENTITY_PLAYER_LEVELUP'
+
+Troca:
+  A cada: 5
+  Opcoes:
+    vida:
+      Nome: '&cVida'
+      Icone: GOLDEN_APPLE
+      Atributos:
+        VIDA: 3
+        DEFESA: 1
+      Descricao:
+        - '&7+3 de vida e +1 de defesa'
+        - '&7para sempre.'
+    forca:
+      Nome: '&cForca'
+      Icone: BLAZE_POWDER
+      Atributos:
+        FORCA: 2
+      Descricao:
+        - '&7+2 de forca para sempre.'
+    velocidade:
+      Nome: '&fVelocidade'
+      Icone: SUGAR
+      Atributos:
+        VELOCIDADE: 1
+      Descricao:
+        - '&7+1 de velocidade para sempre.'
+    sabedoria:
+      Nome: '&bSabedoria'
+      Icone: LAPIS_LAZULI
+      Atributos:
+        INTELIGENCIA: 5
+      Descricao:
+        - '&7+5 de inteligencia para sempre.'
+
+# As almas colocadas (id: mundo,x,y,z). Use o menu no jogo.
+Fadas: {}

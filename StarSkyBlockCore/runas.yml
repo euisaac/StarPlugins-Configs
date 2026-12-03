@@ -1,0 +1,94 @@
+# ==========================================================================
+#  StarSkyBlock CORE - runas
+# --------------------------------------------------------------------------
+#  Edite no jogo: /sbcore -> Runas. Entregar: /sbcore dar <jogador> runa <id> [nivel]
+#  Mesa de runas: qualquer bloco marcado com a varinha (shift + direito) ou
+#  com /sbcore mesa olhando para ele. Na mesa: equipamento + runa = aplicar;
+#  runa + runa igual = fundir no nivel seguinte. O custo e em niveis de XP.
+#
+#  Aplica em: ARMA, ARMADURA, FERRAMENTA ou QUALQUER
+#  Gatilho: GOLPE (bater), MATAR, QUEBRAR - quando as particulas aparecem
+#  Particula: nome da particula (FLAME, HEART, CRIT, VILLAGER_HAPPY,
+#    SPELL_WITCH, DRIP_LAVA, SNOWBALL, NOTE, REDSTONE...)
+#  Quantidade: particulas por nivel da runa
+#  Atributos por nivel: bonus da runa, vezes o nivel dela
+# ==========================================================================
+
+Versao do modelo: 1
+
+Geral:
+  Custo para aplicar: 1
+  Custo para fundir: 3
+  # Deixa o /sbrunas abrir a mesa de qualquer lugar (senao so com a
+  # permissao starskyblockcore.runas.comando).
+  Abrir a mesa pelo comando: false
+
+# Blocos que viram mesa de runas (mundo,x,y,z). Use a varinha no jogo.
+Mesas: []
+
+Runas:
+  chamas:
+    Nome: Chamas
+    Material: BLAZE_POWDER
+    Raridade: RARO
+    Aplica em: [ARMA]
+    Nivel maximo: 3
+    Gatilho: GOLPE
+    Particula: FLAME
+    Quantidade: 8
+    Atributos por nivel:
+      FORCA: 5
+    Descricao:
+      - '&7Seus golpes soltam chamas.'
+  sangue:
+    Nome: Sangue
+    Material: REDSTONE
+    Raridade: EPICO
+    Aplica em: [ARMA]
+    Nivel maximo: 3
+    Gatilho: MATAR
+    Particula: REDSTONE
+    Quantidade: 20
+    Atributos por nivel:
+      FEROCIDADE: 3
+    Descricao:
+      - '&7Cada abate espirra sangue.'
+  coracoes:
+    Nome: Coracoes
+    Material: POPPY
+    Raridade: RARO
+    Aplica em: [ARMADURA]
+    Nivel maximo: 3
+    Gatilho: GOLPE
+    Particula: HEART
+    Quantidade: 3
+    Atributos por nivel:
+      VIDA: 10
+    Descricao:
+      - '&7Amor em cada golpe.'
+  faiscas:
+    Nome: Faiscas
+    Material: GLOWSTONE_DUST
+    Raridade: RARO
+    Aplica em: [FERRAMENTA]
+    Nivel maximo: 3
+    Gatilho: QUEBRAR
+    Particula: VILLAGER_HAPPY
+    Quantidade: 6
+    Atributos por nivel:
+      FORTUNA_MINERACAO: 5
+    Descricao:
+      - '&7Brilho a cada bloco quebrado.'
+  magia:
+    Nome: Magia
+    Material: NETHER_STAR
+    Raridade: LENDARIO
+    Aplica em: [QUALQUER]
+    Nivel maximo: 5
+    Gatilho: GOLPE
+    Particula: SPELL_WITCH
+    Quantidade: 10
+    Atributos por nivel:
+      INTELIGENCIA: 10
+    Descricao:
+      - '&7Rastro roxo de magia.'

@@ -1,0 +1,321 @@
+# ==========================================================================
+#  StarSkyBlock CORE - habilidades
+# --------------------------------------------------------------------------
+#  Tudo aqui se edita no jogo: /sbcore -> Habilidades.
+#  Crie quantas quiser e com quantos niveis quiser (225, 500...).
+#
+#  XP de cada nivel:
+#    XP.Formula: conta com {nivel} (+ - * / ^ e parenteses).
+#    XP.Tabela:  [100, 250, ...] - o XP de cada nivel, um por um; vence a
+#                formula. Passou do fim da tabela, repete o ultimo valor.
+#  Mundos: [] = todos; senao so ganha XP nesses mundos.
+#  Fortuna: o atributo que da drop extra nos blocos desta habilidade.
+#  Atributos por nivel: somados a cada nivel alcancado.
+#  Recompensa por nivel: paga ao subir cada nivel.
+#    Dinheiro: conta com {nivel}.
+#    Acoes: mensagem:, console:, jogador:, titulo:, actionbar:, som:,
+#           atributo: FORCA 1, item: <id> [qtd], pet: <id> [raridade],
+#           runa: <id> [nivel], receita: <id>, xp: <habilidade> <qtd>,
+#           dinheiro: <valor>
+#    Variaveis: {jogador} {nivel} {habilidade} {dinheiro}
+#  Niveis especiais: acoes extras so naquele nivel.
+#  Fontes: de onde vem o XP.
+#    Quebrar: MATERIAL: xp    Matar: MOB: xp    (nomes modernos, valem na 1.8)
+#    Pescar, Encantar por nivel, Pocao, Craftar, Fundir, Domar: xp
+#    XP dos pets: fracao do XP que os pets ganham que vai para esta habilidade.
+#  XP para o pet: quanto do XP desta habilidade vai para o pet ativo
+#    da mesma habilidade (1 = tudo).
+# ==========================================================================
+
+Versao do modelo: 1
+
+Habilidades:
+  mineracao:
+    Nome: Mineracao
+    Icone: STONE_PICKAXE
+    Descricao:
+      - '&7Quebre pedras e minerios'
+      - '&7para subir de nivel.'
+    Mundos: []
+    Nivel maximo: 60
+    XP:
+      Formula: '50 + 20 * {nivel} ^ 1.9'
+    Fortuna: FORTUNA_MINERACAO
+    Atributos por nivel:
+      DEFESA: 1
+      FORTUNA_MINERACAO: 4
+    Recompensa por nivel:
+      Dinheiro: '100 * {nivel}'
+      Acoes: []
+    Niveis especiais:
+      '10':
+        - 'item: picareta_de_titanio'
+        - 'mensagem: &6Voce desbloqueou a Picareta de Titanio!'
+      '25':
+        - 'atributo: DEFESA 10'
+      '50':
+        - 'anuncio: &6{jogador} &echegou ao nivel 50 de Mineracao!'
+    Fontes:
+      Quebrar:
+        STONE: 1
+        COBBLESTONE: 1
+        DEEPSLATE: 1
+        COBBLED_DEEPSLATE: 1
+        NETHERRACK: 0.5
+        END_STONE: 2
+        OBSIDIAN: 15
+        COAL_ORE: 5
+        DEEPSLATE_COAL_ORE: 5
+        IRON_ORE: 6
+        DEEPSLATE_IRON_ORE: 6
+        COPPER_ORE: 5
+        GOLD_ORE: 8
+        DEEPSLATE_GOLD_ORE: 8
+        NETHER_GOLD_ORE: 6
+        LAPIS_ORE: 9
+        DEEPSLATE_LAPIS_ORE: 9
+        REDSTONE_ORE: 7
+        DEEPSLATE_REDSTONE_ORE: 7
+        DIAMOND_ORE: 15
+        DEEPSLATE_DIAMOND_ORE: 15
+        EMERALD_ORE: 18
+        DEEPSLATE_EMERALD_ORE: 18
+        NETHER_QUARTZ_ORE: 5
+        ANCIENT_DEBRIS: 40
+        GLOWSTONE: 4
+        ICE: 1
+        PACKED_ICE: 2
+    XP para o pet: 1
+
+  cultivo:
+    Nome: Cultivo
+    Icone: GOLDEN_HOE
+    Descricao:
+      - '&7Colha plantacoes maduras'
+      - '&7para subir de nivel.'
+    Mundos: []
+    Nivel maximo: 60
+    XP:
+      Formula: '50 + 20 * {nivel} ^ 1.9'
+    Fortuna: FORTUNA_CULTIVO
+    Atributos por nivel:
+      VIDA: 2
+      FORTUNA_CULTIVO: 4
+    Recompensa por nivel:
+      Dinheiro: '100 * {nivel}'
+      Acoes: []
+    Niveis especiais:
+      '15':
+        - 'item: enxada_do_fazendeiro'
+    Fontes:
+      Quebrar:
+        WHEAT: 4
+        CARROTS: 4
+        POTATOES: 4
+        BEETROOTS: 4
+        NETHER_WART: 4
+        COCOA: 4
+        MELON: 4
+        PUMPKIN: 4.5
+        SUGAR_CANE: 2
+        CACTUS: 2
+        RED_MUSHROOM: 6
+        BROWN_MUSHROOM: 6
+      Matar:
+        CHICKEN: 4
+        COW: 4
+        PIG: 4
+        SHEEP: 4
+        RABBIT: 4
+    XP para o pet: 1
+
+  combate:
+    Nome: Combate
+    Icone: STONE_SWORD
+    Descricao:
+      - '&7Derrote monstros'
+      - '&7para subir de nivel.'
+    Mundos: []
+    Nivel maximo: 60
+    XP:
+      Formula: '50 + 20 * {nivel} ^ 1.9'
+    Atributos por nivel:
+      CHANCE_CRITICO: 0.5
+      FORCA: 1
+    Recompensa por nivel:
+      Dinheiro: '150 * {nivel}'
+      Acoes: []
+    Niveis especiais:
+      '20':
+        - 'item: espada_do_heroi'
+      '40':
+        - 'atributo: DANO_CRITICO 15'
+    Fontes:
+      Matar:
+        ZOMBIE: 6
+        HUSK: 7
+        DROWNED: 7
+        ZOMBIE_VILLAGER: 6
+        SKELETON: 6
+        STRAY: 7
+        SPIDER: 6
+        CAVE_SPIDER: 7
+        CREEPER: 8
+        ENDERMAN: 15
+        WITCH: 12
+        SLIME: 3
+        MAGMA_CUBE: 4
+        BLAZE: 14
+        GHAST: 20
+        ZOMBIFIED_PIGLIN: 8
+        PIGLIN_BRUTE: 25
+        WITHER_SKELETON: 25
+        GUARDIAN: 15
+        ELDER_GUARDIAN: 300
+        SHULKER: 20
+        PHANTOM: 10
+        SILVERFISH: 2
+        ENDERMITE: 3
+        WITHER: 2000
+        ENDER_DRAGON: 5000
+        WARDEN: 3000
+    XP para o pet: 1
+
+  floresta:
+    Nome: Floresta
+    Icone: STONE_AXE
+    Descricao:
+      - '&7Corte arvores'
+      - '&7para subir de nivel.'
+    Mundos: []
+    Nivel maximo: 50
+    XP:
+      Formula: '50 + 20 * {nivel} ^ 1.9'
+    Fortuna: FORTUNA_FLORESTA
+    Atributos por nivel:
+      FORCA: 1
+      FORTUNA_FLORESTA: 4
+    Recompensa por nivel:
+      Dinheiro: '100 * {nivel}'
+      Acoes: []
+    Niveis especiais: {}
+    Fontes:
+      Quebrar:
+        OAK_LOG: 6
+        SPRUCE_LOG: 6
+        BIRCH_LOG: 6
+        JUNGLE_LOG: 6
+        ACACIA_LOG: 6
+        DARK_OAK_LOG: 6
+        MANGROVE_LOG: 6
+        CHERRY_LOG: 6
+        CRIMSON_STEM: 6
+        WARPED_STEM: 6
+    XP para o pet: 1
+
+  pesca:
+    Nome: Pesca
+    Icone: FISHING_ROD
+    Descricao:
+      - '&7Pesque qualquer coisa'
+      - '&7para subir de nivel.'
+    Mundos: []
+    Nivel maximo: 50
+    XP:
+      Formula: '50 + 20 * {nivel} ^ 1.9'
+    Atributos por nivel:
+      VIDA: 2
+      SORTE_PESCA: 1
+    Recompensa por nivel:
+      Dinheiro: '100 * {nivel}'
+      Acoes: []
+    Niveis especiais: {}
+    Fontes:
+      Pescar: 25
+      Matar:
+        GUARDIAN: 10
+    XP para o pet: 1
+
+  encantamento:
+    Nome: Encantamento
+    Icone: ENCHANTING_TABLE
+    Descricao:
+      - '&7Encante itens na mesa'
+      - '&7(XP = niveis gastos).'
+    Mundos: []
+    Nivel maximo: 50
+    XP:
+      Formula: '50 + 20 * {nivel} ^ 1.9'
+    Atributos por nivel:
+      INTELIGENCIA: 2
+    Recompensa por nivel:
+      Dinheiro: '100 * {nivel}'
+      Acoes: []
+    Niveis especiais: {}
+    Fontes:
+      Encantar por nivel: 8
+    XP para o pet: 1
+
+  alquimia:
+    Nome: Alquimia
+    Icone: BREWING_STAND
+    Descricao:
+      - '&7Prepare pocoes'
+      - '&7para subir de nivel.'
+    Mundos: []
+    Nivel maximo: 50
+    XP:
+      Formula: '50 + 20 * {nivel} ^ 1.9'
+    Atributos por nivel:
+      INTELIGENCIA: 1
+      REGENERACAO: 0.1
+    Recompensa por nivel:
+      Dinheiro: '100 * {nivel}'
+      Acoes: []
+    Niveis especiais: {}
+    Fontes:
+      Pocao: 15
+    XP para o pet: 1
+
+  carpintaria:
+    Nome: Carpintaria
+    Icone: CRAFTING_TABLE
+    Descricao:
+      - '&7Crafte itens e monte'
+      - '&7receitas do /sbreceitas.'
+    Mundos: []
+    Nivel maximo: 50
+    XP:
+      Formula: '50 + 20 * {nivel} ^ 1.9'
+    Atributos por nivel:
+      VIDA: 1
+    Recompensa por nivel:
+      Dinheiro: '100 * {nivel}'
+      Acoes: []
+    Niveis especiais: {}
+    Fontes:
+      Craftar: 1
+      Fundir: 1
+    XP para o pet: 1
+
+  domesticacao:
+    Nome: Domesticacao
+    Icone: BONE
+    Descricao:
+      - '&7Dome animais e evolua pets'
+      - '&7para subir de nivel.'
+    Mundos: []
+    Nivel maximo: 50
+    XP:
+      Formula: '50 + 20 * {nivel} ^ 1.9'
+    Atributos por nivel:
+      VELOCIDADE: 0.5
+      INTELIGENCIA: 1
+    Recompensa por nivel:
+      Dinheiro: '100 * {nivel}'
+      Acoes: []
+    Niveis especiais: {}
+    Fontes:
+      Domar: 50
+      XP dos pets: 0.25
+    XP para o pet: 1

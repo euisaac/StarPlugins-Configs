@@ -1,0 +1,212 @@
+# ==========================================================================
+#  StarSkyBlock CORE - pets
+# --------------------------------------------------------------------------
+#  Edite no jogo: /sbcore -> Pets. Entregar: /sbcore dar <jogador> pet <id> [raridade]
+#  O pet ganha XP junto com a habilidade dele (e uma parte das outras).
+#  So o pet ativo da bonus. Clique direito com o item do pet = guardar no /sbpets.
+#
+#  Material / Textura: o que o pet usa na cabeca (bloco fica bonito; PLAYER_HEAD
+#    com Textura base64 para cabecas personalizadas).
+#  Raridade: a raridade padrao ao ser entregue (o multiplicador fica no raridades.yml).
+#  XP.Formula: XP de cada nivel, com {nivel}.
+#  Atributos por nivel: vezes o nivel do pet, vezes o multiplicador da raridade.
+#  Vantagens: liberadas no nivel indicado.
+#    Efeito: 'ATRIBUTO:<ATRIBUTO>' (Valor por nivel x nivel do pet)
+#            'POCAO:<EFEITO> <amplificador>' (pocao enquanto o pet esta ativo)
+#    Descricao: {valor} = o valor atual da vantagem.
+# ==========================================================================
+
+Versao do modelo: 1
+
+Geral:
+  # Fracao do XP de outras habilidades que vai para o pet ativo.
+  XP de outras habilidades: 0.25
+  Seguir o dono: true
+  Altura: 1.3
+  Nome flutuando: '&8[&7Nv {nivel}&8] {cor}{nome}'
+  Limite de pets por jogador: 54
+
+Pets:
+  minerador:
+    Nome: Golem Minerador
+    Material: IRON_BLOCK
+    Habilidade: mineracao
+    Raridade: COMUM
+    Nivel maximo: 100
+    XP:
+      Formula: '100 * 1.06 ^ ({nivel} - 1)'
+    Atributos por nivel:
+      DEFESA: 0.5
+      FORTUNA_MINERACAO: 0.5
+    Descricao:
+      - '&7Um pequeno golem que adora pedra.'
+    Vantagens:
+      - Nome: Olhos no Escuro
+        Nivel: 1
+        Efeito: 'POCAO:NIGHT_VISION 0'
+        Descricao:
+          - '&7Visao noturna enquanto ativo.'
+      - Nome: Bracos de Ferro
+        Nivel: 25
+        Efeito: 'ATRIBUTO:FORTUNA_MINERACAO'
+        Valor por nivel: 0.3
+        Descricao:
+          - '&7+{valor} de fortuna de mineracao.'
+      - Nome: Pressa
+        Nivel: 50
+        Efeito: 'POCAO:FAST_DIGGING 0'
+        Descricao:
+          - '&7Pressa enquanto ativo.'
+
+  fazendeiro:
+    Nome: Abobora Feliz
+    Material: JACK_O_LANTERN
+    Habilidade: cultivo
+    Raridade: COMUM
+    Nivel maximo: 100
+    XP:
+      Formula: '100 * 1.06 ^ ({nivel} - 1)'
+    Atributos por nivel:
+      VIDA: 1
+      FORTUNA_CULTIVO: 0.5
+    Descricao:
+      - '&7Ilumina a plantacao.'
+    Vantagens:
+      - Nome: Colheita Farta
+        Nivel: 10
+        Efeito: 'ATRIBUTO:FORTUNA_CULTIVO'
+        Valor por nivel: 0.4
+        Descricao:
+          - '&7+{valor} de fortuna de cultivo.'
+      - Nome: Passos Leves
+        Nivel: 40
+        Efeito: 'ATRIBUTO:VELOCIDADE'
+        Valor por nivel: 0.2
+        Descricao:
+          - '&7+{valor} de velocidade.'
+
+  guerreiro:
+    Nome: Slime Guerreiro
+    Material: SLIME_BLOCK
+    Habilidade: combate
+    Raridade: INCOMUM
+    Nivel maximo: 100
+    XP:
+      Formula: '100 * 1.06 ^ ({nivel} - 1)'
+    Atributos por nivel:
+      FORCA: 0.5
+      DANO_CRITICO: 0.3
+    Descricao:
+      - '&7Pequeno, verde e perigoso.'
+    Vantagens:
+      - Nome: Furia
+        Nivel: 1
+        Efeito: 'ATRIBUTO:FEROCIDADE'
+        Valor por nivel: 0.1
+        Descricao:
+          - '&7+{valor} de ferocidade.'
+      - Nome: Golpe Certeiro
+        Nivel: 30
+        Efeito: 'ATRIBUTO:CHANCE_CRITICO'
+        Valor por nivel: 0.1
+        Descricao:
+          - '&7+{valor}% de chance de critico.'
+      - Nome: Pele Grossa
+        Nivel: 60
+        Efeito: 'POCAO:DAMAGE_RESISTANCE 0'
+        Descricao:
+          - '&7Resistencia enquanto ativo.'
+
+  lenhador:
+    Nome: Toquinho
+    Material: OAK_LOG
+    Habilidade: floresta
+    Raridade: COMUM
+    Nivel maximo: 100
+    XP:
+      Formula: '100 * 1.06 ^ ({nivel} - 1)'
+    Atributos por nivel:
+      FORCA: 0.3
+      FORTUNA_FLORESTA: 0.5
+    Descricao:
+      - '&7Um tronco que resolveu andar.'
+    Vantagens:
+      - Nome: Serrador
+        Nivel: 15
+        Efeito: 'ATRIBUTO:FORTUNA_FLORESTA'
+        Valor por nivel: 0.4
+        Descricao:
+          - '&7+{valor} de fortuna de floresta.'
+
+  pescador:
+    Nome: Esponja do Mar
+    Material: SPONGE
+    Habilidade: pesca
+    Raridade: INCOMUM
+    Nivel maximo: 100
+    XP:
+      Formula: '100 * 1.06 ^ ({nivel} - 1)'
+    Atributos por nivel:
+      SORTE_PESCA: 0.2
+      VIDA: 0.5
+    Descricao:
+      - '&7Sabe onde os peixes estao.'
+    Vantagens:
+      - Nome: Respirar na Agua
+        Nivel: 1
+        Efeito: 'POCAO:WATER_BREATHING 0'
+        Descricao:
+          - '&7Respira embaixo d''agua.'
+      - Nome: Isca Viva
+        Nivel: 35
+        Efeito: 'ATRIBUTO:SORTE_PESCA'
+        Valor por nivel: 0.2
+        Descricao:
+          - '&7+{valor}% de sorte de pesca.'
+
+  sabio:
+    Nome: Estante Sabia
+    Material: BOOKSHELF
+    Habilidade: encantamento
+    Raridade: RARO
+    Nivel maximo: 100
+    XP:
+      Formula: '100 * 1.06 ^ ({nivel} - 1)'
+    Atributos por nivel:
+      INTELIGENCIA: 1
+    Descricao:
+      - '&7Leu todos os livros do servidor.'
+    Vantagens:
+      - Nome: Mente Afiada
+        Nivel: 20
+        Efeito: 'ATRIBUTO:INTELIGENCIA'
+        Valor por nivel: 0.5
+        Descricao:
+          - '&7+{valor} de inteligencia.'
+
+  diamante:
+    Nome: Joia Viva
+    Material: DIAMOND_BLOCK
+    Habilidade: mineracao
+    Raridade: LENDARIO
+    Nivel maximo: 100
+    XP:
+      Formula: '150 * 1.065 ^ ({nivel} - 1)'
+    Atributos por nivel:
+      DEFESA: 1
+      FORTUNA_MINERACAO: 1
+      SORTE_SAQUE: 0.1
+    Descricao:
+      - '&7Brilha mais que a sua picareta.'
+    Vantagens:
+      - Nome: Riqueza
+        Nivel: 1
+        Efeito: 'ATRIBUTO:SORTE_SAQUE'
+        Valor por nivel: 0.1
+        Descricao:
+          - '&7+{valor}% de sorte de saque.'
+      - Nome: Pressa Brilhante
+        Nivel: 50
+        Efeito: 'POCAO:FAST_DIGGING 1'
+        Descricao:
+          - '&7Pressa II enquanto ativo.'

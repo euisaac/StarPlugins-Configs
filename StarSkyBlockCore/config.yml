@@ -1,0 +1,233 @@
+# ==========================================================================
+#  StarSkyBlock CORE - configuracao geral
+# --------------------------------------------------------------------------
+#  Quase tudo daqui tambem se muda no jogo: /sbcore -> Configuracao.
+#  Depois de editar o arquivo na mao, use /sbcore recarregar.
+#
+#  Os outros arquivos:
+#    habilidades.yml  colecoes.yml  itens.yml  pets.yml  runas.yml
+#    fadas.yml  trocas.yml  receitas.yml  raridades.yml  minas.yml
+#    menus.yml (aparencia de todos os menus)  mensagens.yml
+# ==========================================================================
+
+Versao do modelo: 1
+
+Debug: false
+
+# SQLITE (arquivo na pasta do plugin) ou MYSQL / MARIADB.
+Banco:
+  Tipo: SQLITE
+  Host: localhost
+  Porta: 3306
+  Nome: minecraft
+  Usuario: root
+  Senha: ''
+  Prefixo: sbcore_
+  # Os perfis alterados sao gravados de tempos em tempos (e sempre ao sair).
+  Salvar a cada minutos: 5
+
+# Moeda das recompensas em dinheiro: vault, ou o id de uma moeda do
+# StarEconomia/loader (ex.: coins).
+Economia: vault
+
+# Mundos onde XP, colecoes, atributos e a barra valem. Vazio = todos.
+Mundos ativos: []
+
+# Desligue o que o seu servidor nao usa: o comando, o menu e o efeito somem.
+Modulos:
+  Habilidades: true
+  Colecoes: true
+  Atributos: true
+  Pets: true
+  Runas: true
+  Talismas: true
+  Fadas: true
+  Minas: true
+  Trocas: true
+  Receitas: true
+  Poderes: true
+
+# Nome, simbolo, cor, valor de todo jogador (Base) e teto (Maximo, 0 = sem
+# teto). Descricao: | quebra a linha no menu de atributos.
+Atributos:
+  VIDA:
+    Nome: Vida
+    Simbolo: '❤'
+    Cor: '&c'
+    Base: 100
+    Maximo: 0
+    Descricao: 'Sua vida total.|Cada &c5 &7de vida = meio coracao.'
+  DEFESA:
+    Nome: Defesa
+    Simbolo: '❈'
+    Cor: '&a'
+    Base: 0
+    Maximo: 0
+    Descricao: 'Reduz o dano recebido.|100 de defesa = metade do dano.'
+  FORCA:
+    Nome: Forca
+    Simbolo: '❁'
+    Cor: '&c'
+    Base: 0
+    Maximo: 0
+    Descricao: 'Aumenta o dano em %.|100 de forca = dano dobrado.'
+  DANO:
+    Nome: Dano
+    Simbolo: '⚔'
+    Cor: '&c'
+    Base: 5
+    Maximo: 0
+    Descricao: 'Dano somado a cada golpe,|antes da forca.'
+  DANO_CRITICO:
+    Nome: Dano Critico
+    Simbolo: '☠'
+    Cor: '&9'
+    Base: 50
+    Maximo: 0
+    Descricao: 'Quanto o golpe critico|bate a mais (%).'
+  CHANCE_CRITICO:
+    Nome: Chance de Critico
+    Simbolo: '☣'
+    Cor: '&9'
+    Base: 30
+    Maximo: 100
+    Descricao: 'Chance de o golpe ser critico.'
+  VELOCIDADE:
+    Nome: Velocidade
+    Simbolo: '✦'
+    Cor: '&f'
+    Base: 100
+    Maximo: 400
+    Descricao: 'Velocidade de andar.|100 = normal.'
+  INTELIGENCIA:
+    Nome: Inteligencia
+    Simbolo: '✎'
+    Cor: '&b'
+    Base: 0
+    Maximo: 0
+    Descricao: 'Mana maxima e forca dos poderes.|Mana = base da mana + inteligencia.'
+  REGENERACAO:
+    Nome: Regeneracao
+    Simbolo: '❣'
+    Cor: '&d'
+    Base: 0
+    Maximo: 0
+    Descricao: 'Vida recuperada por segundo.'
+  FEROCIDADE:
+    Nome: Ferocidade
+    Simbolo: '⫽'
+    Cor: '&c'
+    Base: 0
+    Maximo: 500
+    Descricao: 'Chance de golpes extras.|100 = sempre um golpe a mais.'
+  SORTE_SAQUE:
+    Nome: Sorte de Saque
+    Simbolo: '✯'
+    Cor: '&b'
+    Base: 0
+    Maximo: 0
+    Descricao: 'Chance de drop extra dos mobs.'
+  FORTUNA_MINERACAO:
+    Nome: Fortuna de Mineracao
+    Simbolo: '☘'
+    Cor: '&6'
+    Base: 0
+    Maximo: 0
+    Descricao: 'Chance de minerio extra.|100 = sempre um a mais.'
+  FORTUNA_CULTIVO:
+    Nome: Fortuna de Cultivo
+    Simbolo: '☘'
+    Cor: '&6'
+    Base: 0
+    Maximo: 0
+    Descricao: 'Chance de colheita extra.'
+  FORTUNA_FLORESTA:
+    Nome: Fortuna de Floresta
+    Simbolo: '☘'
+    Cor: '&6'
+    Base: 0
+    Maximo: 0
+    Descricao: 'Chance de madeira extra.'
+  SORTE_PESCA:
+    Nome: Sorte de Pesca
+    Simbolo: 'α'
+    Cor: '&3'
+    Base: 0
+    Maximo: 0
+    Descricao: 'Chance de pescar um peixe a mais.'
+
+Vida:
+  # Liga a vida do SkyBlock aos coracoes de verdade.
+  Aplicar nos coracoes: true
+  # Quanto de vida vale meio coracao.
+  Vida por meio coracao: 5
+  # Coracoes mostrados no maximo (a vida alem disso so encolhe cada coracao).
+  Coracoes na tela: 20
+  # O teto de vida que o servidor aceita (spigot.yml: attribute.maxHealth).
+  Limite do servidor: 2048
+
+Velocidade:
+  Aplicar: true
+  Maxima: 400
+
+Dano:
+  # Usa forca, dano, critico, defesa e ferocidade nos golpes.
+  Aplicar: true
+  # O dano normal do Minecraft e multiplicado por isto antes das contas
+  # (e dividido de volta no fim). 5 = escala parecida com a vida 100.
+  Escala: 5
+  Valer no PvP: true
+  # Numero flutuante do dano.
+  Indicador:
+    Ativar: true
+    Critico: '&f✧&e{dano}&6✧'
+    Normal: '&7{dano}'
+
+Mana:
+  Base: 100
+  Regeneracao por segundo: 2
+
+# Barra fixa em cima da hotbar.
+#  {vida} {vida_max} {defesa} {mana} {mana_max} {forca} {velocidade}
+#  Aceita placeholders do PlaceholderAPI.
+ActionBar:
+  Ativar: true
+  Intervalo em ticks: 20
+  Formato: '&c{vida}/{vida_max}❤     &a{defesa}❈ Defesa     &b{mana}/{mana_max}✎ Mana'
+  # Segundos que a barra espera quando outro aviso (XP, radar) aparece.
+  Pausa depois de outro aviso: 2
+
+Ganho de XP:
+  # Aviso na barra ao ganhar XP: {xp} {habilidade} {atual} {proximo} {nivel}
+  Mostrar: true
+  Formato: '&3+{xp} {habilidade} &7({atual}/{proximo})'
+  # Permissao: multiplicador (vale o maior). So o no escrito por extenso conta.
+  Multiplicadores por permissao:
+    starskyblockcore.xp.vip: 1.5
+    starskyblockcore.xp.mvp: 2
+
+Protecao:
+  # Bloco colocado por jogador nao da XP nem colecao (evita colocar e quebrar).
+  Ignorar blocos colocados: true
+  Guardar no maximo: 2000000
+  Ignorar criativo: true
+  # Mobs de spawner nao dao XP nem drop extra.
+  Ignorar mobs de spawner: false
+
+Colecoes:
+  # QUEBRAR = conta o que caiu ao quebrar/matar/pescar.
+  # PEGAR = conta o que o jogador pega do chao (nao conta item jogado por outro jogador).
+  Contar ao: QUEBRAR
+
+Talismas:
+  Linhas iniciais da bolsa: 3
+
+Sons:
+  Clique: UI_BUTTON_CLICK
+  Erro: ENTITY_VILLAGER_NO
+  Pagina: ITEM_BOOK_PAGE_TURN
+  Sucesso: ENTITY_EXPERIENCE_ORB_PICKUP
+  Nivel: ENTITY_PLAYER_LEVELUP
+
+# Milissegundos minimos entre cliques nos menus.
+Intervalo entre cliques: 150

@@ -1,0 +1,2067 @@
+# ==========================================================================
+#  StarSkyBlock CORE - colecoes
+# --------------------------------------------------------------------------
+#  Edite no jogo: /sbcore -> Colecoes.
+#  Toda vez que o jogador junta um dos Itens (config.yml: Colecoes.Contar ao),
+#  a colecao soma. Cada numero em Niveis e a meta de um nivel.
+#  Colecao nunca coletada aparece escondida no menu ate o primeiro item.
+#
+#  Categorias: Slot = onde o botao fica no /sbcolecoes.
+#  Recompensas: por nivel. Descricao aparece no menu; Acoes rodam ao subir:
+#    mensagem:, console:, titulo:, som:, dinheiro: 100, atributo: FORCA 2,
+#    item: <id> [qtd], pet: <id> [raridade], runa: <id> [nivel],
+#    receita: <id>, xp: <habilidade> <qtd>
+#    Variaveis: {jogador} {nivel} {colecao}
+#  Toda colecao tambem soma no Nivel SkyBlock (1 por nivel).
+# ==========================================================================
+
+Versao do modelo: 1
+
+Categorias:
+  mineracao:
+    Nome: '&7Mineracao'
+    Icone: STONE_PICKAXE
+    Slot: 20
+    Descricao:
+      - '&7Pedras, minerios e tudo'
+      - '&7que sai da picareta.'
+  cultivo:
+    Nome: '&eCultivo'
+    Icone: GOLDEN_HOE
+    Slot: 21
+    Descricao:
+      - '&7Plantacoes e animais.'
+  combate:
+    Nome: '&cCombate'
+    Icone: STONE_SWORD
+    Slot: 22
+    Descricao:
+      - '&7Tudo que os monstros deixam.'
+  floresta:
+    Nome: '&2Floresta'
+    Icone: OAK_SAPLING
+    Slot: 23
+    Descricao:
+      - '&7Madeiras.'
+  pesca:
+    Nome: '&3Pesca'
+    Icone: FISHING_ROD
+    Slot: 24
+    Descricao:
+      - '&7Peixes e tesouros do mar.'
+
+Colecoes:
+  pedregulho:
+    Categoria: mineracao
+    Nome: Pedregulho
+    Icone: COBBLESTONE
+    Itens: [COBBLESTONE, COBBLED_DEEPSLATE]
+    Niveis: [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+          - '&7+5 de defesa'
+        Acoes:
+          - 'dinheiro: 300'
+          - 'atributo: DEFESA 5'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+          - '&7Talisma do Minerador'
+        Acoes:
+          - 'dinheiro: 700'
+          - 'item: talisma_do_minerador'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+      '10':
+        Descricao:
+          - '&6+1000 de dinheiro'
+        Acoes:
+          - 'dinheiro: 1000'
+  carvao:
+    Categoria: mineracao
+    Nome: Carvao
+    Icone: COAL
+    Itens: [COAL, CHARCOAL]
+    Niveis: [50, 100, 250, 1000, 2500, 5000, 10000, 25000, 50000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+          - '&7Receitas do conjunto Minerador'
+        Acoes:
+          - 'dinheiro: 300'
+          - 'receita: capacete_do_minerador'
+          - 'receita: peitoral_do_minerador'
+          - 'receita: calca_do_minerador'
+          - 'receita: botas_do_minerador'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+  ferro:
+    Categoria: mineracao
+    Nome: Ferro
+    Icone: IRON_INGOT
+    Itens: [IRON_INGOT, RAW_IRON, IRON_ORE]
+    Niveis: [50, 100, 250, 1000, 2500, 5000, 10000, 25000, 50000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+          - '&7+2 de defesa'
+        Acoes:
+          - 'dinheiro: 200'
+          - 'atributo: DEFESA 2'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+          - '&75 ferro refinado'
+        Acoes:
+          - 'dinheiro: 500'
+          - 'item: ferro_refinado 1'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+  ouro:
+    Categoria: mineracao
+    Nome: Ouro
+    Icone: GOLD_INGOT
+    Itens: [GOLD_INGOT, RAW_GOLD, GOLD_ORE, GOLD_NUGGET]
+    Niveis: [50, 100, 250, 1000, 2500, 5000, 10000, 25000, 50000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+          - '&7+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+          - 'dinheiro: 500'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+  diamante:
+    Categoria: mineracao
+    Nome: Diamante
+    Icone: DIAMOND
+    Itens: [DIAMOND]
+    Niveis: [10, 25, 50, 100, 250, 500, 1000, 2500, 5000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+          - '&7Receita: Picareta Estelar'
+        Acoes:
+          - 'dinheiro: 500'
+          - 'receita: picareta_estelar'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+  esmeralda:
+    Categoria: mineracao
+    Nome: Esmeralda
+    Icone: EMERALD
+    Itens: [EMERALD]
+    Niveis: [10, 25, 50, 100, 250, 500, 1000, 2500, 5000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+          - '&7+1000 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+          - 'dinheiro: 1000'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+  lapis:
+    Categoria: mineracao
+    Nome: Lapis-lazuli
+    Icone: LAPIS_LAZULI
+    Itens: [LAPIS_LAZULI]
+    Niveis: [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+          - '&7Talisma do Sabio'
+        Acoes:
+          - 'dinheiro: 500'
+          - 'item: talisma_do_sabio'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+      '10':
+        Descricao:
+          - '&6+1000 de dinheiro'
+        Acoes:
+          - 'dinheiro: 1000'
+  redstone:
+    Categoria: mineracao
+    Nome: Redstone
+    Icone: REDSTONE
+    Itens: [REDSTONE]
+    Niveis: [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+          - '&7Talisma da Vida'
+        Acoes:
+          - 'dinheiro: 400'
+          - 'item: talisma_da_vida'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+      '10':
+        Descricao:
+          - '&6+1000 de dinheiro'
+        Acoes:
+          - 'dinheiro: 1000'
+  quartzo:
+    Categoria: mineracao
+    Nome: Quartzo
+    Icone: QUARTZ
+    Itens: [QUARTZ]
+    Niveis: [50, 100, 250, 1000, 2500, 5000, 10000, 25000, 50000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+  obsidiana:
+    Categoria: mineracao
+    Nome: Obsidiana
+    Icone: OBSIDIAN
+    Itens: [OBSIDIAN]
+    Niveis: [10, 25, 50, 100, 250, 500, 1000, 2500, 5000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+  trigo:
+    Categoria: cultivo
+    Nome: Trigo
+    Icone: WHEAT
+    Itens: [WHEAT, WHEAT_SEEDS, HAY_BLOCK]
+    Niveis: [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+          - '&7Talisma do Fazendeiro'
+        Acoes:
+          - 'dinheiro: 300'
+          - 'item: talisma_do_fazendeiro'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+          - '&7Enxada do Fazendeiro'
+        Acoes:
+          - 'dinheiro: 600'
+          - 'item: enxada_do_fazendeiro'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+      '10':
+        Descricao:
+          - '&6+1000 de dinheiro'
+        Acoes:
+          - 'dinheiro: 1000'
+  cenoura:
+    Categoria: cultivo
+    Nome: Cenoura
+    Icone: CARROT
+    Itens: [CARROT]
+    Niveis: [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+      '10':
+        Descricao:
+          - '&6+1000 de dinheiro'
+        Acoes:
+          - 'dinheiro: 1000'
+  batata:
+    Categoria: cultivo
+    Nome: Batata
+    Icone: POTATO
+    Itens: [POTATO, BAKED_POTATO]
+    Niveis: [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+      '10':
+        Descricao:
+          - '&6+1000 de dinheiro'
+        Acoes:
+          - 'dinheiro: 1000'
+  abobora:
+    Categoria: cultivo
+    Nome: Abobora
+    Icone: PUMPKIN
+    Itens: [PUMPKIN]
+    Niveis: [50, 100, 250, 1000, 2500, 5000, 10000, 25000, 50000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+  melancia:
+    Categoria: cultivo
+    Nome: Melancia
+    Icone: MELON_SLICE
+    Itens: [MELON_SLICE, MELON]
+    Niveis: [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+      '10':
+        Descricao:
+          - '&6+1000 de dinheiro'
+        Acoes:
+          - 'dinheiro: 1000'
+  cana:
+    Categoria: cultivo
+    Nome: Cana-de-acucar
+    Icone: SUGAR_CANE
+    Itens: [SUGAR_CANE]
+    Niveis: [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+          - '&7Talisma da Velocidade'
+        Acoes:
+          - 'dinheiro: 200'
+          - 'item: talisma_da_velocidade'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+          - '&7Receita: Anel da Velocidade'
+        Acoes:
+          - 'dinheiro: 500'
+          - 'receita: anel_da_velocidade'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+      '10':
+        Descricao:
+          - '&6+1000 de dinheiro'
+        Acoes:
+          - 'dinheiro: 1000'
+  verruga:
+    Categoria: cultivo
+    Nome: Fungo do Nether
+    Icone: NETHER_WART
+    Itens: [NETHER_WART]
+    Niveis: [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+      '10':
+        Descricao:
+          - '&6+1000 de dinheiro'
+        Acoes:
+          - 'dinheiro: 1000'
+  couro:
+    Categoria: cultivo
+    Nome: Couro
+    Icone: LEATHER
+    Itens: [LEATHER, BEEF]
+    Niveis: [50, 100, 250, 1000, 2500, 5000, 10000, 25000, 50000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+  carne_podre:
+    Categoria: combate
+    Nome: Carne Podre
+    Icone: ROTTEN_FLESH
+    Itens: [ROTTEN_FLESH]
+    Niveis: [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+          - '&7+3 de forca'
+        Acoes:
+          - 'dinheiro: 300'
+          - 'atributo: FORCA 3'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+      '10':
+        Descricao:
+          - '&6+1000 de dinheiro'
+        Acoes:
+          - 'dinheiro: 1000'
+  osso:
+    Categoria: combate
+    Nome: Osso
+    Icone: BONE
+    Itens: [BONE]
+    Niveis: [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+          - '&7Pet Golem Minerador'
+        Acoes:
+          - 'dinheiro: 400'
+          - 'pet: minerador'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+      '10':
+        Descricao:
+          - '&6+1000 de dinheiro'
+        Acoes:
+          - 'dinheiro: 1000'
+  linha:
+    Categoria: combate
+    Nome: Linha
+    Icone: STRING
+    Itens: [STRING, SPIDER_EYE]
+    Niveis: [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+      '10':
+        Descricao:
+          - '&6+1000 de dinheiro'
+        Acoes:
+          - 'dinheiro: 1000'
+  polvora:
+    Categoria: combate
+    Nome: Polvora
+    Icone: GUNPOWDER
+    Itens: [GUNPOWDER]
+    Niveis: [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+      '10':
+        Descricao:
+          - '&6+1000 de dinheiro'
+        Acoes:
+          - 'dinheiro: 1000'
+  perola_do_fim:
+    Categoria: combate
+    Nome: Perola do Fim
+    Icone: ENDER_PEARL
+    Itens: [ENDER_PEARL]
+    Niveis: [10, 25, 50, 100, 250, 500, 1000, 2500, 5000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+          - '&7Receita: Lamina do Fim'
+        Acoes:
+          - 'dinheiro: 400'
+          - 'receita: lamina_do_fim'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+  vara_de_blaze:
+    Categoria: combate
+    Nome: Vara de Blaze
+    Icone: BLAZE_ROD
+    Itens: [BLAZE_ROD]
+    Niveis: [10, 25, 50, 100, 250, 500, 1000, 2500, 5000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+          - '&7Talisma da Forca'
+        Acoes:
+          - 'dinheiro: 500'
+          - 'item: talisma_da_forca'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+  slime:
+    Categoria: combate
+    Nome: Bola de Slime
+    Icone: SLIME_BALL
+    Itens: [SLIME_BALL]
+    Niveis: [50, 100, 250, 1000, 2500, 5000, 10000, 25000, 50000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+          - '&7Pet Slime Guerreiro'
+        Acoes:
+          - 'dinheiro: 300'
+          - 'pet: guerreiro'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+  carvalho:
+    Categoria: floresta
+    Nome: Carvalho
+    Icone: OAK_LOG
+    Itens: [OAK_LOG]
+    Niveis: [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+          - '&7Machado do Lenhador'
+        Acoes:
+          - 'dinheiro: 400'
+          - 'item: machado_do_lenhador'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+      '10':
+        Descricao:
+          - '&6+1000 de dinheiro'
+        Acoes:
+          - 'dinheiro: 1000'
+  pinheiro:
+    Categoria: floresta
+    Nome: Pinheiro
+    Icone: SPRUCE_LOG
+    Itens: [SPRUCE_LOG]
+    Niveis: [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+      '10':
+        Descricao:
+          - '&6+1000 de dinheiro'
+        Acoes:
+          - 'dinheiro: 1000'
+  betula:
+    Categoria: floresta
+    Nome: Betula
+    Icone: BIRCH_LOG
+    Itens: [BIRCH_LOG]
+    Niveis: [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+      '10':
+        Descricao:
+          - '&6+1000 de dinheiro'
+        Acoes:
+          - 'dinheiro: 1000'
+  selva:
+    Categoria: floresta
+    Nome: Selva
+    Icone: JUNGLE_LOG
+    Itens: [JUNGLE_LOG]
+    Niveis: [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+      '10':
+        Descricao:
+          - '&6+1000 de dinheiro'
+        Acoes:
+          - 'dinheiro: 1000'
+  acacia:
+    Categoria: floresta
+    Nome: Acacia
+    Icone: ACACIA_LOG
+    Itens: [ACACIA_LOG]
+    Niveis: [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+      '10':
+        Descricao:
+          - '&6+1000 de dinheiro'
+        Acoes:
+          - 'dinheiro: 1000'
+  carvalho_escuro:
+    Categoria: floresta
+    Nome: Carvalho Escuro
+    Icone: DARK_OAK_LOG
+    Itens: [DARK_OAK_LOG]
+    Niveis: [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+      '10':
+        Descricao:
+          - '&6+1000 de dinheiro'
+        Acoes:
+          - 'dinheiro: 1000'
+  bacalhau:
+    Categoria: pesca
+    Nome: Bacalhau
+    Icone: COD
+    Itens: [COD, COOKED_COD]
+    Niveis: [50, 100, 250, 1000, 2500, 5000, 10000, 25000, 50000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+          - '&7Vara do Pescador'
+        Acoes:
+          - 'dinheiro: 300'
+          - 'item: vara_do_pescador'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+  salmao:
+    Categoria: pesca
+    Nome: Salmao
+    Icone: SALMON
+    Itens: [SALMON, COOKED_SALMON]
+    Niveis: [50, 100, 250, 1000, 2500, 5000, 10000, 25000, 50000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+  baiacu:
+    Categoria: pesca
+    Nome: Baiacu
+    Icone: PUFFERFISH
+    Itens: [PUFFERFISH]
+    Niveis: [10, 25, 50, 100, 250, 500, 1000, 2500, 5000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+  peixe_tropical:
+    Categoria: pesca
+    Nome: Peixe Tropical
+    Icone: TROPICAL_FISH
+    Itens: [TROPICAL_FISH]
+    Niveis: [10, 25, 50, 100, 250, 500, 1000, 2500, 5000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+        Acoes:
+          - 'dinheiro: 400'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'
+  prismarinho:
+    Categoria: pesca
+    Nome: Prismarinho
+    Icone: PRISMARINE_SHARD
+    Itens: [PRISMARINE_SHARD, PRISMARINE_CRYSTALS]
+    Niveis: [50, 100, 250, 1000, 2500, 5000, 10000, 25000, 50000]
+    Recompensas:
+      '1':
+        Descricao:
+          - '&6+100 de dinheiro'
+        Acoes:
+          - 'dinheiro: 100'
+      '2':
+        Descricao:
+          - '&6+200 de dinheiro'
+        Acoes:
+          - 'dinheiro: 200'
+      '3':
+        Descricao:
+          - '&6+300 de dinheiro'
+        Acoes:
+          - 'dinheiro: 300'
+      '4':
+        Descricao:
+          - '&6+400 de dinheiro'
+          - '&7Pet Esponja do Mar'
+        Acoes:
+          - 'dinheiro: 400'
+          - 'pet: pescador'
+      '5':
+        Descricao:
+          - '&6+500 de dinheiro'
+        Acoes:
+          - 'dinheiro: 500'
+      '6':
+        Descricao:
+          - '&6+600 de dinheiro'
+        Acoes:
+          - 'dinheiro: 600'
+      '7':
+        Descricao:
+          - '&6+700 de dinheiro'
+        Acoes:
+          - 'dinheiro: 700'
+      '8':
+        Descricao:
+          - '&6+800 de dinheiro'
+        Acoes:
+          - 'dinheiro: 800'
+      '9':
+        Descricao:
+          - '&6+900 de dinheiro'
+        Acoes:
+          - 'dinheiro: 900'

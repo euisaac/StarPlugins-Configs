@@ -1,0 +1,545 @@
+# ==========================================================================
+#  StarSkyBlock CORE - itens personalizados
+# --------------------------------------------------------------------------
+#  Edite no jogo: /sbcore -> Itens (clique direito no item = pegar um).
+#  Entregar por comando: /sbcore dar <jogador> item <id> [quantidade]
+#
+#  Tipo: ARMA, ARMADURA, FERRAMENTA, TALISMA ou ITEM
+#    TALISMA so vale dentro da bolsa (/sbtalismas). Familia: da mesma
+#    familia so o de maior raridade conta (anel nao soma com o colar).
+#  Raridade: uma das chaves do raridades.yml.
+#  Atributos: VIDA, DEFESA, FORCA, DANO, DANO_CRITICO, CHANCE_CRITICO,
+#    VELOCIDADE, INTELIGENCIA, REGENERACAO, FEROCIDADE, SORTE_SAQUE,
+#    FORTUNA_MINERACAO, FORTUNA_CULTIVO, FORTUNA_FLORESTA, SORTE_PESCA
+#    (armas/ferramentas: valem na mao; armadura: vestida; talisma: na bolsa)
+#  Cor: couro tingido, '#RRGGBB' ou 'R, G, B'.
+#  Textura: valor base64 de cabeca (material PLAYER_HEAD).
+#  Modelo: CustomModelData (1.14+), para resource pack.
+#  Encantamentos: ['SHARPNESS 5', 'UNBREAKING 3'] (nomes modernos).
+#  Poder (clique direito, gasta mana; inteligencia aumenta o efeito):
+#    Tipo: TELEPORTE, EXPLOSAO, CURA, RAIO, BOLA_DE_FOGO, EMPURRAO, VELOCIDADE
+#    Valor: dano / vida curada / distancia / % de velocidade
+#    Alcance: blocos (alvo, raio da explosao, distancia do teleporte)
+#  Conjunto: id de um conjunto la embaixo (bonus ao vestir N pecas).
+# ==========================================================================
+
+Versao do modelo: 1
+
+Itens:
+  # ------------------------------------------------------------------ armas
+  espada_do_heroi:
+    Tipo: ARMA
+    Material: IRON_SWORD
+    Nome: Espada do Heroi
+    Raridade: INCOMUM
+    Descricao:
+      - '&7A primeira espada de quem'
+      - '&7leva o combate a serio.'
+    Atributos:
+      DANO: 35
+      FORCA: 15
+      CHANCE_CRITICO: 5
+    Inquebravel: true
+
+  lamina_do_fim:
+    Tipo: ARMA
+    Material: DIAMOND_SWORD
+    Nome: Lamina do Fim
+    Raridade: RARO
+    Descricao:
+      - '&7Forjada com pedras do Fim.'
+    Atributos:
+      DANO: 100
+      FORCA: 100
+    Poder:
+      Tipo: TELEPORTE
+      Nome: Passo Sombrio
+      Descricao:
+        - '&7Teleporta voce 8 blocos'
+        - '&7para frente.'
+      Custo de mana: 50
+      Recarga: 0
+      Valor: 8
+      Alcance: 8
+    Inquebravel: true
+
+  cajado_de_fogo:
+    Tipo: ARMA
+    Material: BLAZE_ROD
+    Nome: Cajado de Fogo
+    Raridade: EPICO
+    Brilho: true
+    Descricao:
+      - '&7Esquenta ate a mao de quem segura.'
+    Atributos:
+      DANO: 80
+      INTELIGENCIA: 150
+    Poder:
+      Tipo: BOLA_DE_FOGO
+      Nome: Bola de Fogo
+      Descricao:
+        - '&7Lanca uma bola de fogo que'
+        - '&7causa dano em quem acertar.'
+      Custo de mana: 60
+      Recarga: 1
+      Valor: 250
+      Alcance: 25
+
+  cetro_do_trovao:
+    Tipo: ARMA
+    Material: GOLDEN_HOE
+    Nome: Cetro do Trovao
+    Raridade: LENDARIO
+    Brilho: true
+    Descricao:
+      - '&7Os ceus obedecem.'
+    Atributos:
+      DANO: 120
+      INTELIGENCIA: 250
+      FORCA: 40
+    Poder:
+      Tipo: RAIO
+      Nome: Trovao
+      Descricao:
+        - '&7Chama um raio no alvo que'
+        - '&7voce esta olhando.'
+      Custo de mana: 120
+      Recarga: 3
+      Valor: 600
+      Alcance: 30
+
+  martelo_explosivo:
+    Tipo: ARMA
+    Material: IRON_AXE
+    Nome: Martelo Explosivo
+    Raridade: EPICO
+    Descricao:
+      - '&7Nao quebra blocos: so inimigos.'
+    Atributos:
+      DANO: 140
+      FORCA: 60
+      FEROCIDADE: 10
+    Poder:
+      Tipo: EXPLOSAO
+      Nome: Impacto
+      Descricao:
+        - '&7Explode tudo em volta de voce.'
+      Custo de mana: 80
+      Recarga: 5
+      Valor: 300
+      Alcance: 5
+
+  varinha_da_cura:
+    Tipo: ARMA
+    Material: STICK
+    Nome: Varinha da Cura
+    Raridade: RARO
+    Brilho: true
+    Descricao:
+      - '&7Para quem prefere ficar vivo.'
+    Atributos:
+      INTELIGENCIA: 80
+      REGENERACAO: 2
+    Poder:
+      Tipo: CURA
+      Nome: Cura
+      Descricao:
+        - '&7Recupera sua vida na hora.'
+      Custo de mana: 70
+      Recarga: 8
+      Valor: 150
+      Alcance: 0
+
+  arco_do_cacador:
+    Tipo: ARMA
+    Material: BOW
+    Nome: Arco do Cacador
+    Raridade: RARO
+    Descricao:
+      - '&7Cada flecha conta.'
+    Atributos:
+      DANO: 60
+      FORCA: 30
+      DANO_CRITICO: 40
+    Encantamentos:
+      - 'POWER 3'
+    Poder:
+      Tipo: EMPURRAO
+      Nome: Rajada
+      Descricao:
+        - '&7Empurra para longe quem'
+        - '&7estiver na sua frente.'
+      Custo de mana: 40
+      Recarga: 4
+      Valor: 2
+      Alcance: 6
+
+  botas_do_vento:
+    Tipo: ARMADURA
+    Material: LEATHER_BOOTS
+    Nome: Botas do Vento
+    Raridade: RARO
+    Cor: '#BFEFFF'
+    Descricao:
+      - '&7Leves como uma pena.'
+    Atributos:
+      VIDA: 30
+      DEFESA: 15
+      VELOCIDADE: 25
+    Poder:
+      Tipo: VELOCIDADE
+      Nome: Rajada de Vento
+      Descricao:
+        - '&7Corra muito mais por 10 segundos.'
+      Custo de mana: 50
+      Recarga: 20
+      Valor: 10
+      Alcance: 0
+
+  # ------------------------------------------------------------- ferramentas
+  picareta_de_titanio:
+    Tipo: FERRAMENTA
+    Material: IRON_PICKAXE
+    Nome: Picareta de Titanio
+    Raridade: INCOMUM
+    Descricao:
+      - '&7Minera mais rapido e rende mais.'
+    Atributos:
+      FORTUNA_MINERACAO: 50
+    Encantamentos:
+      - 'EFFICIENCY 4'
+
+  picareta_estelar:
+    Tipo: FERRAMENTA
+    Material: DIAMOND_PICKAXE
+    Nome: Picareta Estelar
+    Raridade: LENDARIO
+    Brilho: true
+    Descricao:
+      - '&7Feita de poeira de estrela.'
+    Atributos:
+      FORTUNA_MINERACAO: 150
+      VELOCIDADE: 10
+    Encantamentos:
+      - 'EFFICIENCY 6'
+
+  enxada_do_fazendeiro:
+    Tipo: FERRAMENTA
+    Material: DIAMOND_HOE
+    Nome: Enxada do Fazendeiro
+    Raridade: RARO
+    Descricao:
+      - '&7Toda colheita rende mais.'
+    Atributos:
+      FORTUNA_CULTIVO: 75
+
+  machado_do_lenhador:
+    Tipo: FERRAMENTA
+    Material: DIAMOND_AXE
+    Nome: Machado do Lenhador
+    Raridade: RARO
+    Descricao:
+      - '&7Corta arvore como manteiga.'
+    Atributos:
+      FORTUNA_FLORESTA: 75
+      FORCA: 10
+    Encantamentos:
+      - 'EFFICIENCY 3'
+
+  vara_do_pescador:
+    Tipo: FERRAMENTA
+    Material: FISHING_ROD
+    Nome: Vara do Pescador
+    Raridade: RARO
+    Descricao:
+      - '&7Os peixes vem ate voce.'
+    Atributos:
+      SORTE_PESCA: 30
+    Encantamentos:
+      - 'LURE 3'
+
+  # --------------------------------------------------------------- armaduras
+  capacete_do_minerador:
+    Tipo: ARMADURA
+    Material: LEATHER_HELMET
+    Nome: Capacete do Minerador
+    Raridade: INCOMUM
+    Cor: '#8B5A2B'
+    Conjunto: minerador
+    Atributos:
+      VIDA: 20
+      DEFESA: 15
+      FORTUNA_MINERACAO: 10
+  peitoral_do_minerador:
+    Tipo: ARMADURA
+    Material: LEATHER_CHESTPLATE
+    Nome: Peitoral do Minerador
+    Raridade: INCOMUM
+    Cor: '#8B5A2B'
+    Conjunto: minerador
+    Atributos:
+      VIDA: 40
+      DEFESA: 30
+      FORTUNA_MINERACAO: 10
+  calca_do_minerador:
+    Tipo: ARMADURA
+    Material: LEATHER_LEGGINGS
+    Nome: Calca do Minerador
+    Raridade: INCOMUM
+    Cor: '#8B5A2B'
+    Conjunto: minerador
+    Atributos:
+      VIDA: 30
+      DEFESA: 25
+      FORTUNA_MINERACAO: 10
+  botas_do_minerador:
+    Tipo: ARMADURA
+    Material: LEATHER_BOOTS
+    Nome: Botas do Minerador
+    Raridade: INCOMUM
+    Cor: '#8B5A2B'
+    Conjunto: minerador
+    Atributos:
+      VIDA: 20
+      DEFESA: 15
+      FORTUNA_MINERACAO: 10
+
+  capacete_do_dragao:
+    Tipo: ARMADURA
+    Material: DIAMOND_HELMET
+    Nome: Capacete do Dragao
+    Raridade: LENDARIO
+    Conjunto: dragao
+    Atributos:
+      VIDA: 90
+      DEFESA: 110
+      FORCA: 10
+      DANO_CRITICO: 10
+  peitoral_do_dragao:
+    Tipo: ARMADURA
+    Material: DIAMOND_CHESTPLATE
+    Nome: Peitoral do Dragao
+    Raridade: LENDARIO
+    Conjunto: dragao
+    Atributos:
+      VIDA: 140
+      DEFESA: 160
+      FORCA: 10
+      DANO_CRITICO: 10
+  calca_do_dragao:
+    Tipo: ARMADURA
+    Material: DIAMOND_LEGGINGS
+    Nome: Calca do Dragao
+    Raridade: LENDARIO
+    Conjunto: dragao
+    Atributos:
+      VIDA: 120
+      DEFESA: 140
+      FORCA: 10
+      DANO_CRITICO: 10
+  botas_do_dragao:
+    Tipo: ARMADURA
+    Material: DIAMOND_BOOTS
+    Nome: Botas do Dragao
+    Raridade: LENDARIO
+    Conjunto: dragao
+    Atributos:
+      VIDA: 80
+      DEFESA: 90
+      FORCA: 10
+      DANO_CRITICO: 10
+
+  capuz_do_fazendeiro:
+    Tipo: ARMADURA
+    Material: LEATHER_HELMET
+    Nome: Capuz do Fazendeiro
+    Raridade: RARO
+    Cor: '#E8C547'
+    Conjunto: fazendeiro
+    Atributos:
+      VIDA: 25
+      DEFESA: 10
+      FORTUNA_CULTIVO: 15
+  camisa_do_fazendeiro:
+    Tipo: ARMADURA
+    Material: LEATHER_CHESTPLATE
+    Nome: Camisa do Fazendeiro
+    Raridade: RARO
+    Cor: '#E8C547'
+    Conjunto: fazendeiro
+    Atributos:
+      VIDA: 45
+      DEFESA: 20
+      FORTUNA_CULTIVO: 15
+  calca_do_fazendeiro:
+    Tipo: ARMADURA
+    Material: LEATHER_LEGGINGS
+    Nome: Calca do Fazendeiro
+    Raridade: RARO
+    Cor: '#E8C547'
+    Conjunto: fazendeiro
+    Atributos:
+      VIDA: 35
+      DEFESA: 15
+      FORTUNA_CULTIVO: 15
+  botas_do_fazendeiro:
+    Tipo: ARMADURA
+    Material: LEATHER_BOOTS
+    Nome: Botas do Fazendeiro
+    Raridade: RARO
+    Cor: '#E8C547'
+    Conjunto: fazendeiro
+    Atributos:
+      VIDA: 25
+      DEFESA: 10
+      FORTUNA_CULTIVO: 15
+
+  # ---------------------------------------------------------------- talismas
+  talisma_da_velocidade:
+    Tipo: TALISMA
+    Material: SUGAR
+    Nome: Talisma da Velocidade
+    Raridade: COMUM
+    Familia: velocidade
+    Atributos:
+      VELOCIDADE: 3
+  anel_da_velocidade:
+    Tipo: TALISMA
+    Material: FEATHER
+    Nome: Anel da Velocidade
+    Raridade: INCOMUM
+    Familia: velocidade
+    Atributos:
+      VELOCIDADE: 6
+  artefato_da_velocidade:
+    Tipo: TALISMA
+    Material: RABBIT_FOOT
+    Nome: Artefato da Velocidade
+    Raridade: RARO
+    Familia: velocidade
+    Atributos:
+      VELOCIDADE: 10
+
+  talisma_da_forca:
+    Tipo: TALISMA
+    Material: BLAZE_POWDER
+    Nome: Talisma da Forca
+    Raridade: COMUM
+    Familia: forca
+    Atributos:
+      FORCA: 3
+  anel_da_forca:
+    Tipo: TALISMA
+    Material: MAGMA_CREAM
+    Nome: Anel da Forca
+    Raridade: RARO
+    Familia: forca
+    Atributos:
+      FORCA: 8
+      DANO_CRITICO: 3
+
+  talisma_da_vida:
+    Tipo: TALISMA
+    Material: REDSTONE
+    Nome: Talisma da Vida
+    Raridade: INCOMUM
+    Familia: vida
+    Atributos:
+      VIDA: 15
+  talisma_do_sabio:
+    Tipo: TALISMA
+    Material: LAPIS_LAZULI
+    Nome: Talisma do Sabio
+    Raridade: RARO
+    Familia: sabio
+    Atributos:
+      INTELIGENCIA: 25
+  talisma_do_minerador:
+    Tipo: TALISMA
+    Material: IRON_NUGGET
+    Nome: Talisma do Minerador
+    Raridade: INCOMUM
+    Familia: minerador
+    Atributos:
+      FORTUNA_MINERACAO: 10
+  talisma_do_fazendeiro:
+    Tipo: TALISMA
+    Material: WHEAT_SEEDS
+    Nome: Talisma do Fazendeiro
+    Raridade: INCOMUM
+    Familia: fazendeiro
+    Atributos:
+      FORTUNA_CULTIVO: 10
+  olho_da_sorte:
+    Tipo: TALISMA
+    Material: ENDER_EYE
+    Nome: Olho da Sorte
+    Raridade: EPICO
+    Familia: sorte
+    Atributos:
+      SORTE_SAQUE: 10
+      SORTE_PESCA: 5
+
+  # ---------------------------------------------------- materiais de receita
+  diamante_refinado:
+    Tipo: ITEM
+    Material: DIAMOND
+    Nome: Diamante Refinado
+    Raridade: RARO
+    Brilho: true
+    Descricao:
+      - '&7160 diamantes comprimidos.'
+      - '&7Usado em receitas do /sbreceitas.'
+  ferro_refinado:
+    Tipo: ITEM
+    Material: IRON_INGOT
+    Nome: Ferro Refinado
+    Raridade: INCOMUM
+    Brilho: true
+    Descricao:
+      - '&7160 barras comprimidas.'
+  escama_de_dragao:
+    Tipo: ITEM
+    Material: PRISMARINE_SHARD
+    Nome: Escama de Dragao
+    Raridade: EPICO
+    Brilho: true
+    Descricao:
+      - '&7Arrancada de um dragao de verdade.'
+
+# Bonus de vestir N pecas de um conjunto.
+#  Efeitos: pocoes enquanto vestido ('NIGHT_VISION 0', 'SPEED 1').
+Conjuntos:
+  minerador:
+    Nome: Minerador
+    Pecas: 4
+    Atributos:
+      FORTUNA_MINERACAO: 40
+      DEFESA: 20
+    Efeitos:
+      - 'NIGHT_VISION 0'
+      - 'FAST_DIGGING 0'
+    Descricao:
+      - '&7Visao noturna e pressa enquanto'
+      - '&7estiver com as 4 pecas.'
+  fazendeiro:
+    Nome: Fazendeiro
+    Pecas: 4
+    Atributos:
+      FORTUNA_CULTIVO: 50
+      VELOCIDADE: 10
+    Efeitos: []
+    Descricao:
+      - '&7Colheitas muito mais fartas.'
+  dragao:
+    Nome: Furia do Dragao
+    Pecas: 4
+    Atributos:
+      FORCA: 50
+      VIDA: 100
+      DANO_CRITICO: 25
+    Efeitos:
+      - 'FIRE_RESISTANCE 0'
+    Descricao:
+      - '&7A forca do dragao corre'
+      - '&7nas suas veias.'

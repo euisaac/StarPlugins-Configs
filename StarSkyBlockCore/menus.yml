@@ -1,0 +1,942 @@
+# ==========================================================================
+#  StarSkyBlock CORE - aparencia de todos os menus
+# --------------------------------------------------------------------------
+#  Cada secao e uma tela. O que da para mudar em qualquer uma:
+#    Titulo, Linhas (1-6), Slots (onde a lista aparece), Enfeite (vidro),
+#    Itens (botoes) e os modelos dos itens da lista.
+#
+#  Botao (dentro de Itens):
+#    Slot ou Slots, Material, Nome, Lore, Brilho, Quantidade,
+#    Textura (base64) ou Dono (nick) para cabecas,
+#    Permissao + 'Esconder sem permissao',
+#    Condicao: nome ou lista; '!' na frente nega. Ex.: modulo_pets, proprio
+#    Acoes: rodam no clique. '[esquerdo]', '[direito]', '[shift]',
+#      '[shift_direito]', '[meio]', '[q]' na frente = so nesse clique.
+#      Telas: perfil, habilidades, colecoes, atributos, pets, talismas,
+#        runas, trocas, receitas, fadas, tops, painel
+#      Navegacao: voltar, anterior, proxima, atualizar, fechar
+#      Gerais: comando: /x, console: x, mensagem: x, som: x, titulo: a<nl>b
+#  Variaveis em todas as telas: {jogador} {pagina} {paginas} {nivel_sb}
+#    {media} {fadas} {fadas_total} {mana} {pets} {saldo}
+#  A lista de cada tela tem as suas, comentadas na secao.
+#  Materiais com nome moderno (1.13+): valem na 1.8 tambem.
+# ==========================================================================
+
+Versao do modelo: 1
+# Perfil (/sb). Variaveis extras: {alvo}, {mana_max} e um por atributo:
+#  {vida} {defesa} {forca} {dano} {dano_critico} {chance_critico}
+#  {velocidade} {inteligencia} {regeneracao} {ferocidade} {sorte_saque}
+#  {fortuna_mineracao} {fortuna_cultivo} {fortuna_floresta} {sorte_pesca}
+#  '{atributos}' sozinho numa linha da Lore vira a lista de todos.
+# Condicoes: proprio (o perfil e seu), modulo_<modulo> (modulo ligado).
+Perfil:
+  Titulo: '&8Perfil de {alvo}'
+  Linhas: 6
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+    So fora do conteudo: true
+  Formato atributo: '{cor}{simbolo} {nome} &f{valor}{porcento}'
+  Cabeca:
+    Slot: 13
+    Nome: '&a{alvo}'
+    Lore:
+      - '&7Nivel SkyBlock: &b{nivel_sb}'
+      - '&7Media de habilidades: &e{media}'
+      - '&7Mana: &b{mana}/{mana_max}'
+      - ''
+      - '{atributos}'
+  Itens:
+    Habilidades:
+      Slot: 19
+      Material: DIAMOND_SWORD
+      Nome: '&aHabilidades'
+      Lore:
+        - '&7Media: &e{media}'
+        - ''
+        - '&7Suba de nivel minerando, plantando,'
+        - '&7lutando, pescando e mais.'
+        - ''
+        - '&eClique para ver'
+      Condicao: [proprio, modulo_habilidades]
+      Acoes:
+        - 'habilidades'
+    Colecoes:
+      Slot: 20
+      Material: PAINTING
+      Nome: '&aColecoes'
+      Lore:
+        - '&7Junte itens para liberar'
+        - '&7recompensas e receitas.'
+        - ''
+        - '&eClique para ver'
+      Condicao: [proprio, modulo_colecoes]
+      Acoes:
+        - 'colecoes'
+    Atributos:
+      Slot: 21
+      Material: GOLDEN_APPLE
+      Nome: '&aAtributos'
+      Lore:
+        - '&7Tudo o que cada atributo faz'
+        - '&7e de onde vem o seu valor.'
+        - ''
+        - '&eClique para ver'
+      Condicao: [proprio, modulo_atributos]
+      Acoes:
+        - 'atributos'
+    Pets:
+      Slot: 22
+      Material: BONE
+      Nome: '&aPets'
+      Lore:
+        - '&7Voce tem &e{pets} &7pet(s).'
+        - ''
+        - '&eClique para ver'
+      Condicao: [proprio, modulo_pets]
+      Acoes:
+        - 'pets'
+    Talismas:
+      Slot: 23
+      Material: CHEST
+      Nome: '&aBolsa de Talismas'
+      Lore:
+        - '&7Talismas na bolsa dao'
+        - '&7atributos sem ocupar espaco.'
+        - ''
+        - '&eClique para abrir'
+      Condicao: [proprio, modulo_talismas]
+      Acoes:
+        - 'talismas'
+    Runas:
+      Slot: 24
+      Material: ENCHANTING_TABLE
+      Nome: '&dMesa de Runas'
+      Lore:
+        - '&7Aplique e funda runas.'
+        - '&8(precisa estar numa mesa, se o'
+        - '&8servidor nao liberar pelo menu)'
+        - ''
+        - '&eClique para abrir'
+      Condicao: [proprio, modulo_runas]
+      Acoes:
+        - 'runas'
+    Trocas:
+      Slot: 25
+      Material: EMERALD
+      Nome: '&aTrocas'
+      Lore:
+        - '&7Troque itens por itens melhores.'
+        - ''
+        - '&eClique para ver'
+      Condicao: [proprio, modulo_trocas]
+      Acoes:
+        - 'trocas'
+    Receitas:
+      Slot: 29
+      Material: CRAFTING_TABLE
+      Nome: '&aReceitas'
+      Lore:
+        - '&7Monte itens especiais vendo'
+        - '&7a receita antes.'
+        - ''
+        - '&eClique para ver'
+      Condicao: [proprio, modulo_receitas]
+      Acoes:
+        - 'receitas'
+    Fadas:
+      Slot: 30
+      Material: GHAST_TEAR
+      Nome: '&dAlmas de Fada'
+      Lore:
+        - '&7Achadas: &d{fadas}&7/&d{fadas_total}'
+        - ''
+        - '&eClique para trocar por bonus'
+      Condicao: [proprio, modulo_fadas]
+      Acoes:
+        - 'fadas'
+    Tops:
+      Slot: 31
+      Material: GOLD_INGOT
+      Nome: '&6Tops'
+      Lore:
+        - '&7Os melhores do servidor em'
+        - '&7cada habilidade e colecao.'
+        - ''
+        - '&eClique para ver'
+      Condicao: [proprio]
+      Acoes:
+        - 'tops'
+    Barra:
+      Slot: 32
+      Material: LEVER
+      Nome: '&eBarra de vida e mana'
+      Lore:
+        - '&7Liga ou desliga a barra'
+        - '&7em cima da hotbar.'
+        - ''
+        - '&eClique para alternar'
+      Condicao: [proprio]
+      Acoes:
+        - 'actionbar'
+    Saldo:
+      Slot: 33
+      Material: GOLD_NUGGET
+      Nome: '&6Saldo: &f{saldo}'
+      Lore:
+        - '&7Seu dinheiro no servidor.'
+      Condicao: [proprio]
+      Acoes:
+    Painel:
+      Slot: 48
+      Material: COMMAND_BLOCK
+      Nome: '&cPainel da Staff'
+      Lore:
+        - '&7Edite tudo do SkyBlock'
+        - '&7sem mexer em arquivo.'
+        - ''
+        - '&eClique para abrir'
+      Condicao: [proprio]
+      Permissao: starskyblockcore.admin
+      Esconder sem permissao: true
+      Acoes:
+        - 'painel'
+    Fechar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cFechar'
+      Lore:
+        - '&7Fecha o menu.'
+      Acoes:
+        - 'fechar'
+
+# Atributos. Item da lista: {nome} {simbolo} {cor} {valor} {porcento}
+#  {base} {maximo} {icone} {alvo}; '{status}' = a descricao do config.yml.
+Atributos:
+  Titulo: '&8Atributos de {alvo}'
+  Linhas: 6
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 31]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+    So fora do conteudo: true
+  Icones:
+    VIDA: GOLDEN_APPLE
+    DEFESA: IRON_CHESTPLATE
+    FORCA: BLAZE_POWDER
+    DANO: IRON_SWORD
+    DANO_CRITICO: DIAMOND_SWORD
+    CHANCE_CRITICO: FLINT
+    VELOCIDADE: SUGAR
+    INTELIGENCIA: ENCHANTED_BOOK
+    REGENERACAO: GLISTERING_MELON_SLICE
+    FEROCIDADE: REDSTONE
+    SORTE_SAQUE: EMERALD
+    FORTUNA_MINERACAO: GOLDEN_PICKAXE
+    FORTUNA_CULTIVO: WHEAT
+    FORTUNA_FLORESTA: OAK_SAPLING
+    SORTE_PESCA: FISHING_ROD
+  Item:
+    Material: '{icone}'
+    Nome: '{cor}{simbolo} {nome} &f{valor}{porcento}'
+    Lore:
+      - '{status}'
+      - ''
+      - '&7Base: &f{base}   &7Maximo: &f{maximo}'
+  Itens:
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Lore:
+        - '&7Volta para a tela anterior.'
+      Acoes:
+        - 'voltar'
+
+# Habilidades. Item: {id} {nome} {icone} {nivel} {romano} {nivel_max}
+#  {proximo_nivel} {xp} {xp_proximo} {xp_total} {barra} {porcento}
+#  '{status}' = descricao + recompensas do proximo nivel.
+#  Modelos: Item (ainda sobe) e Maximo (no nivel maximo).
+Habilidades:
+  Titulo: '&8Habilidades'
+  Linhas: 6
+  Slots: [19, 20, 21, 22, 23, 24, 25, 29, 30, 31, 32, 33]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+    So fora do conteudo: true
+  Item:
+    Material: '{icone}'
+    Nome: '&a{nome} &7- Nivel {nivel}'
+    Lore:
+      - '{status}'
+      - ''
+      - '&7Progresso ate o nivel {proximo_nivel}: &e{porcento}'
+      - '{barra} &e{xp}&6/&e{xp_proximo}'
+      - ''
+      - '&eClique para ver os niveis'
+  Maximo:
+    Material: '{icone}'
+    Nome: '&6{nome} &7- Nivel {nivel} &6✔'
+    Brilho: true
+    Lore:
+      - '{status}'
+      - ''
+      - '&6Nivel maximo!'
+      - '&7XP total: &e{xp_total}'
+      - ''
+      - '&eClique para ver os niveis'
+  Itens:
+    Info:
+      Slot: 4
+      Material: DIAMOND_SWORD
+      Nome: '&aSuas habilidades'
+      Lore:
+        - '&7Media de habilidades: &e{media}'
+        - '&7Nivel SkyBlock: &b{nivel_sb}'
+        - ''
+        - '&7Cada nivel da atributos e recompensas.'
+      Acoes: []
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Lore:
+        - '&7Volta para a tela anterior.'
+      Acoes:
+        - 'voltar'
+
+# Niveis de uma habilidade. Variaveis da habilidade (as da tela acima) e do
+#  nivel: {nivel_item} {romano} {xp_necessario} {xp_acumulado}
+#  '{status}' = recompensas daquele nivel.
+#  Modelos: Desbloqueado, Atual (o proximo) e Bloqueado.
+Habilidade niveis:
+  Titulo: '&8{nome} - Niveis'
+  Linhas: 6
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+    So fora do conteudo: true
+  Desbloqueado:
+    Material: LIME_STAINED_GLASS_PANE
+    Nome: '&a{nome} {romano}'
+    Lore:
+      - '&7Recompensas:'
+      - '{status}'
+      - ''
+      - '&aDesbloqueado'
+  Atual:
+    Material: YELLOW_STAINED_GLASS_PANE
+    Nome: '&e{nome} {romano}'
+    Lore:
+      - '&7Progresso: &e{porcento}'
+      - '{barra} &e{xp}&6/&e{xp_proximo}'
+      - ''
+      - '&7Recompensas:'
+      - '{status}'
+  Bloqueado:
+    Material: RED_STAINED_GLASS_PANE
+    Nome: '&c{nome} {romano}'
+    Lore:
+      - '&7XP do nivel: &e{xp_necessario}'
+      - '&7XP total: &e{xp_acumulado}'
+      - ''
+      - '&7Recompensas:'
+      - '{status}'
+  Itens:
+    Info:
+      Slot: 4
+      Material: '{icone}'
+      Nome: '&a{nome} &7- Nivel {nivel}/{nivel_max}'
+      Lore:
+        - '&7XP total: &e{xp_total}'
+        - '{barra} &e{porcento}'
+      Acoes: []
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Lore:
+        - '&7Volta para a tela anterior.'
+      Acoes:
+        - 'voltar'
+    anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Lore:
+        - '&7Pagina {pagina}/{paginas}'
+      Acoes:
+        - 'anterior'
+    proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Lore:
+        - '&7Pagina {pagina}/{paginas}'
+      Acoes:
+        - 'proxima'
+
+# Colecoes: as categorias aparecem no Slot de cada uma (colecoes.yml).
+#  Categoria: {nome} {niveis} {maximo} {colecoes} {descobertas} {barra} {porcento}
+Colecoes:
+  Titulo: '&8Colecoes'
+  Linhas: 6
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+    So fora do conteudo: true
+  Categoria:
+    Nome: '&a{nome}'
+    Lore:
+      - ''
+      - '&7Descobertas: &e{descobertas}&7/&e{colecoes}'
+      - '&7Niveis: &e{niveis}&7/&e{maximo}'
+      - '{barra} &e{porcento}'
+      - ''
+      - '&eClique para ver'
+  Itens:
+    Info:
+      Slot: 4
+      Material: PAINTING
+      Nome: '&aColecoes'
+      Lore:
+        - '&7Junte itens para subir o nivel'
+        - '&7de cada colecao e ganhar recompensas.'
+        - ''
+        - '&7Nivel SkyBlock: &b{nivel_sb}'
+      Acoes: []
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Lore:
+        - '&7Volta para a tela anterior.'
+      Acoes:
+        - 'voltar'
+
+# Colecoes de uma categoria. Item: {id} {nome} {icone} {nivel} {romano}
+#  {nivel_max} {coletado} {meta} {barra} {porcento}; titulo: {categoria}
+#  Modelos: Item, Maxima (completa) e Escondida (nunca coletada).
+Colecoes lista:
+  Titulo: '&8Colecoes - {categoria}'
+  Linhas: 6
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+    So fora do conteudo: true
+  Item:
+    Material: '{icone}'
+    Nome: '&e{nome} {romano}'
+    Lore:
+      - '&7Coletado: &e{coletado}'
+      - '&7Proximo nivel: &e{meta}'
+      - '{barra} &e{porcento}'
+      - ''
+      - '&eClique para ver as recompensas'
+  Maxima:
+    Material: '{icone}'
+    Nome: '&6{nome} {romano} ✔'
+    Brilho: true
+    Lore:
+      - '&7Coletado: &e{coletado}'
+      - '&6Colecao completa!'
+      - ''
+      - '&eClique para ver as recompensas'
+  Escondida:
+    Material: GRAY_DYE
+    Nome: '&c???'
+    Lore:
+      - '&7Colete este item para'
+      - '&7descobrir a colecao.'
+  Vazio:
+    Slot: 22
+    Material: BARRIER
+    Nome: '&cNenhuma colecao nesta categoria'
+    Lore: []
+  Itens:
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Lore:
+        - '&7Volta para a tela anterior.'
+      Acoes:
+        - 'voltar'
+    anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Lore:
+        - '&7Pagina {pagina}/{paginas}'
+      Acoes:
+        - 'anterior'
+    proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Lore:
+        - '&7Pagina {pagina}/{paginas}'
+      Acoes:
+        - 'proxima'
+
+# Niveis de uma colecao. Variaveis da colecao (as da tela acima) e do nivel:
+#  {nivel_item} {romano} {meta_item} {barra_item} {porcento_item}
+#  '{status}' = descricao da recompensa daquele nivel.
+Colecao niveis:
+  Titulo: '&8{nome}'
+  Linhas: 6
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+    So fora do conteudo: true
+  Desbloqueado:
+    Material: LIME_STAINED_GLASS_PANE
+    Nome: '&a{nome} {romano}'
+    Lore:
+      - '&7Meta: &e{meta_item}'
+      - ''
+      - '&7Recompensas:'
+      - '{status}'
+      - ''
+      - '&aDesbloqueado'
+  Atual:
+    Material: YELLOW_STAINED_GLASS_PANE
+    Nome: '&e{nome} {romano}'
+    Lore:
+      - '&7Meta: &e{meta_item}'
+      - '{barra_item} &e{porcento_item}'
+      - ''
+      - '&7Recompensas:'
+      - '{status}'
+  Bloqueado:
+    Material: RED_STAINED_GLASS_PANE
+    Nome: '&c{nome} {romano}'
+    Lore:
+      - '&7Meta: &e{meta_item}'
+      - '{barra_item} &e{porcento_item}'
+      - ''
+      - '&7Recompensas:'
+      - '{status}'
+  Itens:
+    Info:
+      Slot: 4
+      Material: '{icone}'
+      Nome: '&e{nome}'
+      Lore:
+        - '&7Coletado: &e{coletado}'
+        - '&7Nivel: &e{nivel}&7/&e{nivel_max}'
+      Acoes: []
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Lore:
+        - '&7Volta para a tela anterior.'
+      Acoes:
+        - 'voltar'
+    anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Lore:
+        - '&7Pagina {pagina}/{paginas}'
+      Acoes:
+        - 'anterior'
+    proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Lore:
+        - '&7Pagina {pagina}/{paginas}'
+      Acoes:
+        - 'proxima'
+
+# Pets: o item do pet ganha estas linhas no fim. Variaveis: {pet} {nivel_pet}
+#  e na tela {limite} {quantidade}. Modelos: Item e Ativo.
+#  Clique = invocar/guardar; shift + direito = virar item.
+#  Condicoes: escondido, com_ativo. Acoes: esconder_pet, guardar_pet.
+Pets:
+  Titulo: '&8Pets ({quantidade}/{limite})'
+  Linhas: 6
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+    So fora do conteudo: true
+  Item:
+    Lore:
+      - ''
+      - '&eClique para invocar'
+      - '&7Shift + direito: virar item'
+  Ativo:
+    Lore:
+      - ''
+      - '&a&lATIVO'
+      - '&eClique para guardar'
+      - '&7Shift + direito: virar item'
+  Vazio:
+    Slot: 22
+    Material: BARRIER
+    Nome: '&cVoce ainda nao tem pets'
+    Lore: []
+  Itens:
+    Info:
+      Slot: 4
+      Material: BONE
+      Nome: '&aPets &7({quantidade}/{limite})'
+      Lore:
+        - '&7So o pet ativo da bonus.'
+        - '&7Ele ganha XP junto com a habilidade dele.'
+        - ''
+        - '&7Clique direito com o item de um pet'
+        - '&7para guarda-lo aqui.'
+      Acoes: []
+    Esconder:
+      Slot: 50
+      Material: ENDER_EYE
+      Nome: '&eEsconder o pet'
+      Lore:
+        - '&7O pet some, os bonus continuam.'
+      Condicao: [com_ativo, '!escondido']
+      Acoes:
+        - 'esconder_pet'
+    Mostrar:
+      Slot: 50
+      Material: ENDER_PEARL
+      Nome: '&eMostrar o pet'
+      Lore:
+        - '&7O pet volta a aparecer.'
+      Condicao: [com_ativo, escondido]
+      Acoes:
+        - 'esconder_pet'
+    Guardar:
+      Slot: 48
+      Material: LEAD
+      Nome: '&cGuardar o pet ativo'
+      Lore:
+        - '&7Fica sem pet ativo.'
+      Condicao: [com_ativo]
+      Acoes:
+        - 'guardar_pet'
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Lore:
+        - '&7Volta para a tela anterior.'
+      Acoes:
+        - 'voltar'
+    anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Lore:
+        - '&7Pagina {pagina}/{paginas}'
+      Acoes:
+        - 'anterior'
+    proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Lore:
+        - '&7Pagina {pagina}/{paginas}'
+      Acoes:
+        - 'proxima'
+
+# Almas de fada: trocas por bonus permanente.
+#  Item: {id} {nome} {icone}; '{status}' = descricao + atributos.
+#  Tela: {achadas} {total} {trocas} {a_cada} {trocadas}. Acao: radar.
+Fadas:
+  Titulo: '&8Almas de Fada'
+  Linhas: 6
+  Slots: [20, 21, 22, 23, 24, 29, 30, 31, 32, 33]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+    So fora do conteudo: true
+  Item:
+    Material: '{icone}'
+    Nome: '{nome}'
+    Lore:
+      - '{status}'
+      - ''
+      - '&eClique para trocar &7({a_cada} almas)'
+  Vazio:
+    Slot: 22
+    Material: BARRIER
+    Nome: '&cNenhuma troca configurada'
+    Lore: []
+  Itens:
+    Info:
+      Slot: 4
+      Material: GHAST_TEAR
+      Nome: '&dAlmas de Fada'
+      Lore:
+        - '&7Achadas: &d{achadas}&7/&d{total}'
+        - '&7Trocas disponiveis: &d{trocas}'
+        - '&7Trocas feitas: &d{trocadas}'
+        - ''
+        - '&7A cada &d{a_cada} &7almas, uma troca.'
+      Acoes: []
+    Radar:
+      Slot: 50
+      Material: COMPASS
+      Nome: '&dRadar de almas'
+      Lore:
+        - '&7Mostra na barra a direcao da'
+        - '&7alma mais perto por 60 segundos.'
+      Acoes:
+        - 'radar'
+        - 'fechar'
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Lore:
+        - '&7Volta para a tela anterior.'
+      Acoes:
+        - 'voltar'
+
+# Trocas: cada troca fica no Slot que o trocas.yml manda. O item da troca
+#  ganha as linhas de 'Troca'; '{custo}' vira a lista do que precisa.
+#  Clique = 1 troca; shift = ate 10.
+Trocas:
+  Titulo: '&8Trocas ({pagina}/{paginas})'
+  Linhas: 6
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+    So fora do conteudo: true
+  Troca:
+    Lore:
+      - ''
+      - '&7Custo:'
+      - '{custo}'
+      - ''
+      - '&eClique para trocar'
+      - '&7Shift: ate 10 de uma vez'
+    Lore bloqueada:
+      - ''
+      - '&cBloqueada para voce'
+  Itens:
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Lore:
+        - '&7Volta para a tela anterior.'
+      Acoes:
+        - 'voltar'
+    anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Lore:
+        - '&7Pagina {pagina}/{paginas}'
+      Acoes:
+        - 'anterior'
+    proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Lore:
+        - '&7Pagina {pagina}/{paginas}'
+      Acoes:
+        - 'proxima'
+
+# Receitas. O resultado ganha as linhas do modelo. Item: {id} {categoria}
+#  {desbloqueio}. Modelos: Liberada e Bloqueada. '{status}' = ingredientes.
+Receitas:
+  Titulo: '&8Receitas'
+  Linhas: 6
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+    So fora do conteudo: true
+  Liberada:
+    Lore:
+      - ''
+      - '&7Categoria: &f{categoria}'
+      - '{status}'
+      - ''
+      - '&eClique para ver a receita'
+  Bloqueada:
+    Lore:
+      - ''
+      - '&cBloqueada'
+      - '&7Desbloqueio: &f{desbloqueio}'
+  Vazio:
+    Slot: 22
+    Material: BARRIER
+    Nome: '&cNenhuma receita ainda'
+    Lore: []
+  Itens:
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Lore:
+        - '&7Volta para a tela anterior.'
+      Acoes:
+        - 'voltar'
+    anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Lore:
+        - '&7Pagina {pagina}/{paginas}'
+      Acoes:
+        - 'anterior'
+    proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Lore:
+        - '&7Pagina {pagina}/{paginas}'
+      Acoes:
+        - 'proxima'
+
+# Uma receita aberta: a grade (9 slots, linha por linha) e o resultado.
+#  Clique no resultado ou no botao Montar = monta (shift = o maximo).
+#  Titulo: {receita}. Deixe a grade e o resultado em Slots (ficam sem vidro).
+Receita:
+  Titulo: '&8{receita}'
+  Linhas: 6
+  Grade: [10, 11, 12, 19, 20, 21, 28, 29, 30]
+  Resultado: 24
+  Slots: [10, 11, 12, 19, 20, 21, 28, 29, 30, 24]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+    So fora do conteudo: true
+  Itens:
+    Seta:
+      Slot: 23
+      Material: ARROW
+      Nome: '&7→'
+      Lore: []
+      Acoes: []
+    Montar:
+      Slot: 25
+      Material: CRAFTING_TABLE
+      Nome: '&aMontar'
+      Lore:
+        - '&7Os ingredientes saem do inventario.'
+        - ''
+        - '&eClique: &7montar 1'
+        - '&eShift: &7montar o maximo'
+      Acoes:
+        - 'montar'
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Lore:
+        - '&7Volta para a tela anterior.'
+      Acoes:
+        - 'voltar'
+
+# Tops: uma entrada por ranking. Item: {chave} {nome} {icone}
+Tops:
+  Titulo: '&8Tops'
+  Linhas: 6
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+    So fora do conteudo: true
+  Item:
+    Material: '{icone}'
+    Nome: '&6{nome}'
+    Lore:
+      - '&eClique para ver o top'
+  Itens:
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Lore:
+        - '&7Volta para a tela anterior.'
+      Acoes:
+        - 'voltar'
+    anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Lore:
+        - '&7Pagina {pagina}/{paginas}'
+      Acoes:
+        - 'anterior'
+    proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Lore:
+        - '&7Pagina {pagina}/{paginas}'
+      Acoes:
+        - 'proxima'
+
+# Um top. Item: {posicao} {nome} {valor}; titulo: {categoria}
+Top:
+  Titulo: '&8Top - {categoria}'
+  Linhas: 6
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+    So fora do conteudo: true
+  Item:
+    Material: PLAYER_HEAD
+    Dono: '{nome}'
+    Nome: '&e#{posicao} &f{nome}'
+    Lore:
+      - '&7{categoria}: &a{valor}'
+  Vazio:
+    Slot: 22
+    Material: BARRIER
+    Nome: '&cNinguem no top ainda'
+    Lore: []
+  Itens:
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Lore:
+        - '&7Volta para a tela anterior.'
+      Acoes:
+        - 'voltar'
+    anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Lore:
+        - '&7Pagina {pagina}/{paginas}'
+      Acoes:
+        - 'anterior'
+    proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Lore:
+        - '&7Pagina {pagina}/{paginas}'
+      Acoes:
+        - 'proxima'
