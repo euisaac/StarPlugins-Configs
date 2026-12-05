@@ -11,7 +11,24 @@
 #    LINK     - abre o site do Valor (https://...)
 #    SERVIDOR - manda para outro servidor do BungeeCord/Velocity
 #    MENU     - abre outro menu (Valor = id do menu)
+#    ALTERNAR - botao "Nome: ON/OFF" que liga e desliga
+#                 Estado:      placeholder que diz se esta ligado (opcional;
+#                              sem ele o plugin guarda o ON/OFF de cada jogador).
+#                              Texto que nao e sim/nao (ex.: "Privado") aparece como vier.
+#                 Ao ligar:    comandos ao passar para ON
+#                 Ao desligar: comandos ao passar para OFF
+#                 Comeca ligado: true/false (quem nunca mexeu)
+#    JOGADORES - lista dos jogadores online (com a cabeca); o clique roda o
+#                Valor com {alvo} = nick escolhido. Pergunta = texto de cima.
+#                Incluir voce: true/false
+#    PERGUNTAR - campo de texto + botao Enviar; o Valor roda com {texto} = o
+#                que foi digitado. Pergunta = texto do campo, Botao = texto do
+#                enviar, Tamanho maximo = letras. Opcoes (opcional) viram um
+#                botao que alterna (ex.: "Direcao: ir ate / trazer"), cada uma
+#                com o proprio Valor; Titulo das opcoes = nome desse botao.
 #    FECHAR   - so fecha o menu
+#  Comandos com "console: " na frente rodam pelo console. Numa PERGUNTAR,
+#  linha de console so aceita resposta com letras, numeros, _ . e -.
 #  Varios comandos/linhas no mesmo Valor: separe com ;;
 #  Placeholders: {jogador} {uuid} {mundo} {servidor} + PlaceholderAPI
 #
@@ -116,6 +133,16 @@ Menus:
           - '&7Pegue os seus kits.'
         Tipo: COMANDO
         Valor: 'kits'
+      jogadores:
+        Nome: '&fJogadores'
+        Simbolo: '&a☺'
+        Material: PLAYER_HEAD
+        Slot: 20
+        Descricao:
+          - '&7Veja quem está online.'
+        Tipo: JOGADORES
+        Pergunta: '&7Clique em um jogador para ver o perfil.'
+        Valor: 'perfil {alvo}'
       preferencias:
         Nome: '&fPreferências'
         Simbolo: '&7⚙'
@@ -123,7 +150,7 @@ Menus:
         Slot: 21
         Descricao:
           - '&7Ajuste o servidor do seu jeito.'
-        Tipo: COMANDO
+        Tipo: MENU
         Valor: 'preferencias'
       bounty:
         Nome: '&fBounty'
@@ -143,6 +170,71 @@ Menus:
           - '&7Discord, loja online e regras.'
         Tipo: MENU
         Valor: 'links'
+      teleporte:
+        Nome: '&fPedido de teleporte'
+        Simbolo: '&5➹'
+        Material: ENDER_PEARL
+        Slot: 24
+        Descricao:
+          - '&7Peça para ir até alguém (ou trazer).'
+        Tipo: PERGUNTAR
+        Pergunta: '&fNome do jogador'
+        Titulo das opcoes: '&fDireção'
+        Botao: '&aEnviar pedido'
+        Tamanho maximo: 16
+        Valor: 'tpa {texto}'
+        Opcoes:
+          ir:
+            Nome: 'ir até o jogador'
+            Valor: 'tpa {texto}'
+          trazer:
+            Nome: 'trazer até você'
+            Valor: 'tpahere {texto}'
+
+  preferencias:
+    Titulo: '&fPreferências'
+    Subtitulo: '&7Clique para ligar ou desligar.'
+    Linhas: 3
+    Colunas: 1
+    Slot do fechar: 22
+    Acoes:
+      teleporte:
+        Nome: '&fPedidos de teleporte'
+        Material: ENDER_PEARL
+        Slot: 11
+        Descricao:
+          - '&7Receber pedidos de /tpa.'
+        Tipo: ALTERNAR
+        Largura: 250
+        Ao ligar: 'tptoggle on'
+        Ao desligar: 'tptoggle off'
+      mensagens:
+        Nome: '&fMensagens privadas'
+        Material: PAPER
+        Slot: 13
+        Descricao:
+          - '&7Receber mensagens de /msg.'
+        Tipo: ALTERNAR
+        Largura: 250
+        Ao ligar: 'msgtoggle on'
+        Ao desligar: 'msgtoggle off'
+      pagamentos:
+        Nome: '&fAvisos de pagamento'
+        Material: GOLD_NUGGET
+        Slot: 15
+        Descricao:
+          - '&7Receber dinheiro por /pay.'
+        Tipo: ALTERNAR
+        Largura: 250
+        Ao ligar: 'paytoggle on'
+        Ao desligar: 'paytoggle off'
+      voltar:
+        Nome: '&7Voltar'
+        Material: ARROW
+        Slot: 18
+        Tipo: MENU
+        Largura: 250
+        Valor: 'principal'
 
   links:
     Titulo: '{servidor}'

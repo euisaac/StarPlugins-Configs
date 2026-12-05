@@ -1,0 +1,67 @@
+# ============================================================
+#  StarAcoesRapidas - by EuIsaac / StarPlugins
+# ------------------------------------------------------------
+#  Quase tudo daqui da para mudar em jogo pelo
+#  /staracoesrapidas menu -> Configuracoes.
+#  Os menus e as acoes ficam no menus.yml (editor em jogo).
+# ============================================================
+
+Geral:
+  # Nome que aparece no titulo dos menus e no botao do ESC.
+  Nome do servidor: '&bStarPlugins'
+  # Menu aberto pelo /menu, pela tecla G e pelos atalhos.
+  Menu padrao: 'principal'
+  # Menu aberto pelo botao do ESC (Java 1.21.6+).
+  Menu do ESC: 'links'
+  # Mundos onde as Acoes Rapidas ficam desligadas.
+  Mundos bloqueados: []
+
+Exibicao:
+  # Como o jogador Java 1.21.6+ ve o menu ao usar /menu:
+  #   DIALOGO = tela nativa do jogo (igual a tecla G)
+  #   BAU     = menu de bau classico
+  Java moderno: DIALOGO
+  # Jogador Bedrock (Geyser/Floodgate):
+  #   FORMULARIO = formulario nativo do Bedrock (botoes)
+  #   BAU        = menu de bau
+  Bedrock: FORMULARIO
+  # Preencher os slots vazios do bau com vidro.
+  Preencher fundo do bau: true
+  Material do fundo: GRAY_STAINED_GLASS_PANE
+  # Imagem da cabeca de cada jogador na lista de JOGADORES do Bedrock.
+  # {jogador} = nick. Vazio = botoes sem imagem.
+  Cabeca no Bedrock: 'https://starplugins.com.br/cabeca/avatar/{jogador}/64'
+
+# Tecla G (Acoes rapidas) e botao no ESC do Java 1.21.6+.
+# O plugin gera sozinho um datapack em <mundo>/datapacks/StarAcoesRapidas.
+# O jogo so le datapack de dialogo ao LIGAR: depois de mudar menus/acoes,
+# o /menu ja mostra o novo na hora, mas a tecla G e o ESC precisam de um reinicio.
+Tecla G e ESC:
+  Gerar datapack: true
+  Tecla G: true
+  Botao no ESC: true
+
+# Links do servidor (botao "Links do servidor" do ESC, Java 1.21+).
+# Usa as acoes do tipo LINK do "Menu do ESC".
+Links do servidor:
+  Ativar: false
+
+Atalhos:
+  # Agachar + F (trocar de mao) abre o menu. Java 1.9+.
+  Agachar e F: true
+  # Item fixo no inventario que abre o menu (bom para 1.8 e Bedrock).
+  Item:
+    Ativar: false
+    Material: NETHER_STAR
+    Slot: 8
+    Nome: '&bAcoes Rapidas &7(clique direito)'
+    Lore:
+      - '&7Spawn, RTP, Loja, Kits e mais'
+      - '&7em um clique.'
+    # Impede soltar, mover e perder o item ao morrer.
+    Travado: true
+
+Sons:
+  Abrir: UI_BUTTON_CLICK
+  Usar: ENTITY_EXPERIENCE_ORB_PICKUP
+  Negado: ENTITY_VILLAGER_NO
