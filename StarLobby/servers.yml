@@ -78,9 +78,36 @@ servers:
     #                   Usa Citizens ou FancyNpcs (o que o servidor tiver); sem
     #                   nenhum dos dois, cai numa estátua de ArmorStand.
     #   ROTATING-HEAD-> cabeça flutuante girando; 'skin-or-material' é a skin da
-    #                   cabeça (nick ou textura).
+    #                   cabeça: nick, ou o Value/URL/hash da textura
+    #                   (minecraft-heads). Clicar nela entra na fila.
     #   HUGE-ITEM    -> item gigante flutuando; 'skin-or-material' é o MATERIAL
-    #                   (ex.: 'DIAMOND_SWORD').
+    #                   (ex.: 'DIAMOND_SWORD'). Da 1.19.4 em diante o item fica
+    #                   com uns 3 blocos, centrado no ponto do setnpc. Antes
+    #                   disso é um gigante invisível segurando o item: ele é um
+    #                   monstro, então o mundo precisa estar em Fácil ou acima
+    #                   (no Pacífico o Minecraft apaga ele sozinho).
+    #   STARFLUTUANTE-> um flutuante do StarFlutuantes vira o portal. Crie e
+    #                   ajuste ele por lá (bloco, item, cabeça, escala,
+    #                   inclinação, /starflutuantes ajustar...) e ponha o nome
+    #                   dele em 'flutuante' (ou em 'skin-or-material'). Não usa
+    #                   /starlobby setnpc: o holograma abaixo segue o flutuante,
+    #                   inclusive quando ele muda de lugar. Clicar nele entra na
+    #                   fila; os comandos do próprio flutuante também rodam.
+    #                   Passo a passo:
+    #                     1. /starflutuantes criar portal-survival (escolha
+    #                        bloco, item ou cabeça e cole com a varinha)
+    #                     2. ajuste com /starflutuantes ajustar portal-survival
+    #                     3. aqui embaixo:
+    #                          teleporter-entity:
+    #                            type: STARFLUTUANTE
+    #                            flutuante: 'portal-survival'
+    #                            hologram:
+    #                              offset: 2.3
+    #                              lines: [...]
+    #                     4. /starlobby reload
+    #                   Dica: deixe o flutuante sem holograma próprio (o do
+    #                   StarLobby já mostra status e jogadores) e sem comandos
+    #                   de clique, senão rodam os dois.
     #   (MINIATURE-PETS / MYTHIC-MOBS ficam para integrações futuras.)
     teleporter-entity:
       type: NPC
