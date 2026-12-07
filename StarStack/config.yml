@@ -1,0 +1,275 @@
+#  ╔══════════════════════════════════════════════════════════════════════╗
+#  ║                         StarStack  ·  Config                         ║
+#  ╚══════════════════════════════════════════════════════════════════════╝
+#
+#  Quatro sistemas separados, cada um com o seu "ativado" e a sua blacklist:
+#    itens     -> itens dropados no chao viram uma pilha so, com holograma
+#    mobs      -> mobs iguais perto um do outro viram uma pilha so
+#    spawners  -> spawners do mesmo tipo empilham num bloco so
+#    comando   -> o /stack, que empilha o item da mao (pocoes, perolas...)
+#
+#  Tudo aqui pode ser mudado no jogo pelo /starstack painel (liga/desliga) e
+#  pelo /starstack blacklist (adicionar/remover), sem abrir o arquivo.
+#  Depois de editar o arquivo na mao: /starstack recarregar
+#
+#  BLACKLIST: lista de nomes em ingles (Material para itens, EntityType para
+#  mobs/spawners). Aceita curinga "*": "*_SHULKER_BOX" pega todas as shulkers,
+#  "*" sozinho pega tudo. Escreva sempre entre aspas.
+#
+#  Desativar um sistema faz ele PARAR DE EMPILHAR, mas nao apaga o que ja
+#  existe: uma pilha que ja estava no chao continua entregando a quantidade
+#  certa quando alguem pegar, e um spawner empilhado continua empilhado.
+
+# ---------------------------------------------------------------------------
+#  ITENS NO CHAO
+# ---------------------------------------------------------------------------
+itens:
+  ativado: true
+  # Quantos itens cabem numa pilha so no chao. -1 = sem limite.
+  quantidade-maxima: -1
+  # Distancia (em blocos) para juntar itens iguais.
+  raio: 3.0
+  # De quantos em quantos ticks o plugin procura itens para juntar (20 = 1s).
+  # Item que acabou de cair ja junta na hora; isso aqui so pega os que rolaram.
+  intervalo-ticks: 20
+  # Mundos onde o empilhamento de itens nao funciona.
+  mundos-desativados: []
+
+  holograma:
+    # Mostra o nome flutuando em cima do item no chao.
+    mostrar: true
+    # true = mostra o holograma mesmo quando e so 1 item no chao.
+    mostrar-item-unico: true
+    # false = o holograma NAO aparece atraves das paredes: so e visto quando
+    # nada esta na frente (fica um pouco mais apagado, como o nome de um
+    # jogador agachado). Precisa de Paper, ou Spigot ate a 1.16.
+    atravessar-paredes: true
+    # true = se o item tiver nome customizado (bigorna, kit, outro plugin),
+    # o holograma mostra esse nome no lugar do nome padrao traduzido.
+    usar-nome-customizado: true
+    # Placeholders: %item%, %quantidade% (formatada, ex: 1,5K), %quantidade_exata%
+    formato: "&e%quantidade%x &f%item%"
+    # Usado quando e so 1 item no chao.
+    formato-unico: "&f%item%"
+
+  # Mobs (zumbi, raposa, piglin...) nao pegam uma PILHA do chao: o vanilla so
+  # entregaria uma parte e o resto sumiria. Os mobs desta lista podem pegar
+  # (levam um stack e o resto fica no chao). Item solto continua normal.
+  # Em 1.8-1.11 (sem o evento de pegar item) os mobs simplesmente deixam de
+  # pegar itens do chao enquanto isto estiver ligado.
+  impedir-mobs-pegarem-pilhas: true
+  mobs-que-podem-pegar:
+    - "VILLAGER"
+    - "ALLAY"
+
+  # Itens com tempo de coleta infinito (vitrines de loja, itens de exposicao
+  # de outros plugins) nunca entram em pilha.
+  ignorar-itens-de-exposicao: true
+
+  blacklist:
+    # Materiais que nunca empilham no chao.
+    materiais: []
+    # Itens com algum destes trechos no NOME customizado nao empilham
+    # (sem cor, maiuscula/minuscula tanto faz). Ex: "Chave", "Cupom".
+    nomes-contendo: []
+    # Itens com algum destes trechos na LORE nao empilham.
+    lore-contendo: []
+
+# ---------------------------------------------------------------------------
+#  MOBS
+# ---------------------------------------------------------------------------
+mobs:
+  ativado: true
+  # Quantos mobs cabem numa pilha so. -1 = sem limite.
+  quantidade-maxima: 200
+  # Distancia (em blocos) para juntar mobs iguais.
+  raio: 5.0
+  # De quantos em quantos ticks o plugin procura mobs para juntar (20 = 1s).
+  intervalo-ticks: 40
+  # So procura mobs que estejam ate essa distancia de algum jogador (economiza
+  # processamento em mapa grande). 0 = procura em todos os chunks carregados.
+  raio-dos-jogadores: 64
+  mundos-desativados: []
+
+  # true = so empilha mobs que nasceram de spawner (os do mundo ficam soltos).
+  apenas-de-spawner: false
+  # Motivos de nascimento que NUNCA empilham. CUSTOM = mobs criados por outros
+  # plugins (bosses, minigames, NPCs). Outros: NATURAL, SPAWNER, BREEDING,
+  # SPAWNER_EGG, EGG, BUILD_IRONGOLEM, JOCKEY, REINFORCEMENTS, SLIME_SPLIT...
+  motivos-bloqueados:
+    - "CUSTOM"
+
+  # Regras de quem nunca entra numa pilha.
+  ignorar-nomeados: true       # nomeados com etiqueta (name tag)
+  ignorar-domesticados: true   # lobos, gatos, cavalos domados...
+  ignorar-com-coleira: true    # presos com laco
+  ignorar-montados: true       # com passageiro ou montado em algo
+
+  holograma:
+    mostrar: true
+    # true = mostra o nome mesmo quando o mob esta sozinho.
+    mostrar-mob-unico: false
+    # false = o holograma NAO aparece atraves das paredes (fica um pouco mais
+    # apagado, como o nome de um jogador agachado). Precisa de Paper, ou
+    # Spigot ate a 1.16. Atencao: o mob fica "agachado" para o jogo, entao
+    # nao toma dano de bloco de magma e nao quica em bloco de slime.
+    atravessar-paredes: true
+    # Placeholders: %mob%, %quantidade% (formatada), %quantidade_exata%
+    formato: "&e%quantidade%x &f%mob%"
+    formato-unico: "&f%mob%"
+
+  # Matar agachado (shift) mata a pilha inteira de uma vez, multiplicando os
+  # drops e o XP. Precisa da permissao starstack.mobs.matartudo.
+  matar-pilha-toda-agachado: true
+  # Causas de morte que levam a pilha inteira (sem isso uma pilha caindo no
+  # void ficaria morrendo um por um). Ex: VOID, LAVA, FALL, ENTITY_EXPLOSION.
+  causas-que-matam-a-pilha-toda:
+    - "VOID"
+  # Quando a pilha inteira morre, os drops saem multiplicados pela quantidade.
+  multiplicar-drops: true
+  # Mobs empilhados ficam parados (sem IA). Bom para farm. 1.9+.
+  desativar-ia-das-pilhas: false
+
+  # Itens que, usados num mob empilhado, separam 1 mob da pilha antes de agir
+  # (tosquiar 1 ovelha, nomear 1, prender 1 no laco, alimentar 1 para cruzar).
+  # Sem isso a acao valeria para a pilha inteira de uma vez.
+  separar-ao-usar:
+    - "NAME_TAG"
+    - "SHEARS"
+    - "LEAD"
+    - "LEASH"
+    - "SADDLE"
+    - "*_DYE"
+    - "INK_SACK"
+    - "INK_SAC"
+    - "WHEAT"
+    - "*_SEEDS"
+    - "SEEDS"
+    - "CARROT*"
+    - "POTATO*"
+    - "BEETROOT*"
+    - "GOLDEN_APPLE"
+    - "GOLDEN_CARROT"
+    - "HAY_BLOCK"
+    - "BONE"
+    - "COD"
+    - "SALMON"
+    - "RAW_FISH"
+    - "BUCKET"
+    - "WATER_BUCKET"
+    - "BOWL"
+    - "FLINT_AND_STEEL"
+    - "BRUSH"
+
+  blacklist:
+    # Mobs que nunca empilham. Aldeoes perderiam as trocas.
+    tipos:
+      - "ENDER_DRAGON"
+      - "WITHER"
+      - "VILLAGER"
+      - "WANDERING_TRADER"
+      - "ARMOR_STAND"
+      - "PLAYER"
+
+# ---------------------------------------------------------------------------
+#  SPAWNERS
+# ---------------------------------------------------------------------------
+spawners:
+  ativado: true
+  # Quantos spawners cabem num bloco so. -1 = sem limite.
+  quantidade-maxima: 64
+  # Colocar um spawner ate essa distancia de outro do mesmo tipo empilha nele.
+  # 0 = so empilha clicando direto no spawner.
+  raio: 5
+  # Agachado (shift) o spawner e colocado separado, sem empilhar.
+  agachado-coloca-separado: true
+  mundos-desativados: []
+
+  # Um spawner com 5 empilhados nasce 5x mais mobs.
+  multiplicar-spawns: true
+  # Se o sistema de mobs estiver desligado (ou o mob nao puder empilhar), os
+  # mobs extras nascem como entidades separadas. Isto limita quantos extras
+  # podem nascer de uma vez, para nao travar o servidor.
+  limite-mobs-extras: 16
+
+  quebrar:
+    # Precisa de picareta com Toque Suave para pegar o spawner.
+    exigir-toque-suave: true
+    # Sem Toque Suave: true = nao deixa quebrar (avisa); false = quebra como
+    # no vanilla e o spawner se perde. Pilha com mais de 1 nunca se perde.
+    bloquear-sem-toque-suave: true
+    # Quebrar agachado tira a pilha inteira; normal tira 1 por vez.
+    agachado-quebra-tudo: true
+    # O item vai direto para o inventario (o que nao couber cai no chao).
+    direto-pro-inventario: false
+    # Spawners naturais do mapa (masmorras) tambem dao o item com Toque Suave.
+    dropar-naturais: true
+
+  # Explosoes (TNT, creeper) nao destroem spawners empilhados.
+  protegido-de-explosoes: true
+  # Ovo de mob nao troca o tipo de um spawner empilhado (trocaria a pilha toda).
+  bloquear-ovo-em-pilha: true
+
+  holograma:
+    mostrar: true
+    # true = mostra mesmo quando o spawner esta sozinho (quantidade 1).
+    mostrar-unico: true
+    # false = o holograma NAO aparece atraves das paredes (fica um pouco mais
+    # apagado, como o nome de um jogador agachado). Precisa de Paper, ou
+    # Spigot ate a 1.16.
+    atravessar-paredes: true
+    # Altura do holograma acima do bloco.
+    altura: 1.2
+    # Uma linha por holograma, de cima para baixo.
+    # Placeholders: %mob%, %quantidade% (formatada), %quantidade_exata%
+    linhas:
+      - "&e%quantidade%x &fSpawner de %mob%"
+
+  item:
+    nome: "&eSpawner de %mob%"
+    lore:
+      - "&7Tipo: &f%mob%"
+      - ""
+      - "&7Coloque perto de outro spawner"
+      - "&7do mesmo tipo para empilhar."
+
+  blacklist:
+    # Tipos de mob cujos spawners nunca empilham.
+    tipos: []
+
+# ---------------------------------------------------------------------------
+#  /stack (empilhar o item da mao)
+# ---------------------------------------------------------------------------
+comando:
+  ativado: true
+  # Tamanho da pilha que o /stack monta. Itens que ja empilham ate 64 (pedra,
+  # flecha) so tem as pilhas incompletas juntadas.
+  # 1.20.5+ aceita no maximo 99; 1.8-1.20.4 no maximo 64.
+  quantidade-maxima: 64
+  # Segundos entre um /stack e outro. 0 = sem espera.
+  cooldown: 3
+  # Ferramentas, armas e armaduras (itens com durabilidade). Empilhar isso
+  # faz a pilha toda dividir a mesma durabilidade - por padrao fica de fora.
+  permitir-itens-com-durabilidade: false
+  mundos-desativados: []
+  # Limite maior por permissao: starstack.comando.limite.<numero>
+  # (ex: starstack.comando.limite.32). Vale o maior numero que o jogador tiver.
+
+  blacklist:
+    materiais:
+      - "*SHULKER_BOX"
+      - "BUNDLE"
+      - "*_BUNDLE"
+    nomes-contendo: []
+    lore-contendo: []
+
+# ---------------------------------------------------------------------------
+#  GERAL
+# ---------------------------------------------------------------------------
+geral:
+  # De quantos em quantos segundos os spawners empilhados sao salvos em disco.
+  salvar-a-cada: 300
+  # Se o StarSpawners estiver instalado, o StarStack deixa os spawners por
+  # conta dele (e o stack de itens tambem, se estiver ligado la), para os
+  # dois nao brigarem pela mesma pilha.
+  respeitar-starspawners: true
