@@ -30,6 +30,30 @@ Banco de dados:
   Prefixo das tabelas: 'stareventos_'
 
 #
+# ═══════════════════════════════════  REDE  ═════════════════════════════════
+#
+# Eventos num servidor separado (BungeeCord/Velocity). Instale o StarEventos
+# em TODOS os servidores, com o MESMO banco MYSQL acima (o "banco global" do
+# StarPlugins faz isso sozinho) e a mesma pasta eventos/.
+#
+#   EVENTOS -> o servidor onde os eventos de arena acontecem (so um na rede).
+#   LOBBY   -> os outros: mostram os convites e o menu, e quem entra num
+#              evento e levado para o servidor de eventos. No fim ele volta.
+#   DESLIGADO -> tudo neste servidor, como sempre.
+#
+# Os eventos de CHAT (quiz, matematica...) continuam em cada servidor.
+Rede:
+  Modo: DESLIGADO
+  # O nome DESTE servidor no proxy (como esta no config do BungeeCord/Velocity).
+  Este servidor: 'lobby'
+  # O nome do servidor de eventos no proxy (usado pelo modo LOBBY).
+  Servidor de eventos: 'eventos'
+  # Devolver o jogador ao servidor de onde veio quando ele sai do evento.
+  Voltar ao servidor de origem: true
+  # Segundos entre uma conversa e outra com o banco.
+  Intervalo: 2
+
+#
 # ═══════════════════════════════════  GERAL  ════════════════════════════════
 #
 Geral:
