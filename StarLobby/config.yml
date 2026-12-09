@@ -473,6 +473,12 @@ double-jump:
   offset: 2.0
   sound: 'FIREWORK_LAUNCH'
   permission: 'starlobby.doublejump'
+  # Partículas no pulo. Nome da partícula da versão do servidor (CLOUD,
+  # FLAME, FIREWORKS_SPARK...); se não existir, usa CLOUD.
+  efeito:
+    enabled: true
+    particula: 'CLOUD'
+    quantidade: 20
 
 # Zonas de PvP permitido (flag "pvp" do WorldGuard, ou bandeira "PVP" do
 # StarMundoSeguro, em ALLOW/PERMITIR): quem não tiver o bypass abaixo perde o
@@ -540,11 +546,6 @@ combat:
   # blocos -- nem a staff com permissão de construir. Comer a maçã e usar o
   # arco continuam normais. false = deixa interagir.
   bloquear-interacoes: true
-  # Borda do void: no PvP da espada ninguém consegue se jogar (ou ser jogado)
-  # no void. Perto da beira da ilha -- onde depois do chão não tem mais bloco
-  # nenhum até o fundo do mundo -- aparece uma parede de vidro só para o
-  # jogador (não vai bloco de verdade para o mapa), e o servidor não deixa
-  # passar dela.
   # Com o PvP da espada ligado, os NPCs somem para o jogador e voltam quando
   # ele desliga (o nome em cima vai junto). Some: teleporters do StarLobby
   # (NPC, holograma, cabeça, item gigante, flutuante), Citizens, StarNpc
@@ -563,6 +564,11 @@ combat:
     #   - 'citizens:12'
     #   - 'starnpc:3'
     #   - 'fancynpcs:loja'
+  # Borda do void: no PvP da espada ninguém consegue se jogar (ou ser jogado)
+  # no void. Perto da beira da ilha -- onde depois do chão não tem mais bloco
+  # nenhum até o fundo do mundo -- aparece uma parede de vidro só para o
+  # jogador (não vai bloco de verdade para o mapa), e o servidor não deixa
+  # passar dela.
   borda-void:
     enabled: true
     # true = só enquanto está em combate (combat-log); false = o tempo todo
@@ -572,6 +578,40 @@ combat:
     distancia: 3
     # Bloco da parede (ex.: GLASS, BARRIER, RED_STAINED_GLASS na 1.13+).
     bloco: 'GLASS'
+  # Habilidades do PvP da espada (só com o PvP ligado, e só atingem quem
+  # também está nele). enabled: false aqui desliga todas; cada uma tem o seu.
+  # Recarga em segundos; o aviso de recarga sai na actionbar
+  # (habilidades.recarga no lang).
+  habilidades:
+    enabled: true
+    # Dois toques rápidos no shift: um impulso para a frente.
+    dash:
+      enabled: true
+      recarga: 5
+      forca: 1.6
+      altura: 0.35
+      # Tempo máximo entre os dois toques (milissegundos).
+      janela-ms: 350
+      som: 'ENDERDRAGON_WINGS'
+    # Botão direito com a espada: uma onda em linha reta que machuca e
+    # empurra o primeiro jogador no PvP que ela pegar (para em parede).
+    poder:
+      enabled: true
+      recarga: 8
+      alcance: 10
+      # Dano em meios corações (4 = 2 corações).
+      dano: 4
+      empurrao: 1.2
+      som: 'WITHER_SHOOT'
+    # O arco tem chance de soltar mais duas flechas em leque. As flechas
+    # extras não podem ser recolhidas e somem ao acertar.
+    tiro-triplo:
+      enabled: true
+      # Chance em % (0 a 100).
+      chance: 25
+      # Ângulo entre as flechas, em graus.
+      abertura: 10
+      som: 'FIREWORK_BLAST'
   # Arco dado ao jogador só enquanto o PvP estiver ativo (some junto com o
   # resto da hotbar quando desativa). Para tirar o arco do combate, apague
   # a seção "bow" inteira — e a "arrow" junto.
