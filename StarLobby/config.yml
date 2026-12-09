@@ -408,7 +408,10 @@ chat:
 # Staff com starlobby.chat.pvp.espiar vê o chat do PvP mesmo fora dele.
 chat-pvp:
   enabled: true
-  # Vai na frente do chat.format.
+  # Formato do chat de quem está no PvP (no lugar do chat.format, sem o
+  # "[Chat]"). Deixe vazio ('') para usar "prefixo" + chat.format.
+  format: '&c[PvP] &f%vault_prefix% {player}&7: {msg}'
+  # Usado só com format vazio: vai na frente do chat.format.
   prefixo: '&c[PvP] '
   prefixo-global: '&e[G] '
   # true: quem está no PvP continua vendo o chat de quem está no lobby.
@@ -537,10 +540,11 @@ combat:
     enabled: true
     tempo: 10
     matar-ao-sair: true
-    # Mostra na actionbar quanto falta para sair de combate (a contagem
-    # volta ao máximo a cada golpe e desce quando param de bater). Textos em
-    # combate.actionbar e combate.actionbar-fim, no lang.
+    # Mostra na actionbar o combate: enquanto trocam golpes aparece
+    # combate.actionbar-lutando; quando param de bater por "lutando" segundos
+    # começa a contagem (combate.actionbar) até combate.actionbar-fim.
     actionbar: true
+    lutando: 2
   # Com o PvP da espada ligado, o jogador não clica em NPC/teleporter, não
   # abre baú, caixa de recompensa nem outro bloco, e não quebra nem coloca
   # blocos -- nem a staff com permissão de construir. Comer a maçã e usar o
@@ -549,21 +553,27 @@ combat:
   # Com o PvP da espada ligado, os NPCs somem para o jogador e voltam quando
   # ele desliga (o nome em cima vai junto). Some: teleporters do StarLobby
   # (NPC, holograma, cabeça, item gigante, flutuante), Citizens, StarNpc
-  # (inclusive o de pacote) e FancyNpcs. Entidade some na 1.18+; antes disso
+  # (inclusive o de pacote) e FancyNpcs, junto das partículas dos teleporters
+  # e do empurrão ao encostar no NPC. Entidade some na 1.18+; antes disso
   # só NPC em forma de jogador some, o resto fica visível e sem clique.
   esconder-npcs:
     enabled: true
+    # Some também com os hologramas por perto (caixas, tops...): linhas de
+    # suporte de armadura, TextDisplay e DecentHolograms.
+    hologramas: true
     # Ficam visíveis mesmo no PvP. Formato provedor:id
     #   starlobby:<chave do servers.yml/lobbies.yml>
     #   citizens:<id do /npc>
     #   starnpc:<id do StarNpc>
     #   fancynpcs:<nome do NPC>
+    #   texto:<trecho>   (holograma cuja linha tem esse trecho fica)
     exceto: []
     # exceto:
     #   - 'starlobby:survival'
     #   - 'citizens:12'
     #   - 'starnpc:3'
     #   - 'fancynpcs:loja'
+    #   - 'texto:top kills'
   # Borda do void: no PvP da espada ninguém consegue se jogar (ou ser jogado)
   # no void. Perto da beira da ilha -- onde depois do chão não tem mais bloco
   # nenhum até o fundo do mundo -- aparece uma parede de vidro só para o
