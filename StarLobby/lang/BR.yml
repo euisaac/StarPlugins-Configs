@@ -105,6 +105,7 @@ chat:
     &a/batalha setffa &7- Seta o local da arena livre.
   fila-sintaxe: '&cUse: /fila <servidor>'
   fila-servidor-invalido: '&cServidor ou lobby não encontrado.'
+  fila-servidor-desativado: '&c{server} &cestá desativado no momento.'
   fila-ja-conectado: '&cVocê já está conectado a este servidor/lobby.'
   fila-origem-invalida: '&cEste servidor não está disponível pelo proxy que você usou para entrar.'
   # Status do servidor (servers.yml / comandos /manutencao, /deployment e
@@ -155,6 +156,8 @@ starlobby:
     delnpc: '&e/{command} delnpc <servidor> &7- remove o NPC/teleporter de um servidor'
     livro: '&e/{command} livro <criar|editar|remover|on|off> &7- livro de boas-vindas'
     tempo: '&e/{command} tempo <dia|noite|ticks|travar|destravar> &7- hora do mundo e travar o tempo'
+    desativar: '&e/{command} desativar <servidor> &7- tira o servidor do ar no lobby (menu, scoreboard e NPC)'
+    ativar: '&e/{command} ativar <servidor> &7- volta o servidor desativado'
 
 # Mensagens de morte no chat (trocam as do Minecraft). Deixe vazia ('') para
 # não mostrar nada. Placeholders: {morto}, {matador}, {coracoes} (vida que
@@ -186,3 +189,20 @@ livro:
   ligado: '&aO livro de boas-vindas foi ligado. Ele volta a abrir para quem entrar.'
   desligado: '&aO livro de boas-vindas foi desligado. O conteúdo continua salvo — use /{command} livro on para religar.'
   ligar-vazio: '&cNão há livro salvo para ligar. Use /{command} livro criar primeiro.'
+
+# /starlobby ativar|desativar <servidor>
+servidor:
+  nao-existe: '&cNão existe o servidor &f{server} &cno servers.yml.'
+  ja-ativo: '&e{server} &ejá está ativado.'
+  ja-desativado: '&e{server} &ejá está desativado.'
+  nao-gravou: '&cNão consegui gravar o servers.yml para {server}&c.'
+  ativado: '&a{server} &afoi ativado e voltou ao menu, à scoreboard e ao NPC.'
+  desativado: '&c{server} &cfoi desativado: saiu do menu, da scoreboard e do NPC.'
+  desativado-status: '&c{server} &cfoi desativado: continua aparecendo, com o status Desativado.'
+
+# PvP da espada (combat log e travas). Mensagem vazia ('') = não mostra.
+combate:
+  nao-desativa: '&cVocê está em combate! &7O PvP só pode desligar &f{segundos}s &7depois do último golpe.'
+  saiu-em-combate: '&c{jogador} &7saiu do servidor em combate e morreu.'
+  sem-interagir: '&cVocê não pode interagir com isso no modo PvP.'
+  sem-construir: '&cVocê não pode quebrar ou colocar blocos no modo PvP.'

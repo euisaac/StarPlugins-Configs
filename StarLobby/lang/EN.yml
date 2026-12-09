@@ -105,6 +105,7 @@ chat:
     &a/battle setffa &7- Sets the FFA arena position.
   fila-sintaxe: '&cUsage: /fila <server>'
   fila-servidor-invalido: '&cServer or lobby not found.'
+  fila-servidor-desativado: '&c{server} &cis disabled right now.'
   fila-ja-conectado: '&cYou are already connected to this server/lobby.'
   fila-origem-invalida: '&cThis server is not available through the proxy you connected from.'
   # Server status (servers.yml / commands /manutencao, /deployment, /beta-vip):
@@ -154,6 +155,8 @@ starlobby:
     setnpc: '&e/{command} setnpc <server> &7- sets the NPC/teleporter position where you stand'
     delnpc: '&e/{command} delnpc <server> &7- removes a server''s NPC/teleporter'
     tempo: '&e/{command} tempo <day|night|ticks|travar|destravar> &7- world time and lock time'
+    desativar: '&e/{command} desativar <server> &7- takes the server off the lobby (menu, scoreboard and NPC)'
+    ativar: '&e/{command} ativar <server> &7- brings a disabled server back'
     livro: '&e/{command} livro <criar|editar|remover|on|off> &7- welcome book'
 
 perola:
@@ -186,3 +189,20 @@ tempo:
   estado-travado: '&7Now: time &clocked &7at &f{ticks}&7.'
   estado-livre: '&7Now: time &apassing normally&7.'
   nao-gravou: '&eApplied, but could not save config.yml (check that day-cycle exists in it).'
+
+# /starlobby ativar|desativar <server>
+servidor:
+  nao-existe: '&cThere is no server &f{server} &cin servers.yml.'
+  ja-ativo: '&e{server} &eis already enabled.'
+  ja-desativado: '&e{server} &eis already disabled.'
+  nao-gravou: '&cCould not save servers.yml for {server}&c.'
+  ativado: '&a{server} &awas enabled and is back in the menu, scoreboard and NPC.'
+  desativado: '&c{server} &cwas disabled: removed from the menu, scoreboard and NPC.'
+  desativado-status: '&c{server} &cwas disabled: still shown, with the Disabled status.'
+
+# Sword PvP (combat log and locks). Empty message ('') = not shown.
+combate:
+  nao-desativa: '&cYou are in combat! &7PvP can only turn off &f{segundos}s &7after the last hit.'
+  saiu-em-combate: '&c{jogador} &7left the server in combat and died.'
+  sem-interagir: '&cYou cannot interact with that in PvP mode.'
+  sem-construir: '&cYou cannot break or place blocks in PvP mode.'

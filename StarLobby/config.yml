@@ -425,6 +425,9 @@ status:
   beta-vip: '&eBeta-VIP'
   restarting: '&cReiniciando'
   online: '&aOnline'
+  # Servidor desativado pelo /starlobby desativar, quando ele continua
+  # aparecendo (servidor-desativado.manter-visivel: true).
+  disabled: '&cDesativado'
 
   # Um servidor fora do ar so aparece como "Reiniciando" enquanto ele esta
   # mesmo voltando: a queda tem de ter acontecido com o lobby ligado, e dentro
@@ -517,6 +520,22 @@ combat:
     join-item: 'combate'
     activation-delay: 5
     deactivation-delay: 5
+  # Combat log do PvP da espada. Bater ou apanhar de outro jogador deixa os
+  # dois "em combate" por "tempo" segundos. Em combate:
+  #  - o PvP NÃO desliga, mesmo tirando a espada/kit da mão (só começa a
+  #    desligar depois que o combate acaba);
+  #  - quem sai do servidor morre na hora e o golpe conta para quem bateu
+  #    ("matar-ao-sair").
+  # Use enabled: false para desligar tudo isso.
+  combat-log:
+    enabled: true
+    tempo: 10
+    matar-ao-sair: true
+  # Com o PvP da espada ligado, o jogador não clica em NPC/teleporter, não
+  # abre baú, caixa de recompensa nem outro bloco, e não quebra nem coloca
+  # blocos -- nem a staff com permissão de construir. Comer a maçã e usar o
+  # arco continuam normais. false = deixa interagir.
+  bloquear-interacoes: true
   # Arco dado ao jogador só enquanto o PvP estiver ativo (some junto com o
   # resto da hotbar quando desativa). Para tirar o arco do combate, apague
   # a seção "bow" inteira — e a "arrow" junto.
@@ -550,6 +569,14 @@ combat:
       material: 'GOLDEN_APPLE'
       amount: 16
       slot: 2
+
+# /starlobby desativar <servidor> e /starlobby ativar <servidor> ligam e
+# desligam um servidor do servers.yml (grava o "enabled" dele). Desativado,
+# ninguém entra nele. Com manter-visivel: false ele SAI do menu, da
+# scoreboard e do NPC/teleporter; com true ele continua em todos, só com o
+# status "Desativado" (status.disabled).
+servidor-desativado:
+  manter-visivel: false
 
 # Ponte com o starlobby-proxy (Velocity) — absorve o que era o
 # StarProxySpigot (spigot-bridge, agora descontinuado): recebe "mundo"
