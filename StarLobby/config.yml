@@ -531,6 +531,10 @@ combat:
     enabled: true
     tempo: 10
     matar-ao-sair: true
+    # Mostra na actionbar quanto falta para sair de combate (a contagem
+    # volta ao máximo a cada golpe e desce quando param de bater). Textos em
+    # combate.actionbar e combate.actionbar-fim, no lang.
+    actionbar: true
   # Com o PvP da espada ligado, o jogador não clica em NPC/teleporter, não
   # abre baú, caixa de recompensa nem outro bloco, e não quebra nem coloca
   # blocos -- nem a staff com permissão de construir. Comer a maçã e usar o
@@ -541,6 +545,24 @@ combat:
   # nenhum até o fundo do mundo -- aparece uma parede de vidro só para o
   # jogador (não vai bloco de verdade para o mapa), e o servidor não deixa
   # passar dela.
+  # Com o PvP da espada ligado, os NPCs somem para o jogador e voltam quando
+  # ele desliga (o nome em cima vai junto). Some: teleporters do StarLobby
+  # (NPC, holograma, cabeça, item gigante, flutuante), Citizens, StarNpc
+  # (inclusive o de pacote) e FancyNpcs. Entidade some na 1.18+; antes disso
+  # só NPC em forma de jogador some, o resto fica visível e sem clique.
+  esconder-npcs:
+    enabled: true
+    # Ficam visíveis mesmo no PvP. Formato provedor:id
+    #   starlobby:<chave do servers.yml/lobbies.yml>
+    #   citizens:<id do /npc>
+    #   starnpc:<id do StarNpc>
+    #   fancynpcs:<nome do NPC>
+    exceto: []
+    # exceto:
+    #   - 'starlobby:survival'
+    #   - 'citizens:12'
+    #   - 'starnpc:3'
+    #   - 'fancynpcs:loja'
   borda-void:
     enabled: true
     # true = só enquanto está em combate (combat-log); false = o tempo todo
