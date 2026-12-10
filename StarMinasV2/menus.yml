@@ -1,0 +1,443 @@
+# ============================================================
+#   Menus dos jogadores
+#   Cada item: Slot (ou Slots: [10, 11, '19-25']), Material, Nome, Lore,
+#   Brilho, Textura (cabeca por textura), Custom model data.
+#   Acao do item: MINAS, EVOLUIR, TOP, ARMAZEM, IR_SAIR, FILTRO,
+#   DESENCANTAR, FECHAR, VOLTAR, COMANDO:<comando sem />, NADA e
+#   MENU:<nome> (menus dos sistemas: missoes, correio, titulos, dinamites,
+#   colecao, contratos, temporada, skins, preferencias). Item com MENU:
+#   de um sistema desligado some sozinho.
+#   "Requer produto: StarMinasSkins" esconde o item quando o addon nao
+#   esta instalado.
+#   Botao de fechar/voltar: RED_DYE (padrao de todos os StarPlugins).
+# ============================================================
+Versao do modelo: 5
+
+# /mina: o "Campo de mineracao". So o booster e as missoes em cima e as
+# minas logo abaixo, cada uma com o icone dela (defina um minerio no
+# editor). Dinamite, titulos e correio ficam na hotbar da mina.
+Principal:
+  Titulo: '&8Campo de mineracao'
+  Linhas: 5
+  # Onde as minas aparecem (com setas de pagina se nao couberem).
+  Slots: ['19-25', '28-34']
+  Mina:
+    Nome: '{mina}'
+    Lore:
+      - '&7Restante: &a{restante}%'
+      - '&7Reset em: &e{reset}'
+      - '&7Minerando: &f{jogadores}'
+      - ''
+      - '{estado}'
+  # Cada estado pode trocar o Material e o Nome (vazio = o da mina).
+  Estados:
+    Liberada:
+      Texto: '&aClique para entrar!'
+    Bloqueada:
+      Material: ''
+      Nome: '&c{mina} &8(bloqueada)'
+      Texto: '&cVoce ainda nao liberou esta mina.
+&eClique para evoluir!'
+    Fechada:
+      Texto: '&6Abre por tempo limitado!
+&7Fique de olho nos anuncios.'
+    Manutencao:
+      Texto: '&6Em manutencao.'
+    Aqui:
+      Texto: '&bVoce esta aqui.'
+  # Botao para sair da mina; so aparece para quem esta numa. Slot -1 esconde.
+  Sair:
+    Slot: 40
+    Material: OAK_DOOR
+    Nome: '&cSair da mina'
+    Lore:
+      - '&7Voce esta em: &f{mina}'
+      - ''
+      - '&eClique para sair!'
+  # Clique numa mina bloqueada (nivel/permissao): roda este comando como o
+  # jogador. Vazio = so mostra a mensagem.
+  Mina bloqueada:
+    Comando: 'ranks'
+    Mensagem: '&cVoce ainda nao tem acesso a {mina}&c. Evolua para liberar!'
+    Som: 'ENTITY_VILLAGER_NO'
+  Itens:
+    perfil:
+      Slot: 3
+      Material: PLAYER_HEAD
+      Cabeca do jogador: true
+      Nome: '&b{jogador}'
+      Lore:
+        - '&7Titulo: {titulo}'
+        - '&7Nivel da picareta: &f{nivel} &8({porcentagem}%)'
+        - '&7Blocos quebrados: &f{quebrados}'
+        - ''
+        - '&eClique para ver seu perfil!'
+      Acao: 'MENU:perfil'
+    booster:
+      Slot: 4
+      Material: GLASS_BOTTLE
+      Nome: '&bBooster de mineracao'
+      Lore:
+        - '&7Nao esta ativado...'
+      # Com booster pessoal ou global ativo, o item vira este:
+      Ativo:
+        Material: EXPERIENCE_BOTTLE
+        Nome: '&bBooster de mineracao'
+        Lore:
+          - '{booster}'
+      Acao: NADA
+    missoes:
+      Slot: 5
+      Material: BOOK
+      Nome: '&eMissoes de mineracao'
+      Lore:
+        - '&7Atual: &f{missao}'
+        - ''
+        - '&eClique para ver!'
+      Acao: 'MENU:missoes'
+    anterior:
+      Slot: 27
+      Material: ARROW
+      Nome: '&ePagina anterior'
+    proxima:
+      Slot: 35
+      Material: ARROW
+      Nome: '&eProxima pagina'
+
+# O perfil (cabeca do /mina): os numeros do jogador e os sistemas que nao
+# tem item na hotbar. Item com MENU: de um sistema desligado some sozinho.
+Perfil:
+  Titulo: '&8Seu perfil'
+  Linhas: 4
+  Itens:
+    jogador:
+      Slot: 4
+      Material: PLAYER_HEAD
+      Cabeca do jogador: true
+      Nome: '&b{jogador}'
+      Lore:
+        - '&7Titulo: {titulo}'
+        - '&7Nivel da picareta: &f{nivel} &8({porcentagem}%)'
+        - '&7Blocos quebrados: &f{quebrados}'
+        - '&7Coins: &e{saldo}'
+        - '&7{moeda}: &d{pepitas}'
+        - '&7{nome_blocos}: &c{blocos_moeda}'
+        - '&7Tempo minerando: &f{tempo}'
+        - '&7Bonus total: &a+{bonus}%'
+      Acao: NADA
+    colecao:
+      Slot: 20
+      Material: BOOKSHELF
+      Nome: '&dColecao de minerios'
+      Lore:
+        - '&7Complete a colecao e ganhe'
+        - '&7bonus para sempre!'
+        - ''
+        - '&eClique para ver!'
+      Acao: 'MENU:colecao'
+    contratos:
+      Slot: 21
+      Material: PAPER
+      Nome: '&6Contratos diarios'
+      Lore:
+        - '&7Tres tarefas novas todo dia.'
+        - ''
+        - '&eClique para ver!'
+      Acao: 'MENU:contratos'
+    temporada:
+      Slot: 22
+      Material: GOLD_BLOCK
+      Nome: '&6Temporada'
+      Lore:
+        - '&7O ranking do mes, com'
+        - '&7premios para os melhores.'
+        - ''
+        - '&eClique para ver!'
+      Acao: 'MENU:temporada'
+    top:
+      Slot: 23
+      Material: DIAMOND
+      Nome: '&bRanking geral'
+      Lore:
+        - '&7Os melhores mineradores.'
+        - ''
+        - '&eClique para ver!'
+      Acao: TOP
+    preferencias:
+      Slot: 24
+      Material: REPEATER
+      Nome: '&aPreferencias'
+      Lore:
+        - '&7Mude mensagens ou ate'
+        - '&7desative encantamentos!'
+        - ''
+        - '&eClique para ver!'
+      Acao: 'MENU:preferencias'
+    voltar:
+      Slot: 31
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acao: VOLTAR
+
+Minas:
+  Titulo: '&8Minas'
+  Linhas: 5
+  Slots: ['10-16', '19-25', '28-34']
+  Mina:
+    Nome: '{mina}'
+    Lore:
+      - '&7Nivel minimo: &f{nivel_minimo}'
+      - '&7Restante: &a{restante}%'
+      - '&7Reset em: &e{reset}'
+      - '&7Jogadores: &f{jogadores}'
+      - ''
+      - '{estado}'
+  Estados:
+    Liberada: '&aClique para ir!'
+    Bloqueada: '&cVoce precisa do nivel {nivel_minimo}.'
+    Sem permissao: '&cVoce nao tem acesso a esta mina.'
+    Manutencao: '&6Em manutencao.'
+    Aqui: '&bVoce esta aqui.'
+  Itens:
+    voltar:
+      Slot: 40
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acao: VOLTAR
+    anterior:
+      Slot: 18
+      Material: ARROW
+      Nome: '&ePagina anterior'
+    proxima:
+      Slot: 26
+      Material: ARROW
+      Nome: '&eProxima pagina'
+
+Armazem:
+  Titulo: '&8Armazem de recompensas'
+  Linhas: 6
+  Slots: ['10-16', '19-25', '28-34', '37-43']
+  Recompensa:
+    Lore extra:
+      - ''
+      - '&7Quantidade: &f{quantidade}'
+      - '&eClique para coletar.'
+  Itens:
+    coletar:
+      Slot: 49
+      Material: HOPPER
+      Nome: '&a&lColetar tudo'
+      Acao: NADA
+    vazio:
+      Slot: 22
+      Material: GLASS_BOTTLE
+      Nome: '&7Nada guardado'
+      Lore:
+        - '&7Recompensas encontradas nas'
+        - '&7minas aparecem aqui.'
+    voltar:
+      Slot: 45
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acao: VOLTAR
+    anterior:
+      Slot: 18
+      Material: ARROW
+      Nome: '&ePagina anterior'
+    proxima:
+      Slot: 26
+      Material: ARROW
+      Nome: '&eProxima pagina'
+
+Top:
+  Titulo: '&8Ranking: {categoria}'
+  Linhas: 5
+  Slots: ['10-16', '19-25', '29-31']
+  Posicao:
+    Nome: '&e#{posicao} &f{nome}'
+    Lore:
+      - '&7{categoria}: &f{valor}'
+  Categorias:
+    quebrados: 'Blocos quebrados'
+    pepitas: 'Pepitas'
+    tempo: 'Tempo minerando'
+  Itens:
+    categoria:
+      Slot: 4
+      Material: COMPASS
+      Nome: '&e&lTrocar ranking'
+      Lore:
+        - '&7Mostrando: &f{categoria}'
+        - ''
+        - '&eClique para trocar.'
+    voltar:
+      Slot: 40
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acao: VOLTAR
+
+# ------------------------------------------------------------
+#   Inventario da picareta (clique direito com a picareta)
+#   Conteudo nas 5 primeiras fileiras; abas na ultima. A aba aberta
+#   aparece como "Aba selecionada" ({aba} = nome dela).
+#   Abas de modulos (ex.: skins) so aparecem com o modulo ligado.
+# ------------------------------------------------------------
+Picareta:
+  Titulo: '&8Inventario da picareta'
+  Aba selecionada:
+    Material: LIME_DYE
+    Nome: '{aba}'
+    Lore:
+      - '&aVoce esta aqui.'
+  Abas:
+    encantamentos:
+      Slot: 47
+      Material: ENCHANTED_BOOK
+      Nome: '&dEncantamentos'
+      Lore:
+        - '&7Evolua os encantamentos'
+        - '&7da sua picareta!'
+        - ''
+        - '&eClique para ver!'
+    skins:
+      Slot: 48
+      Material: IRON_INGOT
+      Nome: '&bSkins da picareta'
+      Lore:
+        - '&7Faca sua picareta ficar'
+        - '&7mais poderosa!'
+        - ''
+        - '&eClique para ver!'
+    preferencias:
+      Slot: 50
+      Material: REPEATER
+      Nome: '&aPreferencias'
+      Lore:
+        - '&7Mude mensagens ou ate'
+        - '&7desative encantamentos!'
+        - ''
+        - '&eClique para ver!'
+    desencantar:
+      Slot: 51
+      Material: ANVIL
+      Nome: '&cDesencantar'
+      Lore:
+        - '&7Tire niveis de um encantamento'
+        - '&7e receba parte do valor de volta.'
+        - ''
+        - '&eClique para ver!'
+
+  encantamentos:
+    Slots: ['10-16', '19-25', '28-34', '37-43']
+    Encantamento:
+      Nome: '{nome} &7[&f{nivel}&7/&f{maximo}&7]'
+      Lore:
+        - '{descricao}'
+        - ''
+        - '&7Proximo nivel: {custo}'
+        - '&7Voce consegue comprar: &f{pode} nivel(is)'
+        - ''
+        - '{estado}'
+    Estados:
+      Comprar: '&aEsquerdo: &f+1  &aShift: &f+10\n&aDireito: &fescolher  &aQ: &fmaximo'
+      Maximo: '&6&lNIVEL MAXIMO'
+      Bloqueado: '&cPrecisa da picareta no nivel {nivel_picareta}.'
+      Nao vende: '&7Este encantamento nao e vendido.\n&7Chega pela evolucao da picareta.'
+    Itens:
+      picareta:
+        Slot: 4
+        Acao: NADA
+      anterior:
+        Slot: 18
+        Material: ARROW
+        Nome: '&ePagina anterior'
+      proxima:
+        Slot: 26
+        Material: ARROW
+        Nome: '&eProxima pagina'
+
+  skins:
+    Titulo: '&8Skins da picareta'
+    Slots: ['10-16', '19-25', '28-34', '37-43']
+    Itens:
+      picareta:
+        Slot: 4
+        Acao: NADA
+      anterior:
+        Slot: 18
+        Material: ARROW
+        Nome: '&ePagina anterior'
+      proxima:
+        Slot: 26
+        Material: ARROW
+        Nome: '&eProxima pagina'
+
+  preferencias:
+    # Preferencias gerais (preferencias.yml) nestes slots:
+    Slots gerais: ['10-16']
+    # Um corante por encantamento nestes:
+    Slots: ['19-25', '28-34', '37-43']
+    Ligado: '&aAtivada'
+    Desligado: '&cDesativada'
+    Material ligado: LIME_DYE
+    Material sem mensagem: GRAY_DYE
+    Material desligado: RED_DYE
+    Som: UI_BUTTON_CLICK
+    Preferencia:
+      Nome: '{nome}'
+      Lore:
+        - '{descricao}'
+        - ''
+        - '&7Situacao: {estado}'
+        - ''
+        - '&eClique para alternar.'
+    Encantamento:
+      Nome: '&e{nome} &7[&f{nivel}&7]'
+      Lore:
+        - '&7Remova as mensagens que'
+        - '&7aparecem na sua tela!'
+        - ''
+        - '&fMensagem: {mensagem}'
+        - '&fEncantamento: {encantamento}'
+        - ''
+        - '&eClique: &7mensagens'
+        - '&eShift + clique: &7ligar/desligar'
+    Itens:
+      info:
+        Slot: 4
+        Material: REPEATER
+        Nome: '&aPreferencias'
+        Lore:
+          - '&7Mude mensagens ou ate'
+          - '&7desative encantamentos!'
+      anterior:
+        Slot: 18
+        Material: ARROW
+        Nome: '&ePagina anterior'
+      proxima:
+        Slot: 26
+        Material: ARROW
+        Nome: '&eProxima pagina'
+
+  desencantar:
+    Slots: ['10-16', '19-25', '28-34', '37-43']
+    Encantamento:
+      Nome: '{nome} &7[&f{nivel}&7]'
+      Lore:
+        - '&7Devolve &f{reembolso}% &7do que custou.'
+        - '&7Tirar 1 nivel devolve: {valor1}'
+        - ''
+        - '&cEsquerdo: &f-1 nivel'
+        - '&cShift + esquerdo: &ftirar tudo'
+    Itens:
+      picareta:
+        Slot: 4
+        Acao: NADA
+      anterior:
+        Slot: 18
+        Material: ARROW
+        Nome: '&ePagina anterior'
+      proxima:
+        Slot: 26
+        Material: ARROW
+        Nome: '&eProxima pagina'
