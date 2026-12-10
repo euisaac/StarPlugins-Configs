@@ -152,7 +152,24 @@ Opcoes:
   Tempo entre rodadas: 3
   # Porcentagem de chao que some por nivel (nivel 3 = 3x isto).
   Dificuldade: 4.0
+  # Maximo de blocos que somem num nivel so.
   Maximo de blocos: 100
+  # true = os buracos ficam de um nivel para o outro: o campo vai sumindo ate
+  # sobrar um. false = o chao volta inteiro antes de cada nivel.
+  Acumular buracos: true
+  # O chao que some e o da area com os materiais de Area.Blocos. Se nenhum
+  # bloco da area for desses materiais, vale todo o chao da area.
+
+  # As paredes que seguram os jogadores antes da largada. Elas somem na
+  # primeira travessia e voltam quando o evento acaba.
+  Paredes:
+    Ativar: true
+    # Quantos blocos em volta da area procurar as paredes.
+    Distancia: 2
+    # Quantas camadas acima do chao procurar.
+    Altura: 6
+    # Os materiais das paredes. Sem esta lista: vidro, vidro colorido e paineis.
+    # Blocos: [ 'GLASS', 'WHITE_STAINED_GLASS' ]
 
 #
 # ═══════════════════════════════════  VITORIA  ══════════════════════════════
@@ -223,6 +240,22 @@ Times:
     Ativar: true
     # Abrir a tela de escolha assim que o jogador entra.
     Abrir ao entrar: true
+
+#
+# ══════════════════════════════════════  CLAN  ══════════════════════════════
+#
+# Limita quantos do mesmo clan entram. Funciona com StarClans e SimpleClans.
+Clan:
+  Ativar: false
+  # Quantos jogadores do mesmo clan podem entrar (2 = duo). 0 = sem limite.
+  Maximo por clan: 2
+  # true = quem nao tem clan nao entra.
+  Exigir clan: true
+  # true = cada clan joga como um time: ninguem machuca o proprio clan e vence o
+  # ultimo clan de pe. O evento so comeca com 2 clans ou mais.
+  # Nos eventos de duelo (Duelos.Ativar), Esconde-Esconde e Pega-Pega vale so o
+  # limite de jogadores.
+  Cada clan vira um time: true
 
 #
 # ═════════════════════════════════  MENSAGENS  ══════════════════════════════
