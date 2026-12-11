@@ -1,0 +1,66 @@
+#  ╔══════════════════════════════════════════════════════════════════════╗
+#  ║                      Genius  ·  StarLobbyGames                       ║
+#  ╚══════════════════════════════════════════════════════════════════════╝
+#
+#  Olhe a sequencia e repita clicando nas cores. Ela cresce a cada acerto.
+#
+#  Para montar:   /slg criar genius [nome]
+#  Para desmontar: /slg remover <nome>
+
+# false tira o game do menu e nao deixa ninguem entrar.
+Ativar: true
+
+# Como ele aparece no menu e em cima da mesa.
+Nome: '&e&lGenius'
+Icone: NOTE_BLOCK
+Descricao:
+  - 'Repita a sequencia de cores.'
+  - 'Ate onde voce lembra?'
+
+# A barra em cima da hotbar durante a partida. {extra} = olhe/repita; {pontos} {recorde}
+Barra: '{extra} &8| &eSequencia: &f{pontos} &8| &7Recorde: &f{recorde}'
+
+Regras:
+  # O ritmo da sequencia no comeco (20 ticks = 1 segundo). Vai acelerando.
+  Ticks por cor: 16
+
+  # Para cada clique.
+  Segundos para responder: 6
+
+# Bloco que nao existe na versao do servidor vira outro parecido sozinho
+# (concreto vira la antes da 1.12).
+Blocos:
+  Moldura: BLACK_CONCRETE
+  Fundo: BLACK_CONCRETE
+  Verde: GREEN_CONCRETE
+  Verde aceso: EMERALD_BLOCK
+  Vermelho: RED_CONCRETE
+  Vermelho aceso: REDSTONE_BLOCK
+  Amarelo: YELLOW_CONCRETE
+  Amarelo aceso: GLOWSTONE
+  Azul: BLUE_CONCRETE
+  Azul aceso: DIAMOND_BLOCK
+
+# SOM;volume;tom -- deixe '' para ficar sem.
+Sons:
+  Cor: 'BLOCK_NOTE_BLOCK_PLING;1;1'
+  Vitoria: 'ENTITY_PLAYER_LEVELUP;1;1'
+  Derrota: 'ENTITY_VILLAGER_NO;1;1'
+
+#  O que rodar no fim da partida. Cada linha e "tipo: valor":
+#     console: eco dar {jogador} 100     jogador: spawn     op: fly
+#     mensagem: &aParabens!              anuncio: &e{jogador} venceu!
+#     titulo: &aBoa!<nl>&7subtitulo      som: LEVEL_UP;1;1
+Recompensas:
+  # Segundos ate o mesmo jogador poder ganhar a mesma recompensa de novo. E o
+  # que impede dois amigos de ficar perdendo um para o outro. 0 desliga.
+  Intervalo: 300
+
+  # Bateu o proprio recorde.
+  Recorde: []
+
+  # Ao passar de cada pontuacao. Sai no fim da partida. Exemplo:
+  #   Pontos:
+  #     50:
+  #       - 'console: eco dar {jogador} 100'
+  Pontos: {}

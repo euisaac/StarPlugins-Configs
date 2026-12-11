@@ -1,0 +1,167 @@
+#  ╔══════════════════════════════════════════════════════════════════════╗
+#  ║                      Parkour  ·  StarLobbyGames                      ║
+#  ╚══════════════════════════════════════════════════════════════════════╝
+#
+#  O caminho nao e construido a mao: ele nasce na frente do jogador enquanto
+#  ele pula, e some atras. Voce so marca a area onde ele pode nascer.
+#
+#  Para montar uma arena:
+#
+#     1. /slg parkour pos1        de pe numa ponta da area
+#     2. /slg parkour pos2        na ponta oposta (marque com folga de altura)
+#     3. /slg parkour criar <nome>
+#
+#  Pronto -- a arena ja esta jogavel. Nao tem passo de "spawn": cada corrida
+#  sorteia um lugar livre dentro da caixa sozinha, o que evita que duas
+#  pessoas entrando ao mesmo tempo nasçam grudadas uma na outra.
+#
+#  A area precisa estar vazia por dentro: e nela que os blocos aparecem.
+#
+#  NPC de entrada e NPC/holograma de top (opcionais):
+#
+#     /slg parkour setnpc entrada
+#     /slg parkour setnpc top-saltos <posicao 1-10>
+#     /slg parkour setnpc top-tempo <posicao 1-10>
+#     /slg parkour setholograma top-saltos
+#     /slg parkour setholograma top-tempo
+#
+#  "Versao do modelo" e o numero deste arquivo dentro do jar. Quando ele sobe
+#  numa atualizacao, o addon guarda o seu arquivo como parkour-antigo-vX.yml
+#  e escreve o modelo novo no lugar.
+Versao do modelo: 2
+
+Ativar: true
+
+#  ──────────────────────────────  Dificuldade  ────────────────────────────────
+#
+#  FACIL, MEDIO, DIFICIL, EXTREMO ou EQUILIBRADO.
+#
+#  EQUILIBRADO comeca facil e vai apertando conforme a pontuacao sobe -- e o
+#  que deixa a corrida interessante do primeiro ao centesimo salto.
+Dificuldade: EQUILIBRADO
+
+#  A partir de quantos saltos cada dificuldade entra, quando o modo e
+#  EQUILIBRADO. Mexa aqui para o parkour apertar mais cedo ou mais tarde.
+Equilibrado:
+  FACIL: 0
+  MEDIO: 25
+  DIFICIL: 60
+  EXTREMO: 110
+
+#  Distancia   de quantos blocos e o pulo (do bloco atual ate o proximo).
+#  Altura      quanto o proximo bloco pode subir (+) ou descer (-).
+#  Curva       o quanto o caminho pode virar a cada salto, em graus.
+#
+#  O addon nao deixa nascer um salto impossivel, mesmo que voce escreva um
+#  numero grande aqui: subir 1 bloco limita a distancia a 3, plano a 4, e
+#  descendo vai ate 5. Numero acima disso e reduzido na hora e avisado no
+#  console uma vez.
+Dificuldades:
+  FACIL:
+    Distancia: [ 2, 2 ]
+    Altura: [ 0, 1 ]
+    Curva: 20
+  MEDIO:
+    Distancia: [ 2, 3 ]
+    Altura: [ 0, 1 ]
+    Curva: 30
+  DIFICIL:
+    Distancia: [ 2, 3 ]
+    Altura: [ -1, 1 ]
+    Curva: 45
+  EXTREMO:
+    Distancia: [ 3, 4 ]
+    Altura: [ -1, 1 ]
+    Curva: 60
+
+#  ────────────────────────────────  Blocos  ───────────────────────────────────
+Blocos:
+  #  Sorteado a cada salto. Nome moderno (QUARTZ_BLOCK, SNOW_BLOCK...): o addon
+  #  traduz sozinho para o nome certo da sua versao.
+  Caminho:
+    - QUARTZ_BLOCK
+    - SNOW_BLOCK
+    - SEA_LANTERN
+    - PRISMARINE_BRICKS
+    - LIGHT_BLUE_TERRACOTTA
+
+  #  O bloco de onde a corrida comeca.
+  Inicio: EMERALD_BLOCK
+
+  #  Quantos blocos ficam a frente do jogador. A cada bloco que ele avanca,
+  #  nasce um novo la na ponta -- e por isso que o caminho nao acaba nunca.
+  #  Mais que isso entrega o percurso inteiro; menos que 3 nao da tempo de
+  #  enxergar onde pisar.
+  Visiveis: 5
+
+#  ─────────────────────────────────  Queda  ───────────────────────────────────
+Queda:
+  #  Para onde vai quem cai:
+  #
+  #     LOBBY      o spawn do saguao (o do /setspawn do StarLobby; sem ele, o
+  #                spawn do mundo)
+  #     ENTRADA    o lugar de onde a pessoa entrou no parkour
+  #     REINICIAR  uma corrida nova na hora
+  #
+  #  Uma arena com saida propria (/slg parkour saida <nome>) ignora esta opcao:
+  #  quem cai nela vai sempre para a saida.
+  Destino: LOBBY
+
+  #  Cair tanto assim abaixo do bloco mais baixo do caminho ja conta como queda.
+  #  E o que pega quem pousa no chao do saguao, embaixo do parkour. Em 0, so
+  #  vale passar do fundo da area marcada com o pos1/pos2.
+  Blocos abaixo do caminho: 6
+
+#  ─────────────────────────────────  Tela  ────────────────────────────────────
+#
+#      {pontos}   saltos desta corrida
+#      {recorde}  o recorde do jogador
+#      {tempo}    quanto tempo esta correndo (mm:ss)
+#      {jogador}  o nick
+Tela:
+  #  '' desliga a barra.
+  Barra de acao: '&e&l{pontos} &7saltos   &8|   &6Recorde &f{recorde}   &8|   &7{tempo}'
+
+#  ─────────────────────────────────  Sons  ────────────────────────────────────
+#
+#  Formato: SOM;volume;tom. '' desliga.
+#  O tom sobe junto com a pontuacao no "Ao pular" -- e o efeito de escadinha.
+Sons:
+  Ao pular: 'BLOCK_NOTE_BLOCK_PLING;0.6;1'
+  Ao cair: 'ENTITY_VILLAGER_NO;0.8;1'
+  Novo recorde: 'ENTITY_PLAYER_LEVELUP;1;1'
+
+#  ──────────────────────────────  Recompensas  ────────────────────────────────
+#
+#  O que roda ao chegar em uma pontuacao. De cima para baixo:
+#
+#     console: <cmd>     roda no console (o normal)
+#     jogador: <cmd>     roda como o proprio jogador
+#     mensagem: <texto>  manda so para ele
+#     anuncio: <texto>   manda para o servidor todo
+#     titulo: <texto<nl>subtitulo>
+#     actionbar: <texto>
+#     som: <SOM;volume;tom>
+Recompensas:
+  #  Repete: a cada N saltos. 0 desliga.
+  A cada:
+    25:
+      - 'mensagem: &a+25 saltos! Continue assim.'
+
+  #  Uma vez por corrida, ao passar exatamente por aquela pontuacao.
+  Em:
+    50:
+      - 'mensagem: &6Meio caminho dos 100!'
+    100:
+      - 'anuncio: &e{jogador} &7passou dos &f100 &7saltos no parkour!'
+
+#  ────────────────────────────────  Arenas  ───────────────────────────────────
+#
+#  Escritas pelos comandos de setup -- nao precisa mexer aqui na mao.
+Arenas: {}
+
+#  ──────────────────────────────  Estruturas  ─────────────────────────────────
+#
+#  NPC de entrada e NPC/holograma de top. Escritas pelo setnpc/setholograma --
+#  nao precisa mexer aqui na mao.
+Estruturas: {}

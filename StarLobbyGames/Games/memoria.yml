@@ -1,0 +1,83 @@
+#  ╔══════════════════════════════════════════════════════════════════════╗
+#  ║                  Jogo da memoria  ·  StarLobbyGames                  ║
+#  ╚══════════════════════════════════════════════════════════════════════╝
+#
+#  Clique em duas cartas: se forem iguais, ficam abertas.
+#
+#  Para montar:   /slg criar memoria [nome]
+#  Para desmontar: /slg remover <nome>
+
+# false tira o game do menu e nao deixa ninguem entrar.
+Ativar: true
+
+# Como ele aparece no menu e em cima da mesa.
+Nome: '&d&lMemoria'
+Icone: BOOK
+Descricao:
+  - 'Ache todos os pares.'
+  - 'Vale o menor tempo.'
+
+# A barra em cima da hotbar durante a partida. {extra} = tentativas; {tempo} {recorde}
+Barra: '&dTentativas: &f{extra} &8| &e{tempo} &8| &7Recorde: &f{recorde}'
+
+Regras:
+  # O tamanho vale para as mesas criadas daqui para a frente.
+  Colunas: 6
+
+  # Idem.
+  Linhas: 4
+
+  # Quanto tempo as duas erradas ficam a mostra.
+  Ticks mostrando o erro: 20
+
+# Bloco que nao existe na versao do servidor vira outro parecido sozinho
+# (concreto vira la antes da 1.12).
+Blocos:
+  Moldura: BLACK_CONCRETE
+  Verso: LIGHT_BLUE_CONCRETE
+  Figuras:
+    - DIAMOND_BLOCK
+    - GOLD_BLOCK
+    - EMERALD_BLOCK
+    - REDSTONE_BLOCK
+    - TNT
+    - BOOKSHELF
+    - MELON
+    - PUMPKIN
+    - SPONGE
+    - OBSIDIAN
+    - GLOWSTONE
+    - HAY_BLOCK
+    - CRAFTING_TABLE
+    - COAL_BLOCK
+    - LAPIS_BLOCK
+    - BRICKS
+    - SLIME_BLOCK
+    - NETHERRACK
+    - PRISMARINE
+    - SNOW_BLOCK
+
+# SOM;volume;tom -- deixe '' para ficar sem.
+Sons:
+  Jogada: 'UI_BUTTON_CLICK;0.6;1.4'
+  Vitoria: 'ENTITY_PLAYER_LEVELUP;1;1'
+  Derrota: 'ENTITY_VILLAGER_NO;1;1'
+  Par: 'ENTITY_EXPERIENCE_ORB_PICKUP;1;1.2'
+
+#  O que rodar no fim da partida. Cada linha e "tipo: valor":
+#     console: eco dar {jogador} 100     jogador: spawn     op: fly
+#     mensagem: &aParabens!              anuncio: &e{jogador} venceu!
+#     titulo: &aBoa!<nl>&7subtitulo      som: LEVEL_UP;1;1
+Recompensas:
+  # Segundos ate o mesmo jogador poder ganhar a mesma recompensa de novo. E o
+  # que impede dois amigos de ficar perdendo um para o outro. 0 desliga.
+  Intervalo: 300
+
+  # Terminou.
+  Vitoria: []
+
+  # Terminou no menor tempo da vida (alem do de cima).
+  Recorde: []
+
+  # Nao terminou.
+  Derrota: []

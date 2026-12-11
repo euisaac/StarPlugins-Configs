@@ -1,0 +1,74 @@
+#  ╔══════════════════════════════════════════════════════════════════════╗
+#  ║                      Reflexo  ·  StarLobbyGames                      ║
+#  ╚══════════════════════════════════════════════════════════════════════╝
+#
+#  Clique no alvo verde antes de ele apagar, e deixe o vermelho passar.
+#
+#  Para montar:   /slg criar reflexo [nome]
+#  Para desmontar: /slg remover <nome>
+
+# false tira o game do menu e nao deixa ninguem entrar.
+Ativar: true
+
+# Como ele aparece no menu e em cima da mesa.
+Nome: '&c&lReflexo'
+Icone: TARGET
+Descricao:
+  - 'Acerte o verde, fuja do vermelho.'
+  - 'Cada vez mais rapido.'
+
+# A barra em cima da hotbar durante a partida. {extra} = vidas; {pontos} {recorde}
+Barra: '&c❤ &f{extra} &8| &aPontos: &f{pontos} &8| &7Recorde: &f{recorde}'
+
+Regras:
+  # O tamanho vale para as mesas criadas daqui para a frente.
+  Colunas: 9
+
+  # Idem.
+  Linhas: 5
+
+  # Quantos erros ate acabar.
+  Vidas: 3
+
+  # Quanto tempo ele fica aceso (20 ticks = 1 segundo).
+  Ticks do alvo no comeco: 40
+
+  # O mais rapido que chega: cai um tick por ponto.
+  Ticks do alvo no fim: 14
+
+  # De 0 a 80: quantos em cada 100 alvos sao vermelhos.
+  Chance de armadilha: 20
+
+# Bloco que nao existe na versao do servidor vira outro parecido sozinho
+# (concreto vira la antes da 1.12).
+Blocos:
+  Moldura: GRAY_CONCRETE
+  Fundo: BLACK_CONCRETE
+  Alvo: LIME_CONCRETE
+  Armadilha: RED_CONCRETE
+
+# SOM;volume;tom -- deixe '' para ficar sem.
+Sons:
+  Jogada: 'ENTITY_EXPERIENCE_ORB_PICKUP;1;1.4'
+  Vitoria: 'ENTITY_PLAYER_LEVELUP;1;1'
+  Derrota: 'ENTITY_VILLAGER_NO;1;1'
+  Alvo: 'BLOCK_NOTE_BLOCK_HAT;0.5;1.5'
+  Erro: 'BLOCK_NOTE_BLOCK_BASS;1;0.6'
+
+#  O que rodar no fim da partida. Cada linha e "tipo: valor":
+#     console: eco dar {jogador} 100     jogador: spawn     op: fly
+#     mensagem: &aParabens!              anuncio: &e{jogador} venceu!
+#     titulo: &aBoa!<nl>&7subtitulo      som: LEVEL_UP;1;1
+Recompensas:
+  # Segundos ate o mesmo jogador poder ganhar a mesma recompensa de novo. E o
+  # que impede dois amigos de ficar perdendo um para o outro. 0 desliga.
+  Intervalo: 300
+
+  # Bateu o proprio recorde.
+  Recorde: []
+
+  # Ao passar de cada pontuacao. Sai no fim da partida. Exemplo:
+  #   Pontos:
+  #     50:
+  #       - 'console: eco dar {jogador} 100'
+  Pontos: {}

@@ -1,0 +1,68 @@
+#  ╔══════════════════════════════════════════════════════════════════════╗
+#  ║                   Jogo da velha  ·  StarLobbyGames                   ║
+#  ╚══════════════════════════════════════════════════════════════════════╝
+#
+#  Um contra um. Clique na parede para marcar; quem fechar tres em linha vence.
+#
+#  Para montar:   /slg criar velha [nome]
+#  Para desmontar: /slg remover <nome>
+
+# false tira o game do menu e nao deixa ninguem entrar.
+Ativar: true
+
+# Como ele aparece no menu e em cima da mesa.
+Nome: '&b&lJogo da Velha'
+Icone: PAPER
+Descricao:
+  - 'Tres em linha, um contra um.'
+  - 'Sozinho? O robo joga com voce.'
+
+# A barra em cima da hotbar durante a partida. {vez} {segundos}
+Barra: '&eVez de &f{vez} &8| &e{segundos}s'
+
+Regras:
+  # Quanto tempo cada um tem na sua vez. Quem deixa passar perde a partida.
+  Segundos por jogada: 30
+
+  # Segundos sozinho ate o robo entrar no lugar do adversario. 0 desliga o robo.
+  # Contra ele a vitoria nao conta no ranking.
+  Robo depois de: 20
+
+  # De 0 a 100: a chance de o robo jogar em qualquer lugar. Em 0 ele nunca perde.
+  Distracao do robo: 30
+
+# Bloco que nao existe na versao do servidor vira outro parecido sozinho
+# (concreto vira la antes da 1.12).
+Blocos:
+  Moldura: BLACK_CONCRETE
+  Fundo: WHITE_CONCRETE
+  Fundo 2: LIGHT_GRAY_CONCRETE
+  Lado 1: RED_CONCRETE
+  Lado 2: BLUE_CONCRETE
+  Vitoria: GOLD_BLOCK
+
+# SOM;volume;tom -- deixe '' para ficar sem.
+Sons:
+  Sua vez: 'BLOCK_NOTE_BLOCK_PLING;1;1.4'
+  Jogada: 'BLOCK_STONE_PLACE;1;1'
+  Vitoria: 'ENTITY_PLAYER_LEVELUP;1;1'
+  Derrota: 'ENTITY_VILLAGER_NO;1;1'
+  Empate: 'BLOCK_NOTE_BLOCK_BASS;1;1'
+
+#  O que rodar no fim da partida. Cada linha e "tipo: valor":
+#     console: eco dar {jogador} 100     jogador: spawn     op: fly
+#     mensagem: &aParabens!              anuncio: &e{jogador} venceu!
+#     titulo: &aBoa!<nl>&7subtitulo      som: LEVEL_UP;1;1
+Recompensas:
+  # Segundos ate o mesmo jogador poder ganhar a mesma recompensa de novo. E o
+  # que impede dois amigos de ficar perdendo um para o outro. 0 desliga.
+  Intervalo: 300
+
+  # Venceu outro jogador.
+  Vitoria: []
+
+  # Venceu o robo.
+  Contra o robo: []
+
+  # Perdeu.
+  Derrota: []

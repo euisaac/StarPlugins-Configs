@@ -1,0 +1,73 @@
+#  ╔══════════════════════════════════════════════════════════════════════╗
+#  ║                     Cobrinha  ·  StarLobbyGames                      ║
+#  ╚══════════════════════════════════════════════════════════════════════╝
+#
+#  Ande (W A S D) para virar a cobra. Ela comeca no primeiro passo.
+#
+#  Para montar:   /slg criar cobrinha [nome]
+#  Para desmontar: /slg remover <nome>
+
+# false tira o game do menu e nao deixa ninguem entrar.
+Ativar: true
+
+# Como ele aparece no menu e em cima da mesa.
+Nome: '&a&lCobrinha'
+Icone: LIME_DYE
+Descricao:
+  - 'Coma e cresca sem bater.'
+  - 'Use W A S D.'
+
+# A barra em cima da hotbar durante a partida. {pontos} {tempo} {recorde}
+Barra: '&aMacas: &f{pontos} &8| &e{tempo} &8| &7Recorde: &f{recorde}'
+
+Regras:
+  # O tamanho vale para as mesas criadas daqui para a frente.
+  Colunas: 15
+
+  # Idem.
+  Linhas: 11
+
+  # 20 ticks = 1 segundo. Menor e mais rapido.
+  Ticks por passo no comeco: 6
+
+  # O mais rapido que ela chega.
+  Ticks por passo no fim: 3
+
+  # A cada tantas macas ela fica um tick mais rapida.
+  Macas para acelerar: 8
+
+  # 1 faz ela sair do outro lado; 0 faz perder.
+  Atravessa a parede: 0
+
+# Bloco que nao existe na versao do servidor vira outro parecido sozinho
+# (concreto vira la antes da 1.12).
+Blocos:
+  Moldura: GRAY_CONCRETE
+  Fundo: BLACK_CONCRETE
+  Cabeca: GREEN_CONCRETE
+  Corpo: LIME_CONCRETE
+  Maca: RED_CONCRETE
+
+# SOM;volume;tom -- deixe '' para ficar sem.
+Sons:
+  Jogada: 'ENTITY_GENERIC_EAT;0.7;1.2'
+  Vitoria: 'ENTITY_PLAYER_LEVELUP;1;1'
+  Derrota: 'ENTITY_VILLAGER_NO;1;1'
+
+#  O que rodar no fim da partida. Cada linha e "tipo: valor":
+#     console: eco dar {jogador} 100     jogador: spawn     op: fly
+#     mensagem: &aParabens!              anuncio: &e{jogador} venceu!
+#     titulo: &aBoa!<nl>&7subtitulo      som: LEVEL_UP;1;1
+Recompensas:
+  # Segundos ate o mesmo jogador poder ganhar a mesma recompensa de novo. E o
+  # que impede dois amigos de ficar perdendo um para o outro. 0 desliga.
+  Intervalo: 300
+
+  # Bateu o proprio recorde.
+  Recorde: []
+
+  # Ao passar de cada pontuacao. Sai no fim da partida. Exemplo:
+  #   Pontos:
+  #     50:
+  #       - 'console: eco dar {jogador} 100'
+  Pontos: {}

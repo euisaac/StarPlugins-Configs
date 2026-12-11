@@ -1,0 +1,73 @@
+#  ╔══════════════════════════════════════════════════════════════════════╗
+#  ║                      Sinuca  ·  StarLobbyGames                       ║
+#  ╚══════════════════════════════════════════════════════════════════════╝
+#
+#  A bola branca sai para onde voce olha; os itens da hotbar sao a forca. Quem
+#  derruba a primeira bola fica com a cor dela; depois de todas as suas, a preta.
+#  Falta (errar a bola, tocar a do outro ou derrubar a branca) passa a vez.
+#
+#  Deixe espaco em volta da mesa: da para jogar de qualquer lado.
+#
+#  Para montar:   /slg criar sinuca [nome]
+#  Para desmontar: /slg remover <nome>
+
+# false tira o game do menu e nao deixa ninguem entrar.
+Ativar: true
+
+# Como ele aparece no menu e em cima da mesa.
+Nome: '&2&lSinuca'
+Icone: GREEN_WOOL
+Descricao:
+  - 'Um contra um na mesa de bilhar.'
+  - 'Sozinho? O robo joga com voce.'
+
+# A barra em cima da hotbar durante a partida. {vez} {segundos} {extra} = a sua cor
+Barra: '&eVez de &f{vez} &8| &e{segundos}s &8| &7Suas: &f{extra}'
+
+Regras:
+  # Quanto tempo cada um tem na sua vez. Quem deixa passar perde a partida.
+  Segundos por jogada: 30
+
+  # Segundos sozinho ate o robo entrar no lugar do adversario. 0 desliga o robo.
+  # Contra ele a vitoria nao conta no ranking.
+  Robo depois de: 20
+
+# Bloco que nao existe na versao do servidor vira outro parecido sozinho
+# (concreto vira la antes da 1.12).
+Blocos:
+  Pano: GREEN_WOOL
+  Borda: OAK_PLANKS
+  Tabela: OAK_SLAB
+  Cacapa: BLACK_CONCRETE
+  Branca: WHITE_CONCRETE
+  Vermelha: RED_CONCRETE
+  Amarela: YELLOW_CONCRETE
+  Preta: BLACK_CONCRETE
+
+# SOM;volume;tom -- deixe '' para ficar sem.
+Sons:
+  Sua vez: 'BLOCK_NOTE_BLOCK_PLING;1;1.4'
+  Jogada: 'ENTITY_ARROW_HIT;0.8;1.6'
+  Vitoria: 'ENTITY_PLAYER_LEVELUP;1;1'
+  Derrota: 'ENTITY_VILLAGER_NO;1;1'
+  Empate: 'BLOCK_NOTE_BLOCK_BASS;1;1'
+  Batida: 'BLOCK_STONE_HIT;0.8;1.8'
+  Cacapa: 'ENTITY_ITEM_PICKUP;1;0.6'
+
+#  O que rodar no fim da partida. Cada linha e "tipo: valor":
+#     console: eco dar {jogador} 100     jogador: spawn     op: fly
+#     mensagem: &aParabens!              anuncio: &e{jogador} venceu!
+#     titulo: &aBoa!<nl>&7subtitulo      som: LEVEL_UP;1;1
+Recompensas:
+  # Segundos ate o mesmo jogador poder ganhar a mesma recompensa de novo. E o
+  # que impede dois amigos de ficar perdendo um para o outro. 0 desliga.
+  Intervalo: 300
+
+  # Venceu outro jogador.
+  Vitoria: []
+
+  # Venceu o robo.
+  Contra o robo: []
+
+  # Perdeu.
+  Derrota: []

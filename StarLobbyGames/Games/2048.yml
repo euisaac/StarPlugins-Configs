@@ -1,0 +1,68 @@
+#  ╔══════════════════════════════════════════════════════════════════════╗
+#  ║                       2048  ·  StarLobbyGames                        ║
+#  ╚══════════════════════════════════════════════════════════════════════╝
+#
+#  Ande (W A S D) para empurrar as pecas; duas iguais viram uma so.
+#
+#  Para montar:   /slg criar 2048 [nome]
+#  Para desmontar: /slg remover <nome>
+
+# false tira o game do menu e nao deixa ninguem entrar.
+Ativar: true
+
+# Como ele aparece no menu e em cima da mesa.
+Nome: '&6&l2048'
+Icone: GOLD_INGOT
+Descricao:
+  - 'Junte os numeros iguais.'
+  - 'Use W A S D.'
+
+# A barra em cima da hotbar durante a partida. {extra} = a maior peca; {pontos} {tempo} {recorde} {extra}
+Barra: '&6Pontos: &f{pontos} &8| &eMaior peca: &f{extra} &8| &7Recorde: &f{recorde}'
+
+Regras:
+  # Milissegundos entre um empurrao e outro, para quem segura a tecla.
+  Intervalo entre jogadas: 250
+
+# Bloco que nao existe na versao do servidor vira outro parecido sozinho
+# (concreto vira la antes da 1.12).
+Blocos:
+  Moldura: BROWN_CONCRETE
+  Fundo: LIGHT_GRAY_CONCRETE
+  Numeros:
+    - WHITE_CONCRETE
+    - SANDSTONE
+    - ORANGE_CONCRETE
+    - ORANGE_TERRACOTTA
+    - RED_TERRACOTTA
+    - RED_CONCRETE
+    - YELLOW_CONCRETE
+    - GOLD_BLOCK
+    - LIME_CONCRETE
+    - GREEN_CONCRETE
+    - PURPLE_CONCRETE
+    - BLACK_CONCRETE
+
+# SOM;volume;tom -- deixe '' para ficar sem.
+Sons:
+  Jogada: 'UI_BUTTON_CLICK;0.6;1.4'
+  Vitoria: 'ENTITY_PLAYER_LEVELUP;1;1'
+  Derrota: 'ENTITY_VILLAGER_NO;1;1'
+
+#  O que rodar no fim da partida. Cada linha e "tipo: valor":
+#     console: eco dar {jogador} 100     jogador: spawn     op: fly
+#     mensagem: &aParabens!              anuncio: &e{jogador} venceu!
+#     titulo: &aBoa!<nl>&7subtitulo      som: LEVEL_UP;1;1
+Recompensas:
+  # Segundos ate o mesmo jogador poder ganhar a mesma recompensa de novo. E o
+  # que impede dois amigos de ficar perdendo um para o outro. 0 desliga.
+  Intervalo: 300
+
+  # Bateu o proprio recorde.
+  Recorde: []
+
+  # Ao passar de cada pontuacao. Sai no fim da partida. Exemplo:
+  #   Pontos:
+  #     50:
+  #       - 'console: eco dar {jogador} 100'
+  Pontos: {}

@@ -1,0 +1,51 @@
+#  ╔══════════════════════════════════════════════════════════════════════╗
+#  ║                            StarLobbyGames                            ║
+#  ║              Os minigames do saguao, addon do StarLobby              ║
+#  ╚══════════════════════════════════════════════════════════════════════╝
+#
+#  Este arquivo e so o geral do addon (banco de dados e afins).
+#
+#  Cada game tem o proprio arquivo, e eles ficam na pasta do StarLobby:
+#
+#      plugins/StarPlugins/StarLobby/Games/parkour.yml
+#
+#      plugins/StarPlugins/StarLobby/Games/velha.yml, ligue4.yml, sinuca.yml...
+#
+#  E la que voce configura cada um: as regras, os blocos, as recompensas e o
+#  que aparece na tela. O games.yml tem o menu e o que vale para todos.
+
+#  ─────────────────────────────  Banco de dados  ──────────────────────────────
+#
+#  Guarda os recordes e quantas partidas cada um jogou.
+#
+#  SQLITE  Um arquivo aqui na pasta do addon. Serve para a maioria dos casos e
+#          nao precisa de nada instalado.
+#  MYSQL   Um banco de verdade. Use quando o saguao tem mais de uma instancia e
+#          os recordes precisam ser os mesmos em todas.
+Banco:
+  Tipo: SQLITE
+
+  # So valem quando o Tipo e MYSQL.
+  Host: localhost
+  Porta: 3306
+  Banco: starplugins
+  Usuario: root
+  Senha: ''
+  # Vai na frente do nome das tabelas. Deixe como esta se nao tiver motivo.
+  Prefixo: 'starlobbygames_'
+
+#  ────────────────────────────────  Geral  ────────────────────────────────────
+Geral:
+  #  De quanto em quanto tempo, em ticks, a barra de acao e o cronometro dos
+  #  jogadores em partida sao atualizados. 20 ticks = 1 segundo.
+  Atualizar a cada: 10
+
+  #  De quanto em quanto tempo, em segundos, o holograma e os NPCs de top
+  #  (/slg parkour setholograma e setnpc top-...) atualizam quem esta em cada
+  #  posicao. Consulta o banco, entao nao precisa ser tao frequente quanto a
+  #  barra de acao.
+  Atualizar estruturas a cada: 60
+
+  #  true escreve no console o que o gerador esta fazendo (distancia, altura e
+  #  quantas tentativas cada salto levou). So para investigar problema.
+  Depuracao: false

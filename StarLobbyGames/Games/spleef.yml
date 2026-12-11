@@ -1,0 +1,71 @@
+#  ╔══════════════════════════════════════════════════════════════════════╗
+#  ║                      Spleef  ·  StarLobbyGames                       ║
+#  ╚══════════════════════════════════════════════════════════════════════╝
+#
+#  Clique na neve para quebrar. Quem cair de todas as camadas sai.
+#
+#  Monte no ar: a camada de cima fica embaixo dos seus pes, e as outras de 4 em
+#  4 blocos para baixo. Precisa sobrar vao embaixo da ultima.
+#
+#  Para montar:   /slg criar spleef [nome]
+#  Para desmontar: /slg remover <nome>
+
+# false tira o game do menu e nao deixa ninguem entrar.
+Ativar: true
+
+# Como ele aparece no menu e em cima da mesa.
+Nome: '&f&lSpleef'
+Icone: DIAMOND_SHOVEL
+Descricao:
+  - 'Quebre o chao dos outros.'
+  - 'O ultimo em pe vence.'
+
+Regras:
+  # Com quantos comeca.
+  Minimo: 2
+
+  # Quantos cabem.
+  Maximo: 12
+
+  # Segundos de contagem depois de ter gente.
+  Contagem: 10
+
+  # O tamanho vale para as mesas criadas daqui para a frente.
+  Raio: 9
+
+  # Idem.
+  Camadas: 2
+
+  # Parado no mesmo bloco este tempo, o chao some. 0 desliga.
+  Segundos parado: 3
+
+  # Depois disso a neve comeca a sumir, para a partida acabar. 0 desliga.
+  Segundos ate derreter sozinho: 120
+
+# Bloco que nao existe na versao do servidor vira outro parecido sozinho
+# (concreto vira la antes da 1.12).
+Blocos:
+  Chao: SNOW_BLOCK
+
+# SOM;volume;tom -- deixe '' para ficar sem.
+Sons:
+  Contagem: 'BLOCK_NOTE_BLOCK_HAT;1;1'
+  Comecou: 'ENTITY_ENDER_DRAGON_GROWL;0.4;1.6'
+  Vitoria: 'ENTITY_PLAYER_LEVELUP;1;1'
+  Derrota: 'ENTITY_VILLAGER_NO;1;1'
+  Jogada: 'BLOCK_SNOW_BREAK;0.8;1'
+
+#  O que rodar no fim da partida. Cada linha e "tipo: valor":
+#     console: eco dar {jogador} 100     jogador: spawn     op: fly
+#     mensagem: &aParabens!              anuncio: &e{jogador} venceu!
+#     titulo: &aBoa!<nl>&7subtitulo      som: LEVEL_UP;1;1
+Recompensas:
+  # Segundos ate o mesmo jogador poder ganhar a mesma recompensa de novo. E o
+  # que impede dois amigos de ficar perdendo um para o outro. 0 desliga.
+  Intervalo: 300
+
+  # Venceu.
+  Vitoria: []
+
+  # Perdeu.
+  Derrota: []

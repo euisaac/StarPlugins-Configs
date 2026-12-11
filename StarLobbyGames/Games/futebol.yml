@@ -1,0 +1,82 @@
+#  ╔══════════════════════════════════════════════════════════════════════╗
+#  ║                      Futebol  ·  StarLobbyGames                      ║
+#  ╚══════════════════════════════════════════════════════════════════════╝
+#
+#  Encoste na bola para conduzir. O botao esquerdo chuta rasteiro e o direito
+#  chuta por cima. Os times se sorteiam sozinhos.
+#
+#  O meio do campo e onde voce estiver: um gol fica na frente e o outro atras.
+#  A grama fica na altura dos seus pes, entao a area inteira precisa estar vazia.
+#
+#  Para montar:   /slg criar futebol [nome]
+#  Para desmontar: /slg remover <nome>
+
+# false tira o game do menu e nao deixa ninguem entrar.
+Ativar: true
+
+# Como ele aparece no menu e em cima da mesa.
+Nome: '&a&lFutebol'
+Icone: SLIME_BALL
+Descricao:
+  - 'Dois times, uma bola.'
+  - 'Encoste para levar, clique para chutar.'
+
+# A barra em cima da hotbar durante a partida. {time1} {gols1} {time2} {gols2} {tempo}
+Barra: '{time1} &f{gols1} &8x &f{gols2} {time2} &8| &e{tempo}'
+
+Regras:
+  # Com quantos comeca.
+  Minimo: 2
+
+  # Quantos cabem.
+  Maximo: 10
+
+  # Segundos de contagem depois de ter gente.
+  Contagem: 10
+
+  # O tamanho vale para as mesas criadas daqui para a frente. Numero impar.
+  Largura: 15
+
+  # Idem.
+  Comprimento: 25
+
+  # Quem chega primeiro vence.
+  Gols para ganhar: 5
+
+  # Acabando o tempo vence quem esta na frente.
+  Minutos de partida: 5
+
+# Bloco que nao existe na versao do servidor vira outro parecido sozinho
+# (concreto vira la antes da 1.12).
+Blocos:
+  Grama: LIME_CONCRETE
+  Grama 2: GREEN_CONCRETE
+  Linha: WHITE_CONCRETE
+  Muro: GLASS
+  Time 1: RED_CONCRETE
+  Time 2: BLUE_CONCRETE
+  Bola: WHITE_WOOL
+
+# SOM;volume;tom -- deixe '' para ficar sem.
+Sons:
+  Contagem: 'BLOCK_NOTE_BLOCK_HAT;1;1'
+  Comecou: 'ENTITY_ENDER_DRAGON_GROWL;0.4;1.6'
+  Vitoria: 'ENTITY_PLAYER_LEVELUP;1;1'
+  Derrota: 'ENTITY_VILLAGER_NO;1;1'
+  Jogada: 'ENTITY_PLAYER_ATTACK_KNOCKBACK;0.8;1.2'
+  Gol: 'ENTITY_FIREWORK_ROCKET_BLAST;1;1'
+
+#  O que rodar no fim da partida. Cada linha e "tipo: valor":
+#     console: eco dar {jogador} 100     jogador: spawn     op: fly
+#     mensagem: &aParabens!              anuncio: &e{jogador} venceu!
+#     titulo: &aBoa!<nl>&7subtitulo      som: LEVEL_UP;1;1
+Recompensas:
+  # Segundos ate o mesmo jogador poder ganhar a mesma recompensa de novo. E o
+  # que impede dois amigos de ficar perdendo um para o outro. 0 desliga.
+  Intervalo: 300
+
+  # Venceu.
+  Vitoria: []
+
+  # Perdeu.
+  Derrota: []

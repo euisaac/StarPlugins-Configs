@@ -1,0 +1,63 @@
+#  ╔══════════════════════════════════════════════════════════════════════╗
+#  ║                      Sudoku  ·  StarLobbyGames                       ║
+#  ╚══════════════════════════════════════════════════════════════════════╝
+#
+#  Escolha o numero na hotbar: o botao esquerdo escreve na parede e o direito
+#  apaga. Cada jogo tem uma solucao so.
+#  Os slots sao todos numeros, entao para sair use /jogar sair.
+#
+#  Para montar:   /slg criar sudoku [nome]
+#  Para desmontar: /slg remover <nome>
+
+# false tira o game do menu e nao deixa ninguem entrar.
+Ativar: true
+
+# Como ele aparece no menu e em cima da mesa.
+Nome: '&f&lSudoku'
+Icone: MAP
+Descricao:
+  - 'De 1 a 9 sem repetir.'
+  - 'Vale o menor tempo.'
+
+# A barra em cima da hotbar durante a partida. {extra} = erros; {tempo} {recorde}
+Barra: '&cErros: &f{extra} &8| &e{tempo} &8| &7Recorde: &f{recorde}'
+
+Regras:
+  # Quantas casas ja vem preenchidas, de 24 (dificil) a 70 (facil).
+  Numeros dados: 36
+
+  # Ao chegar neste total a partida acaba.
+  Erros permitidos: 5
+
+# Bloco que nao existe na versao do servidor vira outro parecido sozinho
+# (concreto vira la antes da 1.12).
+Blocos:
+  Moldura: LIGHT_GRAY_CONCRETE
+  Fundo: GRAY_CONCRETE
+  Fundo 2: BLACK_CONCRETE
+  Errado: RED_CONCRETE
+
+# SOM;volume;tom -- deixe '' para ficar sem.
+Sons:
+  Jogada: 'UI_BUTTON_CLICK;0.6;1.4'
+  Vitoria: 'ENTITY_PLAYER_LEVELUP;1;1'
+  Derrota: 'ENTITY_VILLAGER_NO;1;1'
+  Erro: 'BLOCK_NOTE_BLOCK_BASS;1;0.6'
+
+#  O que rodar no fim da partida. Cada linha e "tipo: valor":
+#     console: eco dar {jogador} 100     jogador: spawn     op: fly
+#     mensagem: &aParabens!              anuncio: &e{jogador} venceu!
+#     titulo: &aBoa!<nl>&7subtitulo      som: LEVEL_UP;1;1
+Recompensas:
+  # Segundos ate o mesmo jogador poder ganhar a mesma recompensa de novo. E o
+  # que impede dois amigos de ficar perdendo um para o outro. 0 desliga.
+  Intervalo: 300
+
+  # Terminou.
+  Vitoria: []
+
+  # Terminou no menor tempo da vida (alem do de cima).
+  Recorde: []
+
+  # Nao terminou.
+  Derrota: []
