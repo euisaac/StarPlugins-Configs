@@ -1,0 +1,293 @@
+# ==========================================================================
+#  StarBet - configuracao
+# --------------------------------------------------------------------------
+#  O plugin sobe um SITE de jogos que usa o dinheiro do servidor. O jogador
+#  digita /bet no jogo, clica no link e ja entra logado.
+#
+#  1) Escolha uma porta livre em 'Site.Porta' e libere ela na hospedagem
+#     (painel da host ou firewall, TCP).
+#  2) Coloque em 'Site.Endereco publico' o endereco que os jogadores abrem.
+#  3) /betadmin recarregar
+#
+#  O que a staff muda pelo painel do site fica no ajustes.yml e vale por cima
+#  daqui. Apague a linha de la para voltar ao valor deste arquivo.
+#  Valores aceitam 1500, 1.5k, 2m.
+# ==========================================================================
+
+Versao do modelo: 1
+
+# Mostra no console detalhes extras (para investigar um problema).
+Debug: false
+
+Site:
+  Ativar: true
+  # O nome que aparece no site.
+  Nome: 'StarBet'
+  # A porta TCP do site. Precisa ser diferente da porta do servidor.
+  Porta: 8090
+  # 0.0.0.0 = todas as interfaces (o normal em hospedagem).
+  Escutar em: '0.0.0.0'
+  # O que os jogadores digitam no navegador. Ex.: 'http://jogar.seuservidor.com:8090'
+  # ou 'https://bet.seuservidor.com' (com proxy/Cloudflare na frente).
+  Endereco publico: ''
+  # true quando ha um proxy na frente (Nginx, Cloudflare): o IP do jogador vem do cabecalho.
+  # NAO ligue sem proxy: qualquer um poderia fingir o IP.
+  Atras de proxy: false
+  # Aparece na tela de entrada, para o jogador saber onde digitar o codigo. Ex.: 'jogar.seuservidor.com'
+  IP do servidor: ''
+  Discord: ''
+  # Endereco https de uma imagem (vazio = a logo padrao).
+  Logo: ''
+  Cor de destaque: '#ffc53d'
+  # O que aparece quando alguem manda o link do site no Discord ou no WhatsApp. Vazio = o padrao.
+  Previa do link:
+    Titulo: ''
+    Descricao: ''
+    # Endereco https de uma imagem de 1200x630.
+    Imagem: ''
+  # Mostra os itens com as texturas do proprio Minecraft. Na primeira vez o plugin
+  # baixa elas da Mojang (uns 30 MB, so uma vez) e guarda em dados/texturas.zip.
+  Itens do Minecraft: true
+  # De onde vem a cabecinha dos jogadores ({nome} = nick). Vazio = letra do nick.
+  Avatares: 'https://mc-heads.net/avatar/{nome}/64'
+  # true = so aposta quem esta dentro do servidor naquele momento.
+  Exigir jogador online: false
+  # Se o navegador e o jogo tiverem IPs diferentes, pede confirmacao no /verificar.
+  Confirmar IP diferente: true
+  # Depois de quantos dias o jogador precisa entrar de novo.
+  Dias da sessao: 7
+  Maximo de conexoes: 400
+
+Economia:
+  # vault, ou o id de uma moeda do StarEconomia/outros plugins (aba API do loader).
+  Moeda: vault
+  Simbolo: '$'
+  # 0 = os premios nunca tem centavos. 2 = com centavos.
+  Casas decimais: 2
+
+Banco de dados:
+  # SQLITE (arquivo em plugins/StarBet/dados) ou MYSQL.
+  # Rede com o MESMO MySQL em varios servidores: use um prefixo diferente em cada um.
+  Tipo: SQLITE
+  Host: localhost
+  Porta: 3306
+  Banco: minecraft
+  Usuario: root
+  Senha: ''
+  Prefixo das tabelas: 'starbet_'
+
+# O StarBet Global: os mesmos jogos, com gente de todos os servidores e uma moeda
+# propria e GRATIS (StarBetCoin), que nao se mistura com o dinheiro daqui. Ele
+# roda na StarPlugins; aqui so aparece o botao na tela de entrada do site.
+Global:
+  Mostrar: true
+
+# O aviso no pe da tela de entrada do site. Servidor de fora do Brasil pode
+# trocar o texto (ou desligar) para valer a lei do pais dele.
+Aviso legal:
+  Mostrar: true
+  # Vazio = o texto padrao.
+  Texto: ''
+
+# Para tudo: ninguem aposta enquanto estiver true (/betadmin manutencao).
+Manutencao: false
+
+# Partes do site que podem ser desligadas.
+Recursos:
+  Chat: true
+  Chuva: true
+  Caixa diaria: true
+  Codigos: true
+  Indicacao: true
+  Musica: true
+  Placar: true
+  Limite de perda: true
+
+Jogos:
+  # Valem para todos os jogos que nao tiverem o proprio limite (0 = usa estes).
+  Aposta minima: 100
+  Aposta maxima: 1000000
+  # O maximo que uma aposta pode pagar. 0 = sem teto.
+  Ganho maximo: 50000000
+
+  # Ativar: liga e desliga o jogo.
+  # Vantagem da casa: quantos % ficam para o servidor, na media, a longo prazo.
+  # (blackjack, roleta, bacara, caixas e batalha tem a vantagem nas proprias regras)
+  foguete:
+    Ativar: true
+    Vantagem da casa: 3
+    Aposta minima: 0
+    Aposta maxima: 0
+  roleta:
+    Ativar: true
+    Aposta minima: 0
+    Aposta maxima: 0
+  blackjack:
+    Ativar: true
+    Aposta minima: 0
+    Aposta maxima: 0
+  batalha:
+    Ativar: true
+  caixas:
+    Ativar: true
+  minas:
+    Ativar: true
+    Vantagem da casa: 3
+    Aposta minima: 0
+    Aposta maxima: 0
+  galinha:
+    Ativar: true
+    Vantagem da casa: 3
+    Aposta minima: 0
+    Aposta maxima: 0
+  plinko:
+    Ativar: true
+    Vantagem da casa: 3
+    Aposta minima: 0
+    Aposta maxima: 0
+  torre:
+    Ativar: true
+    Vantagem da casa: 3
+    Aposta minima: 0
+    Aposta maxima: 0
+  cofre:
+    Ativar: true
+    Vantagem da casa: 3
+    Aposta minima: 0
+    Aposta maxima: 0
+  limbo:
+    Ativar: true
+    Vantagem da casa: 3
+    Aposta minima: 0
+    Aposta maxima: 0
+  dados:
+    Ativar: true
+    Vantagem da casa: 3
+    Aposta minima: 0
+    Aposta maxima: 0
+  roda:
+    Ativar: true
+    Vantagem da casa: 3
+    Aposta minima: 0
+    Aposta maxima: 0
+  slots:
+    Ativar: true
+    Vantagem da casa: 5
+    Aposta minima: 0
+    Aposta maxima: 0
+  moeda:
+    Ativar: true
+    Vantagem da casa: 3
+    Aposta minima: 0
+    Aposta maxima: 0
+  maiormenor:
+    Ativar: true
+    Vantagem da casa: 3
+    Aposta minima: 0
+    Aposta maxima: 0
+  bacara:
+    Ativar: true
+    Aposta minima: 0
+    Aposta maxima: 0
+  keno:
+    Ativar: true
+    Vantagem da casa: 4
+    Aposta minima: 0
+    Aposta maxima: 0
+  ppt:
+    Ativar: true
+    Vantagem da casa: 3
+    Aposta minima: 0
+    Aposta maxima: 0
+  sinuca:
+    Ativar: true
+    Vantagem da casa: 5
+    Aposta minima: 0
+    Aposta maxima: 0
+  ultimacarta:
+    Ativar: true
+    Vantagem da casa: 6
+    Aposta minima: 0
+    Aposta maxima: 0
+
+# O chat do servidor avisa quando alguem ganha bonito (precisa passar dos dois).
+Anuncios:
+  Ativar: true
+  Lucro minimo: 100000
+  Multiplicador minimo: 5
+
+# O nivel sobe com o total apostado. "Nome; cor; a partir de quanto"
+Niveis:
+  Lista:
+    - 'Pedra; #9aa3b5; 0'
+    - 'Ferro; #cfd8dc; 50k'
+    - 'Ouro; #ffc53d; 250k'
+    - 'Redstone; #ff5a52; 1m'
+    - 'Esmeralda; #34d399; 5m'
+    - 'Diamante; #4dd8ff; 20m'
+    - 'Netherita; #b08cff; 75m'
+    - 'Lenda; #ff7ac6; 250m'
+  # Comandos do console quando o jogador alcanca o nivel (uma vez so). "Nome: comando"
+  # {jogador} e o nick. Pode repetir o nome em varias linhas.
+  # Ex.: - 'Ouro: eco give {jogador} 5000'
+  Recompensas: []
+
+# Uma caixa gratis por dia, no site ou no /bet diaria. "chance; valor"
+Caixa diaria:
+  Horas de espera: 24
+  # Quanto o jogador precisa ja ter apostado na vida para abrir (0 = qualquer um).
+  Apostado minimo: 0
+  Premios:
+    - '40; 250'
+    - '30; 500'
+    - '17; 1000'
+    - '8; 2500'
+    - '4; 5000'
+    - '1; 25000'
+
+# De tempos em tempos chove dinheiro no site: quem clicar a tempo divide o total.
+Chuva:
+  Automatica: true
+  Valor: 5000
+  Intervalo em minutos: 30
+  Duracao em segundos: 60
+  # So chove sozinha com pelo menos tanta gente no site.
+  Minimo de pessoas no site: 2
+  # Quanto o jogador precisa ja ter apostado na vida para pegar (trava conta fake).
+  Apostado minimo: 1000
+  # So uma pessoa por IP em cada chuva.
+  Um por IP: true
+  # Jogadores podem colocar dinheiro na chuva.
+  Gorjeta minima: 100
+  # true = a gorjeta ja comeca uma chuva; false = fica para a proxima.
+  Gorjeta comeca a chuva: false
+
+# O codigo de convite de cada jogador (/bet indicar).
+Indicacao:
+  # Quanto o convidado precisa apostar para os dois ganharem.
+  Apostado minimo: 10000
+  Premio de quem convidou: 5000
+  Premio do convidado: 2500
+
+Chat:
+  Tamanho maximo: 160
+  Segundos entre mensagens: 3
+  Bloquear links: true
+  Palavras bloqueadas: []
+
+# Musicas do YouTube no tocador do site (alem das faixas que o proprio site toca).
+# "Nome; endereco ou id do video"
+Musica:
+  Faixas: []
+
+Historico:
+  Guardar por dias: 60
+
+Placar:
+  Atualizar a cada minutos: 2
+
+# Sons dos menus no jogo (nome do som; vazio desliga).
+Sons:
+  Erro: 'ENTITY_VILLAGER_NO'
+  Pagina: 'ITEM_BOOK_PAGE_TURN'
+  Clique: 'UI_BUTTON_CLICK'

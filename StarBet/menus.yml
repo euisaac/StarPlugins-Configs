@@ -1,0 +1,254 @@
+# ==========================================================================
+#  StarBet - menus
+# --------------------------------------------------------------------------
+#  Cada tela: Titulo, Linhas (1 a 6), Enfeite (vidro de fundo), Slots (onde
+#  entra a lista, quando a tela tem lista) e Itens (botoes).
+#
+#  Botao: Material, Slot ou Slots, Nome, Lore, Brilho, Quantidade,
+#         Textura (cabeca) ou Dono (nick), Permissao, Condicao e Acoes.
+#  Condicao: nome da condicao da tela; '!' na frente nega.
+#  Acoes: site, principal, topo, historico, niveis, diaria, voltar, fechar,
+#         anterior, proxima, comando: <cmd>, console: <cmd>,
+#         mensagem: <texto>, som: <SOM>
+#
+#  Variaveis: {jogador} {nivel} {proximo_nivel} {falta_nivel} {apostado}
+#  {pago} {lucro} {jogos} {vitorias} {derrotas} {maior_ganho}
+#  {maior_multiplicador} {convite} {convidados} {site} {limite}
+#  {perdido_hoje} {diaria} {online_site} {pagina} {paginas}
+# ==========================================================================
+
+Versao do modelo: 1
+
+# /bet. Condicoes: diaria_pronta, admin
+Principal:
+  Titulo: '&8StarBet'
+  Linhas: 5
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    Site:
+      Slot: 13
+      Material: NETHER_STAR
+      Nome: '&#FFC53D&lABRIR O SITE'
+      Brilho: true
+      Lore:
+        - '&7Foguete, roleta, blackjack, caixas'
+        - '&7e muito mais, ao vivo no navegador.'
+        - ''
+        - '&7No site agora: &f{online_site}'
+        - ''
+        - '&eClique para receber o seu link'
+      Acoes: [ site ]
+    Perfil:
+      Slot: 20
+      Material: PLAYER_HEAD
+      Dono: '{jogador}'
+      Nome: '&f{jogador}'
+      Lore:
+        - '&7Nível: &f{nivel}'
+        - '&7Faltam &f{falta_nivel} &7para &f{proximo_nivel}'
+        - ''
+        - '&7Apostado: &f{apostado}'
+        - '&7Vitórias: &a{vitorias} &8/ &7Derrotas: &c{derrotas}'
+        - '&7Maior ganho: &a{maior_ganho}'
+        - '&7Melhor multiplicador: &e{maior_multiplicador}'
+        - ''
+        - '&eClique para ver os níveis'
+      Acoes: [ niveis ]
+    Diaria pronta:
+      Slot: 22
+      Condicao: diaria_pronta
+      Material: ENDER_CHEST
+      Brilho: true
+      Nome: '&a&lCaixa diária'
+      Lore:
+        - '&7Uma caixa grátis por dia.'
+        - ''
+        - '&aPronta! Clique para abrir'
+      Acoes: [ diaria ]
+    Diaria esperando:
+      Slot: 22
+      Condicao: '!diaria_pronta'
+      Material: CHEST
+      Nome: '&eCaixa diária'
+      Lore:
+        - '&7Uma caixa grátis por dia.'
+        - ''
+        - '&7Próxima em &f{diaria}'
+    Placar:
+      Slot: 24
+      Material: GOLD_INGOT
+      Nome: '&6Placares'
+      Lore:
+        - '&7Quem mais apostou, mais venceu'
+        - '&7e os maiores ganhos.'
+        - ''
+        - '&eClique para ver'
+      Acoes: [ topo ]
+    Historico:
+      Slot: 30
+      Material: BOOK
+      Nome: '&eMinhas apostas'
+      Lore:
+        - '&7Suas últimas rodadas.'
+        - ''
+        - '&eClique para ver'
+      Acoes: [ historico ]
+    Indicar:
+      Slot: 32
+      Material: EMERALD
+      Nome: '&aIndique amigos'
+      Lore:
+        - '&7Seu código: &f{convite}'
+        - '&7Já usaram: &f{convidados}'
+        - ''
+        - '&7O amigo usa &f/bet indicar {convite}'
+        - '&7e vocês dois ganham.'
+    Fechar:
+      Slot: 40
+      Material: RED_DYE
+      Nome: '&cFechar'
+      Acoes: [ fechar ]
+
+# /bet top. A acao "trocar" passa para o proximo placar.
+Placar:
+  Titulo: '&8{placar}'
+  Linhas: 6
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34 ]
+  Linha:
+    Material: PLAYER_HEAD
+    Nome: '&#FFC53D{posicao}º &f{jogador}'
+    Lore:
+      - '&7{placar}: &a{valor}'
+      - '&7Nível: &f{nivel}'
+  Itens:
+    Vazio:
+      Slot: 4
+      Condicao: vazio
+      Material: BARRIER
+      Nome: '&cNinguém por aqui ainda'
+    Trocar:
+      Slot: 49
+      Material: HOPPER
+      Nome: '&eTrocar de placar'
+      Lore:
+        - '&7Agora: &f{placar}'
+      Acoes: [ trocar ]
+    Anterior:
+      Slot: 48
+      Material: ARROW
+      Nome: '&ePágina anterior'
+      Acoes: [ anterior ]
+    Proxima:
+      Slot: 50
+      Material: ARROW
+      Nome: '&ePróxima página'
+      Acoes: [ proxima ]
+    Voltar:
+      Slot: 45
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# /bet historico
+Historico:
+  Titulo: '&8Minhas apostas'
+  Linhas: 6
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34 ]
+  Ganhou:
+    Material: LIME_STAINED_GLASS_PANE
+    Nome: '&a{jogo} &8- &a{lucro}'
+    Lore:
+      - '&7Aposta: &f{aposta}'
+      - '&7Recebeu: &f{pago} &8({multiplicador})'
+      - '&8{detalhe}'
+      - '&8{data}'
+  Empatou:
+    Material: YELLOW_STAINED_GLASS_PANE
+    Nome: '&e{jogo} &8- &eempate'
+    Lore:
+      - '&7Aposta: &f{aposta}'
+      - '&8{detalhe}'
+      - '&8{data}'
+  Perdeu:
+    Material: RED_STAINED_GLASS_PANE
+    Nome: '&c{jogo} &8- &c{lucro}'
+    Lore:
+      - '&7Aposta: &f{aposta}'
+      - '&7Recebeu: &f{pago} &8({multiplicador})'
+      - '&8{detalhe}'
+      - '&8{data}'
+  Itens:
+    Vazio:
+      Slot: 4
+      Condicao: vazio
+      Material: BARRIER
+      Nome: '&cVocê ainda não apostou'
+    Anterior:
+      Slot: 48
+      Material: ARROW
+      Nome: '&ePágina anterior'
+      Acoes: [ anterior ]
+    Proxima:
+      Slot: 50
+      Material: ARROW
+      Nome: '&ePróxima página'
+      Acoes: [ proxima ]
+    Voltar:
+      Slot: 45
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# /bet niveis
+Niveis:
+  Titulo: '&8Níveis'
+  Linhas: 5
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25 ]
+  Atual:
+    Material: NETHER_STAR
+    Brilho: true
+    Nome: '&#FFC53D&l{nivel} &a(você está aqui)'
+    Lore:
+      - '&7Você já apostou &f{apostado}'
+  Alcancado:
+    Material: LIME_DYE
+    Nome: '&a{nivel}'
+    Lore:
+      - '&7Alcançado'
+  Bloqueado:
+    Material: GRAY_DYE
+    Nome: '&7{nivel}'
+    Lore:
+      - '&7A partir de &f{minimo} &7apostados'
+      - '&7Faltam &f{falta}'
+  Itens:
+    Anterior:
+      Slot: 39
+      Material: ARROW
+      Nome: '&ePágina anterior'
+      Acoes: [ anterior ]
+    Proxima:
+      Slot: 41
+      Material: ARROW
+      Nome: '&ePróxima página'
+      Acoes: [ proxima ]
+    Voltar:
+      Slot: 40
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]

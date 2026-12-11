@@ -1,0 +1,193 @@
+# ==========================================================================
+#  StarBet - caixas (jogos Caixas e Batalha de Caixas)
+# --------------------------------------------------------------------------
+#  Cada caixa: Nome, Preco, Categoria, Cor (#RRGGBB) e Itens.
+#  Item: "icone; nome; chance; valor". A chance e um peso (nao precisa somar
+#  100) e o valor e quanto o jogador recebe. Se a media dos itens passar do
+#  preco, o console avisa no ligar: a caixa estaria dando lucro.
+#  Ativar: false esconde a caixa. Crie quantas quiser.
+#
+#  Icone: o nome de qualquer item ou bloco do Minecraft, em ingles, como no
+#  /give (diamond, iron_sword, tnt, ender_chest...). Pocao com cor: potion#ff5a52.
+#  Ou um PNG seu: coloque em plugins/StarBet/texturas e use o nome do arquivo.
+# ==========================================================================
+
+Caixas:
+  recruta:
+    Nome: 'Caixa do Recruta'
+    Categoria: 'Iniciante'
+    Cor: '#8d6e63'
+    Preco: 100
+    Itens:
+      - 'coal; Carvão; 34; 35'
+      - 'torch; Tocha; 29; 71'
+      - 'iron_ingot; Barra de Ferro; 18; 101'
+      - 'iron_pickaxe; Picareta de Ferro; 11; 152'
+      - 'gold_ingot; Barra de Ouro; 5.5; 253'
+      - 'diamond; Diamante; 2.5; 506'
+  fazendeiro:
+    Nome: 'Caixa do Fazendeiro'
+    Categoria: 'Iniciante'
+    Cor: '#7cb342'
+    Preco: 250
+    Itens:
+      - 'wheat; Feixe de Trigo; 34; 88'
+      - 'bone_meal; Farinha de Osso; 29; 177'
+      - 'apple; Maçã Suculenta; 18; 253'
+      - 'egg; Ovo Raro; 11; 379'
+      - 'golden_hoe; Enxada Dourada; 5.5; 632'
+      - 'golden_carrot; Colheita Perfeita; 2.5; 1260'
+  mineiro:
+    Nome: 'Caixa do Mineiro'
+    Categoria: 'Iniciante'
+    Cor: '#90a4ae'
+    Preco: 500
+    Itens:
+      - 'coal_block; Saco de Carvão; 40; 97'
+      - 'raw_iron; Ferro Bruto; 25; 217'
+      - 'lapis_lazuli; Lápis-Lazúli; 15; 387'
+      - 'redstone; Redstone; 10; 725'
+      - 'gold_nugget; Pepita Gigante; 6; 1450'
+      - 'diamond; Diamante Puro; 3; 2900'
+      - 'netherite_pickaxe; Picareta Lendária; 1; 7250'
+  pescador:
+    Nome: 'Caixa do Pescador'
+    Categoria: 'Iniciante'
+    Cor: '#29b6f6'
+    Preco: 750
+    Itens:
+      - 'leather_boots; Bota Velha; 40; 145'
+      - 'cod; Bacalhau; 25; 326'
+      - 'salmon; Salmão; 15; 580'
+      - 'nautilus_shell; Concha Náutica; 10; 1090'
+      - 'book; Livro Molhado; 6; 2170'
+      - 'heart_of_the_sea; Coração do Mar; 3; 4350'
+      - 'trident; Tridente Real; 1; 10900'
+  aventureiro:
+    Nome: 'Caixa do Aventureiro'
+    Categoria: 'Comum'
+    Cor: '#ef6c00'
+    Preco: 1000
+    Itens:
+      - 'torch; Tochas; 40; 193'
+      - 'bow; Arco Simples; 25; 435'
+      - 'potion#f82423; Poção de Cura; 15; 773'
+      - 'iron_helmet; Elmo de Ferro; 10; 1450'
+      - 'iron_sword; Espada Afiada; 6; 2900'
+      - 'golden_apple; Maçã Dourada; 3; 5800'
+      - 'elytra; Elytra; 1; 14500'
+  ferreiro:
+    Nome: 'Caixa do Ferreiro'
+    Categoria: 'Comum'
+    Cor: '#78909c'
+    Preco: 2000
+    Itens:
+      - 'iron_block; Chapa de Ferro; 34; 708'
+      - 'iron_helmet; Capacete Forjado; 29; 1420'
+      - 'iron_axe; Machado Pesado; 18; 2020'
+      - 'diamond_sword; Espada de Diamante; 11; 3030'
+      - 'diamond_chestplate; Armadura Completa; 5.5; 5060'
+      - 'netherite_sword; Lâmina de Netherita; 2.5; 10100'
+  redstone:
+    Nome: 'Caixa da Redstone'
+    Categoria: 'Comum'
+    Cor: '#e53935'
+    Preco: 3000
+    Itens:
+      - 'redstone; Pó de Redstone; 52; 202'
+      - 'redstone_torch; Tocha de Redstone; 26; 672'
+      - 'piston; Pistão; 11; 2020'
+      - 'tnt; Dinamite; 6; 6720'
+      - 'trapped_chest; Baú Armadilha; 3; 16800'
+      - 'comparator; Comparador Dourado; 1.6; 50400'
+      - 'redstone_block; Núcleo de Redstone; 0.4; 151200'
+  encantador:
+    Nome: 'Caixa do Encantador'
+    Categoria: 'Raro'
+    Cor: '#ab47bc'
+    Preco: 5000
+    Itens:
+      - 'book; Livro em Branco; 40; 967'
+      - 'lapis_lazuli; Lápis Encantado; 25; 2170'
+      - 'experience_bottle; Frasco de XP; 15; 3870'
+      - 'enchanted_book; Livro Raro; 10; 7250'
+      - 'diamond_sword; Espada Encantada; 6; 14500'
+      - 'bow; Arco do Infinito; 3; 29000'
+      - 'nether_star; Encantamento Supremo; 1; 72500'
+  oceano:
+    Nome: 'Caixa do Oceano'
+    Categoria: 'Raro'
+    Cor: '#00acc1'
+    Preco: 7500
+    Itens:
+      - 'pufferfish; Baiacu; 40; 1450'
+      - 'dead_brain_coral; Coral Morto; 25; 3260'
+      - 'prismarine_crystals; Pérola Marinha; 15; 5800'
+      - 'turtle_helmet; Casco de Tartaruga; 10; 10900'
+      - 'heart_of_the_sea; Coração do Mar; 6; 21700'
+      - 'sponge; Esponja do Guardião; 3; 43500'
+      - 'golden_helmet; Coroa de Netuno; 1; 108700'
+  nether:
+    Nome: 'Caixa do Nether'
+    Categoria: 'Raro'
+    Cor: '#d84315'
+    Preco: 10000
+    Itens:
+      - 'bone; Osso Queimado; 52; 672'
+      - 'gold_nugget; Ouro do Porco; 26; 2240'
+      - 'potion#ff9900; Resistência ao Fogo; 11; 6720'
+      - 'golden_axe; Machado Bruto; 6; 22400'
+      - 'netherite_scrap; Sucata Ancestral; 3; 56000'
+      - 'netherite_ingot; Barra de Netherita; 1.6; 168000'
+      - 'nether_star; Estrela do Nether; 0.4; 504100'
+  fim:
+    Nome: 'Caixa do Fim'
+    Categoria: 'Épico'
+    Cor: '#7e57c2'
+    Preco: 25000
+    Itens:
+      - 'ender_pearl; Pérola do Fim; 40; 4830'
+      - 'purpur_block; Tijolo de Purpur; 25; 10900'
+      - 'shulker_shell; Shulker; 15; 19300'
+      - 'dragon_breath; Sopro do Dragão; 10; 36200'
+      - 'end_crystal; Cristal do Fim; 6; 72500'
+      - 'elytra; Asas do Fim; 3; 145000'
+      - 'dragon_egg; Ovo do Dragão; 1; 362500'
+  realeza:
+    Nome: 'Caixa da Realeza'
+    Categoria: 'Épico'
+    Cor: '#ffb300'
+    Preco: 50000
+    Itens:
+      - 'gold_nugget; Cofre de Moedas; 34; 17700'
+      - 'gold_ingot; Lingotes Reais; 29; 35400'
+      - 'emerald; Joias da Coroa; 18; 50600'
+      - 'golden_sword; Espada do Rei; 11; 75800'
+      - 'totem_of_undying; Totem Sagrado; 5.5; 126400'
+      - 'golden_helmet; Coroa Imperial; 2.5; 252800'
+  wither:
+    Nome: 'Caixa do Wither'
+    Categoria: 'Lendário'
+    Cor: '#455a64'
+    Preco: 100000
+    Itens:
+      - 'bone; Osso Maldito; 52; 6720'
+      - 'wither_skeleton_skull; Crânio Rachado; 26; 22400'
+      - 'tnt; Explosão Sombria; 11; 67200'
+      - 'netherite_sword; Lâmina Murcha; 6; 224000'
+      - 'netherite_chestplate; Armadura Sombria; 3; 560100'
+      - 'nether_star; Estrela do Nether; 1.6; 1680200'
+      - 'obsidian; Trono do Wither; 0.4; 5040500'
+  lendaria:
+    Nome: 'Caixa Lendária'
+    Categoria: 'Lendário'
+    Cor: '#ff5252'
+    Preco: 250000
+    Itens:
+      - 'gold_nugget; Punhado de Moedas; 52; 16800'
+      - 'emerald; Bolsa de Esmeraldas; 26; 56000'
+      - 'diamond_block; Bloco de Diamante; 11; 168000'
+      - 'totem_of_undying; Totem da Imortalidade; 6; 560100'
+      - 'elytra; Asas Lendárias; 3; 1400100'
+      - 'dragon_egg; Ovo do Dragão; 1.6; 4200400'
+      - 'golden_helmet; Coroa Suprema; 0.4; 12601300'
