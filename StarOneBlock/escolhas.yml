@@ -1,0 +1,120 @@
+# ------------------------------------------------------------------------
+#  StarOneBlock - as escolhas da ilha
+#
+#  Fase:  quem termina a ultima fase escolhe para qual fase a ilha vai, em
+#         vez de voltar para o comeco. No menu do /ilha fases.
+#
+#  Bioma: a ilha escolhe o proprio bioma. No menu do /ilha bioma.
+#
+#  As duas cobram um valor e tem um tempo de espera ate a proxima escolha.
+#  Quem pode escolher dentro da ilha e o cargo definido em /ilha > Cargos.
+#
+#  Depois de mexer: /ilhaadmin recarregar
+# ------------------------------------------------------------------------
+
+Versao do modelo: 1
+
+# De onde sai o dinheiro das duas escolhas:
+#   BANCO    do banco da ilha (o mesmo das melhorias)
+#   JOGADOR  do bolso de quem escolheu
+Pagar com: BANCO
+
+Fase:
+  # Com false, a ilha volta a fazer o que o 'Repetir fases no fim' do
+  # config.yml manda.
+  Ativar: true
+
+  # true: so libera para a ilha que ja terminou a ultima fase.
+  # false: qualquer ilha escolhe qualquer fase, a qualquer hora.
+  Exigir trilha concluida: true
+
+  # Quanto custa cada escolha. 0 = de graca.
+  Custo: 50000
+
+  # Minutos ate poder escolher de novo (1440 = um dia). 0 = sem espera.
+  Espera em minutos: 1440
+
+  # Recomecar pela primeira fase nao cobra nem espera -- assim nenhuma ilha
+  # fica parada na ultima fase por falta de dinheiro.
+  Primeira fase de graca: true
+
+  # O que acontece quando a ilha completa a fase que ela escolheu:
+  #   SEGUIR  vai para a fase seguinte, ate parar na ultima
+  #   FICAR   continua na fase escolhida ate alguem escolher outra
+  Ao completar: SEGUIR
+
+  # Da de novo os comandos de 'Recompensas' da fase (fases.yml) a quem chega
+  # nela pela escolha. Cuidado: com recompensa maior que o custo, a escolha
+  # vira fabrica de dinheiro.
+  Dar recompensas: false
+
+Bioma:
+  Ativar: true
+
+  # true: so libera para a ilha que ja terminou a ultima fase.
+  Exigir trilha concluida: false
+
+  # Quanto custa cada troca (cada bioma pode ter o seu, la embaixo).
+  Custo: 25000
+
+  # Minutos ate poder escolher outro (720 = doze horas). 0 = sem espera.
+  Espera em minutos: 720
+
+  # Os biomas do menu, nesta ordem. Apague o que nao quiser.
+  #
+  #   Bioma   o nome do bioma no jogo (o que nao existe na sua versao some
+  #           do menu sozinho)
+  #   Nome    como aparece no menu
+  #   Icone   o item do menu
+  #   Custo   opcional; sem ele vale o 'Custo' de cima
+  #
+  # Bioma frio faz a agua virar gelo e a chuva virar neve na ilha.
+  Lista:
+    planicie:
+      Bioma: PLAINS
+      Nome: '&aPlanicie'
+      Icone: GRASS_BLOCK
+    floresta:
+      Bioma: FOREST
+      Nome: '&2Floresta'
+      Icone: OAK_SAPLING
+    taiga:
+      Bioma: TAIGA
+      Nome: '&3Taiga'
+      Icone: SPRUCE_SAPLING
+    selva:
+      Bioma: JUNGLE
+      Nome: '&aSelva'
+      Icone: JUNGLE_SAPLING
+    savana:
+      Bioma: SAVANNA
+      Nome: '&6Savana'
+      Icone: ACACIA_SAPLING
+    deserto:
+      Bioma: DESERT
+      Nome: '&eDeserto'
+      Icone: SAND
+    pantano:
+      Bioma: SWAMP
+      Nome: '&2Pantano'
+      Icone: LILY_PAD
+    neve:
+      Bioma: SNOWY_PLAINS
+      Nome: '&fCampo nevado'
+      Icone: SNOW_BLOCK
+    cogumelo:
+      Bioma: MUSHROOM_FIELDS
+      Nome: '&dIlha dos cogumelos'
+      Icone: RED_MUSHROOM
+    cerejeira:
+      Bioma: CHERRY_GROVE
+      Nome: '&dBosque de cerejeiras'
+      Icone: CHERRY_SAPLING
+    nether:
+      Bioma: NETHER_WASTES
+      Nome: '&cNether'
+      Icone: NETHERRACK
+    fim:
+      Bioma: THE_END
+      Nome: '&5Fim'
+      Icone: END_STONE

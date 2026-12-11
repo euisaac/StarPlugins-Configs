@@ -68,7 +68,7 @@ Menus:
   # ====================================================================
   #  O menu do /ilha
   #
-  #  Acoes: RETRATO FASES MEMBROS MELHORIAS BANCO LOJA BANDEIRAS CARGOS
+  #  Acoes: RETRATO FASES BIOMAS MEMBROS MELHORIAS BANCO LOJA BANDEIRAS CARGOS
   #         WARPS GERADORES TOP VISITAS IR RESETAR FECHAR NENHUMA
   #
   #  Trocas: {ilha} {id} {dono} {descricao} {jogador} {cargo} {fase}
@@ -76,7 +76,7 @@ Menus:
   #          {nivel} {valor} {banco} {blocos} {membros} {membros_max}
   #          {tamanho} {barreira} {warps} {warps_max} {geradores} {banidos}
   #          {solicitacoes} {minhas_ilhas}
-  #          {posicao} {aberta} {impulso}
+  #          {posicao} {aberta} {impulso} {bioma_ilha}
   # ====================================================================
   Principal:
     Titulo: '&8{ilha}'
@@ -117,6 +117,18 @@ Menus:
           - '&7e o que vem pela frente.'
           - ''
           - '&7Agora: &b{fase} &8({fase_numero}/{fase_total})'
+          - ''
+          - '&eClique para abrir.'
+
+      bioma:
+        Slot: 39
+        Acao: BIOMAS
+        Material: OAK_SAPLING
+        Nome: '&2&lBioma'
+        Lore:
+          - '&7Escolha a paisagem da ilha.'
+          - ''
+          - '&7Agora: &f{bioma_ilha}'
           - ''
           - '&eClique para abrir.'
 
@@ -294,9 +306,10 @@ Menus:
   #  A trilha de fases
   #
   #  Modelos: atual, concluida, fechada
+  #           escolher = a fase que a ilha pode escolher (ver escolhas.yml)
   #  Trocas do item: {fase} {fase_id} {numero} {fase_total} {descricao}
   #                  {atual} {meta} {barra} {porcento} {bioma}
-  #                  {chance_bau} {mobs} {blocos_da_fase}
+  #                  {chance_bau} {mobs} {blocos_da_fase} {custo} {situacao}
   # ====================================================================
   Fases:
     Titulo: '&8Fases da ilha'
@@ -364,6 +377,84 @@ Menus:
           - ''
           - '&7Chegue ate aqui para descobrir'
           - '&7o que esta fase guarda.'
+      escolher:
+        Nome: '&eFase {numero}: {fase}'
+        Lore:
+          - '&7{descricao}'
+          - ''
+          - '&7Blocos para concluir: &f{meta}'
+          - '&7Bioma: &f{bioma}'
+          - ''
+          - '&7Custo: &6{custo}'
+          - '{situacao}'
+
+  # ====================================================================
+  #  O bioma da ilha (a lista, os precos e a espera sao do escolhas.yml)
+  #
+  #  Acoes: BIOMA_DA_FASE VOLTAR FECHAR PAGINA_ANTERIOR PROXIMA_PAGINA
+  #  Modelos: atual, opcao
+  #  Trocas do item: {bioma} {custo} {situacao}
+  # ====================================================================
+  Biomas:
+    Titulo: '&8Bioma da ilha'
+    Linhas: 6
+    Enfeite:
+      Ativar: true
+      Material: GRAY_STAINED_GLASS_PANE
+    Slots: [10,11,12,13,14,15,16,19,20,21,22,23,24,25,28,29,30,31,32,33,34,37,38,39,40,41,42,43]
+    Itens:
+      # So aparece quando a ilha escolheu um bioma.
+      da-fase:
+        Slot: 4
+        Acao: BIOMA_DA_FASE
+        Material: FILLED_MAP
+        Nome: '&b&lVoltar ao bioma da fase'
+        Lore:
+          - '&7O bioma volta a mudar sozinho'
+          - '&7a cada fase. Nao custa nada.'
+          - ''
+          - '&7Agora: &f{bioma_ilha}'
+          - ''
+          - '&eClique para voltar.'
+      voltar:
+        Slot: 45
+        Acao: VOLTAR
+        Material: ARROW
+        Nome: '&cVoltar'
+        Lore:
+          - '&7Volta para a tela anterior.'
+      anterior:
+        Slot: 48
+        Acao: PAGINA_ANTERIOR
+        Material: ARROW
+        Nome: '&ePagina anterior'
+        Lore:
+          - '&7Pagina &f{pagina}&7/&f{paginas}'
+      fechar:
+        Slot: 49
+        Acao: FECHAR
+        Material: RED_DYE
+        Nome: '&c&lFechar'
+        Lore: []
+      proxima:
+        Slot: 50
+        Acao: PROXIMA_PAGINA
+        Material: ARROW
+        Nome: '&eProxima pagina'
+        Lore:
+          - '&7Pagina &f{pagina}&7/&f{paginas}'
+    Modelos:
+      atual:
+        Nome: '{bioma}'
+        Brilho: true
+        Lore:
+          - '&a&lBIOMA DA ILHA'
+      opcao:
+        Nome: '{bioma}'
+        Lore:
+          - '&7Custo: &6{custo}'
+          - ''
+          - '{situacao}'
 
   # ====================================================================
   #  Os membros da ilha
