@@ -35,7 +35,7 @@
 # ---------------------------------------------------------------------------
 
 # Nao mexa: e por este numero que o plugin sabe atualizar o arquivo.
-Versao do modelo: 8
+Versao do modelo: 9
 
 #
 # ══════════════════════  MENU DE QUEM NAO TEM CLAN  ═══════════════════════
@@ -393,6 +393,16 @@ Menu de membros:
       Nome: '&a&lCONVIDAR'
       Lore:
         - '&7Use &f/clan convidar <jogador>'
+    Roster:
+      #  So aparece com o roster ligado no config.yml. -1 esconde.
+      Slot: 50
+      Material: 'BOOK'
+      Nome: '&e&lROSTER'
+      Lore:
+        - '&7Quem o clan aceita de volta'
+        - '&7sem convite, se sair.'
+        - '&r'
+        - '&a&lCLIQUE &fpara ver'
     Voltar:
       Slot: 49
       Material: 'ARROW'
@@ -408,6 +418,69 @@ Menu de membros:
       Material: 'ARROW'
       Nome: '&e&lPROXIMA PAGINA'
       Lore: []
+
+#
+# ═══════════════════════════════  ROSTER  ═════════════════════════════════
+#
+#  Quem o clan aceita de volta sem convite. Cada cabeca e uma pessoa do
+#  roster, dentro ou fora do clan agora.
+#
+Menu do roster:
+  Titulo: '&8Roster &7» &f{nome} &8({roster}/{maximo_roster})'
+  Linhas: 6
+
+  Enfeite:
+    Ativar: true
+    Material: 'GRAY_STAINED_GLASS_PANE'
+    Nome: ' '
+
+  Vazio:
+    Slot: 22
+    Material: 'BOOK'
+    Nome: '&7&lROSTER VAZIO'
+    Lore:
+      - '&7Ninguem no roster ainda.'
+      - '&r'
+      - '&7Quem esta aqui pode sair do clan'
+      - '&7e voltar sem convite.'
+
+  Pessoa:
+    Material: '{jogador}'
+    Nome: '&b{jogador}'
+    Lore:
+      - '&r'
+      - '&7Agora: {estado}'
+      - '&7Esta: {online}'
+      - '&r'
+      - '&c&lCLIQUE &fpara tirar do roster'
+
+  Botoes:
+    Adicionar:
+      #  So aparece para quem tem ROSTER no cargo (de fabrica, o lider).
+      Slot: 50
+      Material: 'WRITABLE_BOOK'
+      Nome: '&a&lADICIONAR'
+      Lore:
+        - '&7Poe alguem no roster. Precisa'
+        - '&7estar no clan ou online.'
+        - '&r'
+        - '&a&lCLIQUE &fe digite o nick no chat'
+    Voltar:
+      Slot: 49
+      Material: 'ARROW'
+      Nome: '&c&lVOLTAR'
+      Lore: []
+    Anterior:
+      Slot: 45
+      Material: 'ARROW'
+      Nome: '&e&lPAGINA ANTERIOR'
+      Lore: []
+    Proxima:
+      Slot: 53
+      Material: 'ARROW'
+      Nome: '&e&lPROXIMA PAGINA'
+      Lore: []
+
 
 #
 # ══════════════════════════════  CARGOS  ══════════════════════════════════
