@@ -1,0 +1,210 @@
+# =======================================================================
+# StarSchematic — Fase 0 (túnel) + Fase 1 (análise) + Fase 2 (loja).
+# =======================================================================
+
+# Servidor web local do plugin — é por ele que o StarPainel (painel.redestars.com)
+# mostra o preview 3D, a calculadora e a tabela de preços (via túnel, abaixo).
+web:
+  # Porta fixa (opcional). false (padrão): NÃO abre porta nenhuma — o
+  #   StarPainel (painel.redestars.com) chega no plugin pelo túnel, e por
+  #   dentro o plugin só escuta em 127.0.0.1 numa porta livre escolhida
+  #   sozinha pelo sistema (vários servidores no mesmo PC nunca brigam).
+  # true: abre web.host + web.port abaixo, como até a 1.0.5. Porta ocupada
+  #   só gera um aviso no console; o plugin e o servidor continuam ligados.
+  porta-fixa: false
+  # Só valem com porta-fixa: true. "0.0.0.0" = aceita conexões de fora.
+  host: "127.0.0.1"
+  port: 30037
+
+# Liga a conexão com o StarPainel (painel.redestars.com). gateway/chave-registro/
+# server-id/token não ficam aqui — vivem em plugins/StarPainel/servidor.yml,
+# compartilhado com StarPainelWeb/StarValores/StarVoice no mesmo servidor.
+painel:
+  enabled: true
+
+# Preview 3D no site da StarPlugins: cada schematic analisada ganha um link
+# https://starplugins.com.br/starschematic/<código> (não precisa do StarPainel
+# nem abrir porta). Confirmar/Desistir na página chega aqui em poucos segundos.
+site:
+  preview: true
+  url: "https://starplugins.com.br"
+
+# =======================================================================
+# Loja-Principal (a loja web da rede) — de onde vêm os uploads de .schem.
+# Sem relação com o túnel do StarPainel acima: é uma chamada HTTPS comum,
+# autenticada por api-key compartilhada.
+#
+# Se o plugin RedeStarLoja (o que já entrega os outros produtos da loja)
+# estiver instalado neste servidor, "url" e "nome-servidor" abaixo são
+# IGNORADOS automaticamente — o StarSchematic detecta e reaproveita os
+# mesmos valores já cadastrados nele, pra não precisar preencher a mesma
+# coisa duas vezes. Só preencha os dois se o RedeStarLoja NÃO estiver
+# instalado neste servidor. "api-key" sempre precisa ser preenchida aqui,
+# mesmo com o RedeStarLoja presente — ele não tem esse conceito.
+# =======================================================================
+loja:
+  # URL base da loja, sem barra no final (ex.: https://loja.redestars.com).
+  # Ignorado se o RedeStarLoja estiver instalado (ver acima). Vazio (e sem
+  # RedeStarLoja) = a integração com a loja fica desligada (só a análise
+  # via /starschematic testanalyze continua funcionando).
+  url: ""
+  # Precisa ser EXATAMENTE o mesmo valor de STARSCHEMATIC_API_KEY no .env da loja.
+  api-key: ""
+  # Nome EXATO do servidor cadastrado na loja (Painel Admin -> Servidores) —
+  # NÃO é o server-id do StarPainel (plugins/StarPainel/servidor.yml), são
+  # dois sistemas de identificação diferentes. Ignorado se o RedeStarLoja
+  # estiver instalado (ver acima).
+  nome-servidor: ""
+  intervalo-polling-segundos: 30
+  # ID do produto na loja (Admin -> Produtos, o número na URL ao editar) do
+  # tipo "Schematic" desse servidor. Usado só pelo botão "Comprar" da
+  # calculadora standalone (a página inicial do plugin, onde o jogador testa
+  # o preço sem precisar já ter passado pela loja) — sem isso preenchido, o
+  # botão simplesmente não aparece depois de confirmar (nada quebra, só fica
+  # sem esse atalho). Vazio por padrão.
+  produto-id-schematic: ""
+
+# =======================================================================
+# Faixas de preço por TAMANHO DO TERRENO.
+# lado-maximo   = maior lado da construção (largura OU profundidade).
+#                 Ex.: 90 cobre qualquer coisa até 90x90.
+# altura-maxima = altura que a faixa aceita. Construção normal quase nunca
+#                 passa disso; quem sobe de faixa pela altura é farm alta.
+# A faixa usada é a PRIMEIRA (de cima pra baixo) que cobre o lado E a altura.
+# Preço fixo por faixa — não existe mais cobrança por bloco/volume.
+# Passou da última faixa = a schematic é recusada (grande demais).
+# =======================================================================
+tiers:
+  basica:
+    nome: "Básica"
+    lado-maximo: 90
+    altura-maxima: 128
+    preco-base: 55.00
+  media:
+    nome: "Média"
+    lado-maximo: 250
+    altura-maxima: 192
+    preco-base: 85.00
+  grande:
+    nome: "Grande"
+    lado-maximo: 500
+    altura-maxima: 256
+    preco-base: 120.00
+  maior:
+    nome: "Maior"
+    lado-maximo: 1000
+    altura-maxima: 320
+    preco-base: 250.00
+  gigante:
+    nome: "Gigante"
+    lado-maximo: 1500
+    altura-maxima: 384
+    preco-base: 350.00
+  colossal:
+    nome: "Colossal"
+    lado-maximo: 2500
+    altura-maxima: 384
+    preco-base: 500.00
+
+# Trava dura de segurança, independente de tier — rejeita a schematic se
+# qualquer dimensão passar disso, mesmo que o comprador tenha dinheiro.
+limite-dimensao-absoluta:
+  largura: 2500
+  altura: 384                    # altura total do mundo no 1.21 (-64 a 320)
+  profundidade: 2500
+
+# =======================================================================
+# Heurística de farm — sem revisão manual de staff (decisão do dono), então
+# a única forma de corrigir falso positivo/negativo é ajustar os pesos e o
+# limite aqui. score = soma(peso[bloco] * proporção_do_bloco_no_total) * 100
+# =======================================================================
+farm:
+  ativado: true
+  pesos-blocos:
+    HOPPER: 3.0
+    DISPENSER: 2.0
+    DROPPER: 1.5
+    PISTON: 1.0
+    STICKY_PISTON: 1.0
+    OBSERVER: 1.0
+    REDSTONE_WIRE: 0.4
+    REDSTONE_TORCH: 0.4
+    REDSTONE_WALL_TORCH: 0.4
+    REDSTONE_BLOCK: 0.4
+    REPEATER: 0.4
+    COMPARATOR: 0.5
+    TRIPWIRE_HOOK: 0.6
+    TRIPWIRE: 0.3
+    WATER: 0.15
+    MAGMA_BLOCK: 0.6
+    SOUL_SAND: 0.4
+    HONEY_BLOCK: 0.5
+  limite-score: 6.0
+  modo-adicional: multiplicador   # ou "fixo"
+  multiplicador-preco: 1.6
+  adicional-fixo: 25.00           # usado só se modo-adicional = fixo
+
+# =======================================================================
+# Blacklist de blocos. Duas coisas diferentes de propósito:
+#
+# bloquear-compra: blocos que NUNCA entram no mundo pela colagem (bug,
+# exploit, blocos de staff). O que acontece com eles depende de "modo":
+#   remover (padrão) — o bloco vira ar e a compra segue normalmente. O
+#     comprador é avisado no preview do StarPainel e no carrinho da loja
+#     ANTES de pagar ("esses blocos serão removidos"), e de novo no jogo ao
+#     posicionar. A colagem também tira os blocos, mesmo de arquivo antigo.
+#   recusar — a schematic inteira é recusada e o comprador precisa enviar
+#     outro arquivo (comportamento até a 1.0.2).
+#
+# limpar-conteudo-containers: NÃO bloqueia a compra — só esvazia os itens
+# de dentro dos containers listados (o bloco continua, só o conteúdo some).
+# Isso é quase sempre sobra acidental de quem fez a construção original.
+# =======================================================================
+blacklist:
+  modo: remover
+  bloquear-compra:
+    - SPAWNER
+    - COMMAND_BLOCK
+    - CHAIN_COMMAND_BLOCK
+    - REPEATING_COMMAND_BLOCK
+    - STRUCTURE_BLOCK
+    - STRUCTURE_VOID
+    - JIGSAW
+    - BARRIER
+    - END_PORTAL
+    - END_PORTAL_FRAME
+    - DRAGON_EGG
+    - REINFORCED_DEEPSLATE
+  # Minérios e blocos de recurso entram sozinhos na lista acima (netherite,
+  # diamante, esmeralda, ouro, ferro, lápis, redstone, carvão, cobre, blocos
+  # crus, detrito ancestral, sinalizador e todos os minérios, inclusive os de
+  # ardósia e do Nether) — mesmo em config.yml antigo. false = só a lista acima.
+  remover-minerios: true
+  limpar-conteudo-containers: true
+  containers-afetados:
+    - CHEST
+    - TRAPPED_CHEST
+    - BARREL
+    - SHULKER_BOX
+    - HOPPER
+    - DISPENSER
+    - DROPPER
+    - FURNACE
+    - BLAST_FURNACE
+    - SMOKER
+    - BREWING_STAND
+
+# =======================================================================
+# Manutenção — evita que plugins/StarSchematic/fila/ cresça sem limite com
+# jobs rejeitados ou abandonados no carrinho. Nunca apaga um arquivo cujo
+# jobId ainda tenha entrega pendente (comprada mas não colada) registrada.
+# =======================================================================
+manutencao:
+  limpeza-fila-ativado: true
+  ttl-dias-arquivos-fila: 30
+  intervalo-limpeza-horas: 24
+
+# Proteção simples contra clique duplo/spam no menu — não é anti-cheat,
+# só evita disparar duas leituras de clipboard em cima da outra.
+rate-limit:
+  cooldown-menu-segundos: 3

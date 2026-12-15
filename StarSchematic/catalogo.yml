@@ -1,0 +1,40 @@
+# =======================================================================
+# Catálogo do StarSchematic — schematics prontas vendidas pelo servidor.
+#
+# Os arquivos (.schem, .schematic ou .litematic) ficam em
+# plugins/StarSchematic/catalogo/. Cada entrada abaixo vira um item no
+# menu /starschematic loja, e pode ser entregue por comando ou pela API:
+#
+#   /starschematic dar <jogador> <id>        (console ou starschematic.admin)
+#   /starschematic dar <jogador> <arquivo>   (arquivo solto da pasta catalogo/,
+#                                             ou das pastas do FAWE/WorldEdit/StarFAWE)
+#
+# Assim qualquer loja que rode comando na compra (Tebex, a loja do seu site,
+# outro plugin de loja) já entrega a schematic certa.
+# Depois de mexer aqui: /starschematic reload
+# =======================================================================
+
+# Moeda cobrada no menu. vault (padrão), stareconomia, stareconomia-<moeda>,
+# yeconomy, yeconomias-<moeda>.
+economia: vault
+
+menu:
+  titulo: "&8Loja de Schematics"
+  # true = o primeiro clique só mostra o preço; o segundo (em até 5 s) compra.
+  confirmar-compra: true
+
+schematics:
+  # O id (casa-pequena) é o que vai no comando /starschematic dar.
+  casa-pequena:
+    nome: "&aCasa pequena"
+    arquivo: casa-pequena.schem
+    preco: 5000
+    # Material do ícone (nome moderno; no 1.8 o plugin troca pelo equivalente).
+    icone: OAK_DOOR
+    descricao:
+      - "&7Uma casinha de madeira"
+      - "&7pra começar o seu terreno."
+    # Permissão pra comprar (vazio = todos).
+    permissao: ""
+    # false = some do menu, mas continua valendo no comando dar e na API.
+    a-venda: true
