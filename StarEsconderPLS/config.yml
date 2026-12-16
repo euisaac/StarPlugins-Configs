@@ -1,0 +1,107 @@
+# ============================================================
+#  StarEsconderPLS - configuracao geral
+#  Os grupos (quem ve e usa quais comandos) ficam no grupos.yml.
+#  Listas reaproveitaveis ficam na pasta listas/.
+#  Tudo isto tambem pode ser editado pelo painel do site: /esconder painel
+# ============================================================
+Versao do modelo: 1
+
+# Mostra no console por que cada comando foi liberado ou bloqueado.
+Depurar: false
+
+Bloqueio:
+  # Mensagem padrao para comando bloqueado (o grupo pode ter a sua).
+  # Use "nenhuma" para nao mostrar nada. {jogador} e {comando} sao trocados.
+  # O texto padrao imita o do proprio servidor: quem tenta espiar nao sabe que o comando existe.
+  Mensagem: '&cComando desconhecido. Digite "/help" para ajuda.'
+  # Comando com prefixo de plugin (/essentials:fly, /bukkit:pl, /minecraft:op).
+  # true = so quem tem staresconder.prefixo usa e ve esses comandos.
+  Bloquear prefixo de plugin: true
+  # /WarP vira /warp antes de tudo (servidor novo responde "desconhecido" para maiuscula).
+  Comandos em minusculas: true
+  # Liberar "tpa" tambem libera os apelidos do mesmo comando (/tpask, /call...).
+  Apelidos contam: true
+
+Tab:
+  # Esconde do tab tambem os comandos que o jogador nao tem permissao de usar
+  # (vale para comandos que declaram permissao; ajuda quando o grupo libera "*").
+  Esconder sem permissao: true
+
+# Respostas falsas para os comandos de espiar. Valem antes do bloqueio.
+# Quem tem staresconder.ver.plugins ve a resposta real.
+# Apague um item para o comando voltar ao normal (ou ser bloqueado pelo grupo).
+Respostas falsas:
+  plugins:
+    Comandos: [ pl, plugins, 'bukkit:pl', 'bukkit:plugins' ]
+    Linhas:
+      - '&fPlugins (0):'
+  versao:
+    Comandos: [ ver, version, about, icanhasbukkit, 'bukkit:ver', 'bukkit:version', 'bukkit:about' ]
+    Linhas:
+      - '&fEste servidor roda &a{marca}&f.'
+  ajuda:
+    # A ajuda automatica lista so os comandos que o jogador pode usar,
+    # com a descricao de cada um. Deixe "Automatica: false" para usar as linhas.
+    Comandos: [ help, '?', 'bukkit:help', 'bukkit:?' ]
+    Automatica: true
+    Linhas:
+      - '&6Comandos do servidor: &f/spawn, /tpa, /warp'
+
+# Textos da ajuda automatica (/help). {pagina}, {paginas}, {comando}, {descricao}, {proxima}.
+Ajuda automatica:
+  Topo: '&8&m-----&r &bComandos &7({pagina}/{paginas}) &8&m-----'
+  Linha: '&b/{comando} &8- &7{descricao}'
+  Rodape: '&7Use &f/help {proxima} &7para ver mais.'
+  Vazio: '&7Nenhum comando disponivel.'
+
+Marca no F3:
+  # Troca o nome do servidor que aparece no canto do F3 (Paper, Spigot...).
+  Ligada: true
+  Texto: '&bRede &fStar'
+
+Protecao de OP:
+  # Ninguem fora da lista fica OP: quem entrar OP sem estar nela perde o OP e e expulso,
+  # e o /op recusa nomes fora da lista. Aceita nick ou UUID.
+  # Ponha os nicks antes de ligar: com a lista vazia a protecao fica parada.
+  Ligada: false
+  Operadores permitidos: [ ]
+  Mensagem ao dar op: '&cEsse jogador nao esta na lista de operadores permitidos.'
+  Mensagem de expulsao: '&cVoce nao tem autorizacao para ser operador deste servidor.'
+
+# Trava contra o travamento pelo TAB (1.13 a 1.20.4): um texto com colchetes ou chaves
+# aninhados demais ("/x [[[[[[...") derruba o servidor quando o jogo tenta le-lo.
+# Nenhum comando de verdade chega perto do limite. No TAB vale no Paper e derivados;
+# o comando enviado e barrado em qualquer servidor.
+Protecao do tab:
+  Ligada: true
+  Limite de aninhamento: 32
+  Expulsar: true
+  Mensagem de expulsao: '&cPreenchimento invalido.'
+
+Anti spam de comandos:
+  # Mais que "Limite" comandos dentro de "Janela (segundos)" expulsa o jogador.
+  Ligado: true
+  Limite: 8
+  Janela (segundos): 2
+  Mensagem de expulsao: '&cVoce esta enviando comandos rapido demais.'
+
+Alertas:
+  # Avisa quem tem staresconder.alertas quando alguem tenta /pl, /ver, /bukkit:...
+  # ou usa um comando bloqueado. Tambem vai para o painel do site.
+  Espiar: true
+  Bloqueados: false
+  Mensagem: '&8[&bEsconder&8] &7{jogador} &ftentou &e/{comando}'
+
+Compatibilidade Star:
+  # Junta os comandos de jogador dos produtos Star instalados no servidor
+  # (StarMundos /rtp, StarClans /clan, StarLoja /loja...). Use "star:publicos"
+  # num grupo -- o padrao ja vem assim.
+  Ligada: true
+  # Comandos que nunca entram, mesmo sendo de jogador num produto Star.
+  Nunca liberar: [ ]
+
+Painel:
+  # Painel no site para editar os grupos com a lista de comandos do servidor,
+  # testar o que cada grupo ve e acompanhar os alertas. Abra com /esconder painel.
+  Ligado: true
+  Site: 'https://starplugins.com.br'

@@ -1,0 +1,80 @@
+# ============================================================
+#  StarEsconderPLS - grupos
+#
+#  Cada jogador fica no grupo de MAIOR prioridade que ele tiver.
+#  Grupos com a mesma prioridade se juntam. O "padrao" vale para todos
+#  que nao tem outro grupo. Para dar um grupo: staresconder.grupo.<nome>
+#  (ex.: /lp group vip permission set staresconder.grupo.vip)
+#
+#  Comandos: o que o jogador pode USAR. Tab: o que ele VE no tab.
+#  Sem "Tab", o tab mostra a mesma lista de "Comandos".
+#
+#  Como escrever cada linha:
+#    spawn                -> libera /spawn com qualquer argumento
+#    warp ~               -> libera so o /warp puro (sem argumentos)
+#    warp loja            -> libera /warp loja (junto com "warp ~": /warp e /warp loja)
+#    '!warp vip'          -> BLOQUEIA /warp vip (o "!" vence sempre; use aspas)
+#    'ban * motivo'       -> o * vale qualquer palavra naquela posicao
+#    '*'                  -> libera todos os comandos (use aspas)
+#    lista:basicos        -> todos os comandos da lista basicos (pasta listas/)
+#    plugin:Essentials    -> todos os comandos de um plugin ou produto Star
+#    star:publicos        -> os comandos de jogador de TODOS os produtos Star instalados
+#    star:StarClans       -> os comandos de jogador de um produto Star
+#    regex:^temp.*        -> expressao regular sobre o comando digitado (sem a /)
+#
+#  Herda: os comandos dos grupos listados entram neste (vale em cadeia).
+#  Mundos: o grupo so vale nesses mundos (vazio = todos). Aceita regex.
+#  Mensagem: mensagem de bloqueio so deste grupo (vazio = a do config.yml).
+#  Para OP: true = todo OP entra neste grupo sozinho.
+# ============================================================
+Versao do modelo: 1
+
+Grupos:
+  padrao:
+    Prioridade: 0
+    Comandos:
+      - star:publicos
+      - lista:basicos
+    Herda: [ ]
+    Mundos: [ ]
+    Mensagem: ''
+
+  vip:
+    Prioridade: 10
+    Comandos:
+      - fly
+      - hat
+      - craft
+      - workbench
+      - ec
+      - enderchest
+      - nick
+    Herda: [ padrao ]
+    Mundos: [ ]
+    Mensagem: ''
+
+  ajudante:
+    Prioridade: 50
+    Comandos:
+      - kick
+      - mute
+      - tempmute
+      - warn
+      - history
+      - vanish
+      - v
+      - star:todos
+      - '!esconder recarregar'
+    Herda: [ vip ]
+    Mundos: [ ]
+    Mensagem: ''
+
+  # Liberado: ve e usa tudo. Para quem tem * mas nao deve ser filtrado.
+  liberado:
+    Prioridade: 100
+    Comandos:
+      - '*'
+    Herda: [ ]
+    Mundos: [ ]
+    Mensagem: ''
+    Para OP: true
