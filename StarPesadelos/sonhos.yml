@@ -1,0 +1,395 @@
+# ======================================================================
+#  StarPesadelos - os sonhos
+#
+#  Cada sonho e sorteado (pelo Peso) quando alguem e puxado pela cama.
+#  Tudo aqui tambem se edita no jogo: /pesadelosadmin editor
+#
+#  Nomes de bloco, item, mob e efeito: use os nomes MODERNOS. Varias opcoes
+#  separadas por | ('DEEPSLATE|STONE') usam a primeira que existir na versao
+#  do servidor -- assim o mesmo sonho serve da 1.8 ate a 1.21.
+#
+#  Inventario:
+#    KIT   = entra com o Kit do sonho
+#    COPIA = entra com uma copia marcada do proprio inventario
+#    VAZIO = entra de maos vazias
+#  Em todos os casos o inventario REAL fica guardado e volta inteiro ao
+#  acordar; o que existe dentro do sonho some ao acordar.
+#
+#  Desafios (na ordem do arquivo), cada um numa ilha:
+#    ONDAS      Ondas: 1: [ZOMBIE:3], 2: [...]
+#    SOBREVIVER Segundos + Mobs (nascem a cada Intervalo, ate Maximo vivos)
+#    CHEFE      Chefe: 'starbosses:<id>' (StarBosses) ou um mob; sem o
+#               StarBosses usa o "Chefe sem StarBosses" com Vida/Dano/Nome
+#    TRAVESSIA  Comprimento + Plataformas somem
+#    COLETAR    Fragmentos + Fragmento (item) + Mobs guardando
+#  Campos de todos: Nome, Descricao, Mobs, Vida dos mobs, Dano dos mobs,
+#  Intervalo, Maximo vivos, Efeitos (durante), Comandos ao concluir.
+#
+#  Finais: Vitoria, Morte, Tempo esgotado, Desistencia. Cada um aceita
+#  Itens (com Chance), Efeitos ('EFEITO:nivel:segundos'), XP, Dinheiro
+#  (negativo tira), Moeda, Vida (% ao acordar), Fome (0-20), Perder XP (%),
+#  Comandos, Mensagem e Titulo.
+#  Variaveis dos comandos: {jogador} {uuid} {sonho} {tempo}
+# ======================================================================
+Versao do modelo: 1
+
+Sonhos:
+
+  floresta_sombria:
+    Nome: '&2Floresta Sombria'
+    Descricao:
+      - '&7Arvores mortas, nevoa e algo'
+      - '&7rondando entre as ilhas.'
+      - '&aFacil'
+    Icone: DARK_OAK_SAPLING
+    Ativo: true
+    Peso: 50
+    Permissao: ''
+    Vitorias minimas: 0
+    Mundos: []
+    Duracao: 420
+    Inventario: KIT
+    Kit:
+      espada:
+        Material: IRON_SWORD
+        Nome: '&fEspada do Sonho'
+      arco:
+        Material: BOW
+      flechas:
+        Material: ARROW
+        Quantidade: 24
+      peito:
+        Material: CHAINMAIL_CHESTPLATE
+      comida:
+        Material: COOKED_BEEF
+        Quantidade: 12
+    Ambiente:
+      Hora: 18000
+      Chuva: false
+      Efeitos: []
+      Particula: ''
+      Som: AMBIENT_CAVE
+      Raio das ilhas: 9
+      Distancia entre ilhas: 24
+      Paleta:
+        Chao: [GRASS_BLOCK, PODZOL, COARSE_DIRT, MOSS_BLOCK|GRASS_BLOCK]
+        Base: [DIRT, STONE, COBBLESTONE, MOSSY_COBBLESTONE]
+        Decoracao: [DEAD_BUSH, FERN, BROWN_MUSHROOM, RED_MUSHROOM, COBWEB]
+        Pilar: [DARK_OAK_LOG, OAK_LOG]
+        Luz: [JACK_O_LANTERN]
+        Ponte: [DARK_OAK_PLANKS]
+        Plataforma: [DARK_OAK_PLANKS]
+        Chance de decoracao: 10
+        Chance de pilar: 2
+    Desafios:
+      ondas:
+        Tipo: ONDAS
+        Nome: '&cA matilha da nevoa'
+        Descricao:
+          - '&7Derrote todas as ondas para a ponte aparecer.'
+        Ondas:
+          '1': ['ZOMBIE:3', 'SPIDER:1']
+          '2': ['ZOMBIE:3', 'SKELETON:2']
+          '3': ['SPIDER:2:&8Aranha da Nevoa', 'ZOMBIE:2']
+        Vida dos mobs: 1.0
+        Dano dos mobs: 1.0
+      travessia:
+        Tipo: TRAVESSIA
+        Nome: '&eA trilha suspensa'
+        Descricao:
+          - '&7Pule de plataforma em plataforma ate a proxima ilha.'
+        Comprimento: 22
+        Plataformas somem: false
+      chefe:
+        Tipo: CHEFE
+        Nome: '&4O Lenhador Sombrio'
+        Descricao:
+          - '&7Ele nunca dorme. Agora, nem voce.'
+        Chefe: VINDICATOR|ZOMBIE
+        Chefe sem StarBosses: VINDICATOR|ZOMBIE
+        Nome do chefe: '&4&lLenhador Sombrio'
+        Vida do chefe: 120
+        Dano do chefe: 1.3
+        Efeitos do chefe: ['SPEED:1']
+        Mobs: ['ZOMBIE:1']
+        Intervalo: 15
+        Maximo vivos: 3
+    Vitoria:
+      Itens:
+        fragmento:
+          Material: AMETHYST_SHARD|PRISMARINE_SHARD
+          Nome: '&dFragmento de Sonho'
+          Lore:
+            - '&7Lembranca de uma noite vencida.'
+          Brilho: true
+          Quantidade: 2
+          Chance: 100
+        maca:
+          Material: GOLDEN_APPLE
+          Quantidade: 1
+          Chance: 40
+      Efeitos: ['SPEED:1:600', 'REGENERATION:1:60']
+      XP: 80
+      Dinheiro: 0
+      Titulo: '&aBom dia!<nl>&7Voce venceu a Floresta Sombria'
+    Morte:
+      Efeitos: ['WEAKNESS:1:180', 'SLOWNESS:1:60']
+      Vida: 60
+      Fome: 14
+    Tempo esgotado:
+      Efeitos: ['SLOWNESS:1:60']
+    Desistencia:
+      Efeitos: []
+
+  abismo_dos_ecos:
+    Nome: '&9Abismo dos Ecos'
+    Descricao:
+      - '&7Ilhas de pedra sobre o nada.'
+      - '&7Cada passo ecoa... e algo responde.'
+      - '&eMedio'
+    Icone: ECHO_SHARD|ENDER_EYE
+    Ativo: true
+    Peso: 30
+    Permissao: ''
+    Vitorias minimas: 1
+    Mundos: []
+    Duracao: 480
+    Inventario: KIT
+    Kit:
+      espada:
+        Material: IRON_SWORD
+        Encantamentos: ['SHARPNESS:1']
+      escudo:
+        Material: SHIELD|IRON_AXE
+      capacete:
+        Material: IRON_HELMET
+      peito:
+        Material: IRON_CHESTPLATE
+      comida:
+        Material: COOKED_PORKCHOP
+        Quantidade: 12
+      pocao:
+        Material: GOLDEN_APPLE
+        Quantidade: 1
+    Ambiente:
+      Hora: 17000
+      Chuva: true
+      Efeitos: []
+      Particula: ''
+      Som: AMBIENT_CAVE
+      Raio das ilhas: 9
+      Distancia entre ilhas: 26
+      Paleta:
+        Chao: [DEEPSLATE|STONE, TUFF|ANDESITE, COBBLED_DEEPSLATE|COBBLESTONE]
+        Base: [DEEPSLATE|STONE, STONE, BLACKSTONE|COBBLESTONE]
+        Decoracao: [COBWEB, SCULK_VEIN|DEAD_BUSH]
+        Pilar: [POLISHED_BLACKSTONE_BRICKS|STONE_BRICKS, STONE_BRICK_WALL|COBBLESTONE_WALL]
+        Luz: [SOUL_LANTERN|SEA_LANTERN|GLOWSTONE, SEA_LANTERN|GLOWSTONE]
+        Ponte: [POLISHED_DEEPSLATE|STONE_BRICKS]
+        Plataforma: [OBSIDIAN]
+        Chance de decoracao: 6
+        Chance de pilar: 3
+    Desafios:
+      sobreviver:
+        Tipo: SOBREVIVER
+        Nome: '&9Os ecos chegam'
+        Descricao:
+          - '&7Aguente ate o eco silenciar.'
+        Segundos: 60
+        Mobs: ['ZOMBIE:2', 'SKELETON:1', 'SPIDER:1']
+        Intervalo: 10
+        Maximo vivos: 8
+        Efeitos: ['SLOWNESS:1']
+      coletar:
+        Tipo: COLETAR
+        Nome: '&bLembrancas perdidas'
+        Descricao:
+          - '&7Encoste nos fragmentos brilhantes para recolher.'
+        Fragmentos: 6
+        Fragmento: ECHO_SHARD|PRISMARINE_SHARD|NETHER_STAR
+        Mobs: ['SKELETON:2', 'ZOMBIE:2']
+        Intervalo: 12
+        Maximo vivos: 6
+      chefe:
+        Tipo: CHEFE
+        Nome: '&5O Guardiao dos Ecos'
+        Descricao:
+          - '&7O dono do abismo acordou.'
+        Chefe: WITHER_SKELETON
+        Chefe sem StarBosses: WITHER_SKELETON|SKELETON
+        Nome do chefe: '&5&lGuardiao dos Ecos'
+        Vida do chefe: 220
+        Dano do chefe: 1.5
+        Efeitos do chefe: ['SPEED:1', 'RESISTANCE:1']
+        Mobs: ['SKELETON:1']
+        Intervalo: 12
+        Maximo vivos: 4
+    Vitoria:
+      Itens:
+        eco:
+          Material: ECHO_SHARD|PRISMARINE_SHARD
+          Nome: '&9Eco Cristalizado'
+          Lore:
+            - '&7Ainda vibra baixinho.'
+          Brilho: true
+          Quantidade: 1
+          Chance: 100
+        livro:
+          Material: ENCHANTED_BOOK|BOOK
+          Quantidade: 1
+          Chance: 35
+        diamante:
+          Material: DIAMOND
+          Quantidade: 2
+          Chance: 50
+      Efeitos: ['STRENGTH:1:600', 'RESISTANCE:1:300', 'NIGHT_VISION:1:900']
+      XP: 150
+      Dinheiro: 0
+      Titulo: '&9Acordou!<nl>&7O abismo ficou para tras'
+    Morte:
+      Efeitos: ['WEAKNESS:1:300', 'SLOWNESS:1:120', 'HUNGER:1:60']
+      Vida: 50
+      Fome: 10
+      Perder XP: 10
+    Tempo esgotado:
+      Efeitos: ['WEAKNESS:1:120']
+    Desistencia:
+      Efeitos: ['SLOWNESS:1:60']
+
+  castelo_do_pesadelo:
+    Nome: '&4Castelo do Pesadelo'
+    Descricao:
+      - '&7Ruinas de um castelo que so'
+      - '&7existe quando voce fecha os olhos.'
+      - '&cDificil'
+    Icone: WITHER_SKELETON_SKULL
+    Ativo: true
+    Peso: 20
+    Permissao: ''
+    Vitorias minimas: 3
+    Mundos: []
+    Duracao: 540
+    Inventario: KIT
+    Kit:
+      espada:
+        Material: DIAMOND_SWORD
+        Encantamentos: ['SHARPNESS:2']
+      arco:
+        Material: BOW
+        Encantamentos: ['POWER:1']
+      flechas:
+        Material: ARROW
+        Quantidade: 32
+      capacete:
+        Material: IRON_HELMET
+      peito:
+        Material: DIAMOND_CHESTPLATE
+      calca:
+        Material: IRON_LEGGINGS
+      botas:
+        Material: IRON_BOOTS
+      comida:
+        Material: COOKED_BEEF
+        Quantidade: 16
+      macas:
+        Material: GOLDEN_APPLE
+        Quantidade: 2
+    Ambiente:
+      Hora: 18000
+      Chuva: false
+      Efeitos: []
+      Particula: ''
+      Som: AMBIENT_CAVE
+      Raio das ilhas: 10
+      Distancia entre ilhas: 26
+      Paleta:
+        Chao: [STONE_BRICKS, CRACKED_STONE_BRICKS, MOSSY_STONE_BRICKS]
+        Base: [STONE_BRICKS, STONE, NETHERRACK]
+        Decoracao: [COBWEB, SKELETON_SKULL|COBWEB]
+        Pilar: [STONE_BRICKS, NETHER_BRICKS]
+        Luz: [GLOWSTONE, REDSTONE_LAMP|GLOWSTONE]
+        Ponte: [NETHER_BRICKS]
+        Plataforma: [CRYING_OBSIDIAN|OBSIDIAN]
+        Chance de decoracao: 5
+        Chance de pilar: 4
+    Desafios:
+      ondas:
+        Tipo: ONDAS
+        Nome: '&cA guarda do castelo'
+        Descricao:
+          - '&7Os guardas nunca descansam.'
+        Ondas:
+          '1': ['SKELETON:3', 'ZOMBIE:3']
+          '2': ['WITHER_SKELETON|SKELETON:2', 'SPIDER:2']
+          '3': ['BLAZE:2', 'ZOMBIE:3']
+          '4': ['WITHER_SKELETON|SKELETON:3', 'CREEPER:1']
+        Vida dos mobs: 1.2
+        Dano dos mobs: 1.2
+      travessia:
+        Tipo: TRAVESSIA
+        Nome: '&eO fosso sem fundo'
+        Descricao:
+          - '&7As pedras somem quando voce pisa. Nao pare!'
+        Comprimento: 28
+        Plataformas somem: true
+        Segundos para sumir: 1.2
+      coletar:
+        Tipo: COLETAR
+        Nome: '&dAs chaves da torre'
+        Descricao:
+          - '&7Recolha as chaves espalhadas pela ilha.'
+        Fragmentos: 5
+        Fragmento: TRIPWIRE_HOOK
+        Mobs: ['WITHER_SKELETON|SKELETON:2', 'ZOMBIE:2']
+        Vida dos mobs: 1.2
+        Intervalo: 10
+        Maximo vivos: 6
+      chefe:
+        Tipo: CHEFE
+        Nome: '&4&lO Rei do Pesadelo'
+        Descricao:
+          - '&7Ele e o pesadelo. Acabe com ele antes do amanhecer.'
+        # Com o StarBosses: troque por 'starbosses:<id do boss>'.
+        Chefe: WITHER_SKELETON
+        Chefe sem StarBosses: WITHER_SKELETON|SKELETON
+        Nome do chefe: '&4&lRei do Pesadelo'
+        Vida do chefe: 400
+        Dano do chefe: 1.8
+        Efeitos do chefe: ['SPEED:1', 'RESISTANCE:1', 'FIRE_RESISTANCE:1']
+        Mobs: ['BLAZE:1', 'SKELETON:1']
+        Intervalo: 14
+        Maximo vivos: 5
+    Vitoria:
+      Itens:
+        coroa:
+          Material: GOLDEN_HELMET
+          Nome: '&6&lCoroa do Sonhador'
+          Lore:
+            - '&7Tirada da cabeca do Rei do Pesadelo.'
+          Encantamentos: ['PROTECTION:3', 'UNBREAKING:3']
+          Inquebravel: true
+          Quantidade: 1
+          Chance: 100
+        estrela:
+          Material: NETHER_STAR
+          Nome: '&dEstrela do Pesadelo'
+          Brilho: true
+          Quantidade: 1
+          Chance: 30
+        diamantes:
+          Material: DIAMOND
+          Quantidade: 4
+          Chance: 100
+      Efeitos: ['STRENGTH:2:900', 'SPEED:2:900', 'REGENERATION:1:120', 'ABSORPTION:2:300']
+      XP: 300
+      Dinheiro: 0
+      Titulo: '&6&lREI DERROTADO<nl>&7Voce dominou o pesadelo'
+    Morte:
+      Efeitos: ['WEAKNESS:2:300', 'SLOWNESS:1:180', 'MINING_FATIGUE:1:180', 'HUNGER:1:120']
+      Vida: 40
+      Fome: 8
+      Perder XP: 15
+    Tempo esgotado:
+      Efeitos: ['WEAKNESS:1:180', 'SLOWNESS:1:60']
+    Desistencia:
+      Efeitos: ['WEAKNESS:1:120']

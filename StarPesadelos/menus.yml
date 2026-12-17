@@ -1,0 +1,244 @@
+# ======================================================================
+#  StarPesadelos - menus dos jogadores
+#
+#  Cada item: Slot (ou Slots), Material, Nome, Lore, Brilho, Dono/Textura
+#  (cabeca), Permissao, Condicao e Acoes.
+#  Acoes do plugin: principal, sonhos, recompensas, alternar, acordar,
+#  coletar_tudo, voltar, anterior, proxima, atualizar, confirmar, cancelar.
+#  Acoes gerais: 'comando: x', 'console: x', 'mensagem: x', 'som: X', fechar.
+#  '[esquerdo] acao' ou '[direito] acao' rodam so naquele clique.
+#  Condicoes (Principal): ligado, sonhando, guardadas ('!' na frente nega).
+# ======================================================================
+Versao do modelo: 1
+
+Principal:
+  Titulo: '&8Pesadelos'
+  Linhas: 5
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    perfil:
+      Slot: 13
+      Material: PLAYER_HEAD
+      Dono: '{jogador}'
+      Nome: '&5&l{jogador}'
+      Lore:
+        - '&7Sonhos: &f{sonhos}'
+        - '&aVitorias: &f{vitorias}  &cMortes: &f{mortes}'
+        - '&7Amanheceres: &f{amanheceres}  &7Desistencias: &f{desistencias}'
+        - '&7Chefes derrotados: &f{chefes}'
+        - '&7Desafios vencidos: &f{desafios}'
+        - ''
+        - '&7Sonho agora: &f{sonho_atual}'
+    sonhos:
+      Slot: 20
+      Material: ENDER_EYE
+      Nome: '&dSonhos'
+      Lore:
+        - '&7Os &f{cadastrados} &7pesadelos que existem,'
+        - '&7seus desafios e o que cada um da.'
+        - ''
+        - '&eClique para ver'
+      Acoes: [sonhos]
+    ligado:
+      Slot: 22
+      Material: LIME_DYE
+      Condicao: ligado
+      Nome: '&aSonhos ligados'
+      Lore:
+        - '&7Ao dormir de noite voce tem &f{chance}%'
+        - '&7de chance de cair num pesadelo.'
+        - '&7Proximo sonho: &f{espera}'
+        - ''
+        - '&eClique para desligar'
+      Acoes: [alternar]
+    desligado:
+      Slot: 22
+      Material: GRAY_DYE
+      Condicao: '!ligado'
+      Nome: '&cSonhos desligados'
+      Lore:
+        - '&7Voce dorme em paz, sem pesadelos.'
+        - ''
+        - '&eClique para ligar'
+      Acoes: [alternar]
+    recompensas:
+      Slot: 24
+      Material: CHEST
+      Nome: '&6Recompensas guardadas'
+      Lore:
+        - '&7Itens que nao couberam no seu'
+        - '&7inventario ao acordar: &f{guardadas}'
+        - ''
+        - '&eClique para abrir'
+      Acoes: [recompensas]
+    acordar:
+      Slot: 31
+      Material: CLOCK
+      Condicao: sonhando
+      Nome: '&eAcordar'
+      Lore:
+        - '&7Desiste do sonho (conta como desistencia).'
+        - '&7Seu inventario real volta inteiro.'
+        - ''
+        - '&eClique para acordar'
+      Acoes: [acordar]
+    fechar:
+      Slot: 40
+      Material: RED_DYE
+      Nome: '&cFechar'
+      Acoes: [fechar]
+
+Sonhos:
+  Titulo: '&8Sonhos ({pagina}/{paginas})'
+  Linhas: 6
+  Slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Sonho:
+    Nome: '{nome}'
+    Lore:
+      - '{descricao}'
+      - ''
+      - '&7Desafios: &f{desafios}'
+      - '&7Ate o amanhecer: &f{duracao}'
+      - '&7Inventario: &f{inventario}'
+      - '&7Suas vitorias aqui: &f{vitorias_no}'
+      - '&7Melhor tempo: &f{melhor_tempo}'
+      - ''
+      - '{situacao}'
+      - '&eClique para ver os desafios'
+  Itens:
+    anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [anterior]
+    voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [voltar]
+    proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [proxima]
+
+Sonho:
+  Titulo: '&8{nome}'
+  Linhas: 6
+  Slots: [19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Desafio:
+    Nome: '&e{numero}. {desafio}'
+    Lore:
+      - '&7Tipo: &f{tipo}'
+      - '{descricao}'
+  Itens:
+    info:
+      Slot: 4
+      Material: '{icone}'
+      Nome: '{nome}'
+      Lore:
+        - '{descricao}'
+        - ''
+        - '&7Desafios: &f{desafios}'
+        - '&7Ate o amanhecer: &f{duracao}'
+        - '&7Inventario: &f{inventario}'
+        - '&7Vitorias necessarias: &f{vitorias_minimas}'
+        - '&7Suas vitorias aqui: &f{vitorias_no}'
+        - '&7Melhor tempo: &f{melhor_tempo}'
+        - ''
+        - '{situacao}'
+    premios:
+      Slot: 39
+      Material: NETHER_STAR
+      Nome: '&aSe vencer'
+      Lore:
+        - '{premios}'
+    amanhecer:
+      Slot: 40
+      Material: CLOCK
+      Nome: '&eSe amanhecer antes'
+      Lore:
+        - '{amanhecer}'
+    castigos:
+      Slot: 41
+      Material: SKELETON_SKULL
+      Nome: '&cSe morrer'
+      Lore:
+        - '{castigos}'
+    voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [voltar]
+
+Recompensas:
+  Titulo: '&8Recompensas guardadas ({pagina}/{paginas})'
+  Linhas: 6
+  Slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Item:
+    Lore extra:
+      - ''
+      - '&eClique para pegar'
+  Itens:
+    anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [anterior]
+    coletar:
+      Slot: 48
+      Material: HOPPER
+      Nome: '&aColetar tudo'
+      Lore:
+        - '&7Pega tudo que couber no inventario.'
+      Acoes: [coletar_tudo]
+    voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [voltar]
+    proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [proxima]
+
+Confirmar:
+  Titulo: '&8Confirmar'
+  Linhas: 3
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    confirmar:
+      Slot: 11
+      Material: LIME_DYE
+      Nome: '&aConfirmar'
+      Acoes: [confirmar]
+    info:
+      Slot: 13
+      Material: PAPER
+      Nome: '&f{acao}'
+      Lore:
+        - '&7Esta acao nao pode ser desfeita.'
+    cancelar:
+      Slot: 15
+      Material: RED_DYE
+      Nome: '&cCancelar'
+      Acoes: [cancelar]

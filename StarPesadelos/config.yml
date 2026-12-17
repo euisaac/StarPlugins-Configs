@@ -1,0 +1,126 @@
+# ======================================================================
+#  StarPesadelos - configuracao geral
+#
+#  Os sonhos (desafios, chefes, recompensas e penalidades) ficam no
+#  sonhos.yml ou no editor em jogo: /pesadelosadmin editor
+# ======================================================================
+Versao do modelo: 1
+
+# Mostra mais detalhes no console quando algo da errado.
+Debug: false
+
+Sonhar:
+  # Chance (0 a 100) de quem deita na cama ser puxado para um sonho.
+  Chance: 20
+  # Chance maior por permissao: vale a maior que o jogador tiver.
+  Chance por permissao:
+    starpesadelos.chance.vip: 35
+  # Segundos dormindo ate ser puxado. Se ele levantar antes, nada acontece.
+  Segundos dormindo: 3
+  # Segundos entre dois sonhos do mesmo jogador (0 = sem espera).
+  # Quem tem starpesadelos.semintervalo nao espera.
+  Intervalo entre sonhos: 1200
+  # Jogadores online minimo no servidor para alguem sonhar.
+  Minimo online: 1
+  # Mundos onde a cama leva aos sonhos (vazio = todos, menos o proprio mundo dos sonhos).
+  Mundos: []
+  # Quem dorme durante uma tempestade de dia tambem pode sonhar.
+  Tempestade conta: true
+  # Cegueira rapida no momento em que o jogador e puxado.
+  Cegueira ao ser puxado: true
+
+Grupo:
+  # Quem estiver dormindo perto (mesmo mundo) cai no MESMO sonho.
+  Ativado: true
+  Raio: 24
+  Maximo de jogadores: 4
+  # Para cada jogador alem do primeiro, os mobs ganham esta parte a mais
+  # de vida e de quantidade (0.35 = +35% por jogador).
+  Vida extra por jogador: 0.35
+  Quantidade extra por jogador: 0.25
+
+Pular a noite:
+  # O sonho tem o proprio relogio: o "amanhecer" do sonho e a Duracao dele.
+  # Enquanto alguem sonha, ele saiu do mundo da cama, entao nao conta (nem
+  # atrapalha) para pular a noite: quem ficou dormindo pula normalmente.
+  # O que fazer quando AMANHECE no mundo da cama antes do sonho acabar
+  # (a noite foi pulada, /time set day, outro plugin):
+  #   CONTINUAR = o sonho segue ate o amanhecer dele
+  #   ACORDAR   = quem sonha acorda junto (conta como "Tempo esgotado")
+  Ao amanhecer la fora: CONTINUAR
+  # 1.15+: enquanto alguem que dormiu naquele mundo esta sonhando, quem
+  # ficou dormindo nao consegue pular a noite.
+  Segurar a noite enquanto alguem sonha: false
+  # 1.14+: quem acorda ainda de noite volta DEITADO na cama e conta para
+  # pular a noite. Na 1.8-1.13 ele volta em pe ao lado da cama.
+  Voltar deitado na cama: true
+
+Mundo dos sonhos:
+  # Mundo vazio do produto. Ele e APAGADO e criado de novo a cada subida
+  # do plugin (assim nada de um sonho interrompido fica para tras).
+  # Nunca use o nome de um mundo seu aqui.
+  Nome: starpesadelos_sonhos
+  # Distancia entre dois sonhos acontecendo ao mesmo tempo (blocos).
+  Distancia entre sonhos: 1500
+  # Altura das ilhas.
+  Altura: 120
+  # PEACEFUL tira os mobs: use EASY, NORMAL ou HARD.
+  Dificuldade: HARD
+  # Blocos colocados/removidos por tique ao montar e limpar os sonhos.
+  # Mais = sonho fica pronto antes; menos = mais leve para o servidor.
+  Blocos por tique: 1500
+
+No sonho:
+  # Comandos que quem sonha pode usar (o resto e barrado). So o nome, sem barra.
+  # Cuidado com /ec, /lojas, /leilao e parecidos: tirariam itens do sonho.
+  Comandos liberados: [pesadelos, pesadelo, sonhos, sonho, msg, tell, r, w, g, l]
+  Pode construir: false
+  Pode largar itens: false
+  # Mobs do sonho deixam itens e XP ao morrer (eles somem ao acordar de todo jeito).
+  Mobs deixam itens: false
+  # A fome cai normalmente no sonho.
+  Fome: true
+  # Jogadores do mesmo sonho podem se bater.
+  PvP no grupo: false
+  # Entrar com vida e fome cheias (a vida real volta ao acordar).
+  Vida cheia ao entrar: true
+  # Os efeitos de pocao do jogador somem no sonho e voltam ao acordar.
+  Guardar efeitos: true
+  # Ao cair no vazio: volta para o ultimo ponto seguro e leva este dano.
+  Dano da queda no vazio: 4.0
+  # Segundos de contagem antes do primeiro desafio.
+  Contagem inicial: 5
+  # Barra no topo da tela (1.9+). Na 1.8 aparece so o texto acima da hotbar.
+  Barra:
+    Ativada: true
+    # PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE
+    Cor: PURPLE
+    # SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
+    Estilo: SEGMENTED_10
+
+# Como conta quem sai do servidor sonhando, e quem e tirado do sonho por
+# teleporte de outro plugin: DESISTENCIA, MORTE, TEMPO ou INTERROMPIDO (nada).
+# O inventario real volta em todos os casos.
+Ao sair do servidor sonhando: DESISTENCIA
+Tirado do sonho por teleporte: DESISTENCIA
+
+# Economia do dinheiro das recompensas/penalidades (vault, stareconomia,
+# stareconomia-<moeda>...). Cada sonho pode trocar com "Moeda:".
+Economia: vault
+
+Sons:
+  Clique: UI_BUTTON_CLICK
+  Erro: ENTITY_VILLAGER_NO
+  Pagina: ITEM_BOOK_PAGE_TURN
+  Puxado: ENTITY_ENDERMAN_TELEPORT;1;0.5
+  Contagem: BLOCK_NOTE_BLOCK_HAT
+  Desafio concluido: ENTITY_PLAYER_LEVELUP
+  Ponte: BLOCK_WOOD_PLACE
+  Fragmento: ENTITY_EXPERIENCE_ORB_PICKUP;1;1.4
+  Vitoria: UI_TOAST_CHALLENGE_COMPLETE
+  Derrota: ENTITY_WITHER_DEATH;0.6;1
+  Acordar: BLOCK_NOTE_BLOCK_CHIME
+
+Menus:
+  # Milissegundos minimos entre dois cliques (evita clique duplo).
+  Intervalo entre cliques: 150
