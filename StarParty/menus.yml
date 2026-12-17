@@ -1,0 +1,404 @@
+# ==========================================================================
+#  StarParty - menus
+# --------------------------------------------------------------------------
+#  Cada tela: Titulo, Linhas (1 a 6), Enfeite (vidro de fundo), Slots (onde
+#  entra o conteudo da lista) e Itens (botoes).
+#
+#  Botao: Material, Slot ou Slots, Nome, Lore, Brilho, Quantidade,
+#         Textura (hash/URL/base64 de cabeca) ou Dono (nick),
+#         Permissao (+ "Esconder sem permissao"), Condicao e Acoes.
+#  Condicao: nome da condicao da tela (ou lista, todas valendo); '!' na
+#  frente nega. Ex.: '!tem_party'. Botao num slot da lista (Slots) so
+#  aparece quando esse slot nao tem conteudo.
+#  Acoes (uma por linha; [esquerdo] [direito] [shift] [shift_direito] [meio]
+#  [q] na frente = so nesse clique):
+#    proprias da tela (abaixo), principal, convites, publicas, convidar
+#    (pede o nick no chat), voltar, fechar, anterior, proxima, atualizar,
+#    comando: <cmd> (o jogador roda), console: <cmd>, mensagem: <texto>,
+#    som: <SOM>, titulo: <titulo<nl>subtitulo>, actionbar: <texto>
+#
+#  Variaveis de todas as telas: {jogador} {pagina} {paginas} {lider}
+#  {tamanho} {maximo} {online} {publica} {fogo} {chat} {convites}
+#  {recebendo} {publicas}
+#  Botao de fechar/voltar e RED_DYE (corante vermelho) em todas as telas.
+# ==========================================================================
+
+Versao do modelo: 1
+
+# --------------------------------------------------------------------------
+# /party - a party do jogador. Sem party, mostra criar/convites/abertas.
+# Condicoes: tem_party, lider, membro, publica, publica_permitida,
+#   fogo_liberado, fogo_pode_mudar, chat_ligado, tem_convites,
+#   recebe_convites, tp, puxar, duelos, dungeon
+# Membro (cabeca de cada um): {membro} {cargo} {status} {vida} {mundo} {acao}
+#   "Brilho no lider": a cabeca do lider brilha.
+# --------------------------------------------------------------------------
+Party:
+  Titulo: '&8Party'
+  Linhas: 5
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25 ]
+  Membro:
+    Material: PLAYER_HEAD
+    Dono: '{membro}'
+    Nome: '&f{membro}'
+    Brilho no lider: true
+    Lore:
+      - '&7Cargo: {cargo}'
+      - '&7Status: {status}'
+      - '&7Vida: &c❤ &f{vida}'
+      - '&7Mundo: &f{mundo}'
+      - ''
+      - '{acao}'
+  Itens:
+    # ---- sem party ----
+    Criar:
+      Slot: 29
+      Material: CAKE
+      Nome: '&a&lCriar uma party'
+      Lore:
+        - '&7Junte seus amigos num grupo:'
+        - '&7chat proprio, teleporte ate o'
+        - '&7lider, sem fogo amigo e jogando'
+        - '&7juntos nos minigames.'
+        - ''
+        - '&eClique para criar'
+      Condicao: '!tem_party'
+      Acoes: [ 'comando: starparty criar' ]
+    Convites sem party:
+      Slot: 31
+      Material: PAPER
+      Nome: '&eConvites recebidos &7({convites})'
+      Lore:
+        - '&7Convites de party esperando'
+        - '&7a sua resposta.'
+        - ''
+        - '&eClique para ver'
+      Condicao: [ '!tem_party', tem_convites ]
+      Brilho: true
+      Acoes: [ convites ]
+    Sem convites:
+      Slot: 31
+      Material: MAP
+      Nome: '&7Nenhum convite'
+      Lore:
+        - '&7Quando alguem te convidar,'
+        - '&7o convite aparece aqui.'
+      Condicao: [ '!tem_party', '!tem_convites' ]
+    Publicas sem party:
+      Slot: 33
+      Material: OAK_DOOR
+      Nome: '&bParties abertas &7({publicas})'
+      Lore:
+        - '&7Parties que qualquer um'
+        - '&7pode entrar.'
+        - ''
+        - '&eClique para ver'
+      Condicao: '!tem_party'
+      Acoes: [ publicas ]
+    Sem party:
+      Slot: 13
+      Material: PLAYER_HEAD
+      Dono: '{jogador}'
+      Nome: '&7Voce nao esta em uma party'
+      Lore:
+        - '&7Crie a sua ou aceite um convite.'
+      Condicao: '!tem_party'
+    # ---- com party ----
+    Convidar:
+      Slot: 37
+      Material: WRITABLE_BOOK
+      Nome: '&a&lConvidar jogador'
+      Lore:
+        - '&7Digite o nick no chat.'
+        - '&7Tambem: &f/party convidar <nick>'
+        - ''
+        - '&eClique para convidar'
+      Condicao: tem_party
+      Acoes: [ convidar ]
+    Chat:
+      Slot: 38
+      Material: OAK_SIGN
+      Nome: '&dChat da party: &f{chat}'
+      Lore:
+        - '&7Ligado, tudo que voce falar'
+        - '&7vai so para a party.'
+        - '&7Ou use &f/pc <mensagem>&7.'
+        - ''
+        - '&eClique para alternar'
+      Condicao: tem_party
+      Acoes: [ 'comando: starparty chat', atualizar ]
+    Ir ate o lider:
+      Slot: 39
+      Material: ENDER_PEARL
+      Nome: '&bIr ate o lider'
+      Lore:
+        - '&7Teleporta voce ate &f{lider}&7.'
+        - ''
+        - '&eClique para ir'
+      Condicao: [ membro, tp ]
+      Acoes: [ fechar, 'comando: starparty tp' ]
+    Puxar:
+      Slot: 39
+      Material: ENDER_EYE
+      Nome: '&bPuxar a party'
+      Lore:
+        - '&7Chama os membros online'
+        - '&7ate onde voce esta.'
+        - ''
+        - '&eClique para puxar'
+      Condicao: [ lider, puxar ]
+      Acoes: [ fechar, 'comando: starparty puxar' ]
+    Fogo amigo:
+      Slot: 40
+      Material: IRON_SWORD
+      Nome: '&cFogo amigo: {fogo}'
+      Lore:
+        - '&7Bloqueado, os membros nao'
+        - '&7se machucam.'
+        - ''
+        - '&eClique para alternar'
+      Condicao: [ lider, fogo_pode_mudar ]
+      Acoes: [ 'comando: starparty fogoamigo', atualizar ]
+    Publica:
+      Slot: 41
+      Material: OAK_DOOR
+      Nome: '&bParty aberta: &f{publica}'
+      Lore:
+        - '&7Aberta, qualquer um entra'
+        - '&7pelo &f/party publicas&7.'
+        - ''
+        - '&eClique para alternar'
+      Condicao: [ lider, publica_permitida ]
+      Acoes: [ 'comando: starparty publica', atualizar ]
+    Duelo:
+      Slot: 42
+      Material: GOLDEN_SWORD
+      Nome: '&6Duelo entre a party'
+      Lore:
+        - '&7Divide a party em dois times'
+        - '&7e comeca um duelo.'
+        - '&7Contra outra party:'
+        - '&f/party duelo <lider> [kit]'
+        - ''
+        - '&eClique para dividir'
+      Condicao: [ lider, duelos ]
+      Acoes: [ fechar, 'comando: starparty duelo dividir' ]
+    Sair:
+      Slot: 43
+      Material: RED_DYE
+      Nome: '&c&lSair da party'
+      Lore:
+        - '&7Sai da party de &f{lider}&7.'
+        - ''
+        - '&eClique para sair'
+      Condicao: membro
+      Acoes: [ fechar, 'comando: starparty sair' ]
+    Desfazer:
+      Slot: 43
+      Material: RED_DYE
+      Nome: '&c&lDesfazer a party'
+      Lore:
+        - '&7Acaba com a party para todos.'
+        - ''
+        - '&eShift + clique para desfazer'
+      Condicao: lider
+      Acoes: [ '[shift] fechar', '[shift] comando: starparty desfazer' ]
+    Info:
+      Slot: 4
+      Material: NETHER_STAR
+      Nome: '&d&lParty de {lider}'
+      Lore:
+        - '&7Membros: &f{tamanho}&7/&f{maximo} &7(&f{online}&7 online)'
+        - '&7Aberta: &f{publica}'
+        - '&7Fogo amigo: {fogo}'
+        - ''
+        - '&7Clique num membro para gerenciar.'
+      Condicao: lider
+    Info membro:
+      Slot: 4
+      Material: NETHER_STAR
+      Nome: '&d&lParty de {lider}'
+      Lore:
+        - '&7Membros: &f{tamanho}&7/&f{maximo} &7(&f{online}&7 online)'
+        - '&7Fogo amigo: {fogo}'
+      Condicao: membro
+    Anterior:
+      Slot: 36
+      Material: ARROW
+      Nome: '&7Pagina anterior'
+      Acoes: [ anterior ]
+    Proxima:
+      Slot: 44
+      Material: ARROW
+      Nome: '&7Proxima pagina'
+      Acoes: [ proxima ]
+
+# --------------------------------------------------------------------------
+# Lider clicou num membro. Variavel: {membro}. Condicao: online
+# Acoes proprias: expulsar, passar_lider (as duas pedem confirmacao)
+# --------------------------------------------------------------------------
+Gerenciar membro:
+  Titulo: '&8{membro}'
+  Linhas: 3
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    Cabeca:
+      Slot: 4
+      Material: PLAYER_HEAD
+      Dono: '{membro}'
+      Nome: '&f{membro}'
+    Passar lider:
+      Slot: 11
+      Material: GOLDEN_HELMET
+      Nome: '&6Passar a lideranca'
+      Lore:
+        - '&f{membro} &7vira o lider da party.'
+        - ''
+        - '&eClique para passar'
+      Condicao: online
+      Acoes: [ passar_lider ]
+    Expulsar:
+      Slot: 15
+      Material: BARRIER
+      Nome: '&cExpulsar da party'
+      Lore:
+        - '&7Tira &f{membro} &7da party.'
+        - ''
+        - '&eClique para expulsar'
+      Acoes: [ expulsar ]
+    Voltar:
+      Slot: 22
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# Convites recebidos. Convite: {dono} {membros} {expira}. Condicoes: vazio,
+# recebe_convites
+# --------------------------------------------------------------------------
+Convites:
+  Titulo: '&8Convites de party'
+  Linhas: 4
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25 ]
+  Convite:
+    Material: PLAYER_HEAD
+    Dono: '{dono}'
+    Nome: '&fParty de {dono}'
+    Lore:
+      - '&7Membros: &f{membros}'
+      - '&7Expira em: &f{expira}'
+      - ''
+      - '&aClique esquerdo para entrar'
+      - '&cClique direito para recusar'
+  Itens:
+    Vazio:
+      Slot: 13
+      Material: MAP
+      Nome: '&7Nenhum convite'
+      Condicao: vazio
+    Receber:
+      Slot: 31
+      Material: BELL
+      Nome: '&eReceber convites: &f{recebendo}'
+      Lore:
+        - '&7Desligado, ninguem consegue'
+        - '&7te convidar para uma party.'
+        - ''
+        - '&eClique para alternar'
+      Acoes: [ 'comando: starparty convites alternar', atualizar ]
+    Voltar:
+      Slot: 27
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+    Anterior:
+      Slot: 30
+      Material: ARROW
+      Nome: '&7Pagina anterior'
+      Acoes: [ anterior ]
+    Proxima:
+      Slot: 32
+      Material: ARROW
+      Nome: '&7Proxima pagina'
+      Acoes: [ proxima ]
+
+# --------------------------------------------------------------------------
+# Parties abertas. Party aberta: {dono} {membros} {limite} {ativos}.
+# Condicao: vazio
+# --------------------------------------------------------------------------
+Publicas:
+  Titulo: '&8Parties abertas'
+  Linhas: 6
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43 ]
+  Party aberta:
+    Material: PLAYER_HEAD
+    Dono: '{dono}'
+    Nome: '&fParty de {dono}'
+    Lore:
+      - '&7Membros: &f{membros}&7/&f{limite} &7(&f{ativos}&7 online)'
+      - ''
+      - '&eClique para entrar'
+  Itens:
+    Vazio:
+      Slot: 22
+      Material: MAP
+      Nome: '&7Nenhuma party aberta agora'
+      Condicao: vazio
+    Voltar:
+      Slot: 45
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+    Anterior:
+      Slot: 48
+      Material: ARROW
+      Nome: '&7Pagina anterior'
+      Acoes: [ anterior ]
+    Proxima:
+      Slot: 50
+      Material: ARROW
+      Nome: '&7Proxima pagina'
+      Acoes: [ proxima ]
+
+# --------------------------------------------------------------------------
+# Confirmacao. Variavel: {acao}. Acoes proprias: confirmar, cancelar
+# --------------------------------------------------------------------------
+Confirmar:
+  Titulo: '&8Confirmar'
+  Linhas: 3
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    Acao:
+      Slot: 13
+      Material: PAPER
+      Nome: '{acao}'
+    Confirmar:
+      Slot: 11
+      Material: LIME_DYE
+      Nome: '&a&lConfirmar'
+      Lore:
+        - '{acao}'
+      Acoes: [ confirmar ]
+    Cancelar:
+      Slot: 15
+      Material: RED_DYE
+      Nome: '&c&lCancelar'
+      Acoes: [ cancelar ]

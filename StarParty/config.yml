@@ -1,0 +1,181 @@
+# ==========================================================================
+#  StarParty - grupos temporarios
+#
+#  A party e temporaria: ela vive enquanto o servidor estiver ligado (uma
+#  atualizacao do plugin nao desfaz ninguem; um reinicio do servidor, sim).
+# ==========================================================================
+
+Versao do modelo: 1
+
+# Mostra no console os erros das integracoes (so para investigar problema).
+Debug: false
+
+Party:
+  # Quantos jogadores cabem numa party. Mais por permissao:
+  # starparty.tamanho.<numero> (ex.: starparty.tamanho.12), dada por extenso.
+  Tamanho maximo: 8
+  # Segundos que um convite fica valendo.
+  Convite expira em: 60
+  # "/party convidar Fulano" sem ter party cria uma na hora.
+  Convidar cria a party: true
+  # true = qualquer membro convida; false = so o lider.
+  Membros podem convidar: false
+  # Quando so sobra uma pessoa (todos os outros sairam), a party acaba.
+  Desfazer quando ficar sozinho: true
+  # Deixa o lider abrir a party para qualquer um entrar (/party publica).
+  Permitir party publica: true
+  # O lider usou /party sair: PASSAR (o membro online mais antigo vira lider)
+  # ou DESFAZER (a party acaba).
+  Quando o lider sair: PASSAR
+
+Desconexao:
+  # Segundos que a party espera o lider voltar depois que ele cai.
+  Tolerancia do lider: 60
+  # Passou a tolerancia e o lider nao voltou: DESFAZER ou PASSAR (para o
+  # membro online mais antigo; sem ninguem online, desfaz).
+  Depois da tolerancia: DESFAZER
+  # Membro (nao lider) desconectado sai da party depois de tantos segundos.
+  # 0 = fica na party ate voltar (ou ate o reinicio do servidor).
+  Remover membro offline apos: 600
+
+Fogo amigo:
+  # Membros da mesma party nao se machucam.
+  Bloquear: true
+  # O lider pode liberar o fogo amigo da party dele (/party fogoamigo).
+  Lider pode liberar: true
+  # Alem de cancelar, zera o dano: se outro plugin "forcar" o PvP depois
+  # (zona de AirDrop, por exemplo), o golpe sai sem tirar vida.
+  Zerar dano: true
+  # Vale tambem para flechas/bolas de neve/tridentes, pets e pocoes de
+  # arremesso ruins (veneno, dano...), e para colocar fogo no amigo.
+  Projeteis: true
+  Pets: true
+  Pocoes: true
+  Fogo: true
+  # Nao interfere dentro de duelos, partidas de minigame, dungeons e eventos:
+  # la o proprio jogo decide os times (um 1v1 entre amigos tem de acontecer).
+  Respeitar minigames: true
+  # Mundos onde a party NAO protege (arenas livres, por exemplo).
+  Mundos liberados: []
+
+Chat:
+  # Comecar a mensagem com isto manda para a party ("@bora la"). '' desliga.
+  Atalho: '@'
+  # No modo fixo (/party chat), comecar com isto manda para o chat geral.
+  Prefixo para o chat geral: '!'
+  # Copia as mensagens da party no console.
+  Mostrar no console: false
+
+Teleporte:
+  # /party tp: o membro vai ate o lider.
+  Ir ate o lider: true
+  # Segundos parado antes de ir (0 = na hora).
+  Espera: 3
+  # Segundos entre um /party tp e outro (starparty.semintervalo ignora).
+  Intervalo: 30
+  # Permite ir para o lider que esta em outro mundo.
+  Entre mundos: true
+  Cancelar ao mover: true
+  Cancelar ao levar dano: true
+  # Mundos de onde/para onde ninguem vai pela party.
+  Mundos bloqueados: []
+
+Puxar:
+  # /party puxar: o lider chama a party ate ele.
+  Ativar: true
+  Espera: 3
+  Intervalo: 60
+  # true = cada membro recebe um [IR] para aceitar; false = vai direto.
+  Pedir confirmacao: true
+  Confirmacao expira em: 30
+
+Integracoes:
+  # Escreve a party no registro de grupos que o StarDuelos, o StarBedWars e o
+  # StarEggWars leem: a party entra junto, fica no mesmo time e luta 2v2/3v3
+  # no duelo, sem configurar nada neles. O /party deles tambem passa a mexer
+  # nesta mesma party.
+  Grupos compartilhados: true
+  StarDungeon:
+    # /party dungeon <nome>: a party inteira entra junto na dungeon.
+    Ativar: true
+  StarSkyWars:
+    # A party entra junto e fica no mesmo time quando o lider entra numa
+    # partida (por comando, NPC ou menu do SkyWars).
+    Mesmo time: true
+  StarLuckyWars:
+    # Quando o lider entra numa sala, os membros livres entram na mesma sala.
+    # (Do StarLuckyWars 1.0.1 em diante a party tambem fica no mesmo time.)
+    Seguir o lider: true
+  StarDuelos:
+    # /party duelo <lider> [kit] (party contra party) e /party duelo dividir.
+    Ativar: true
+    # Kit usado quando ninguem escolhe ('' = obrigatorio escolher).
+    Kit padrao: ''
+    Desafio expira em: 60
+  StarBosses:
+    # Quando um boss morre, a party de quem foi premiado divide o premio.
+    # StarBosses 1.0.3+: o sorteio de quem recebe e repartido entre os membros
+    # perto do boss (o total nao muda). Versoes antigas: os membros que nao
+    # receberam nada ganham um sorteio proprio ("Repetir o loot do boss").
+    Ativar: true
+    # Distancia maxima do boss para ganhar (0 = qualquer distancia).
+    Raio: 40
+    # So ganha quem bateu no boss pelo menos uma vez.
+    Exigir dano: true
+    # So no StarBosses antigo: um sorteio da lista do proprio boss para cada um.
+    Repetir o loot do boss: true
+    # Comandos do console para cada membro premiado.
+    # {jogador}, {boss}, {mortos}, {dano} (porcentagem do dano dele).
+    Comandos: []
+  StarAirDrops:
+    # A zona de um AirDrop forca o PvP. true = a party continua protegida la.
+    Bloquear fogo amigo na zona: true
+
+# /party jogar <jogo> [modo] [arena]: o lider leva a party para um minigame.
+# Tipo: STARSKYWARS, STARLUCKYWARS ou COMANDO (o lider roda o Comando; os
+# jogos que leem os grupos compartilhados levam a party junto).
+# {modo} e {arena} sao trocados pelo que o lider digitar.
+Jogos:
+  skywars:
+    Tipo: STARSKYWARS
+    Nome: '&bSkyWars'
+    Modo padrao: ''
+  luckywars:
+    Tipo: STARLUCKYWARS
+    Nome: '&eLuckyWars'
+    Modo padrao: ''
+  bedwars:
+    Tipo: COMANDO
+    Nome: '&cBedWars'
+    Comando: 'bw jogar {modo}'
+    Modo padrao: ''
+  eggwars:
+    Tipo: COMANDO
+    Nome: '&6EggWars'
+    Comando: 'ew jogar {modo}'
+    Modo padrao: ''
+
+# Nomes extras dos comandos, separados por |. O primeiro vira um comando e os
+# outros, aliases dele. Util quando outro plugin ja usa /party.
+# Exemplo: Party: 'grupo|g'
+# O /p ja e um atalho do /pc, mas so quando nenhum outro plugin usa /p (os
+# minigames usam /p para o grupo deles). Para tomar o /p de qualquer jeito:
+# Chat: 'p'
+Comandos:
+  Party: ''
+  Chat: ''
+  Admin: ''
+
+Sons:
+  Clique: UI_BUTTON_CLICK
+  Erro: ENTITY_VILLAGER_NO
+  Pagina: ITEM_BOOK_PAGE_TURN
+  Convite: ENTITY_EXPERIENCE_ORB_PICKUP
+  Entrou: ENTITY_PLAYER_LEVELUP;0.6;1.4
+  Saiu: BLOCK_NOTE_BLOCK_BASS
+  Chat: ''
+  Teleporte: ENTITY_ENDERMAN_TELEPORT
+
+Menus:
+  # Milissegundos minimos entre dois cliques no menu.
+  Intervalo entre cliques: 250
