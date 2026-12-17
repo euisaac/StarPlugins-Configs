@@ -1,0 +1,225 @@
+# ==========================================================================
+#  StarContrato - configuracao
+# --------------------------------------------------------------------------
+#  /contrato <jogador> <valor> [anonimo] poe dinheiro pela cabeca de alguem.
+#  Varios jogadores somam no mesmo contrato. Quem matar o alvo leva tudo (e
+#  o trofeu com a cabeca dele). O servidor cria contratos sozinho por
+#  sequencia de abates e em relampagos. O alvo que sobrevive o tempo marcado
+#  -- online, fora da zona segura e sem AFK -- resgata parte do valor.
+#
+#  Tempos: 30s, 30m, 2h, 1d, 1d12h. Numero sozinho = minutos. 0 = desligado.
+#  Valores: 500, 1.5k, 2m (mil/milhao).
+# ==========================================================================
+
+Versao do modelo: 1
+
+# Mostra no console detalhes extras (cacadas barradas e por que).
+Debug: false
+
+Banco de dados:
+  # SQLITE (arquivo em plugins/StarContrato/dados) ou MYSQL.
+  # Rede com o MESMO MySQL em varios servidores: use um prefixo diferente em
+  # cada um (cada servidor tem os proprios contratos).
+  Tipo: SQLITE
+  Host: localhost
+  Porta: 3306
+  Banco: minecraft
+  Usuario: root
+  Senha: ''
+  Prefixo das tabelas: 'starcontrato_'
+
+# Moeda dos contratos, da bussola e das recompensas:
+# vault, stareconomia (principal do StarEconomia) ou stareconomia-<moeda>.
+Economia: vault
+
+Contratos:
+  # Menor e maior valor de UM aporte (0 no maximo = sem limite).
+  Valor minimo: 100
+  Valor maximo: 0
+  # Taxa (%) cobrada por cima do valor ao criar ou aumentar um contrato. Ela some
+  # (nao vai para a recompensa nem volta em devolucao).
+  Taxa de criacao: 10
+  Anonimo:
+    # /contrato <jogador> <valor> anonimo: o alvo e a lista nao mostram quem pagou.
+    Ativar: true
+    # Taxa (%) a mais para pagar anonimo.
+    Taxa extra: 5
+  # Quanto tempo cada aporte de jogador vale. Vencido, ele sai do contrato.
+  Duracao: 3d
+  # O que acontece com o dinheiro do aporte que venceu: DEVOLVER (volta para quem
+  # pagou, sem a taxa) ou SUMIR.
+  Ao expirar: DEVOLVER
+  # Criar/aumentar pelo comando abre uma tela de confirmacao com o custo.
+  Confirmar no menu: true
+  # Aportes a partir deste valor sao anunciados no chat para todos.
+  Anunciar a partir de: 1000
+  # Quantos aportes cada jogador pode fazer por hora (0 = sem limite).
+  Aportes por hora: 10
+  # Da para aumentar o contrato de um alvo que esta offline (pelo nick).
+  Alvo offline: true
+  # Mundos onde os contratos valem (cacar, contar tempo, relampago).
+  # Vazio = todos, menos os bloqueados.
+  Mundos permitidos: []
+  Mundos bloqueados: []
+
+Sobreviver:
+  # O alvo que fica ATIVO pelo tempo abaixo resgata parte do valor e o contrato acaba.
+  # Ativo = online, num mundo permitido, fora da zona segura e sem estar AFK.
+  Ativar: true
+  Tempo: 2h
+  # Quanto (%) do valor total o alvo leva.
+  Porcentagem: 30
+  # O resto do dinheiro dos jogadores: DEVOLVER (proporcional a quem pagou) ou SUMIR.
+  Resto: DEVOLVER
+  # Morrer (de qualquer coisa, sem pagar o contrato) zera o tempo ja sobrevivido.
+  Morrer zera o tempo: true
+  # Mostra ao alvo, na barra de acao, quanto vale a cabeca e quanto falta.
+  Progresso na barra de acao: true
+
+Trofeu:
+  # Quem cacar o alvo ganha a cabeca dele com o historico da eliminacao.
+  Ativar: true
+  # INVENTARIO (cheio = cai no chao) ou CHAO (cai onde o alvo morreu).
+  Entregar: INVENTARIO
+  Material: PLAYER_HEAD
+  # Variaveis: {alvo} {cacador} {valor} {data} {arma} {pagantes} {mundo}
+  Nome: '&6Cabeca de &f{alvo}'
+  Lore:
+    - '&8Trofeu de contrato'
+    - ''
+    - '&7Cacado por: &f{cacador}'
+    - '&7Recompensa: &a{valor}'
+    - '&7Pagantes: &f{pagantes}'
+    - '&7Arma: &f{arma}'
+    - '&7Onde: &f{mundo}'
+    - '&7Quando: &f{data}'
+
+Protecoes:
+  # Matar alguem do mesmo IP nao paga.
+  Mesmo IP: true
+  # Matar alguem do mesmo clan (StarClans) ou faccao (StarFactions) nao paga.
+  Mesmo clan: true
+  Mesma faccao: true
+  # Aliados contam como o mesmo grupo.
+  Aliados contam: true
+  # Placeholders de grupo (party, time, ilha...): os dois com o mesmo valor = mesmo grupo.
+  # Use a placeholder que mostra o nome da party/time/ilha do jogador no seu servidor.
+  # Valor vazio, "nenhum" ou "none" nao conta.
+  Grupos por placeholder: []
+  # O mesmo cacador so recebe de novo pelo mesmo alvo depois deste tempo.
+  Intervalo por alvo: 30m
+  # Depois de ser cacado, o alvo fica este tempo sem receber contratos de jogadores.
+  Protecao apos ser cacado: 10m
+  # Quem pagou pela cabeca pode receber a recompensa dela? (false evita pagar e
+  # combinar com o alvo para "lavar" dinheiro)
+  Quem pagou pode cacar: false
+  Zona segura:
+    # O que conta como zona segura: o tempo do alvo para e a morte nela nao paga.
+    # Regiao com PvP negado (WorldGuard ou StarMundoSeguro).
+    PvP negado na regiao: true
+    # Zona protegida do StarFactions.
+    Zona protegida de faccoes: true
+    # Mundos inteiros que sao zona segura (spawn, lobby...).
+    Mundos: []
+    # Morte do alvo (ou com o cacador) dentro da zona segura nao paga o contrato.
+    Morte nela nao paga: true
+
+AFK:
+  # Sem girar a camera, falar, usar comando, bater, quebrar/colocar bloco ou
+  # interagir por este tempo, o jogador esta AFK (andar empurrado nao conta).
+  Parado por: 3m
+  # Tambem respeita quem esta AFK no StarAfk ou no Essentials.
+  Usar outros plugins de AFK: true
+
+Sequencia de abates:
+  # Quem mata varios jogadores seguidos (sem morrer) ganha um contrato do servidor.
+  Ativar: true
+  # Matar a mesma vitima de novo so conta depois deste tempo.
+  Mesma vitima conta a cada: 10m
+  # 'abates: valor' -- o contrato que o servidor poe ao chegar nessa sequencia.
+  Degraus:
+    - '5: 1000'
+    - '10: 2500'
+    - '15: 5000'
+  # Depois do ultimo degrau, repete o valor dele a cada N abates (0 = nao repete).
+  Repetir o ultimo a cada: 5
+  # Quanto tempo o dinheiro do servidor fica no contrato (0 = ate o contrato acabar).
+  Duracao: 1d
+  # Anuncia no chat a partir desta sequencia.
+  Anunciar a partir de: 5
+
+Relampago:
+  # De tempos em tempos o servidor sorteia um jogador ativo e poe um contrato
+  # curto pela cabeca dele. Quem sobreviver ativo leva parte do valor.
+  Ativar: true
+  Intervalo: 45m
+  # So acontece com pelo menos estes jogadores online.
+  Jogadores minimos: 5
+  Valor minimo: 2000
+  Valor maximo: 8000
+  Duracao: 15m
+  # Quanto (%) do relampago o alvo leva se sobreviver.
+  Premio ao sobreviver: 50
+  # Precisa ter ficado ATIVO por pelo menos esta parte (%) do relampago para levar o premio.
+  Presenca minima: 70
+
+Localizacao:
+  # A lista mostra o setor aproximado de cada alvo (nunca a posicao exata).
+  Mostrar: true
+  # Tamanho (em blocos) de cada setor da grade.
+  Tamanho do setor: 250
+  # De quanto em quanto tempo a posicao mostrada e atualizada.
+  Atualizar a cada: 30s
+  # Mostrar o setor de quem esta na zona segura? (false = "em zona segura")
+  Mostrar em zona segura: false
+
+Bussola:
+  # Bussola rastreadora: clique direito aponta para o alvo escolhido na lista
+  # por um tempo, com um erro de alguns blocos. Cada clique gasta um uso.
+  Ativar: true
+  Material: COMPASS
+  # Preco no /contrato bussola (0 = nao vende; so a staff entrega).
+  Preco: 1500
+  Usos: 5
+  Intervalo entre usos: 60s
+  Duracao do rastreio: 20s
+  # Erro maximo da agulha, em blocos.
+  Imprecisao: 30
+  # Avisa o alvo de que esta sendo rastreado.
+  Avisar o alvo: true
+  # A bussola aponta para alvo que esta na zona segura?
+  Funciona com o alvo em zona segura: false
+  Item:
+    # Variaveis: {usos} {maximo}
+    Nome: '&cBussola rastreadora &7({usos}/{maximo})'
+    Lore:
+      - '&7Aponta para o alvo escolhido'
+      - '&7em &f/contratos &7(clique direito na cabeca).'
+      - ''
+      - '&eClique direito &7para rastrear.'
+    Brilho: true
+
+Ranking:
+  # Os rankings (top e placeholders) sao relidos do banco a cada:
+  Atualizar a cada: 60s
+  Tamanho: 10
+
+Historico:
+  # Linhas do historico mais velhas que isso sao apagadas (0 = guarda tudo).
+  Dias: 60
+
+# Formato: SOM, SOM;volume ou SOM;volume;tom. Vazio = sem som.
+Sons:
+  Clique: UI_BUTTON_CLICK
+  Erro: ENTITY_VILLAGER_NO
+  Pagina: ITEM_BOOK_PAGE_TURN
+  Contrato criado: ENTITY_EXPERIENCE_ORB_PICKUP
+  Virou alvo: ENTITY_WITHER_SPAWN;0.4;1.4
+  Cacada: UI_TOAST_CHALLENGE_COMPLETE
+  Sobreviveu: ENTITY_PLAYER_LEVELUP
+  Relampago: ENTITY_LIGHTNING_BOLT_THUNDER;0.6;1
+  Bussola: BLOCK_NOTE_BLOCK_PLING;1;2
+
+Menus:
+  # Milissegundos minimos entre dois cliques (evita clique duplo).
+  Intervalo entre cliques: 250

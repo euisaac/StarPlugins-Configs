@@ -1,0 +1,346 @@
+# ==========================================================================
+#  StarContrato - menus
+# --------------------------------------------------------------------------
+#  Cada tela: Titulo, Linhas (1 a 6), Enfeite (vidro de fundo), Slots (onde
+#  entra o conteudo da lista, quando a tela tem lista) e Itens (botoes).
+#
+#  Botao: Material, Slot ou Slots, Nome, Lore, Brilho, Quantidade,
+#         Textura (hash/URL/base64 de cabeca) ou Dono (nick),
+#         Permissao (+ "Esconder sem permissao"), Condicao e Acoes.
+#  Condicao: nome da condicao da tela; '!' na frente nega. Ex.: '!vazio'.
+#  Acoes (uma por linha; [esquerdo] [direito] [shift] [shift_direito] [meio]
+#  [q] na frente = so nesse clique):
+#    proprias da tela (abaixo), lista, top [modo], meu, comprar_bussola,
+#    voltar, fechar, anterior, proxima, atualizar,
+#    comando: <cmd>, console: <cmd>, mensagem: <texto>, som: <SOM>,
+#    titulo: <titulo<nl>subtitulo>, actionbar: <texto>
+#
+#  Variaveis de todas as telas: {jogador} {pagina} {paginas} {ativos}
+#  {total_geral} {minha_recompensa} {cacadas} {ganho} {sobrevividos}
+#  {sequencia} {bussola_preco} {bussola_usos}
+#
+#  Variaveis de um contrato (lista e detalhes): {alvo} {valor}
+#  {valor_jogadores} {valor_servidor} {pagantes} {aportes} {status}
+#  {sobrevivido} {falta} {vence} {relampago} {mundo} {setor} {distancia}
+#  {direcao} {local}
+#  Botao de fechar/voltar e RED_DYE (corante vermelho) em todas as telas.
+# ==========================================================================
+
+Versao do modelo: 1
+
+# --------------------------------------------------------------------------
+# /contratos - os contratos abertos, da cabeca mais cara para a mais barata.
+# Clique esquerdo = detalhes, direito = rastrear com a bussola, shift = por mais.
+# Condicoes: vazio, bussola, tem_contrato, admin
+# --------------------------------------------------------------------------
+Lista:
+  Titulo: '&8Contratos &7({ativos})'
+  Linhas: 6
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  # A cabeca de cada alvo.
+  Contrato:
+    Material: PLAYER_HEAD
+    Nome: '&c{alvo} {relampago}'
+    Lore:
+      - '&7Recompensa: &a{valor}'
+      - '&8 jogadores {valor_jogadores} &8| servidor {valor_servidor}'
+      - '&7Pagantes: &f{pagantes} &8| &7Status: {status}'
+      - '&7Regiao: {local}'
+      - '&7Sobreviveu: &f{sobrevivido} &8| &7Resgate em: &f{falta}'
+      - '&7Vence em: &f{vence}'
+      - ''
+      - '&eEsquerdo &7detalhes'
+      - '&eDireito &7rastrear com a bussola'
+      - '&eShift &7por mais dinheiro'
+    # Cabeca de alvo de relampago brilha.
+    Brilho no relampago: true
+  Itens:
+    Vazio:
+      Slot: 22
+      Material: BARRIER
+      Nome: '&7Nenhum contrato aberto'
+      Lore:
+        - '&7Ponha o primeiro:'
+        - '&f/contrato <jogador> <valor>'
+      Condicao: vazio
+    Anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Minha cabeca:
+      Slot: 47
+      Material: SKELETON_SKULL
+      Nome: '&cMinha cabeca: {minha_recompensa}'
+      Lore:
+        - '&7Sobreviva ativo, fora da zona segura,'
+        - '&7para resgatar parte do valor.'
+        - ''
+        - '&eClique para ver quem pagou'
+      Condicao: tem_contrato
+      Acoes: [ meu ]
+    Livre:
+      Slot: 47
+      Material: SKELETON_SKULL
+      Nome: '&aNinguem pagou pela sua cabeca'
+      Lore:
+        - '&7Cacadas: &f{cacadas} &8| &7Ganho: &a{ganho}'
+        - '&7Sequencia atual: &f{sequencia}'
+      Condicao: '!tem_contrato'
+    Ranking:
+      Slot: 48
+      Material: GOLDEN_HELMET
+      Nome: '&6Rankings'
+      Lore:
+        - '&7Cacadores, sobreviventes'
+        - '&7e as cabecas mais caras.'
+      Acoes: [ top ]
+    Fechar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cFechar'
+      Acoes: [ fechar ]
+    Bussola:
+      Slot: 50
+      Material: COMPASS
+      Nome: '&cBussola rastreadora'
+      Lore:
+        - '&7Aponta para o alvo escolhido'
+        - '&7(clique direito numa cabeca).'
+        - ''
+        - '&7Usos: &f{bussola_usos} &8| &7Preco: &a{bussola_preco}'
+        - ''
+        - '&eClique para comprar'
+      Condicao: bussola
+      Acoes: [ comprar_bussola ]
+    Como funciona:
+      Slot: 51
+      Material: OAK_SIGN
+      Nome: '&eComo funciona'
+      Lore:
+        - '&f/contrato <jogador> <valor> [anonimo]'
+        - '&7Varios jogadores somam na mesma cabeca.'
+        - '&7Quem matar o alvo leva tudo.'
+        - ''
+        - '&7Em jogo agora: &a{total_geral}'
+    Proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+
+# --------------------------------------------------------------------------
+# Detalhes de um contrato: a cabeca do alvo e cada aporte (mais novo primeiro).
+# Acoes: contribuir, contribuir_anonimo, rastrear
+# Condicoes: encerrado, anonimo (pode pagar anonimo), bussola, proprio, admin
+# Variaveis de cada aporte: {pagador} {aporte_valor} {origem} {data} {aporte_vence}
+# --------------------------------------------------------------------------
+Detalhes:
+  Titulo: '&8Contrato: {alvo}'
+  Linhas: 6
+  Slots: [ 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Alvo:
+    Slot: 4
+    Material: PLAYER_HEAD
+    Nome: '&c{alvo} {relampago}'
+    Lore:
+      - '&7Recompensa: &a{valor}'
+      - '&7Pagantes: &f{pagantes} &8| &7Aportes: &f{aportes}'
+      - '&7Status: {status} &8| &7Regiao: {local}'
+      - '&7Sobreviveu: &f{sobrevivido} &8| &7Resgate em: &f{falta}'
+      - '&7Vence em: &f{vence}'
+  Aporte:
+    Material: PAPER
+    Nome: '&f{pagador}'
+    Lore:
+      - '&7Valor: &a{aporte_valor}'
+      - '&7Origem: &f{origem}'
+      - '&7Quando: &f{data}'
+      - '&7Vence em: &f{aporte_vence}'
+  Itens:
+    Encerrado:
+      Slot: 22
+      Material: BARRIER
+      Nome: '&7Este contrato ja acabou'
+      Condicao: encerrado
+    Contribuir:
+      Slot: 11
+      Material: GOLD_INGOT
+      Nome: '&aPor mais dinheiro'
+      Lore:
+        - '&7Aumenta a recompensa por {alvo}.'
+        - ''
+        - '&eClique e digite o valor no chat'
+      Condicao: [ '!encerrado', '!proprio' ]
+      Acoes: [ contribuir ]
+    Contribuir anonimo:
+      Slot: 12
+      Material: ENDER_EYE
+      Nome: '&8Por mais dinheiro (anonimo)'
+      Lore:
+        - '&7Ninguem fica sabendo que foi voce.'
+        - '&7(tem uma taxa a mais)'
+        - ''
+        - '&eClique e digite o valor no chat'
+      Condicao: [ '!encerrado', '!proprio', anonimo ]
+      Acoes: [ contribuir_anonimo ]
+    Rastrear:
+      Slot: 15
+      Material: COMPASS
+      Nome: '&cRastrear com a bussola'
+      Lore:
+        - '&7Sua bussola rastreadora passa'
+        - '&7a apontar para {alvo}.'
+      Condicao: [ '!encerrado', '!proprio', bussola ]
+      Acoes: [ rastrear ]
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ lista ]
+    Anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+
+# --------------------------------------------------------------------------
+# Rankings. Modos: cacadas, ganho, sobrevividos, maior, recompensas (abertos agora).
+# Acao propria: modo <nome>. Condicoes: vazio, modo_<nome>
+# Variaveis de cada linha: {posicao} {nome} {valor}; titulo: {modo}
+# --------------------------------------------------------------------------
+Top:
+  Titulo: '&8Ranking: {modo}'
+  Linhas: 6
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Linha:
+    Material: PLAYER_HEAD
+    Nome: '&e{posicao}º &f{nome}'
+    Lore:
+      - '&7{modo}: &a{valor}'
+  Itens:
+    Vazio:
+      Slot: 22
+      Material: BARRIER
+      Nome: '&7Ninguem no ranking ainda'
+      Condicao: vazio
+    Cacadas:
+      Slot: 46
+      Material: IRON_SWORD
+      Nome: '&eCacadas'
+      Condicao: '!modo_cacadas'
+      Acoes: [ 'modo cacadas' ]
+    Cacadas atual:
+      Slot: 46
+      Material: DIAMOND_SWORD
+      Nome: '&a&lCacadas'
+      Brilho: true
+      Condicao: modo_cacadas
+    Ganho:
+      Slot: 47
+      Material: GOLD_INGOT
+      Nome: '&eMais ganhou'
+      Condicao: '!modo_ganho'
+      Acoes: [ 'modo ganho' ]
+    Ganho atual:
+      Slot: 47
+      Material: GOLD_BLOCK
+      Nome: '&a&lMais ganhou'
+      Brilho: true
+      Condicao: modo_ganho
+    Fechar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ lista ]
+    Sobreviventes:
+      Slot: 51
+      Material: TOTEM_OF_UNDYING
+      Nome: '&eSobreviventes'
+      Condicao: '!modo_sobrevividos'
+      Acoes: [ 'modo sobrevividos' ]
+    Sobreviventes atual:
+      Slot: 51
+      Material: TOTEM_OF_UNDYING
+      Nome: '&a&lSobreviventes'
+      Brilho: true
+      Condicao: modo_sobrevividos
+    Maior:
+      Slot: 52
+      Material: EMERALD
+      Nome: '&eMaior cacada'
+      Condicao: '!modo_maior'
+      Acoes: [ 'modo maior' ]
+    Maior atual:
+      Slot: 52
+      Material: EMERALD_BLOCK
+      Nome: '&a&lMaior cacada'
+      Brilho: true
+      Condicao: modo_maior
+    Recompensas:
+      Slot: 48
+      Material: SKELETON_SKULL
+      Nome: '&eCabecas mais caras'
+      Condicao: '!modo_recompensas'
+      Acoes: [ 'modo recompensas' ]
+    Recompensas atual:
+      Slot: 48
+      Material: WITHER_SKELETON_SKULL
+      Nome: '&a&lCabecas mais caras'
+      Brilho: true
+      Condicao: modo_recompensas
+    Anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+
+# --------------------------------------------------------------------------
+# Confirmacao (criar/aumentar contrato). {acao} = o que vai acontecer.
+# --------------------------------------------------------------------------
+Confirmar:
+  Titulo: '&8Confirmar'
+  Linhas: 3
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    Acao:
+      Slot: 13
+      Material: PAPER
+      Nome: '{acao}'
+    Confirmar:
+      Slot: 11
+      Material: LIME_DYE
+      Nome: '&a&lConfirmar'
+      Lore:
+        - '{acao}'
+      Acoes: [ confirmar ]
+    Cancelar:
+      Slot: 15
+      Material: RED_DYE
+      Nome: '&c&lCancelar'
+      Acoes: [ cancelar ]
