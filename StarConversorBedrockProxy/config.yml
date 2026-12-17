@@ -1,0 +1,63 @@
+# ============================================================
+#  StarConversorBedrock (proxy Velocity)
+#  Para quem roda o Geyser no PROXY. Converte o pacote de
+#  recursos dos servidores para o Bedrock e entrega ao Geyser
+#  do proxy. Nos servidores nao precisa instalar nada.
+#
+#  Como ele acha o pacote: quando um servidor manda o pacote
+#  para um jogador do Java, o proxy ve o link e converte.
+#  Entre uma vez com uma conta do Java em cada servidor.
+#
+#  O Geyser so le itens e pacotes quando liga: depois de uma
+#  conversao nova, reinicie o proxy (o console avisa).
+# ============================================================
+
+Fontes:
+  Descobrir pelos servidores: true
+  # Servidores cujo pacote nao entra (nome do velocity.toml).
+  Servidores ignorados: []
+  # Dois servidores com o mesmo numero de modelo no mesmo item: o primeiro
+  # desta lista ganha (o Geyser so tem um item por numero na rede toda).
+  Ordem dos servidores: []
+  # Links fixos (opcional), entram antes dos servidores. Os .zip da pasta
+  # pacotes/ tambem entram.
+  Links: []
+  # Baixa de novo de tempos em tempos para pegar mudancas (0 = so ao ver
+  # um pacote novo).
+  Baixar de novo a cada (minutos): 30
+
+Converter:
+  Itens: true
+  Blocos: true
+  Emojis: true
+  Sons: true
+
+Emojis:
+  Altura maxima: 16
+
+Nome do pacote: '&bTexturas do servidor'
+
+Geyser:
+  # Deixe vazio para achar sozinho (plugins/Geyser-Velocity).
+  Pasta: ''
+
+Avisar a staff: true
+Mostrar detalhes no console: false
+
+Mensagens:
+  Prefixo: '&b&lBedrock &8» &7'
+  Sem permissao: '&cVoce nao tem permissao.'
+  Convertendo: 'Baixando e convertendo os pacotes para o Bedrock...'
+  Ja convertendo: '&eJa tem uma conversao rodando, aguarde.'
+  Convertido: '&a{resumo}'
+  Falhou: '&cA conversao falhou: {erro}'
+  Sem fontes: '&eNenhum pacote ainda: entre com uma conta do Java num servidor que manda pacote, ou ponha um link no config.'
+  Recarregado: '&aConfiguracao recarregada.'
+  Esquecidos: '&aServidores esquecidos. Eles voltam quando mandarem o pacote de novo.'
+  Reinicie: '&ePacote do Bedrock atualizado. Reinicie o proxy para o Geyser carregar.'
+  Ajuda:
+    - '&b&lStarConversorBedrock &7(proxy)'
+    - '&f/{comando} converter &7- baixa e converte agora'
+    - '&f/{comando} status &7- servidores achados e ultima conversao'
+    - '&f/{comando} esquecer &7- limpa os servidores achados'
+    - '&f/{comando} recarregar &7- rele o config'

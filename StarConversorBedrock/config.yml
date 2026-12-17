@@ -1,0 +1,68 @@
+# ============================================================
+#  StarConversorBedrock - addon do StarResourcePacks
+#  Converte o pacote de recursos do servidor para o Bedrock e
+#  entrega ao Geyser: itens, moveis, cosmeticos, blocos,
+#  emojis e sons.
+#
+#  Onde colocar:
+#   - Geyser neste servidor (Geyser-Spigot/Paper): aqui.
+#   - Geyser no proxy (Velocity): coloque o addon no PROXY.
+#     Ele pega o pacote que os servidores mandam aos jogadores.
+#
+#  O Geyser so le itens e pacotes quando liga: depois de uma
+#  conversao nova, reinicie o servidor (o console avisa).
+# ============================================================
+
+Fontes:
+  # Converte o pacote montado pelo StarResourcePacks (pacote/pacote.zip).
+  # Toda vez que ele e montado de novo, a conversao roda sozinha.
+  StarResourcePacks: true
+  # Deixe vazio para achar sozinho.
+  Pasta do StarResourcePacks: ''
+  # Pacotes do Java por link (opcional). Os .zip da pasta pacotes/ do
+  # addon tambem entram. O primeiro da lista ganha quando dois usam o
+  # mesmo numero de modelo no mesmo item.
+  Links: []
+
+Converter:
+  Itens: true
+  Blocos: true
+  Emojis: true
+  Sons: true
+
+Emojis:
+  # Glifos mais altos que isso (fundos de menu, paineis do HUD) ficam de fora:
+  # no Bedrock cada glifo ocupa uma casa quadrada do tamanho de uma letra.
+  Altura maxima: 16
+
+# Nome que aparece na lista de pacotes do Bedrock.
+Nome do pacote: '&bTexturas do servidor'
+
+Geyser:
+  # Deixe vazio para achar sozinho (plugins/Geyser-Spigot).
+  Pasta: ''
+
+# De quanto em quanto tempo olhar se o pacote mudou.
+Verificar a cada (segundos): 5
+
+# Avisa quem tem starconversorbedrock.admin quando precisar reiniciar.
+Avisar a staff: true
+
+# Lista os itens que ficaram de fora (modelo ou textura faltando).
+Mostrar detalhes no console: false
+
+Mensagens:
+  Prefixo: '&b&lBedrock &8» &7'
+  Sem permissao: '&cVoce nao tem permissao.'
+  Convertendo: 'Convertendo o pacote para o Bedrock...'
+  Ja convertendo: '&eJa tem uma conversao rodando, aguarde.'
+  Convertido: '&a{resumo}'
+  Falhou: '&cA conversao falhou: {erro}'
+  Sem fontes: '&eNada para converter: o StarResourcePacks ainda nao montou o pacote.'
+  Recarregado: '&aConfiguracao recarregada.'
+  Reinicie: '&ePacote do Bedrock atualizado. Reinicie o servidor para o Geyser carregar.'
+  Ajuda:
+    - '&b&lStarConversorBedrock'
+    - '&f/{comando} converter &7- converte agora'
+    - '&f/{comando} status &7- fontes, Geyser e ultima conversao'
+    - '&f/{comando} recarregar &7- rele o config'
