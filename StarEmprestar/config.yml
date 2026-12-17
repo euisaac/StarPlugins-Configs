@@ -1,0 +1,231 @@
+# ==========================================================================
+#  StarEmprestar - configuracao
+# --------------------------------------------------------------------------
+#  /emprestar <jogador> <tempo> [valor] com o item na mao (ou /emprestar para
+#  o menu). O outro jogador aceita, paga o aluguel (se houver) e recebe o
+#  item MARCADO: ele usa normalmente, mas o item nao sai do inventario dele
+#  (nada de bau, chao, mercado, troca, moldura...). No fim do tempo, mesmo com
+#  ele offline, o item some dele e volta para o dono.
+#
+#  Tempos: 30s, 30m, 2h, 1d, 1d12h, 1sem. Numero sozinho = minutos.
+# ==========================================================================
+
+Versao do modelo: 1
+
+# Mostra no console detalhes extras (para investigar um problema).
+Debug: false
+
+Banco de dados:
+  # SQLITE (arquivo em plugins/StarEmprestar/dados) ou MYSQL.
+  # Rede com o MESMO MySQL em varios servidores: use um prefixo diferente em
+  # cada um (os itens emprestados sao do inventario de cada servidor).
+  Tipo: SQLITE
+  Host: localhost
+  Porta: 3306
+  Banco: minecraft
+  Usuario: root
+  Senha: ''
+  Prefixo das tabelas: 'staremprestar_'
+
+Emprestimo:
+  Tempo minimo: 1m
+  Tempo maximo: 7d
+  # Quanto tempo o outro jogador tem para aceitar. Depois disso o item volta.
+  Tempo para aceitar: 60s
+  # Os tempos que aparecem no menu (setas) e no tab do comando. O primeiro e o padrao.
+  Tempos sugeridos:
+    - 1h
+    - 30m
+    - 3h
+    - 6h
+    - 12h
+    - 1d
+    - 3d
+    - 7d
+  # Avisos para quem pegou, antes do item voltar.
+  Avisos antes do fim:
+    - 5m
+    - 1m
+  # Emprestimos ao mesmo tempo por jogador (ativos + pedidos). -1 = sem limite.
+  Limite padrao: 5
+  # 'permissao: limite' -- vale o maior que o jogador tiver POR EXTENSO (o * da staff nao conta).
+  Limites por permissao:
+    - 'staremprestar.limite.vip: 10'
+    - 'staremprestar.limite.mvp: 20'
+  # Quantos itens emprestados um jogador pode estar segurando ao mesmo tempo. -1 = sem limite.
+  Limite de itens com o jogador: 5
+  # Pedidos esperando resposta que cada jogador pode ter.
+  Pedidos abertos por jogador: 3
+  # Distancia maxima em blocos entre os dois (0 = qualquer). Com distancia, precisam estar no mesmo mundo.
+  Distancia maxima: 0
+  Mesmo mundo: false
+  # true: o /emprestar aceitar abre o pedido com o item para conferir antes. false: aceita direto.
+  Confirmar no menu: true
+
+Itens:
+  # So itens que nao empilham (ferramentas, armaduras, armas, elytra, tridente...).
+  # Item empilhavel abriria caminho para vender o emprestado "por material" em lojas.
+  Somente nao empilhaveis: true
+  # Itens que nunca podem ser emprestados (nome moderno; aceita curinga *).
+  # Caixas e sacolas levariam o conteudo junto; baldes e livros mudam de item ao usar.
+  Bloqueados:
+    - '*SHULKER_BOX'
+    - '*BUNDLE'
+    - '*BUCKET'
+    - WRITABLE_BOOK
+    - WRITTEN_BOOK
+    - FILLED_MAP
+    - ENCHANTED_BOOK
+  # Itens de outros plugins que carregam conteudo (chave 'namespace:chave' da tag do item, 1.14+).
+  # 'starplugins:backpack_id' e a mochila do StarMochila.
+  Marcas bloqueadas:
+    - 'starplugins:backpack_id'
+  # NORMAL = gasta e pode quebrar (item quebrado nao volta)
+  # GASTAR_SEM_QUEBRAR = gasta, mas para no ultimo ponto (padrao)
+  # NAO_GASTAR = nao gasta nada enquanto estiver emprestado
+  Durabilidade: GASTAR_SEM_QUEBRAR
+  # BLOQUEAR = item emprestado nao pode ser comido/bebido nem usado como totem
+  # PERMITIR = pode, e o emprestimo acaba (o item nao volta)
+  Consumir: BLOQUEAR
+  # Linhas acrescentadas no item emprestado (o original do dono nao muda).
+  # {dono} {tomador} {data} (fim) {tempo} {valor} {id}
+  Lore do item emprestado:
+    - ''
+    - '&6&lEMPRESTADO &7por &f{dono}'
+    - '&7Volta em: &f{data}'
+    - '&8Nao pode ser guardado, jogado ou vendido.'
+
+Aluguel:
+  Ativar: true
+  # Moeda: stareconomia (principal do StarEconomia), stareconomia-<moeda> ou vault.
+  Economia: stareconomia
+  # Aluguel minimo e maximo (quem empresta de graca nao passa pelo minimo).
+  Valor minimo: 1
+  Valor maximo: 1000000
+  # Parte do aluguel que fica com o servidor (0 a 100).
+  Taxa: 0
+  # Quando o dono pede de volta antes (ou a staff encerra), quem pegou recebe de
+  # volta a parte do aluguel do tempo que sobrou.
+  Reembolso proporcional: true
+
+Antes do tempo:
+  # Quem pegou pode devolver antes (sem reembolso).
+  Devolver antes: true
+  # O dono pode pedir de volta antes: NUNCA, SO_SEM_ALUGUEL ou SEMPRE.
+  Recolher: SO_SEM_ALUGUEL
+
+Devolucao:
+  # AUTOMATICO = pelo StarCorreio, quando ele esta no servidor; senao /emprestar coletar
+  # CORREIO    = sempre o StarCorreio (sem ele no servidor, cai no /emprestar coletar)
+  # MENU       = sempre o /emprestar coletar
+  Destino: AUTOMATICO
+  # Com o dono online e espaco no inventario, o item volta direto para a mao dele.
+  # (Pedido recusado/cancelado sempre volta direto quando cabe.)
+  Direto no inventario: false
+  # Remetente que aparece no correio.
+  Nome no correio: 'Emprestimo'
+
+Morte:
+  # MANTER = o item fica com quem pegou (volta ao inventario quando renascer)
+  # DEVOLVER = o emprestimo acaba e o item volta ao dono
+  Ao morrer: MANTER
+
+Protecoes:
+  # Entidades que nao recebem o item (clique com ele na mao). Aceita curinga *.
+  Entidades bloqueadas:
+    - ITEM_FRAME
+    - GLOW_ITEM_FRAME
+    - ARMOR_STAND
+    - ALLAY
+    - HORSE
+    - DONKEY
+    - MULE
+    - LLAMA
+    - TRADER_LLAMA
+    - CAMEL
+    - ZOMBIE_HORSE
+    - SKELETON_HORSE
+    - WOLF
+    - PIG
+    - STRIDER
+    - PIGLIN
+    - DOLPHIN
+    - FOX
+    - VILLAGER
+    - WANDERING_TRADER
+  # Blocos que nao recebem o item (clique direito com ele na mao). Aceita curinga *.
+  Blocos bloqueados:
+    - JUKEBOX
+    - LECTERN
+    - DECORATED_POT
+    - CHISELED_BOOKSHELF
+    - FLOWER_POT
+    - '*POTTED*'
+    - COMPOSTER
+    - '*CAMPFIRE'
+    - '*CAULDRON'
+    - END_PORTAL_FRAME
+    - ENDER_PORTAL_FRAME
+    - RESPAWN_ANCHOR
+    - VAULT
+    - '*SIGN'
+  # O tridente emprestado pode ser arremessado?
+  Arremessar: false
+  # De quantos em quantos segundos os inventarios sao conferidos (copias fora do lugar ou repetidas somem).
+  Varredura em segundos: 1
+  # Voltas seguidas sem o item com quem pegou ate o emprestimo acabar (o item volta ao dono).
+  Varreduras sem o item: 3
+
+# Comandos de outros plugins. Cada linha vale para o comando e o que vem depois dele.
+Comandos:
+  # Nao rodam com o item emprestado na mao.
+  Bloqueados com o item na mao:
+    - mercado vender
+    - market vender
+    - mercadao vender
+    - loja2 vender
+    - leilao criar
+    - leiloes criar
+    - auction criar
+    - ah criar
+    - ah sell
+    - auction sell
+    - vender mao
+    - sell hand
+    - hat
+    - chapeu
+    - itemname
+    - rename
+    - lore
+  # Rodam com os itens emprestados fora do inventario por um instante: o "vender
+  # tudo" vende o resto e o emprestado fica.
+  Sem enxergar o item emprestado:
+    - vender
+    - vendertudo
+    - autovender
+    - shiftautovender
+    - sell
+    - sellall
+    - armazem depositar
+    - condense
+    - compactar
+  # Nao rodam enquanto o jogador tiver qualquer item emprestado.
+  Bloqueados com o item no inventario: []
+
+Historico:
+  # Dias que o historico fica guardado (0 = para sempre).
+  Dias guardados: 90
+  # Registra tambem as tentativas barradas (guardar no bau, jogar no chao...).
+  Registrar tentativas barradas: true
+
+Sons:
+  Clique: UI_BUTTON_CLICK
+  Erro: ENTITY_VILLAGER_NO
+  Pagina: ITEM_BOOK_PAGE_TURN
+  Pedido: ENTITY_EXPERIENCE_ORB_PICKUP
+  Aceito: ENTITY_PLAYER_LEVELUP
+  Devolvido: ENTITY_ITEM_PICKUP
+
+Menus:
+  # Milissegundos minimos entre dois cliques (evita clique duplo).
+  Intervalo entre cliques: 150

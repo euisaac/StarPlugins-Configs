@@ -1,0 +1,564 @@
+# ==========================================================================
+#  StarEmprestar - menus
+# --------------------------------------------------------------------------
+#  Cada tela: Titulo, Linhas (1 a 6), Enfeite (vidro de fundo), Slots (onde
+#  entra o conteudo da lista, quando a tela tem lista) e Itens (botoes).
+#
+#  Botao: Material, Slot ou Slots, Nome, Lore, Brilho, Quantidade,
+#         Textura (hash/URL/base64 de cabeca) ou Dono (nick),
+#         Permissao (+ "Esconder sem permissao"), Condicao e Acoes.
+#  Condicao: nome da condicao da tela; '!' na frente nega. Ex.: '!vazio'.
+#  Acoes (uma por linha; [esquerdo] [direito] [shift] [shift_direito] [meio]
+#  [q] na frente = so nesse clique):
+#    proprias da tela (abaixo), principal, novo, emprestados, comigo, pedidos,
+#    coletar, historico, painel, ativos, historico_geral, voltar, fechar,
+#    anterior, proxima, atualizar,
+#    comando: <cmd>, console: <cmd>, mensagem: <texto>, som: <SOM>,
+#    titulo: <titulo<nl>subtitulo>, actionbar: <texto>
+#
+#  Variaveis de todas as telas: {jogador} {pagina} {paginas} {emprestados}
+#  {comigo} {pedidos} {coletar} {limite}
+#  Botao de fechar/voltar e RED_DYE (corante vermelho) em todas as telas.
+# ==========================================================================
+
+Versao do modelo: 1
+
+# --------------------------------------------------------------------------
+# /emprestar - tela inicial. Condicoes: tem_pedidos, tem_coletar, admin
+# --------------------------------------------------------------------------
+Principal:
+  Titulo: '&8Emprestimos'
+  Linhas: 4
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    Emprestar:
+      Slot: 10
+      Material: CHEST
+      Nome: '&a&lEmprestar o item da mao'
+      Lore:
+        - '&7Escolha para quem, por quanto'
+        - '&7tempo e se vai cobrar aluguel.'
+        - ''
+        - '&7O item nao sai do inventario de'
+        - '&7quem pegou e volta sozinho no fim.'
+        - ''
+        - '&eClique para emprestar'
+      Acoes: [ novo ]
+    Emprestados:
+      Slot: 12
+      Material: BOOK
+      Nome: '&eMeus itens emprestados &7({emprestados})'
+      Lore:
+        - '&7O que voce emprestou e ainda'
+        - '&7nao voltou, com o tempo que falta.'
+        - ''
+        - '&eClique para ver'
+      Acoes: [ emprestados ]
+    Comigo:
+      Slot: 14
+      Material: IRON_PICKAXE
+      Nome: '&bComigo &7({comigo})'
+      Lore:
+        - '&7Itens que outros jogadores'
+        - '&7emprestaram para voce.'
+        - ''
+        - '&eClique para ver'
+      Acoes: [ comigo ]
+    Pedidos:
+      Slot: 16
+      Material: PAPER
+      Nome: '&6Pedidos recebidos &7({pedidos})'
+      Lore:
+        - '&7Pedidos esperando a sua resposta.'
+        - ''
+        - '&eClique para ver'
+      Condicao: tem_pedidos
+      Brilho: true
+      Acoes: [ pedidos ]
+    Sem pedidos:
+      Slot: 16
+      Material: PAPER
+      Nome: '&7Pedidos recebidos &7(0)'
+      Lore:
+        - '&7Nenhum pedido esperando resposta.'
+      Condicao: '!tem_pedidos'
+    Coletar:
+      Slot: 21
+      Material: HOPPER
+      Nome: '&aColetar &7({coletar})'
+      Lore:
+        - '&7Itens que voltaram para voce.'
+        - ''
+        - '&eClique para coletar'
+      Acoes: [ coletar ]
+    Historico:
+      Slot: 23
+      Material: WRITABLE_BOOK
+      Nome: '&fMeu historico'
+      Lore:
+        - '&7Tudo o que voce emprestou e pegou.'
+      Acoes: [ historico ]
+    Painel:
+      Slot: 27
+      Material: COMPARATOR
+      Nome: '&cPainel da staff'
+      Condicao: admin
+      Acoes: [ painel ]
+    Ajuda:
+      Slot: 31
+      Material: OAK_SIGN
+      Nome: '&eComo funciona'
+      Lore:
+        - '&f/emprestar <jogador> <tempo> [valor]'
+        - '&7com o item na mao. Ex.: &f/emprestar Steve 2h 500'
+        - ''
+        - '&7Limite: &f{limite} &7emprestimos ao mesmo tempo.'
+    Fechar:
+      Slot: 35
+      Material: RED_DYE
+      Nome: '&cFechar'
+      Acoes: [ fechar ]
+
+# --------------------------------------------------------------------------
+# Emprestar pelo menu. Item.Slot = onde aparece o item da mao.
+# Acoes: jogador, tempo_mais, tempo_menos, digitar_tempo, digitar_valor,
+#        zerar_valor, enviar. Condicoes: com_jogador, com_valor, aluguel
+# Variaveis: {alvo} {tempo} {valor} {item} {minimo} {maximo}
+# --------------------------------------------------------------------------
+Novo:
+  Titulo: '&8Emprestar item'
+  Linhas: 5
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Item:
+    Slot: 13
+    Lore:
+      - ''
+      - '&8Este e o item que sera emprestado.'
+  Itens:
+    Jogador:
+      Slot: 29
+      Material: PLAYER_HEAD
+      Nome: '&ePara: &f{alvo}'
+      Lore:
+        - '&7Quem vai receber o item.'
+        - ''
+        - '&eClique para escolher'
+      Acoes: [ jogador ]
+    Tempo:
+      Slot: 31
+      Material: CLOCK
+      Nome: '&eTempo: &f{tempo}'
+      Lore:
+        - '&7Entre &f{minimo} &7e &f{maximo}&7.'
+        - ''
+        - '&aEsquerdo &7proximo tempo'
+        - '&cDireito &7tempo anterior'
+        - '&eShift &7digitar no chat'
+      Acoes:
+        - '[shift] digitar_tempo'
+        - '[esquerdo] tempo_mais'
+        - '[direito] tempo_menos'
+    Aluguel:
+      Slot: 33
+      Material: GOLD_INGOT
+      Nome: '&eAluguel: &f{valor}'
+      Lore:
+        - '&7Quanto quem pegar vai pagar.'
+        - ''
+        - '&aEsquerdo &7digitar o valor'
+        - '&cDireito &7de graca'
+      Condicao: aluguel
+      Acoes:
+        - '[esquerdo] digitar_valor'
+        - '[direito] zerar_valor'
+    Enviar:
+      Slot: 40
+      Material: LIME_DYE
+      Nome: '&a&lEnviar pedido'
+      Lore:
+        - '&7{item} &8-> &f{alvo}'
+        - '&7Tempo: &f{tempo} &8| &7Aluguel: &f{valor}'
+        - ''
+        - '&7O item sai da sua mao agora e'
+        - '&7volta se o pedido for recusado.'
+      Condicao: com_jogador
+      Acoes: [ enviar ]
+    Escolha:
+      Slot: 40
+      Material: GRAY_DYE
+      Nome: '&7Escolha para quem emprestar'
+      Condicao: '!com_jogador'
+      Acoes: [ jogador ]
+    Voltar:
+      Slot: 36
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# Escolher para quem. Acao propria: digitar. Condicao: vazio. Variavel do item: {nome}
+# --------------------------------------------------------------------------
+Jogadores:
+  Titulo: '&8Para quem? &7({pagina}/{paginas})'
+  Linhas: 6
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Jogador:
+    Material: PLAYER_HEAD
+    Nome: '&f{nome}'
+    Lore:
+      - '&eClique para escolher'
+  Itens:
+    Vazio:
+      Slot: 22
+      Material: BARRIER
+      Nome: '&7Ninguem online para receber'
+      Condicao: vazio
+    Digitar:
+      Slot: 49
+      Material: NAME_TAG
+      Nome: '&eDigitar o nick'
+      Acoes: [ digitar ]
+    Anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+    Voltar:
+      Slot: 48
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# As listas. Titulos por lista; Textos = o que vai embaixo do item em cada caso.
+# Variaveis dos textos: as dos emprestimos ({dono} {tomador} {restante} {data}
+# {valor} {estado} {id}...). Condicoes: vazio, staff. Titulo: {quantidade} {filtro}
+# --------------------------------------------------------------------------
+Emprestimos:
+  Titulos:
+    EMPRESTADOS: '&8Meus emprestados &7({quantidade})'
+    COMIGO: '&8Comigo &7({quantidade})'
+    PEDIDOS: '&8Pedidos recebidos &7({quantidade})'
+    TODOS: '&8Emprestimos: {filtro} &7({quantidade})'
+  Linhas: 6
+  Textos:
+    EMPRESTADO:
+      - ''
+      - '&8&m--------------------'
+      - '&7Com: &f{tomador}'
+      - '&7Volta em: &f{restante} &8({data})'
+      - '&7Aluguel: &f{valor}'
+      - ''
+      - '&eClique para pedir de volta'
+    PEDIDO_ENVIADO:
+      - ''
+      - '&8&m--------------------'
+      - '&ePedido para &f{tomador}'
+      - '&7Tempo: &f{tempo} &8| &7Aluguel: &f{valor}'
+      - '&7Expira em: &f{restante}'
+      - ''
+      - '&cClique para cancelar'
+    COMIGO:
+      - ''
+      - '&8&m--------------------'
+      - '&7Dono: &f{dono}'
+      - '&7Volta em: &f{restante} &8({data})'
+      - ''
+      - '&eClique para devolver agora'
+    PEDIDO_RECEBIDO:
+      - ''
+      - '&8&m--------------------'
+      - '&7De: &f{dono}'
+      - '&7Tempo: &f{tempo} &8| &7Aluguel: &f{valor}'
+      - '&7Responda em: &f{restante}'
+      - ''
+      - '&aClique para ver o pedido'
+    STAFF:
+      - ''
+      - '&8&m--------------------'
+      - '&7Id: &f{id} &8| {estado}'
+      - '&7Dono: &f{dono} &8| &7Com: &f{tomador}'
+      - '&7Falta: &f{restante} &8({data})'
+      - '&7Aluguel: &f{valor}'
+      - ''
+      - '&eEsquerdo &7detalhes no chat'
+      - '&cDireito &7encerrar (volta ao dono)'
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    Vazio:
+      Slot: 22
+      Material: BARRIER
+      Nome: '&7Nada por aqui'
+      Condicao: vazio
+    Anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# O pedido visto por quem recebe. Acoes: aceitar, recusar. Condicao: com_valor
+# --------------------------------------------------------------------------
+Pedido:
+  Titulo: '&8Pedido de {dono}'
+  Linhas: 3
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Item:
+    Slot: 13
+    Lore:
+      - ''
+      - '&8&m--------------------'
+      - '&7De: &f{dono}'
+      - '&7Tempo: &f{tempo}'
+      - '&7Aluguel: &f{valor}'
+      - '&7Responda em: &f{restante}'
+  Itens:
+    Aceitar:
+      Slot: 11
+      Material: LIME_DYE
+      Nome: '&a&lAceitar'
+      Lore:
+        - '&7Voce recebe o item por &f{tempo}&7.'
+        - '&7Ele nao sai do seu inventario e'
+        - '&7volta sozinho para {dono} no fim.'
+      Acoes: [ aceitar ]
+    Pagar:
+      Slot: 11
+      Material: LIME_DYE
+      Nome: '&a&lAceitar e pagar {valor}'
+      Lore:
+        - '&7Voce paga &f{valor} &7e recebe o item'
+        - '&7por &f{tempo}&7. Ele volta sozinho'
+        - '&7para {dono} no fim.'
+      Condicao: com_valor
+      Acoes: [ aceitar ]
+    Recusar:
+      Slot: 15
+      Material: RED_DYE
+      Nome: '&c&lRecusar'
+      Lore:
+        - '&7O item volta para {dono}.'
+      Acoes: [ recusar ]
+
+# --------------------------------------------------------------------------
+# /emprestar coletar. Acao propria: coletar_tudo. Condicao: vazio.
+# Textos (embaixo de cada item): {de} {data} {motivo}
+# --------------------------------------------------------------------------
+Coleta:
+  Titulo: '&8Itens para coletar &7({quantidade})'
+  Linhas: 6
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Textos:
+    - ''
+    - '&8&m--------------------'
+    - '&7Estava com: &f{de}'
+    - '&7Voltou em: &f{data} &8({motivo})'
+    - ''
+    - '&aClique para coletar'
+  Itens:
+    Vazio:
+      Slot: 22
+      Material: BARRIER
+      Nome: '&7Nada para coletar'
+      Condicao: vazio
+    Tudo:
+      Slot: 50
+      Material: HOPPER
+      Nome: '&aColetar tudo'
+      Condicao: '!vazio'
+      Acoes: [ coletar_tudo ]
+    Anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+    Voltar:
+      Slot: 48
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# Historico. Acao propria: filtro (gira o tipo; direito volta). Condicoes: vazio, staff.
+# Registro: {tipo} {data} {quem} {outro} {item} {detalhe} {id}
+# Materiais: um por tipo (PEDIDO, ACEITO, RECUSADO, CANCELADO, PEDIDO_EXPIRADO,
+# FIM, ALUGUEL, REEMBOLSO, COLETADO, CORREIO, BLOQUEIO, REMOVIDO, STAFF) + Outros.
+# --------------------------------------------------------------------------
+Historico:
+  Titulo: '&8Historico: {filtro} &7({pagina})'
+  Linhas: 6
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43 ]
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Registro:
+    Nome: '&f{tipo}'
+    Lore:
+      - '&7{data}'
+      - '&7Quem: &f{quem} &8| &7Outro: &f{outro}'
+      - '&7Item: &f{item}'
+      - '&7{detalhe}'
+      - '&8{id}'
+  Materiais:
+    PEDIDO: PAPER
+    ACEITO: LIME_DYE
+    RECUSADO: GRAY_DYE
+    CANCELADO: GRAY_DYE
+    PEDIDO_EXPIRADO: GRAY_DYE
+    FIM: CLOCK
+    ALUGUEL: GOLD_INGOT
+    REEMBOLSO: GOLD_NUGGET
+    COLETADO: HOPPER
+    CORREIO: CHEST
+    BLOQUEIO: IRON_BARS
+    REMOVIDO: TNT
+    STAFF: COMPARATOR
+    Outros: PAPER
+  Itens:
+    Vazio:
+      Slot: 22
+      Material: BARRIER
+      Nome: '&7Nada no historico'
+      Condicao: vazio
+    Filtro:
+      Slot: 50
+      Material: HOPPER
+      Nome: '&eMostrando: &f{filtro_tipo}'
+      Lore:
+        - '&aEsquerdo &7proximo tipo'
+        - '&cDireito &7tipo anterior'
+      Acoes: [ filtro ]
+    Anterior:
+      Slot: 45
+      Material: ARROW
+      Nome: '&ePagina anterior'
+      Acoes: [ anterior ]
+    Proxima:
+      Slot: 53
+      Material: ARROW
+      Nome: '&eProxima pagina'
+      Acoes: [ proxima ]
+    Voltar:
+      Slot: 48
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ voltar ]
+
+# --------------------------------------------------------------------------
+# /emprestaradmin - painel da staff. Acao propria: recarregar.
+# Variaveis: {ativos} {pedidos_abertos} {versao} {banco} {correio}
+# --------------------------------------------------------------------------
+Painel:
+  Titulo: '&8Emprestimos - staff'
+  Linhas: 3
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    Ativos:
+      Slot: 11
+      Material: CHEST
+      Nome: '&eEmprestimos abertos'
+      Lore:
+        - '&7Ativos: &f{ativos} &8| &7Pedidos: &f{pedidos_abertos}'
+        - ''
+        - '&7Ver um jogador: &f/emprestaradmin ver <jogador>'
+        - ''
+        - '&eClique para ver todos'
+      Acoes: [ ativos ]
+    Historico:
+      Slot: 13
+      Material: WRITABLE_BOOK
+      Nome: '&eHistorico geral'
+      Lore:
+        - '&7Pedidos, alugueis, fins, coletas,'
+        - '&7tentativas barradas e copias removidas.'
+        - ''
+        - '&7De um jogador: &f/emprestaradmin historico <jogador>'
+      Acoes: [ historico_geral ]
+    Info:
+      Slot: 15
+      Material: COMPARATOR
+      Nome: '&eStarEmprestar &7{versao}'
+      Lore:
+        - '&7Banco: &f{banco}'
+        - '&7StarCorreio: {correio}'
+        - ''
+        - '&eClique para recarregar'
+      Acoes: [ recarregar ]
+    Fechar:
+      Slot: 26
+      Material: RED_DYE
+      Nome: '&cFechar'
+      Acoes: [ fechar ]
+
+# --------------------------------------------------------------------------
+# Confirmacao. Acoes: confirmar, cancelar. Variavel: {acao}
+# --------------------------------------------------------------------------
+Confirmar:
+  Titulo: '&8Confirmar'
+  Linhas: 3
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    Acao:
+      Slot: 13
+      Material: PAPER
+      Nome: '{acao}'
+    Confirmar:
+      Slot: 11
+      Material: LIME_DYE
+      Nome: '&a&lConfirmar'
+      Lore:
+        - '{acao}'
+      Acoes: [ confirmar ]
+    Cancelar:
+      Slot: 15
+      Material: RED_DYE
+      Nome: '&c&lCancelar'
+      Acoes: [ cancelar ]

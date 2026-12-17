@@ -1,0 +1,273 @@
+# ==========================================================================
+#  StarEmprestar - mensagens
+# --------------------------------------------------------------------------
+#  Cores: &a, &l... e hex &#RRGGBB (1.16+). {prefixo} poe o prefixo onde voce
+#  quiser; sem ele, a mensagem de uma linha ja sai com o prefixo na frente.
+#  Mensagem vazia ('') nao e enviada: e assim que se desliga um aviso.
+#  Mensagem de varias linhas: use o bloco | do YAML (cada linha sai sozinha).
+#  Aceita placeholders do PlaceholderAPI, quando ele esta instalado.
+#
+#  Variaveis dos emprestimos: {id} {dono} {tomador} {item} {tempo} {restante}
+#  {valor} {data} (fim) {criado} {estado} {motivo} {reembolso}
+# ==========================================================================
+
+Versao do modelo: 1
+
+Prefixo: '&#F2B33D&lEMPRESTAR &8> &7'
+
+Geral:
+  Sem permissao: '&cVoce nao tem permissao para isso.'
+  So jogador: '&cSo um jogador pode usar isso.'
+  Carregando: '&eOs emprestimos ainda estao sendo carregados, tente de novo em instantes.'
+  Sem economia: '&cA economia do servidor nao esta disponivel agora.'
+  Inventario cheio: '&cSeu inventario esta cheio: libere um espaco e tente de novo.'
+  Jogador offline: '&cO jogador &f{jogador} &cnao esta online.'
+
+Pedido:
+  Uso: '&7Use &f/{comando} <jogador> <tempo> [valor] &7com o item na mao. Ex.: &f/{comando} Steve 2h 500'
+  Mao vazia: '&cSegure na mao o item que voce quer emprestar.'
+  Ja emprestado: '&cEsse item ja e emprestado: so o dono pode emprestar.'
+  Empilhavel: '&cSo da para emprestar itens que nao empilham (ferramentas, armaduras, armas, elytra...).'
+  Item bloqueado: '&cEsse item nao pode ser emprestado neste servidor.'
+  Voce mesmo: '&cVoce nao pode emprestar para voce mesmo.'
+  Alvo sem permissao: '&f{jogador} &cnao pode pegar itens emprestados.'
+  Tempo invalido: '&cTempo invalido. Exemplos: &f30m&c, &f2h&c, &f1d12h&c.'
+  Tempo curto: '&cO tempo minimo de um emprestimo e &f{minimo}&c.'
+  Tempo longo: '&cO tempo maximo de um emprestimo e &f{maximo}&c.'
+  Valor invalido: '&cValor invalido. Exemplos: &f500&c, &f1.5k&c, &f2m&c.'
+  Valor minimo: '&cO aluguel minimo e &f{minimo}&c.'
+  Valor maximo: '&cO aluguel maximo e &f{maximo}&c.'
+  Sem aluguel: '&cA cobranca de aluguel esta desligada neste servidor: empreste de graca (sem valor).'
+  Sem permissao de aluguel: '&cVoce nao pode cobrar aluguel: empreste de graca (sem valor).'
+  Limite: '&cVoce ja tem o maximo de emprestimos ao mesmo tempo (&f{limite}&c).'
+  Limite do outro: '&f{jogador} &cja esta com o maximo de itens emprestados (&f{limite}&c).'
+  Pedidos demais: '&cVoce ja tem &f{limite} &cpedidos esperando resposta. Espere ou cancele um.'
+  Outro mundo: '&f{jogador} &cprecisa estar no mesmo mundo que voce.'
+  Longe: '&f{jogador} &cesta longe demais (maximo &f{distancia} &cblocos).'
+  Enviado: '&aPedido enviado para &f{tomador}&a: &f{item} &apor &f{tempo}&a, aluguel &f{valor}&a. Ele tem &f{restante} &apara responder.'
+  Recebido: |-
+    &8&m----------------------------------------
+    &f{dono} &7quer te emprestar &f{item}
+    &7Tempo: &f{tempo} &8| &7Aluguel: &f{valor}
+    &7Responda em &f{restante}&7: &f/emprestar aceitar {dono} &7ou &f/emprestar recusar {dono}
+  Linha dos botoes: '  '
+  Botao aceitar: '&a&l[VER E ACEITAR]'
+  Botao recusar: '&c&l[RECUSAR]'
+  Dica aceitar: '&7Abre o pedido com o item para conferir'
+  Dica recusar: '&7Recusa: o item volta para {dono}'
+  Titulo: "&eEmprestimo\n&f{dono} &7quer te emprestar um item"
+
+Aceitar:
+  Nenhum: '&cVoce nao tem pedidos de emprestimo esperando resposta.'
+  Nenhum de: '&cVoce nao tem pedido de emprestimo de &f{jogador}&c.'
+  Expirado: '&cEsse pedido ja expirou: o item voltou para o dono.'
+  Limite: '&cVoce ja esta com o maximo de itens emprestados (&f{limite}&c). Devolva um antes.'
+  Item invalido: '&cO item desse pedido nao existe nesta versao do servidor: o pedido foi cancelado.'
+  Sem espaco: '&cLibere um espaco no inventario para receber o item.'
+  Sem dinheiro: '&cVoce precisa de &f{valor} &cpara pagar o aluguel.'
+  Falha na cobranca: '&cNao foi possivel concluir a cobranca do aluguel. Seu dinheiro foi devolvido.'
+  Aceito: '&aVoce pegou &f{item} &aemprestado de &f{dono} &ate &f{data}&a. Ele nao sai do seu inventario e volta sozinho para o dono no fim.'
+  Aceito para o dono: '&f{tomador} &aaceitou: &f{item} &aesta com ele ate &f{data}&a.'
+  Aceito e pago: '&f{tomador} &aaceitou e pagou o aluguel: voce recebeu &f{liquido}&a. &f{item} &avolta em &f{data}&a.'
+
+Cancelar:
+  Nenhum: '&cVoce nao tem pedido de emprestimo esperando resposta.'
+
+Devolver:
+  Nenhum: '&cVoce nao esta com nenhum item emprestado.'
+  Desligado: '&cNeste servidor o item so volta ao dono no fim do tempo.'
+
+Recolher:
+  Nenhum: '&cVoce nao tem item emprestado com ninguem.'
+  Desligado: '&cNeste servidor o item so volta no fim do tempo combinado.'
+  So sem aluguel: '&cEsse emprestimo foi alugado: o item so volta no fim do tempo combinado.'
+  Sem dinheiro: '&cPara pedir de volta antes voce precisa devolver &f{reembolso} &cde aluguel.'
+
+# Fim do emprestimo, por motivo. Uma mensagem para quem pegou e outra para o dono.
+Fim:
+  Titulo para quem pegou: "&cEmprestimo acabou\n&f{item} &7voltou para {dono}"
+  Para quem pegou:
+    TEMPO: '&eO tempo acabou: &f{item} &evoltou para &f{dono}&e.'
+    DEVOLVIDO: '&aVoce devolveu &f{item} &apara &f{dono}&a.'
+    RECOLHIDO: '&e{dono} &epediu &f{item} &ede volta. &7Aluguel devolvido: &f{reembolso}'
+    STAFF: '&eA staff encerrou o emprestimo de &f{item}&e: ele voltou para &f{dono}&e.'
+    RECUSADO: '&7Voce recusou o pedido de &f{dono}&7.'
+    CANCELADO: '&7&f{dono} &7cancelou o pedido de emprestimo de &f{item}&7.'
+    PEDIDO_EXPIRADO: '&7O pedido de &f{dono} &7expirou.'
+    MORTE: '&eVoce morreu: &f{item} &evoltou para &f{dono}&e.'
+    SUMIU: '&c&f{item} &csaiu do seu inventario: o emprestimo acabou e ele voltou para &f{dono}&c.'
+    SEGURANCA: '&c&f{item} &cfoi achado fora do seu inventario: o emprestimo acabou e ele voltou para &f{dono}&c.'
+    CONSUMIDO: '&7Voce usou &f{item}&7: o emprestimo acabou.'
+    QUEBROU: '&c&f{item} &cquebrou: o emprestimo acabou.'
+  Para o dono:
+    TEMPO: '&eO emprestimo de &f{item} &epara &f{tomador} &eacabou.'
+    DEVOLVIDO: '&a&f{tomador} &adevolveu &f{item} &aantes do tempo.'
+    RECOLHIDO: '&aVoce pediu &f{item} &ade volta de &f{tomador}&a.'
+    STAFF: '&eA staff encerrou o emprestimo de &f{item} &epara &f{tomador}&e.'
+    RECUSADO: '&c&f{tomador} &crecusou o pedido de &f{item}&c.'
+    CANCELADO: '&7Pedido de &f{item} &7para &f{tomador} &7cancelado.'
+    PEDIDO_EXPIRADO: '&7&f{tomador} &7nao respondeu o pedido de &f{item} &7a tempo.'
+    MORTE: '&e&f{tomador} &emorreu: o emprestimo de &f{item} &eacabou.'
+    SUMIU: '&eO emprestimo de &f{item} &epara &f{tomador} &eacabou: o item saiu do inventario dele.'
+    SEGURANCA: '&eO emprestimo de &f{item} &epara &f{tomador} &eacabou: o item foi achado fora do inventario dele.'
+    CONSUMIDO: '&c&f{tomador} &cusou &f{item}&c: ele nao volta.'
+    QUEBROU: '&c&f{item} &cquebrou com &f{tomador}&c: ele nao volta.'
+
+Devolucao:
+  No inventario: '&a&f{item} &avoltou para o seu inventario.'
+  No correio: '&a&f{item} &avoltou para o seu correio: &f/correio&a.'
+  No menu: '&a&f{item} &aesta esperando voce em &f/emprestar coletar&a.'
+
+Coletar:
+  Coletado: '&aVoce coletou &f{item}&a.'
+  Vazio: '&7Voce nao tem itens para coletar.'
+  Ja coletado: '&cEsse item ja foi coletado.'
+  Item invalido: '&cEsse item e de outra versao do servidor e nao pode ser entregue aqui. Fale com a staff.'
+  Falhou: '&cNao foi possivel coletar agora. Tente de novo.'
+
+Aviso:
+  Acabando: '&e&f{item} &evolta para &f{dono} &eem &f{restante}&e.'
+
+# Quando alguem tenta tirar o item emprestado do inventario.
+Bloqueio:
+  Guardar: '&cItem emprestado nao pode ser guardado nem colocado em outra tela.'
+  Jogar: '&cItem emprestado nao pode ser jogado no chao.'
+  Criar: '&cItem emprestado nao pode ser usado em receitas.'
+  Criativo: '&cNo modo criativo o item emprestado nao pode ser mexido.'
+  Colocar: '&cItem emprestado nao pode ser colocado no mundo.'
+  Entidade: '&cItem emprestado nao pode ser entregue a entidades.'
+  Bloco: '&cItem emprestado nao pode ser colocado nesse bloco.'
+  Arremessar: '&cItem emprestado nao pode ser arremessado.'
+  Consumir: '&cItem emprestado nao pode ser consumido.'
+  Comando na mao: '&cVoce nao pode usar esse comando com um item emprestado na mao.'
+  Comando no inventario: '&cVoce nao pode usar esse comando enquanto estiver com um item emprestado.'
+
+Seguranca:
+  Removido: '&cVoce estava com &f{item}&c, emprestado a outra pessoa: ele foi devolvido.'
+  Voltou: '&e&f{item} &evoltou para o seu inventario.'
+  Alerta staff: '&c[Staff] &fCopia repetida de &e{item} &f(emprestimo &e{id}&f, de {dono} para {tomador}) removida: {onde}.'
+
+Morte:
+  Guardado: '&eSeus itens emprestados voltam quando voce renascer.'
+  Voltou: '&a&f{item} &avoltou para o seu inventario.'
+  Sem espaco: '&c{quantidade} item(ns) emprestado(s) nao couberam: libere espaco, eles voltam em instantes.'
+  Devolvido: '&eSeus itens emprestados voltaram para os donos.'
+
+Entrar:
+  Pedidos: '&eVoce tem &f{quantidade} &epedido(s) de emprestimo: &f/emprestar'
+  Coletar: '&eVoce tem &f{quantidade} &eitem(ns) para coletar: &f/emprestar coletar'
+
+Novo:
+  Digite o jogador: '&eDigite no chat o nick de quem vai receber.'
+  Digite o tempo: '&eDigite no chat o tempo (ex.: &f30m&e, &f2h&e, &f1d&e). Entre &f{minimo} &ee &f{maximo}&e.'
+  Digite o valor: '&eDigite no chat o valor do aluguel (&f0 &e= de graca).'
+  Sem jogador: '&cEscolha para quem emprestar.'
+  Item mudou: '&cO item da sua mao mudou: abra o menu de novo.'
+
+Confirmar:
+  Cancelar: '&7Cancelar o pedido de &f{item} &7para &f{tomador}'
+  Devolver: '&7Devolver &f{item} &7para &f{dono} &7agora'
+  Recolher: '&7Pedir &f{item} &7de volta de &f{tomador}'
+  Recolher com reembolso: '&7Pedir &f{item} &7de volta (voce devolve &f{reembolso}&7)'
+  Encerrar: '&7Encerrar o emprestimo &f{id} &7(o item volta para &f{dono}&7)'
+
+Historico:
+  Falhou: '&cNao foi possivel ler o historico agora.'
+
+Entrada:
+  Como cancelar: '&7Digite &fcancelar &7para voltar.'
+  Tempo esgotado: '&cTempo esgotado.'
+  Cancelado: '&7Cancelado.'
+
+Admin:
+  Recarregado: '&aStarEmprestar recarregado.'
+  Uso: '&cUse: &f{uso}'
+  Nao encontrado: '&cEmprestimo aberto nao encontrado: &f{id}&c.'
+  Jogador desconhecido: '&cJogador desconhecido: &f{jogador}&c.'
+  Encerrado: '&aEmprestimo &f{id} &aencerrado: o item volta para &f{dono}&a.'
+  Sem reembolso: '&eO dono nao tinha saldo para devolver o aluguel proporcional de &f{id}&e: sem reembolso.'
+  Info: |-
+    &8&m----------------------------------------
+    &eEmprestimo &f{id} &8- &7{estado}
+    &7Item: &f{item}
+    &7Dono: &f{dono} &8| &7Com: &f{tomador}
+    &7Tempo: &f{tempo} &8| &7Aluguel: &f{valor}
+    &7Criado: &f{criado} &8| &7Fim: &f{data} &8(&f{restante}&8)
+    &7Devolver: &f/emprestaradmin devolver {id}
+  Verificar cabecalho: '&e{jogador}&7: &f{comigo} &7item(ns) emprestado(s) com ele, &f{emprestados} &7emprestimo(s) dele.'
+  Verificar com o item: '&a + &f{item} &7de &f{dono} &7(&f{id}&7) ate &f{data}'
+  Verificar sem o item: '&c + &f{item} &7de &f{dono} &7(&f{id}&7) &cNAO esta no inventario agora'
+  Verificar emprestado: '&7 > &f{item} &7para &f{tomador} &7(&f{id}&7, {estado}) &f{restante}'
+
+Ajuda:
+  Cabecalho: '&8&m------&r &#F2B33D&lStarEmprestar &8&m------'
+  Formato: '&f/{comando} &8- &7{descricao}'
+  Rodape: '&7Tempo: &f30m&7, &f2h&7, &f1d12h&7. Valor: &f500&7, &f1.5k&7 (opcional = de graca).'
+  emprestar: 'empresta o item da mao (com aluguel opcional)'
+  menu: 'abre o menu de emprestimos'
+  novo: 'empresta o item da mao pelo menu'
+  aceitar: 'abre o pedido recebido para aceitar'
+  recusar: 'recusa o pedido recebido'
+  cancelar: 'cancela um pedido que voce fez'
+  lista: 'seus itens emprestados'
+  comigo: 'itens emprestados com voce'
+  devolver: 'devolve antes do tempo o item emprestado da mao'
+  recolher: 'pede de volta antes do tempo (quando o servidor deixa)'
+  coletar: 'itens que voltaram para voce'
+  historico: 'seu historico de emprestimos'
+  ajuda: 'esta ajuda'
+
+Ajuda de admin:
+  Cabecalho: '&8&m------&r &#F2B33D&lStarEmprestar &7(staff) &8&m------'
+  painel: 'abre o painel da staff'
+  ativos: 'todos os emprestimos e pedidos abertos'
+  ver: 'emprestimos abertos de um jogador'
+  historico: 'historico geral ou de um jogador'
+  info: 'detalhes de um emprestimo'
+  devolver: 'encerra um emprestimo/pedido (o item volta ao dono)'
+  verificar: 'confere agora o inventario de um jogador'
+  recarregar: 'recarrega config, mensagens e menus'
+  ajuda: 'esta ajuda'
+
+Etiquetas:
+  Dia: 'd'
+  Hora: 'h'
+  Minuto: 'min'
+  Segundo: 's'
+  Gratis: 'gratis'
+  Ninguem: 'ninguem'
+  Todos: 'todos'
+  Sem limite: 'sem limite'
+  Sim: '&asim'
+  Nao: '&cnao'
+  Estados:
+    PEDIDO: '&eesperando resposta'
+    ATIVO: '&aemprestado'
+    ENCERRADO: '&7encerrado'
+  Motivos:
+    TEMPO: 'tempo acabou'
+    DEVOLVIDO: 'devolvido antes'
+    RECOLHIDO: 'pedido de volta pelo dono'
+    STAFF: 'encerrado pela staff'
+    RECUSADO: 'recusado'
+    CANCELADO: 'cancelado'
+    PEDIDO_EXPIRADO: 'pedido expirou'
+    MORTE: 'morte'
+    SUMIU: 'saiu do inventario'
+    SEGURANCA: 'achado fora do lugar'
+    CONSUMIDO: 'consumido'
+    QUEBROU: 'quebrou'
+  Registros:
+    PEDIDO: 'Pedido'
+    ACEITO: 'Aceito'
+    RECUSADO: 'Recusado'
+    CANCELADO: 'Cancelado'
+    PEDIDO_EXPIRADO: 'Pedido expirou'
+    FIM: 'Fim do emprestimo'
+    ALUGUEL: 'Aluguel pago'
+    REEMBOLSO: 'Reembolso'
+    COLETADO: 'Coletado'
+    CORREIO: 'Enviado ao correio'
+    BLOQUEIO: 'Tentativa barrada'
+    REMOVIDO: 'Copia removida'
+    STAFF: 'Acao da staff'
