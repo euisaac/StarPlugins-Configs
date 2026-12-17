@@ -1,0 +1,220 @@
+# ==========================================================================
+#  StarLuckyWars - pools de resultado do Lucky Block
+#
+#  Cada Lucky Block marcado na arena (/lw arena luckyblock marcar [pool]) usa
+#  uma pool destas; sem pool escolhida, cai na "Pool padrao" do config.yml.
+#
+#  O sorteio e por PESO dentro da pool (like a loteria: quanto maior o Peso,
+#  mais chance de sair) e roda 100% ANTES de qualquer som/particula -- a
+#  quebra do bloco so mostra visualmente o que ja foi decidido.
+#
+#  Chance (0-100) e uma segunda checagem, depois do sorteio por peso: se a
+#  linha sorteada falhar nela, o jogo tenta sortear outra vez (ate 20x) antes
+#  de desistir e devolver qualquer uma. Deixe 100 se nao quiser essa camada.
+#
+#  Campos por Tipo:
+#    ITEM          Item (formato 'MATERIAL : quantidade : opcoes', igual aos
+#                  kits) + ItemsAdder (id opcional 'namespace:id' -- se
+#                  existir e o ItemsAdder estiver instalado, ele substitui o
+#                  Item vanilla) + Quantidade / Quantidade maxima (sorteia
+#                  entre as duas quando forem diferentes).
+#    ESTRUTURA     Blocos: lista 'dx;dy;dz;MATERIAL', relativos ao bloco
+#                  quebrado (dx/dy/dz podem ser negativos).
+#    ENTIDADE      Entidade (nome do EntityType), Vida, Hostil (true = ataca
+#                  o time inimigo; false = amigavel/de suporte, nao ataca o
+#                  proprio dono) e Nome (nome customizado, opcional).
+#    EFEITO_POCAO  Efeito ('EFEITO:nivel', igual ao formato dos kits) e
+#                  Segundos de duracao.
+#    TROLL         Combina Teletransportar (true/false), Efeitos (lista de
+#                  'EFEITO:nivel'), e opcionalmente Entidade/Vida/Hostil para
+#                  soltar um mob hostil forte em cima do jogador.
+#
+#  Mensagem (qualquer tipo) e enviada ao jogador que quebrou o bloco.
+# ==========================================================================
+
+Pools:
+
+  padrao:
+    Resultados:
+
+      espada_encantada:
+        Tipo: ITEM
+        Peso: 25
+        Chance: 100
+        Item: 'DIAMOND_SWORD : 1 : enchant=SHARPNESS:1 : name=&bEspada da Sorte'
+        ItemsAdder: ''
+        Mensagem: '&bVoce ganhou uma Espada da Sorte!'
+
+      blocos_de_construcao:
+        Tipo: ITEM
+        Peso: 20
+        Chance: 100
+        Item: 'OAK_PLANKS : 32'
+        Quantidade: 32
+        Quantidade maxima: 64
+        Mensagem: '&aVoce ganhou blocos de construcao!'
+
+      po_de_perola:
+        Tipo: ITEM
+        Peso: 15
+        Chance: 100
+        Item: 'ENDER_PEARL : 1'
+        Mensagem: '&dVoce ganhou uma perola do fim!'
+
+      casa_de_emergencia:
+        Tipo: ESTRUTURA
+        Peso: 12
+        Chance: 100
+        Blocos:
+          - '0;0;0;OAK_PLANKS'
+          - '1;0;0;OAK_PLANKS'
+          - '0;0;1;OAK_PLANKS'
+          - '1;0;1;OAK_PLANKS'
+          - '0;1;0;GLASS'
+          - '1;1;0;GLASS'
+          - '0;1;1;GLASS'
+          - '1;1;1;GLASS'
+          - '0;2;0;OAK_PLANKS'
+          - '1;2;0;OAK_PLANKS'
+          - '0;2;1;OAK_PLANKS'
+          - '1;2;1;OAK_PLANKS'
+        Mensagem: '&aVoce ganhou uma casinha de emergencia!'
+
+      torre_de_fuga:
+        Tipo: ESTRUTURA
+        Peso: 8
+        Chance: 100
+        Blocos:
+          - '0;0;0;COBBLESTONE'
+          - '0;1;0;COBBLESTONE'
+          - '0;2;0;COBBLESTONE'
+          - '0;3;0;COBBLESTONE'
+        Mensagem: '&7Uma torre de fuga surgiu do chao!'
+
+      zumbi_da_sorte:
+        Tipo: ENTIDADE
+        Peso: 12
+        Chance: 100
+        Entidade: ZOMBIE
+        Vida: 30
+        Hostil: true
+        Nome: '&4Zumbi da Sorte'
+        Mensagem: '&cUm Zumbi da Sorte apareceu para te atacar!'
+
+      lobo_amigo:
+        Tipo: ENTIDADE
+        Peso: 6
+        Chance: 100
+        Entidade: WOLF
+        Vida: 20
+        Hostil: false
+        Nome: '&fLobo da Sorte'
+        Mensagem: '&aUm lobo amigavel apareceu para te ajudar!'
+
+      forca_repentina:
+        Tipo: EFEITO_POCAO
+        Peso: 10
+        Chance: 100
+        Efeito: 'STRENGTH:1'
+        Segundos: 30
+        Mensagem: '&6Forca repentina!'
+
+      velocidade:
+        Tipo: EFEITO_POCAO
+        Peso: 10
+        Chance: 100
+        Efeito: 'SPEED:2'
+        Segundos: 20
+        Mensagem: '&bVelocidade!'
+
+      armadilha_completa:
+        Tipo: TROLL
+        Peso: 10
+        Chance: 100
+        Teletransportar: true
+        Efeitos:
+          - 'BLINDNESS:1'
+          - 'POISON:1'
+        Entidade: WITHER_SKELETON
+        Vida: 40
+        Hostil: true
+        Segundos: 8
+        Mensagem: '&cVoce foi enganado pela sorte...'
+
+      lentidao_repentina:
+        Tipo: TROLL
+        Peso: 8
+        Chance: 100
+        Teletransportar: false
+        Efeitos:
+          - 'SLOWNESS:2'
+          - 'WEAKNESS:1'
+        Segundos: 12
+        Mensagem: '&7Que sorte ruim... voce ficou mais fraco.'
+
+  centro:
+    # Pool mais rara/melhor: marque com /lw arena luckyblock marcar centro nos
+    # Lucky Blocks perto do centro do mapa.
+    Resultados:
+
+      armadura_de_diamante:
+        Tipo: ITEM
+        Peso: 15
+        Chance: 100
+        Item: 'DIAMOND_CHESTPLATE : 1 : inquebravel'
+        Mensagem: '&bPeitoral de diamante!'
+
+      espada_afiada:
+        Tipo: ITEM
+        Peso: 15
+        Chance: 100
+        Item: 'DIAMOND_SWORD : 1 : enchant=SHARPNESS:3 : enchant=DURABILITY:2 : name=&bLamina da Sorte'
+        Mensagem: '&bLamina da Sorte!'
+
+      fortaleza:
+        Tipo: ESTRUTURA
+        Peso: 10
+        Chance: 100
+        Blocos:
+          - '0;0;0;OBSIDIAN'
+          - '1;0;0;OBSIDIAN'
+          - '0;0;1;OBSIDIAN'
+          - '1;0;1;OBSIDIAN'
+          - '0;1;0;OBSIDIAN'
+          - '1;1;0;OBSIDIAN'
+          - '0;1;1;OBSIDIAN'
+          - '1;1;1;OBSIDIAN'
+        Mensagem: '&5Uma fortaleza de obsidiana surgiu!'
+
+      chefe_da_sorte:
+        Tipo: ENTIDADE
+        Peso: 10
+        Chance: 100
+        Entidade: WITHER_SKELETON
+        Vida: 80
+        Hostil: true
+        Nome: '&4&lChefe da Sorte'
+        Mensagem: '&4&lUm chefe apareceu! Cuidado!'
+
+      resistencia_total:
+        Tipo: EFEITO_POCAO
+        Peso: 8
+        Chance: 100
+        Efeito: 'RESISTANCE:2'
+        Segundos: 25
+        Mensagem: '&6Resistencia total!'
+
+      caos_total:
+        Tipo: TROLL
+        Peso: 6
+        Chance: 100
+        Teletransportar: true
+        Efeitos:
+          - 'BLINDNESS:2'
+          - 'POISON:2'
+          - 'SLOWNESS:2'
+        Entidade: WITHER_SKELETON
+        Vida: 60
+        Hostil: true
+        Segundos: 10
+        Mensagem: '&4&lCAOS TOTAL! A sorte nao estava do seu lado...'
