@@ -20,7 +20,7 @@
 #   {sequencia} {posicao} {colocacao}
 # ==========================================================================
 
-Versao do modelo: 1
+Versao do modelo: 2
 
 Prefixo: '&c&lGUERRA &8- &7'
 
@@ -237,7 +237,7 @@ Admin:
   Uso desbanirclan: '&cUse: /starguerra desbanirclan <tag>'
   Uso add: '&cUse: /starguerra add <jogador>'
   Uso puxar: '&cUse: /starguerra puxar <jogador>'
-  Uso setlocal: '&cUse: /starguerra setlocal <tipo> <Entrada|Espera|Camarote|Saida|Deathmatch|Time_1|Time_2|Borda_centro>'
+  Uso setlocal: '&cUse: /starguerra setlocal <tipo> <Entrada|Espera|Camarote|Saida|Deathmatch|Time_1|Time_2|Borda_centro|Protecao_1|Protecao_2>'
   Local inexistente: '&cO local &f{local} &cnao existe. Locais: &f{locais}'
   Local definido: '&aLocal &f{local} &ade &f{tipo} &adefinido onde voce esta.'
   Uso setkit: '&cUse: /starguerra setkit <tipo> &7(salva o seu inventario e armadura atuais como kit)'
@@ -246,6 +246,37 @@ Admin:
   Tipo ja existe: '&cJa existe um tipo chamado &f{tipo}&c.'
   Modelo inexistente: '&cO modelo &f{modelo} &cnao existe. Modelos: &f{modelos}'
   Tipo criado: '&aTipo &f{tipo} &acriado a partir de &f{modelo}&a. Edite guerras/{tipo}.yml e defina os locais.'
+  Uso protecao: '&cUse: /starguerra protecao <tipo> &7(mostra o que a arena protege hoje)'
+  Protecao ligada: '&aProtecao da arena de &f{tipo} &aligada. Nada de WorldGuard: o proprio plugin cuida. Veja com &f/starguerra protecao {tipo}&a.'
+  Protecao atualizada: '&aArea de &f{tipo} &aatualizada. Confira com &f/starguerra protecao {tipo}&a.'
+  Protecao falta canto: '&eCanto salvo. Falta o outro: &f/starguerra setlocal {tipo} {canto}&e. A area so passa a valer com os dois.'
+  Protecao sem area: '&cnenhuma (defina os dois cantos)'
+  Protecao sempre: '&asempre'
+  Protecao so na guerra: '&eso durante a guerra'
+  Protecao relatorio:
+    - '&8&m----------------------------------------'
+    - '&c&lPROTECAO DA ARENA &7- &f{tipo}'
+    - '&7'
+    - '&fLigada: {estado} &7| &fVale: {quando}'
+    - '&fArea: &7{area}'
+    - '&fBlocos no chao: &7{blocos}'
+    - '&7'
+    - '&fQuem nao esta na guerra nao constroi: {de_fora}'
+    - '&fQuem nao esta na guerra nao entra: {entrar}'
+    - '&fExplosao nao quebra: {explosoes}'
+    - '&fFogo nao pega: {fogo}'
+    - '&fBalde bloqueado: {baldes}'
+    - '&fQuadro/suporte protegido: {quadros}'
+    - '&fMob nao mexe em bloco: {mobs}'
+    - '&fBau trancado: {baus}'
+    - '&8&m----------------------------------------'
+
+# Avisos da protecao de area (a arena protegida pelo proprio plugin, sem
+# plugin de regiao). Vazio nao envia nada.
+Protecao:
+  Nao pode mexer: '&cEsta e a arena da guerra: aqui voce nao mexe em nada.'
+  Nao pode entrar: '&cA arena da guerra e so para quem esta participando.'
+  Bau trancado: '&cEste bau e da arena.'
 
 Entrada:
   Valor da aposta: '&eDigite no chat o &fvalor &eda aposta em {clan}&e (de &f{minimo} &ea &f{maximo}&e). Aceita &f1.5k&e, &f2m&e.'
@@ -275,6 +306,7 @@ Ajuda:
     - '&e/starguerra banir <jogador> [tempo] [tipo] [motivo] &7| &edesbanir <jogador>'
     - '&e/starguerra banirclan <tag> [tempo] [tipo] [motivo] &7| &edesbanirclan <tag>'
     - '&e/starguerra setlocal <tipo> <local> &7| &esetkit <tipo> &7| &ecriar <nome> [modelo]'
+    - '&e/starguerra protecao <tipo> &7- protecao da arena (sem plugin de regiao)'
     - '&e/starguerra banimentos &7| &erecarregar'
 
 Informativo:

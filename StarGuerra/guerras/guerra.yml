@@ -9,8 +9,10 @@
 #   1. /starguerra setlocal guerra Entrada   (onde os inscritos aparecem)
 #   2. /starguerra setlocal guerra Saida     (para onde voltam no fim)
 #   3. opcionais: Espera, Camarote, Deathmatch, Borda_centro
-#   4. monte o inventario do kit e use /starguerra setkit guerra
-#   5. /starguerra iniciar guerra
+#   4. proteja a arena sem WorldGuard: Protecao_1 e Protecao_2 nas pontas
+#      dela e Protecao.Ativar: true (veja a secao Protecao la embaixo)
+#   5. monte o inventario do kit e use /starguerra setkit guerra
+#   6. /starguerra iniciar guerra
 #
 #  Locais sao mundo;x;y;z;yaw;pitch (o setlocal preenche sozinho).
 # ==========================================================================
@@ -71,6 +73,11 @@ Locais:
   Camarote: ''
   Saida: ''
   Deathmatch: ''
+  # Os dois cantos da area protegida (veja a secao Protecao). Marque com
+  # /starguerra setlocal <tipo> Protecao_1 e Protecao_2, um em cada ponta
+  # da arena; a altura vai do fundo ao ceu, a menos que voce mude.
+  Protecao 1: ''
+  Protecao 2: ''
 
 Kit:
   # true troca o inventario pelo kit (o original volta no fim). Monte o kit
@@ -108,6 +115,64 @@ Bloqueios:
   # Vazio usa a lista do config.yml. '*' = todos menos os permitidos.
   Comandos: []
   Comandos permitidos: []
+
+# ==========================================================================
+#  PROTECAO DA ARENA -- sem WorldGuard, sem plugin de regiao nenhum.
+#
+#  Os Bloqueios acima valem por ESTADO ("este jogador esta na guerra"): quem
+#  esta participando nao quebra nem constroi em lugar nenhum. O que eles nao
+#  alcancam e justamente quem NAO esta na guerra, a explosao, o fogo e a lava.
+#  Esta secao vale por LUGAR: tudo que acontecer dentro da area.
+#
+#  Para ligar: marque os dois cantos com
+#    /starguerra setlocal <tipo> Protecao_1
+#    /starguerra setlocal <tipo> Protecao_2
+#  e confira com /starguerra protecao <tipo>.
+#
+#  Quem tem starguerra.bypass passa por cima de tudo isto -- e assim que voce
+#  monta e arruma a arena sem precisar desligar nada.
+#
+#  true = bloqueado.
+# ==========================================================================
+Protecao:
+  Ativar: false
+  # false = a area so fica protegida enquanto a guerra deste tipo acontece
+  # (entre um evento e outro a arena volta a ser um lugar comum).
+  Sempre: true
+  # MUNDO = do fundo do mundo ate o ceu (o normal numa arena).
+  # SELECAO = so entre o Y dos dois cantos.
+  Altura: MUNDO
+  # Folga em blocos ao redor dos cantos, para nao precisar marcar milimetrado.
+  Margem: 0
+  # Usado so quando nao ha dois cantos: um quadrado deste raio ao redor da
+  # Entrada. 0 = desligado.
+  Raio: 0
+  # Vale so para quem nao esta na guerra nem no camarote.
+  De fora:
+    Quebrar blocos: true
+    Colocar blocos: true
+    # Portas, alavancas, botoes, placas de pressao, baus.
+    Interagir: true
+    # Impede o jogador de fora de ANDAR para dentro da area (nao mexe em
+    # teleporte: o proprio plugin usa teleporte para levar os inscritos).
+    Entrar: false
+  # Daqui para baixo vale para todo mundo, participante incluido.
+  # TNT, creeper, carga de fogo: a explosao continua existindo e machucando,
+  # so nao leva os blocos da arena.
+  Explosoes: true
+  # Fogo acendendo e alastrando dentro da area.
+  Fogo: true
+  # Balde de agua e de lava (o MLG de agua tambem para).
+  Baldes: true
+  # Agua e lava derramadas do lado de fora escorrendo para dentro. Liquido que
+  # ja nasce dentro da arena (cachoeira, fosso) continua correndo normal.
+  Liquidos de fora: true
+  # Quadros, placas penduradas e suportes de armadura da decoracao.
+  Quadros e suportes: true
+  # Enderman levando bloco, ovelha comendo grama, areia caindo.
+  Mobs mudando blocos: true
+  # true tranca os baus da arena ate para quem esta na guerra.
+  Abrir baus: false
 
 # Membros do mesmo clan se machucam?
 Fogo amigo: false
