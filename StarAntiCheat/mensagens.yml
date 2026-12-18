@@ -120,9 +120,13 @@ Comando:
     &c/anticheat gravacao <jogador> &8- &7salva a caixa-preta
     &c/anticheat escada <jogador> [zerar] &8- &7degrau na escada de punicao
     &c/anticheat prisao <definir|prender|soltar> &8- &7prisao do anti-cheat
+    &c/anticheat falso <jogador> [verificacao] [tipo] &8- &7marca um alarme falso
     &c/anticheat verificacoes &8- &7lista tudo que esta ligado
     &c/anticheat recarregar &8- &7recarrega os arquivos
     &8&m----------------------------------------
+
+  # Vai junto da ajuda quando o texto acima e de antes do comando existir.
+  Ajuda do falso: '&c/anticheat falso <jogador> [verificacao] [tipo] &8- &7marca um alarme falso'
 
   Info:
     Cabecalho: '&8&m--------- &c{jogador} &8&m---------'
@@ -140,6 +144,21 @@ Comando:
     Linha: '&8[{categoria}] &f{verificacao} &8: {tipos}'
     Tipo ligado: '&a{tipo}'
     Tipo desligado: '&7{tipo}'
+    Tipo suspenso: '&e{tipo}&8({minutos}m)'
+    Suspensas: '&eEm amarelo&7: acusou gente demais e por enquanto so avisa. &f/anticheat recarregar &7volta ao normal.'
+    Observacao: '&eModo observacao ligado&7: o anti-cheat so avisa a staff, nada e punido nem desfeito.'
+
+# /anticheat falso e a protecao contra alarme falso em massa (config.yml).
+Falso:
+  Uso: '&cUse: /anticheat falso <jogador> [verificacao] [tipo]'
+  Sem sessao: '&cNao ha sessao recente de &f{jogador}&c: ele precisa estar online ou ter saido ha pouco.'
+  Sem deteccao: '&cNenhuma deteccao recente de &f{jogador}&c. Informe a verificacao: &f/anticheat falso {jogador} <verificacao> [tipo]'
+  Verificacao desconhecida: '&cNao conheco a verificacao &f{verificacao}&c.'
+  Marcado: '&aAlarme falso anotado: &f{verificacao} &adeixa de punir &f{jogador} &apor &f{minutos} &aminutos. Relato salvo em &f{arquivo}&a.'
+  Degrau devolvido: '&aO ultimo degrau de &f{jogador} &ana escada de punicao foi devolvido.'
+  Staff: '&8[&cAC&8] &f{staff} &7marcou &c{verificacao} &7de &f{jogador} &7como alarme falso.'
+  Suspensa: '&8[&cAC&8] &e{verificacao} &7acusou &f{quantidade} &7jogadores diferentes em pouco tempo: por &f{minutos} &7minutos ela so avisa, sem punir nem desfazer a acao. Confira os alertas; &f/anticheat recarregar &7volta ao normal.'
+  Suspensa pela staff: '&8[&cAC&8] &e{verificacao} &7foi marcada como alarme falso para &f{quantidade} &7jogadores: por &f{minutos} &7minutos ela so avisa, sem punir nem desfazer a acao.'
 
 Menu:
   Voltar: '&cVoltar'

@@ -27,6 +27,11 @@ Geral:
   # Respeita a permissao staranticheat.bypass.
   Respeitar permissao de bypass: true
 
+  # Modo observacao: o anti-cheat so AVISA a staff. Ninguem e punido, puxado
+  # de volta nem tem golpe ou bloco cancelado. Bom para os primeiros dias num
+  # servidor novo, ou para conferir uma atualizacao antes de confiar nela.
+  Modo observacao: false
+
 # Mundos onde o plugin nao roda (minigames, criativo, lobby...).
 Mundos ignorados:
   - mundo_criativo
@@ -339,3 +344,23 @@ Menu:
 Painel:
   Ativado: true
   Site: 'https://starplugins.com.br'
+
+# ---------------------------------------------------------------------
+# Protecao contra alarme falso em massa. Trapaceiro e minoria: quando a
+# MESMA verificacao acusa varios jogadores diferentes em poucos minutos,
+# o mais provavel e que ela esteja errada (atualizacao do jogo, um plugin
+# novo que mexe no movimento, um mapa diferente). Nessa hora ela passa a
+# so avisar -- sem punir nem desfazer a acao -- e a staff e chamada.
+# O /anticheat recarregar volta tudo ao normal na hora.
+# ---------------------------------------------------------------------
+Protecao contra falsos alertas:
+  Ativado: true
+  # Quantos jogadores DIFERENTES com violacao contada na mesma verificacao...
+  Jogadores diferentes: 5
+  # ...e que sejam pelo menos esta parte de quem esta online, em %.
+  Porcentagem dos online: 20
+  Janela em minutos: 10
+  Suspender por minutos: 30
+  # /anticheat falso <jogador>: por quanto tempo a verificacao marcada
+  # deixa de punir aquele jogador (ela continua avisando a staff).
+  Perdoar por minutos: 30

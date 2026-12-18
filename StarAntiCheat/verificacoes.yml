@@ -537,6 +537,9 @@ Verificacoes:
         Opcoes:
           Velocidade minima: 0.12
           Blocos por segundo: 6
+          # Clicando rapido (e com Velocidade) da para passar bem do limite
+          # acima sem trapaca. Vale o MAIOR dos dois.
+          Maximo por segundo: 13
       c:
         Punivel: false
         Buffer:
@@ -545,6 +548,31 @@ Verificacoes:
           Decaimento: 1.0
         Opcoes:
           Inclinacao minima: 20.0
+          # So conta bloco posto a menos disto dos pes, na horizontal.
+          Distancia maxima: 3.0
+      # D -- clicou num bloco que a mira nao atravessa (o cliente so deixa
+      # clicar no bloco que esta na linha do olhar).
+      # E -- varios cliques seguidos no mesmo ponto exato do bloco, com a mira
+      # passeando pela face.
+      # As duas nascem so avisando. Acompanhe os alertas por uns dias antes
+      # de trocar "Punivel" para true.
+      d:
+        Punivel: false
+        Buffer:
+          Maximo: 4.0
+          Multiplicador: 1.0
+          Decaimento: 0.5
+        Opcoes:
+          Folga em blocos: 0.3
+      e:
+        Punivel: false
+        Buffer:
+          Maximo: 2.0
+          Multiplicador: 1.0
+          Decaimento: 0.25
+        Opcoes:
+          Cliques seguidos: 5
+          Cliques seguidos em cliente antigo: 8
 
     tower:
       a:
@@ -565,6 +593,9 @@ Verificacoes:
           Decaimento: 0.5
         Opcoes:
           Blocos por segundo: 9
+          # O limite acima ficou baixo para quem clica rapido; o fastplace de
+          # verdade poe um bloco por tique (20 por segundo). Vale o MAIOR dos dois.
+          Maximo por segundo: 16
 
     fastbreak:
       a:
