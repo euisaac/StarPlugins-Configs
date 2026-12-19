@@ -351,7 +351,7 @@ Painel:
 # o mais provavel e que ela esteja errada (atualizacao do jogo, um plugin
 # novo que mexe no movimento, um mapa diferente). Nessa hora ela passa a
 # so avisar -- sem punir nem desfazer a acao -- e a staff e chamada.
-# O /anticheat recarregar volta tudo ao normal na hora.
+# O /anticheat recarregar volta ao normal na hora o que desarmou sozinho.
 # ---------------------------------------------------------------------
 Protecao contra falsos alertas:
   Ativado: true
@@ -361,6 +361,14 @@ Protecao contra falsos alertas:
   Porcentagem dos online: 20
   Janela em minutos: 10
   Suspender por minutos: 30
-  # /anticheat falso <jogador>: por quanto tempo a verificacao marcada
-  # deixa de punir aquele jogador (ela continua avisando a staff).
+  # Desarmou, voltou a punir e desarmou de novo em 24 horas: o prazo nao
+  # resolveu. Ela fica so avisando ate o servidor reiniciar.
+  Repeticao suspende ate reiniciar: true
+  # /anticheat falso <jogador>: a verificacao marcada deixa de punir aquele
+  # jogador (continua avisando a staff) ATE alguem desfazer, com
+  # /anticheat falso desfazer <jogador>. Marcada para dois jogadores, ela
+  # so avisa para todo mundo ate /anticheat falso liberar <verificacao>.
+  # Fica gravado no falsos.yml e vale depois de reiniciar.
+  Perdao sem prazo: true
+  # So vale com a opcao de cima em false.
   Perdoar por minutos: 30

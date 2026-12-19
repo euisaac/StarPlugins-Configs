@@ -144,21 +144,39 @@ Comando:
     Linha: '&8[{categoria}] &f{verificacao} &8: {tipos}'
     Tipo ligado: '&a{tipo}'
     Tipo desligado: '&7{tipo}'
-    Tipo suspenso: '&e{tipo}&8({minutos}m)'
-    Suspensas: '&eEm amarelo&7: acusou gente demais e por enquanto so avisa. &f/anticheat recarregar &7volta ao normal.'
+    Tipo so avisando: '&e{tipo}&8({prazo})'
+    Prazo em minutos: '{minutos}m'
+    Prazo ate reiniciar: 'ate reiniciar'
+    Prazo pela staff: 'staff'
+    So avisando: '&eEm amarelo&7: por enquanto so avisa, sem punir. Veja o motivo e como voltar em &f/anticheat falso lista&7.'
     Observacao: '&eModo observacao ligado&7: o anti-cheat so avisa a staff, nada e punido nem desfeito.'
 
 # /anticheat falso e a protecao contra alarme falso em massa (config.yml).
 Falso:
-  Uso: '&cUse: /anticheat falso <jogador> [verificacao] [tipo]'
+  Ajuda: |-
+    &c/anticheat falso <jogador> [verificacao] [tipo] &8- &7a verificacao nao pune mais esse jogador
+    &c/anticheat falso desfazer <jogador> &8- &7volta a punir esse jogador
+    &c/anticheat falso liberar <verificacao> [tipo] &8- &7volta a punir todo mundo nela
+    &c/anticheat falso lista &8- &7o que esta marcado e o que so avisa
   Sem sessao: '&cNao ha sessao recente de &f{jogador}&c: ele precisa estar online ou ter saido ha pouco.'
   Sem deteccao: '&cNenhuma deteccao recente de &f{jogador}&c. Informe a verificacao: &f/anticheat falso {jogador} <verificacao> [tipo]'
   Verificacao desconhecida: '&cNao conheco a verificacao &f{verificacao}&c.'
   Marcado: '&aAlarme falso anotado: &f{verificacao} &adeixa de punir &f{jogador} &apor &f{minutos} &aminutos. Relato salvo em &f{arquivo}&a.'
+  Marcado sem prazo: '&aAlarme falso anotado: &f{verificacao} &anao pune mais &f{jogador}&a, ate alguem usar &f/anticheat falso desfazer {jogador}&a. Relato salvo em &f{arquivo}&a.'
+  Desfeito: '&aPronto: &f{quantidade} &averificacao(oes) voltam a punir &f{jogador}&a.'
+  Nada a desfazer: '&cNao ha alarme falso marcado para &f{jogador}&c. Veja em &f/anticheat falso lista&c.'
+  Liberada: '&aPronto: &f{verificacao} &avolta a punir todo mundo.'
+  Nada a liberar: '&f{verificacao} &cja esta punindo normalmente.'
+  Lista vazia: '&7Nenhum alarme falso marcado e nenhuma verificacao so avisando.'
+  Lista de perdoados: '&7Nao punem mais estes jogadores &8(/anticheat falso desfazer <jogador>)&7:'
+  Lista perdoado: ' &8- &f{jogador}&8: &e{verificacoes}'
+  Lista de suspensas: '&7So avisam, para todo mundo &8(/anticheat falso liberar <verificacao> [tipo])&7:'
+  Lista suspensa: ' &8- &e{verificacao} &8({prazo})'
   Degrau devolvido: '&aO ultimo degrau de &f{jogador} &ana escada de punicao foi devolvido.'
   Staff: '&8[&cAC&8] &f{staff} &7marcou &c{verificacao} &7de &f{jogador} &7como alarme falso.'
   Suspensa: '&8[&cAC&8] &e{verificacao} &7acusou &f{quantidade} &7jogadores diferentes em pouco tempo: por &f{minutos} &7minutos ela so avisa, sem punir nem desfazer a acao. Confira os alertas; &f/anticheat recarregar &7volta ao normal.'
-  Suspensa pela staff: '&8[&cAC&8] &e{verificacao} &7foi marcada como alarme falso para &f{quantidade} &7jogadores: por &f{minutos} &7minutos ela so avisa, sem punir nem desfazer a acao.'
+  Suspensa ate reiniciar: '&8[&cAC&8] &e{verificacao} &7acusou &f{quantidade} &7jogadores diferentes de novo: agora ela so avisa ate o servidor reiniciar, sem punir nem desfazer a acao. &f/anticheat falso liberar &7volta antes disso.'
+  Suspensa sem prazo: '&8[&cAC&8] &e{verificacao} &7foi marcada como alarme falso para &f{quantidade} &7jogadores: ela passa a so avisar, para todo mundo, ate alguem usar &f/anticheat falso liberar&7.'
 
 Menu:
   Voltar: '&cVoltar'
