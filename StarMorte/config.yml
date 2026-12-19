@@ -8,6 +8,14 @@ Database:
   Pass: ''
   Debug: true
 
+# Explica no console (e no chat da staff) por que cada túmulo nasceu ou não.
+# Também dá para ligar sem editar nada: /starmorte debug
+# (o "Debug" de Database, acima, é só do banco de dados)
+debug-mode: false
+
+# Avisar o jogador quando o túmulo dele não é criado por uma regra deste arquivo
+avisar-sem-tumulo: true
+
 # Prefixo para mensagens
 prefix: "&c&lStarMorte&r "
 
@@ -26,12 +34,14 @@ economia: vault
 # "hologram.enabled: false" logo abaixo.
 hologram-plugin: StarHolograma
 
-# Mundos onde baús de morte não são gerados
+# Mundos onde baús de morte não são gerados. Para liberar todos, deixe assim:
+# blacklisted-worlds: []
 blacklisted-worlds:
   - "world_nether"
   - "world_the_end"
 
-# Permissões que impedem o sistema de baú de morte de funcionar para o jogador
+# Permissões que impedem o sistema de baú de morte de funcionar para o jogador.
+# Ser OP não conta, a não ser que a permissão seja de um plugin instalado.
 permission-blacklist:
   - "yessentials.keepinventory"
 
@@ -60,6 +70,7 @@ recover-cost: 50000.0
 # Mensagens configuráveis
 messages:
   death-message: "&cVocê morreu em &e%world%&c, &e%x%, %y%, %z%&c. Seu Tumulo foi criado! &7Use &f/tumulo &7para recuperar seus itens."
+  no-tomb-created: "&eSeu túmulo não foi criado: &f%motivo%&e."
   no-permission: "&cVocê não tem permissão para isso."
   no-money: "&cVocê não tem dinheiro suficiente. Custo: &e%cost%"
   teleport-confirm: "&aClique novamente para confirmar o teleporte. Custo: &e%cost%"
