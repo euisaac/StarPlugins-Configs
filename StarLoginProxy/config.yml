@@ -11,7 +11,7 @@
 #  Depois de editar: /starloginproxy reload
 # ==========================================================================
 
-Versao do modelo: 1
+Versao do modelo: 2
 
 # O mesmo MySQL dos servidores. Obrigatório: é por ele que proxy e servidores
 # enxergam as mesmas contas (e a chave que assina as mensagens da rede).
@@ -44,9 +44,15 @@ Originais:
   #   OFFLINE   o mesmo de quando era pirata (inventário e dados continuam)
   #   ORIGINAL  o UUID da Mojang
   UUID dos originais: 'OFFLINE'
-  # Nick que existe na Mojang e ainda não tem conta só entra pelo Minecraft
-  # original (ninguém registra o nick de um original antes dele).
-  Proteger nicks originais: false
+  # Nick que existe na Mojang e ainda NÃO tem conta:
+  #   NAO     entra como pirata e registra a senha; quem tem o original liga
+  #           depois com /original
+  #   TENTAR  a primeira entrada tenta o original e ele entra direto, sem
+  #           registro; o cliente pirata vê "Sessão inválida" uma vez e na
+  #           entrada seguinte registra normalmente
+  #   EXIGIR  só entra pelo Minecraft original (ninguém registra o nick de um
+  #           original antes dele)
+  Nick da Mojang sem conta: 'NAO'
   # Segundos esperando a Mojang responder.
   Tempo limite: 5
 

@@ -5,7 +5,7 @@
 #  rápidos), sem abrir o arquivo. Depois de editar à mão: /starlogin recarregar
 # ==========================================================================
 
-Versao do modelo: 1
+Versao do modelo: 2
 
 # Mostra no console o passo a passo de cada entrada (para investigar problema).
 Debug: false
@@ -113,9 +113,22 @@ Sessao:
   Minutos: 30
 
 Originais:
-  # Conta original (Minecraft comprado) entra sem senha. Precisa do proxy
-  # Velocity com o StarLogin: é ele que confere a conta com a Mojang.
+  # Conta original (Minecraft comprado) entra sem senha, e ninguém consegue
+  # usar o nick dela num cliente pirata.
   Ativar: true
+  # Confere a conta com a Mojang neste próprio servidor, sem proxy (o servidor
+  # continua com online-mode=false). Atrás de proxy isto se desliga sozinho:
+  # lá quem confere é o StarLogin do Velocity, ou o proxy em modo original.
+  Verificar neste servidor: true
+  # Nick que existe na Mojang e ainda NÃO tem conta aqui:
+  #   NAO     entra como pirata e registra a senha; quem tem o original liga
+  #           depois com /original (o jogo sugere logo após o registro)
+  #   TENTAR  a primeira entrada tenta o original e ele entra direto, sem
+  #           registro; o cliente pirata vê "Sessão inválida" uma vez e na
+  #           entrada seguinte registra normalmente
+  #   EXIGIR  só entra pelo Minecraft original (ninguém registra o nick de um
+  #           original antes dele)
+  Nick da Mojang sem conta: 'NAO'
   # Original novo nem passa pelo /registrar.
   Pular registro: true
   # Quem já chega autenticado pela Mojang entra sem senha, mesmo sem o
