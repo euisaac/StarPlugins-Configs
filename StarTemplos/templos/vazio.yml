@@ -1,0 +1,363 @@
+# Santuario do Vazio - ilhas de pedra do fim, obeliscos e um portal rachado.
+# Lendario: tres viradas de fase e muita coisa para desviar.
+# O formato completo, com todas as opcoes explicadas, esta no deserto.yml.
+
+Ativado: true
+Nome: '&5&lSantuário do Vazio'
+Raridade: LENDARIO
+Peso: 7
+Automatico: true
+Jogadores minimos: 3
+Desenho: VAZIO
+Variacoes: [1, 2, 3]
+Tema: VAZIO
+Paleta: {}
+Mundos: []
+Biomas: []
+Duracao: '60m'
+Tempo de saque: '5m'
+Icone:
+  Material: END_STONE_BRICKS|END_STONE
+Descricao:
+  - '&7Um pedaço de outro lugar, onde'
+  - '&7o chão não devia existir.'
+
+Ativacao:
+  Modo: ITEM
+  Itens: ['orbe_do_vazio']
+
+Ritual:
+  Tempo limite: '8m'
+  Ao falhar: AMALDICOAR
+  Etapas:
+    obeliscos:
+      Tipo: PILARES
+      Em ordem: true
+    constelacao:
+      Tipo: SEQUENCIA
+      Tamanho: 7
+      Erros: 2
+    fenda:
+      Tipo: ALMAS
+      Almas: 16
+      Maximo vivos: 6
+      Criaturas: ['errante:1', 'larva:2']
+
+Criaturas:
+  errante:
+    Tipo: ZOMBIE
+    Nome: '&5Errante do Vazio'
+    Vida: 30
+    Dano: 1.2
+    Equipamento:
+      Cabeca: 'LEATHER_HELMET; cor=#1B0B2E'
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#1B0B2E'
+      Calca: 'LEATHER_LEGGINGS; cor=#1B0B2E'
+      Mao: 'IRON_SWORD'
+    Poderes:
+      Particula: PORTAL
+      Piscar:
+        Intervalo: '7s'
+  larva:
+    Tipo: ENDERMITE|SILVERFISH
+    Nome: '&dLarva do Vazio'
+    Vida: 10
+    Velocidade: 1.2
+  observador:
+    Tipo: STRAY|SKELETON
+    Nome: '&5Observador'
+    Vida: 26
+    Equipamento:
+      Cabeca: 'LEATHER_HELMET; cor=#3D1466'
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#3D1466'
+      Mao: 'BOW; POWER:1; PUNCH:1'
+    Poderes:
+      Efeitos no golpe: ['LEVITATION:1:2s', 'WEAKNESS:1:4s']
+  instavel:
+    Tipo: SLIME
+    Nome: '&dFragmento Instável'
+    Vida: 14
+    Tamanho: 2
+    Velocidade: 1.2
+    Poderes:
+      Particula: PORTAL
+      Ao morrer:
+        Explosao:
+          Raio: 3.5
+          Dano: 6
+  devorador:
+    Tipo: ZOMBIE
+    Nome: '&5Devorador'
+    Vida: 75
+    Dano: 1.5
+    Tamanho: 1.35
+    Resistencia a empurrao: 0.8
+    Equipamento:
+      Cabeca: 'DRAGON_HEAD|SKELETON_SKULL'
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#12061F; PROTECTION:3'
+      Calca: 'LEATHER_LEGGINGS; cor=#12061F'
+      Mao: 'DIAMOND_SWORD; SHARPNESS:1'
+    Poderes:
+      Roubo de vida: 35
+      Empurrao no golpe: 1.2
+      Ao morrer:
+        Criaturas: ['larva:4']
+  profeta:
+    Tipo: WITCH
+    Nome: '&dProfeta do Fim'
+    Vida: 32
+    Poderes:
+      Particula: PORTAL
+      Aura:
+        Raio: 7
+        Intervalo: '4s'
+        Efeitos: ['WEAKNESS:1:3s']
+        Curar aliados: 5
+
+Hordas:
+  Raio: 16
+  Por jogador extra: 0.4
+  Maximo vivos: 35
+  Elite:
+    Chance: 12
+    Vida: 2.2
+    Dano: 1.35
+    Tamanho: 1.2
+    Prefixo: '&5&l✦ '
+  Ondas:
+    1:
+      Atraso: '4s'
+      Mobs: ['errante:4', 'larva:5']
+    2:
+      Atraso: '6s'
+      Mobs: ['errante:4', 'observador:3', 'instavel:3']
+    3:
+      Atraso: '6s'
+      Mobs: ['errante:4', 'observador:3', 'instavel:3', 'profeta:1']
+    4:
+      Atraso: '7s'
+      Aviso: '&5A fenda se alarga...'
+      Mobs: ['devorador:1', 'errante:5', 'observador:3', 'larva:5']
+    5:
+      Atraso: '8s'
+      Aviso: '&5&lO vazio olha de volta.'
+      Mobs: ['devorador:2', 'errante:4', 'instavel:5', 'profeta:2', 'observador:3']
+
+Chefe:
+  Criatura:
+    Tipo: WITHER_SKELETON|SKELETON
+    Nome: '&5&lVulto do Vazio'
+    Vida: 950
+    Dano: 1.8
+    Velocidade: 1.15
+    Tamanho: 1.4
+    Resistencia a empurrao: 0.9
+    Equipamento:
+      Cabeca: 'DRAGON_HEAD|WITHER_SKELETON_SKULL|SKELETON_SKULL'
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#12061F; PROTECTION:4'
+      Calca: 'LEATHER_LEGGINGS; cor=#12061F; PROTECTION:4'
+      Botas: 'LEATHER_BOOTS; cor=#12061F; PROTECTION:3'
+      Mao: 'DIAMOND_SWORD; SHARPNESS:2'
+    Poderes:
+      Particula: PORTAL
+      Roubo de vida: 15
+  Raio de guarda: 15
+  Retorno: TELEPORTAR
+  Curar ao voltar: 8
+  Resetar sem jogadores: '40s'
+  Bloquear dano de fora: true
+  Bloquear flechas de fora: true
+  Barra:
+    Modo: BOSSBAR
+    Cor: PURPLE
+    Estilo: SEGMENTED_20
+  Fases:
+    gravidade:
+      Abaixo de: 75
+      Titulo: '&5A Gravidade'
+      Fala: '{chefe}&5: &dTudo o que existe cai para dentro de mim.'
+      Invulneravel: '3s'
+      Criaturas: ['errante:3', 'instavel:2']
+    fenda:
+      Abaixo de: 50
+      Titulo: '&dA Fenda'
+      Fala: '{chefe}&5: &dO chão é uma opinião. Eu discordo.'
+      Efeitos: ['SPEED:1']
+      Cor da barra: PINK
+      Criaturas: ['devorador:1']
+    colapso:
+      Abaixo de: 25
+      Titulo: '&5&lO Colapso'
+      Nome: '&5&lO Vazio'
+      Fala: '{chefe}&5: &d&lNÃO SOBRA NADA.'
+      Efeitos: ['SPEED:2', 'STRENGTH:1', 'RESISTANCE:1']
+      Equipamento:
+        Mao: 'NETHERITE_SWORD|DIAMOND_SWORD; SHARPNESS:4'
+      Tamanho: 1.8
+      Invulneravel: '4s'
+      Curar: 5
+      Cor da barra: PURPLE
+  Habilidades:
+    passo:
+      Tipo: TELEPORTE
+      Intervalo: '15s'
+    pulso:
+      Tipo: ONDA_DE_CHOQUE
+      Intervalo: '13s'
+      Raio: 6
+      Dano: 7
+      Forca: 1.8
+      Aviso: '900ms'
+      Particula: PORTAL
+    larvas:
+      Tipo: INVOCAR
+      Intervalo: '28s'
+      Criaturas: ['larva:4', 'errante:1']
+      Acima de: 25
+    gravidade:
+      Tipo: PUXAR
+      Intervalo: '18s'
+      Raio: 12
+      Forca: 1.4
+      Abaixo de: 75
+      Fala: '{chefe}&5: &dVenham.'
+    fendas:
+      Tipo: ZONA
+      Intervalo: '14s'
+      Quantidade: 4
+      Raio: 3
+      Dano: 3
+      Duracao: '6s'
+      Aviso: '1500ms'
+      Efeitos: ['WEAKNESS:1:3s']
+      Particula: 'DRAGON_BREATH|SPELL_WITCH'
+      Abaixo de: 75
+    escudo:
+      Tipo: ESCUDO
+      Intervalo: '45s'
+      Duracao: '12s'
+      Criaturas: ['observador:3', 'errante:2']
+      Abaixo de: 75
+      Acima de: 25
+    investida:
+      Tipo: INVESTIDA
+      Intervalo: '13s'
+      Dano: 10
+      Forca: 1.8
+      Aviso: '900ms'
+      Particula: PORTAL
+      Abaixo de: 50
+    prisao:
+      Tipo: PRISAO
+      Intervalo: '26s'
+      Raio: 8
+      Duracao: '3s'
+      Particula: PORTAL
+      Abaixo de: 50
+    estrelas:
+      Tipo: METEOROS
+      Intervalo: '16s'
+      Quantidade: 5
+      Dano: 7
+      Aviso: '1200ms'
+      Abaixo de: 50
+    horizonte:
+      Tipo: ANEL
+      Intervalo: '11s'
+      Raio: 13
+      Dano: 8
+      Forca: 1.6
+      Duracao: '2500ms'
+      Quantidade: 3
+      Particula: 'DRAGON_BREATH|SPELL_WITCH'
+      Abaixo de: 25
+    fome:
+      Tipo: DRENAR
+      Intervalo: '24s'
+      Raio: 8
+      Dano: 3
+      Duracao: '6s'
+      Forca: 2.5
+      Particula: PORTAL
+      Abaixo de: 25
+      Fala: '{chefe}&5: &dEu tenho fome. &7(afaste-se!)'
+  Falas:
+    Surgiu: ['&5&lVulto do Vazio&5: &dVocês abriram a porta. Agora ela não fecha.']
+    Voltou: ['&5&lVulto do Vazio&5: &7Todo caminho volta para o centro.']
+    Morte: ['&5&lVulto do Vazio&5: &7O vazio... não morre... só espera...']
+
+Recompensas:
+  Sorteios: 4
+  Participacao minima: 3
+  Tabela:
+    diamante:
+      Peso: 30
+      Tipo: ITEM
+      Material: DIAMOND
+      Quantidade: '3-7'
+    esmeralda:
+      Peso: 20
+      Tipo: ITEM
+      Material: EMERALD
+      Quantidade: '6-14'
+    perola:
+      Peso: 20
+      Tipo: ITEM
+      Material: ENDER_PEARL
+      Quantidade: '4-10'
+    netherita:
+      Peso: 6
+      Tipo: ITEM
+      Material: NETHERITE_INGOT|DIAMOND_BLOCK
+      Quantidade: 1
+    elitros:
+      Peso: 2
+      Tipo: ITEM
+      Material: ELYTRA|DIAMOND_CHESTPLATE
+      Quantidade: 1
+    lamina:
+      Peso: 5
+      Tipo: ITEM
+      Material: DIAMOND_SWORD
+      Nome: '&5Lâmina do Horizonte'
+      Lore: ['&7Corta até a luz.']
+      Encantamentos: ['SHARPNESS:5', 'LOOTING:3', 'UNBREAKING:3']
+    cabeca:
+      Peso: 3
+      Tipo: ITEM
+      Material: DRAGON_HEAD|SKELETON_SKULL
+      Quantidade: 1
+    essencia:
+      Peso: 14
+      Tipo: ESPECIAL
+      Item: essencia_antiga
+      Quantidade: '2-3'
+    amuleto:
+      Peso: 5
+      Tipo: ESPECIAL
+      Item: amuleto_ancestral
+      Quantidade: 1
+    orbe:
+      Peso: 3
+      Tipo: ESPECIAL
+      Item: orbe_do_vazio
+      Quantidade: 1
+    dinheiro:
+      Peso: 25
+      Tipo: DINHEIRO
+      Valor: '1500-3500'
+    xp:
+      Peso: 20
+      Tipo: XP
+      Valor: '80-160'
+  Ranking:
+    1:
+      Sorteios extras: 3
+      Garantidos: ['amuleto']
+    2:
+      Sorteios extras: 2
+    3:
+      Sorteios extras: 1
+  Ultimo golpe:
+    Garantidos: ['cabeca']
+  Comandos ao concluir: []

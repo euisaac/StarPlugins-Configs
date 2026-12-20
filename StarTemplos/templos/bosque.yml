@@ -1,0 +1,275 @@
+# Bosque Ancestral - clareira com uma arvore gigante, cogumelos e um lago.
+# Desperta sozinho quando alguem chega ao altar. Bom para comecar.
+# O formato completo, com todas as opcoes explicadas, esta no deserto.yml.
+
+Ativado: true
+Nome: '&a&lBosque Ancestral'
+Raridade: COMUM
+Peso: 30
+Automatico: true
+Jogadores minimos: 1
+Desenho: BOSQUE
+Variacoes: [1, 2, 3]
+Tema: BOSQUE
+Paleta: {}
+Mundos: []
+Biomas: []
+Duracao: '35m'
+Tempo de saque: '3m'
+Icone:
+  Material: OAK_LOG
+Descricao:
+  - '&7Uma árvore mais velha que a floresta'
+  - '&7e a fera que dorme na sombra dela.'
+
+Ativacao:
+  Modo: PROXIMIDADE
+  Jogadores: 1
+  Raio: 5
+
+Ritual:
+  Tempo limite: '5m'
+  Ao falhar: REINICIAR
+  Etapas:
+    totens:
+      Tipo: PILARES
+      Em ordem: false
+    semear:
+      Tipo: OFERENDA
+      Itens:
+        - 'WHEAT_SEEDS:16'
+        - 'APPLE:4'
+    brotar:
+      Tipo: CANALIZAR
+      Segundos: 20
+      Raio: 4
+      Perturbacao: ['cogumelo:3']
+      Intervalo da perturbacao: '8s'
+
+Criaturas:
+  espirito:
+    Tipo: ZOMBIE
+    Nome: '&aEspírito da Mata'
+    Vida: 24
+    Equipamento:
+      Cabeca: OAK_LEAVES
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#3F6B2A'
+      Calca: 'LEATHER_LEGGINGS; cor=#5A3E22'
+  lobo:
+    Tipo: WOLF
+    Nome: '&8Lobo do Bosque'
+    Vida: 18
+    Dano: 1.2
+    Poderes:
+      Salto:
+        Intervalo: '5s'
+        Forca: 1.1
+  cogumelo:
+    Tipo: ZOMBIE
+    Nome: '&cCogumelo Andante'
+    Vida: 12
+    Bebe: true
+    Equipamento:
+      Cabeca: RED_MUSHROOM_BLOCK|HUGE_MUSHROOM_2
+    Poderes:
+      Ao morrer:
+        Efeitos: ['POISON:1:3s']
+        Raio: 3
+  vespa:
+    Tipo: BEE|CAVE_SPIDER
+    Nome: '&eVespa Gigante'
+    Vida: 12
+    Velocidade: 1.2
+    Poderes:
+      Efeitos no golpe: ['POISON:1:3s']
+  driade:
+    Tipo: WITCH
+    Nome: '&2Dríade'
+    Vida: 24
+    Poderes:
+      Particula: VILLAGER_HAPPY
+      Aura:
+        Raio: 6
+        Intervalo: '5s'
+        Curar aliados: 3
+  ent:
+    Tipo: ZOMBIE
+    Nome: '&6Guardião de Casca'
+    Vida: 50
+    Dano: 1.3
+    Velocidade: 0.9
+    Tamanho: 1.35
+    Resistencia a empurrao: 0.7
+    Equipamento:
+      Cabeca: OAK_LOG
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#5A3E22; PROTECTION:2'
+      Calca: 'LEATHER_LEGGINGS; cor=#5A3E22'
+      Botas: 'LEATHER_BOOTS; cor=#5A3E22'
+      Mao: STICK
+    Poderes:
+      Regeneracao: 1
+      Empurrao no golpe: 1.3
+
+Hordas:
+  Raio: 16
+  Por jogador extra: 0.3
+  Maximo vivos: 24
+  Elite:
+    Chance: 6
+    Vida: 1.8
+    Dano: 1.25
+    Prefixo: '&a&l✦ '
+  Ondas:
+    1:
+      Atraso: '3s'
+      Mobs: ['espirito:4', 'cogumelo:4']
+    2:
+      Atraso: '5s'
+      Mobs: ['espirito:3', 'lobo:3', 'vespa:3']
+    3:
+      Atraso: '6s'
+      Aviso: '&2Os troncos estalam em volta da clareira...'
+      Mobs: ['ent:1', 'espirito:4', 'lobo:2', 'driade:1']
+
+Chefe:
+  Criatura:
+    # Fera de verdade nas versoes novas; urso ou lobo gigante nas antigas.
+    Tipo: RAVAGER|POLAR_BEAR|WOLF
+    Nome: '&a&lFera Ancestral'
+    Vida: 280
+    Dano: 1.1
+    Tamanho: 1.15
+    Resistencia a empurrao: 0.8
+  Raio de guarda: 15
+  Retorno: ANDAR
+  Curar ao voltar: 5
+  Resetar sem jogadores: '40s'
+  Bloquear dano de fora: true
+  Bloquear flechas de fora: true
+  Barra:
+    Modo: BOSSBAR
+    Cor: GREEN
+    Estilo: SEGMENTED_6
+  Fases:
+    furia:
+      Abaixo de: 45
+      Titulo: '&2A Fúria Ancestral'
+      Nome: '&2&lFera Enfurecida'
+      Fala: '&a&lFera Ancestral &2urra, e o bosque inteiro responde.'
+      Efeitos: ['SPEED:1', 'STRENGTH:1']
+      Tamanho: 1.35
+      Invulneravel: '2s'
+      Criaturas: ['lobo:3']
+  Habilidades:
+    disparada:
+      Tipo: INVESTIDA
+      Intervalo: '13s'
+      Dano: 7
+      Forca: 1.6
+      Aviso: '1300ms'
+    rugido:
+      Tipo: ONDA_DE_CHOQUE
+      Intervalo: '17s'
+      Raio: 6
+      Dano: 4
+      Forca: 1.9
+      Aviso: '1s'
+    matilha:
+      Tipo: INVOCAR
+      Intervalo: '28s'
+      Criaturas: ['lobo:2']
+      Acima de: 45
+    raizes:
+      Tipo: PRISAO
+      Intervalo: '24s'
+      Raio: 6
+      Duracao: '2s'
+      Particula: VILLAGER_HAPPY
+      Abaixo de: 45
+    esporos:
+      Tipo: ZONA
+      Intervalo: '16s'
+      Quantidade: 2
+      Raio: 3
+      Dano: 2
+      Duracao: '5s'
+      Aviso: '1500ms'
+      Efeitos: ['POISON:1:2s']
+      Particula: SLIME
+      Abaixo de: 45
+    pisao:
+      Tipo: SALTO
+      Intervalo: '15s'
+      Raio: 5
+      Dano: 6
+      Forca: 1.6
+      Abaixo de: 45
+  Falas:
+    Surgiu: ['&a&lFera Ancestral &2abre os olhos na sombra da grande árvore.']
+    Morte: ['&a&lFera Ancestral &2deita, e a clareira fica em silêncio.']
+
+Recompensas:
+  Sorteios: 3
+  Participacao minima: 3
+  Tabela:
+    ferro:
+      Peso: 35
+      Tipo: ITEM
+      Material: IRON_INGOT
+      Quantidade: '6-14'
+    ouro:
+      Peso: 25
+      Tipo: ITEM
+      Material: GOLD_INGOT
+      Quantidade: '4-10'
+    esmeralda:
+      Peso: 20
+      Tipo: ITEM
+      Material: EMERALD
+      Quantidade: '3-8'
+    diamante:
+      Peso: 8
+      Tipo: ITEM
+      Material: DIAMOND
+      Quantidade: '1-2'
+    maca:
+      Peso: 10
+      Tipo: ITEM
+      Material: GOLDEN_APPLE
+      Quantidade: '1-3'
+    machado:
+      Peso: 5
+      Tipo: ITEM
+      Material: IRON_AXE
+      Nome: '&aMachado do Lenhador Perdido'
+      Lore: ['&7Ninguém sabe quem deixou aqui.']
+      Encantamentos: ['EFFICIENCY:4', 'SHARPNESS:3', 'UNBREAKING:3']
+    semente:
+      Peso: 4
+      Tipo: ESPECIAL
+      Item: semente_ancia
+      Quantidade: 1
+    essencia:
+      Peso: 8
+      Tipo: ESPECIAL
+      Item: essencia_antiga
+      Quantidade: 1
+    dinheiro:
+      Peso: 25
+      Tipo: DINHEIRO
+      Valor: '300-900'
+    xp:
+      Peso: 20
+      Tipo: XP
+      Valor: '25-60'
+  Ranking:
+    1:
+      Sorteios extras: 2
+      Garantidos: ['maca']
+    2:
+      Sorteios extras: 1
+    3:
+      Sorteios extras: 1
+  Ultimo golpe:
+    Garantidos: ['esmeralda']
+  Comandos ao concluir: []

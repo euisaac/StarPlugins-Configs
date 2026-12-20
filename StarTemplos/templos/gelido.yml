@@ -1,0 +1,287 @@
+# Catedral Glacial - planta em cruz, torres com agulha e rosacea de gelo.
+# O formato completo, com todas as opcoes explicadas, esta no deserto.yml.
+
+Ativado: true
+Nome: '&b&lCatedral Glacial'
+Raridade: EPICO
+Peso: 15
+Automatico: true
+Jogadores minimos: 2
+Desenho: CATEDRAL
+Variacoes: [1, 2, 3]
+Tema: GELO
+Paleta: {}
+Mundos: []
+Biomas: []
+Duracao: '50m'
+Tempo de saque: '4m'
+Icone:
+  Material: PACKED_ICE
+Descricao:
+  - '&7Uma catedral onde o inverno'
+  - '&7nunca terminou.'
+
+Ativacao:
+  Modo: ITEM
+  Itens: ['cristal_glacial', 'chave_ancestral']
+
+Ritual:
+  Tempo limite: '7m'
+  Ao falhar: AMALDICOAR
+  Etapas:
+    oferenda:
+      Tipo: OFERENDA
+      Itens:
+        - 'DIAMOND:2'
+        - 'SNOWBALL:16'
+        - 'especial:po_estelar:1'
+    canalizar:
+      Tipo: CANALIZAR
+      Segundos: 30
+      Raio: 5
+      Perturbacao: ['espectro:2']
+      Intervalo da perturbacao: '8s'
+    runas:
+      Tipo: SEQUENCIA
+      Tamanho: 6
+      Erros: 2
+
+Criaturas:
+  espectro:
+    Tipo: STRAY|SKELETON
+    Nome: '&bEspectro Gélido'
+    Vida: 28
+    Equipamento:
+      Cabeca: 'LEATHER_HELMET; cor=#BFE9FF'
+      Mao: BOW
+    Efeitos: ['SPEED:1']
+    Poderes:
+      Efeitos no golpe: ['SLOWNESS:2:3s']
+  golem:
+    Tipo: ZOMBIE
+    Nome: '&fGuardião de Neve'
+    Vida: 34
+    Equipamento:
+      Cabeca: CARVED_PUMPKIN|PUMPKIN
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#FFFFFF'
+      Calca: 'LEATHER_LEGGINGS; cor=#FFFFFF'
+      Botas: 'LEATHER_BOOTS; cor=#FFFFFF'
+      Mao: 'IRON_SHOVEL|IRON_SPADE'
+    Poderes:
+      Empurrao no golpe: 1.1
+      Ao morrer:
+        Efeitos: ['SLOWNESS:2:4s']
+        Raio: 3
+  urso:
+    Tipo: POLAR_BEAR|WOLF
+    Nome: '&fUrso das Geleiras'
+    Vida: 40
+    Dano: 1.3
+    Poderes:
+      Salto:
+        Intervalo: '7s'
+        Forca: 1.1
+  cavaleiro:
+    Tipo: WITHER_SKELETON|SKELETON
+    Nome: '&3Cavaleiro Congelado'
+    Vida: 44
+    Dano: 1.3
+    Equipamento:
+      Cabeca: 'DIAMOND_HELMET'
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#7FC8E8'
+      Mao: 'IRON_SWORD; SHARPNESS:1'
+    Poderes:
+      Efeitos no golpe: ['SLOWNESS:1:3s', 'MINING_FATIGUE:1:5s']
+      Espinhos: 10
+  fada:
+    Tipo: VEX|SILVERFISH
+    Nome: '&bFada de Geada'
+    Vida: 12
+    Poderes:
+      Particula: SNOW_SHOVEL
+      Efeitos no golpe: ['SLOWNESS:1:2s']
+
+Hordas:
+  Raio: 18
+  Por jogador extra: 0.35
+  Maximo vivos: 30
+  Elite:
+    Chance: 10
+    Vida: 2.0
+    Dano: 1.3
+    Prefixo: '&b&l❄ '
+    Efeitos: ['RESISTANCE:1']
+  Ondas:
+    1:
+      Atraso: '4s'
+      Mobs: ['espectro:4', 'golem:3']
+    2:
+      Atraso: '6s'
+      Mobs: ['espectro:4', 'urso:2', 'fada:3']
+    3:
+      Atraso: '6s'
+      Aviso: '&bO ar congela...'
+      Mobs: ['cavaleiro:3', 'espectro:4', 'golem:3']
+    4:
+      Atraso: '7s'
+      Aviso: '&bA guarda da rainha desce das torres!'
+      Mobs: ['cavaleiro:4', 'urso:3', 'fada:4', 'espectro:3']
+
+Chefe:
+  Criatura:
+    Tipo: STRAY|SKELETON
+    Nome: '&b&lRainha do Inverno'
+    Vida: 600
+    Dano: 1.5
+    Velocidade: 1.1
+    Tamanho: 1.25
+    Equipamento:
+      Cabeca: 'DIAMOND_HELMET; PROTECTION:2'
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#DFF6FF; PROTECTION:3'
+      Calca: 'LEATHER_LEGGINGS; cor=#BFE9FF'
+      Botas: 'DIAMOND_BOOTS'
+      Mao: 'BOW; POWER:2; PUNCH:1'
+  Raio de guarda: 16
+  Retorno: ANDAR
+  Curar ao voltar: 5
+  Resetar sem jogadores: '45s'
+  Bloquear dano de fora: true
+  Bloquear flechas de fora: true
+  Barra:
+    Modo: BOSSBAR
+    Cor: BLUE
+    Estilo: SEGMENTED_12
+  Fases:
+    nevasca:
+      Abaixo de: 66
+      Titulo: '&bA Nevasca'
+      Fala: '{chefe}&b: &fVocês ainda sentem os dedos?'
+      Efeitos: ['SPEED:1']
+      Invulneravel: '3s'
+      Criaturas: ['fada:4']
+    lamina:
+      Abaixo de: 33
+      Titulo: '&3O Coração de Gelo'
+      Nome: '&3&lRainha de Gelo Eterno'
+      Fala: '{chefe}&3: &fChega de flechas. Venham aqui.'
+      Efeitos: ['RESISTANCE:1', 'SPEED:2']
+      Equipamento:
+        Mao: 'DIAMOND_SWORD; SHARPNESS:2; KNOCKBACK:1'
+      Cor da barra: WHITE
+      Criaturas: ['cavaleiro:2']
+  Habilidades:
+    nevasca:
+      Tipo: NEVOA
+      Intervalo: '18s'
+      Raio: 8
+      Efeitos: ['SLOWNESS:3:4s', 'MINING_FATIGUE:2:6s']
+      Fala: '{chefe}&b: &fCongelem!'
+    estilhacos:
+      Tipo: PROJETEIS
+      Intervalo: '12s'
+      Quantidade: 8
+      Dano: 4
+      Forca: 1.5
+      Projetil: SNOWBALL
+      Particula: SNOW_SHOVEL
+      Acima de: 33
+    granizo:
+      Tipo: CHUVA
+      Intervalo: '22s'
+      Quantidade: 10
+      Raio: 6
+      Dano: 4
+      Duracao: '5s'
+      Abaixo de: 66
+      Fala: '{chefe}&b: &fOlhem para cima.'
+    escudo:
+      Tipo: ESCUDO
+      Intervalo: '40s'
+      Duracao: '10s'
+      Criaturas: ['golem:3']
+      Abaixo de: 66
+      Acima de: 33
+    prisao:
+      Tipo: PRISAO
+      Intervalo: '24s'
+      Raio: 7
+      Duracao: '3s'
+      Particula: SNOW_SHOVEL
+      Abaixo de: 66
+    anel:
+      Tipo: ANEL
+      Intervalo: '14s'
+      Raio: 11
+      Dano: 6
+      Forca: 1.5
+      Duracao: '2500ms'
+      Quantidade: 2
+      Efeitos: ['SLOWNESS:2:3s']
+      Particula: SNOW_SHOVEL
+      Abaixo de: 33
+    salto:
+      Tipo: SALTO
+      Intervalo: '16s'
+      Raio: 5
+      Dano: 7
+      Forca: 1.6
+      Abaixo de: 33
+  Falas:
+    Surgiu: ['&b&lRainha do Inverno&b: &fO frio eterno chegou.']
+    Voltou: ['&b&lRainha do Inverno&b: &7Meu trono me espera.']
+    Morte: ['&b&lRainha do Inverno&b: &7O degelo... começou...']
+
+Recompensas:
+  Sorteios: 3
+  Participacao minima: 3
+  Tabela:
+    diamante:
+      Peso: 25
+      Tipo: ITEM
+      Material: DIAMOND
+      Quantidade: '2-5'
+    prismarinho:
+      Peso: 20
+      Tipo: ITEM
+      Material: PRISMARINE_CRYSTALS
+      Quantidade: '6-12'
+    arco:
+      Peso: 6
+      Tipo: ITEM
+      Material: BOW
+      Nome: '&bArco da Rainha'
+      Encantamentos: ['POWER:4', 'PUNCH:1', 'UNBREAKING:3']
+    cristal:
+      Peso: 5
+      Tipo: ESPECIAL
+      Item: cristal_glacial
+      Quantidade: 1
+    amuleto:
+      Peso: 4
+      Tipo: ESPECIAL
+      Item: amuleto_guardiao
+      Quantidade: 1
+    po:
+      Peso: 10
+      Tipo: ESPECIAL
+      Item: po_estelar
+      Quantidade: '1-2'
+    dinheiro:
+      Peso: 25
+      Tipo: DINHEIRO
+      Valor: '800-2000'
+    xp:
+      Peso: 20
+      Tipo: XP
+      Valor: '60-120'
+  Ranking:
+    1:
+      Sorteios extras: 2
+      Garantidos: ['amuleto']
+    2:
+      Sorteios extras: 1
+    3:
+      Sorteios extras: 1
+  Ultimo golpe:
+    Garantidos: ['cristal']
+  Comandos ao concluir: []

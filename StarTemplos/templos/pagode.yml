@@ -1,0 +1,298 @@
+# Pagode do Dragao - torre de telhados curvos, portal e jardim de lanternas.
+# O formato completo, com todas as opcoes explicadas, esta no deserto.yml.
+
+Ativado: true
+Nome: '&c&lPagode do Dragão'
+Raridade: RARO
+Peso: 22
+Automatico: true
+Jogadores minimos: 1
+Desenho: PAGODE
+Variacoes: [1, 2, 3]
+Tema: ORIENTAL
+Paleta: {}
+Mundos: []
+Biomas: []
+Duracao: '45m'
+Tempo de saque: '3m'
+Icone:
+  Material: RED_TERRACOTTA|RED_STAINED_CLAY
+Descricao:
+  - '&7Um pagode guardado por um xogum'
+  - '&7que nunca perdeu um duelo.'
+
+Ativacao:
+  Modo: ITEM
+  Itens: ['talisma_de_jade', 'chave_ancestral']
+
+Ritual:
+  Tempo limite: '6m'
+  Ao falhar: AMALDICOAR
+  Etapas:
+    lanternas:
+      Tipo: PILARES
+      Em ordem: true
+    oferenda:
+      Tipo: OFERENDA
+      Itens:
+        - 'EMERALD:4'
+        - 'PAPER:8'
+    meditar:
+      Tipo: CANALIZAR
+      Segundos: 25
+      Raio: 4
+      Perturbacao: ['ninja:2']
+      Intervalo da perturbacao: '8s'
+
+Criaturas:
+  ronin:
+    Tipo: ZOMBIE
+    Nome: '&cRonin'
+    Vida: 30
+    Dano: 1.2
+    Equipamento:
+      Cabeca: 'LEATHER_HELMET; cor=#7A1F1F'
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#7A1F1F'
+      Calca: 'LEATHER_LEGGINGS; cor=#2B2B2B'
+      Mao: 'IRON_SWORD; SHARPNESS:1'
+    Poderes:
+      Salto:
+        Intervalo: '6s'
+        Forca: 1.1
+  arqueiro:
+    Tipo: SKELETON
+    Nome: '&6Arqueiro do Pagode'
+    Vida: 24
+    Equipamento:
+      Cabeca: 'LEATHER_HELMET; cor=#C9A227'
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#7A1F1F'
+      Mao: 'BOW; POWER:1'
+  ninja:
+    Tipo: ZOMBIE
+    Nome: '&8Sombra'
+    Vida: 18
+    Velocidade: 1.25
+    Equipamento:
+      Cabeca: 'LEATHER_HELMET; cor=#111111'
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#111111'
+      Calca: 'LEATHER_LEGGINGS; cor=#111111'
+      Botas: 'LEATHER_BOOTS; cor=#111111'
+      Mao: 'STONE_SWORD'
+    Poderes:
+      Particula: SMOKE_NORMAL
+      Efeitos no golpe: ['POISON:1:3s']
+      Piscar:
+        Intervalo: '7s'
+  monge:
+    Tipo: WITCH
+    Nome: '&eMonge do Sino'
+    Vida: 28
+    Poderes:
+      Aura:
+        Raio: 6
+        Intervalo: '4s'
+        Curar aliados: 4
+  oni:
+    Tipo: VINDICATOR|ZOMBIE
+    Nome: '&4Oni'
+    Vida: 60
+    Dano: 1.4
+    Tamanho: 1.3
+    Resistencia a empurrao: 0.6
+    Equipamento:
+      Cabeca: 'LEATHER_HELMET; cor=#B00000'
+      Mao: 'IRON_AXE; SHARPNESS:2'
+    Poderes:
+      Empurrao no golpe: 1.3
+      Espinhos: 10
+
+Hordas:
+  Raio: 16
+  Por jogador extra: 0.35
+  Maximo vivos: 28
+  Elite:
+    Chance: 8
+    Vida: 2.0
+    Dano: 1.3
+    Prefixo: '&c&l✦ '
+  Ondas:
+    1:
+      Atraso: '4s'
+      Mobs: ['ronin:4', 'arqueiro:2']
+    2:
+      Atraso: '6s'
+      Mobs: ['ronin:3', 'ninja:4', 'arqueiro:2']
+    3:
+      Atraso: '6s'
+      Aviso: '&cO sino do pagode toca três vezes...'
+      Mobs: ['ronin:4', 'ninja:3', 'arqueiro:3', 'monge:1']
+    4:
+      Atraso: '7s'
+      Aviso: '&4Os oni desceram da montanha!'
+      Mobs: ['oni:2', 'ronin:4', 'ninja:3', 'monge:1']
+
+Chefe:
+  Criatura:
+    Tipo: HUSK|ZOMBIE
+    Nome: '&c&lXogum de Jade'
+    Vida: 480
+    Dano: 1.5
+    Velocidade: 1.15
+    Tamanho: 1.2
+    Equipamento:
+      Cabeca: 'LEATHER_HELMET; cor=#8B0000; PROTECTION:3'
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#8B0000; PROTECTION:3'
+      Calca: 'LEATHER_LEGGINGS; cor=#1C1C1C; PROTECTION:2'
+      Botas: 'LEATHER_BOOTS; cor=#1C1C1C'
+      Mao: 'IRON_SWORD; SHARPNESS:2'
+  Raio de guarda: 15
+  Retorno: ANDAR
+  Curar ao voltar: 5
+  Resetar sem jogadores: '45s'
+  Bloquear dano de fora: true
+  Bloquear flechas de fora: true
+  Barra:
+    Modo: BOSSBAR
+    Cor: RED
+    Estilo: SEGMENTED_10
+  Fases:
+    lamina:
+      Abaixo de: 60
+      Titulo: '&cO Caminho da Lâmina'
+      Fala: '{chefe}&c: &fAquecimento encerrado.'
+      Efeitos: ['SPEED:1']
+      Equipamento:
+        Mao: 'DIAMOND_SWORD; SHARPNESS:2; KNOCKBACK:1'
+      Invulneravel: '2s'
+      Criaturas: ['ninja:3']
+    dragao:
+      Abaixo de: 30
+      Titulo: '&a&lO Dragão Desperto'
+      Nome: '&a&lDragão de Jade'
+      Fala: '{chefe}&a: &fO dragão que dorme em mim acordou.'
+      Efeitos: ['SPEED:2', 'RESISTANCE:1', 'FIRE_RESISTANCE:1']
+      Equipamento:
+        Cabeca: 'LEATHER_HELMET; cor=#00A86B; PROTECTION:3'
+        Peitoral: 'LEATHER_CHESTPLATE; cor=#00A86B; PROTECTION:3'
+        Mao: 'DIAMOND_SWORD; SHARPNESS:3; FIRE_ASPECT:1'
+      Tamanho: 1.4
+      Cor da barra: GREEN
+  Habilidades:
+    corte:
+      Tipo: INVESTIDA
+      Intervalo: '12s'
+      Dano: 7
+      Forca: 1.7
+      Aviso: '1s'
+      Fala: '{chefe}&c: &fCorte relâmpago.'
+    giro:
+      Tipo: ANEL
+      Intervalo: '16s'
+      Raio: 6
+      Dano: 5
+      Forca: 1.5
+      Duracao: '1s'
+      Quantidade: 1
+      Particula: CRIT
+    kunais:
+      Tipo: PROJETEIS
+      Intervalo: '14s'
+      Quantidade: 6
+      Dano: 4
+      Forca: 1.8
+      Projetil: ARROW
+      Acima de: 30
+    sombras:
+      Tipo: INVOCAR
+      Intervalo: '28s'
+      Criaturas: ['ninja:2']
+      Acima de: 30
+    passo:
+      Tipo: TELEPORTE
+      Intervalo: '18s'
+      Abaixo de: 60
+    sopro:
+      Tipo: PROJETEIS
+      Intervalo: '10s'
+      Quantidade: 8
+      Dano: 5
+      Forca: 1.2
+      Projetil: SMALL_FIREBALL
+      Som: 'ENTITY_BLAZE_SHOOT|GHAST_FIREBALL;1;0.7'
+      Abaixo de: 30
+    brasas:
+      Tipo: ZONA
+      Intervalo: '15s'
+      Quantidade: 3
+      Raio: 3
+      Dano: 3
+      Duracao: '5s'
+      Aviso: '1500ms'
+      Particula: FLAME
+      Abaixo de: 30
+  Falas:
+    Surgiu: ['&c&lXogum de Jade&c: &fDesembainhem. Eu espero.']
+    Voltou: ['&c&lXogum de Jade&c: &7Um duelo se trava no dojo.']
+    Morte: ['&c&lXogum de Jade&c: &7Enfim... um oponente digno.']
+
+Recompensas:
+  Sorteios: 3
+  Participacao minima: 3
+  Tabela:
+    esmeralda:
+      Peso: 35
+      Tipo: ITEM
+      Material: EMERALD
+      Quantidade: '5-12'
+    diamante:
+      Peso: 14
+      Tipo: ITEM
+      Material: DIAMOND
+      Quantidade: '1-3'
+    katana:
+      Peso: 6
+      Tipo: ITEM
+      Material: DIAMOND_SWORD
+      Nome: '&cKatana do Xogum'
+      Lore: ['&7Nunca perdeu um duelo. Até hoje.']
+      Encantamentos: ['SHARPNESS:4', 'KNOCKBACK:1', 'UNBREAKING:3']
+    arco:
+      Peso: 6
+      Tipo: ITEM
+      Material: BOW
+      Nome: '&6Arco do Pagode'
+      Encantamentos: ['POWER:4', 'UNBREAKING:2']
+    essencia:
+      Peso: 10
+      Tipo: ESPECIAL
+      Item: essencia_antiga
+      Quantidade: 1
+    talisma:
+      Peso: 4
+      Tipo: ESPECIAL
+      Item: talisma_de_jade
+      Quantidade: 1
+    amuleto:
+      Peso: 3
+      Tipo: ESPECIAL
+      Item: amuleto_guardiao
+      Quantidade: 1
+    dinheiro:
+      Peso: 25
+      Tipo: DINHEIRO
+      Valor: '500-1500'
+    xp:
+      Peso: 20
+      Tipo: XP
+      Valor: '40-90'
+  Ranking:
+    1:
+      Sorteios extras: 2
+      Garantidos: ['talisma']
+    2:
+      Sorteios extras: 1
+    3:
+      Sorteios extras: 1
+  Ultimo golpe:
+    Garantidos: ['diamante']
+  Comandos ao concluir: []

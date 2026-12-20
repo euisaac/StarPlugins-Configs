@@ -1,0 +1,282 @@
+# Cripta Esquecida - cemiterio, mausoleu e um salao escavado embaixo.
+# A luta acontece no subsolo.
+# O formato completo, com todas as opcoes explicadas, esta no deserto.yml.
+
+Ativado: true
+Nome: '&5&lCripta Esquecida'
+Raridade: EPICO
+Peso: 12
+Automatico: true
+Jogadores minimos: 2
+Desenho: CRIPTA
+Variacoes: [1, 2, 3]
+Tema: SOMBRIO
+Paleta: {}
+Mundos: []
+Biomas: []
+Duracao: '50m'
+Tempo de saque: '4m'
+Icone:
+  Material: DEEPSLATE_BRICKS|STONE_BRICKS
+Descricao:
+  - '&7Lápides na superfície, um salão'
+  - '&7embaixo e alguém que não morreu direito.'
+
+Ativacao:
+  Modo: ITEM
+  Itens: ['coracao_abissal', 'chave_ancestral']
+
+Ritual:
+  Tempo limite: '6m'
+  Ao falhar: AMALDICOAR
+  Etapas:
+    velas:
+      Tipo: PILARES
+      Em ordem: false
+    almas:
+      Tipo: ALMAS
+      Almas: 12
+      Maximo vivos: 5
+      Criaturas: ['esqueleto:1', 'zumbi:1']
+    runas:
+      Tipo: SEQUENCIA
+      Tamanho: 5
+      Erros: 2
+
+Criaturas:
+  zumbi:
+    Tipo: ZOMBIE
+    Nome: '&5Defunto'
+    Vida: 26
+    Equipamento:
+      Cabeca: CHAINMAIL_HELMET
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#2B2233'
+    Poderes:
+      Efeitos no golpe: ['HUNGER:2:5s']
+  esqueleto:
+    Tipo: SKELETON
+    Nome: '&8Ossada'
+    Vida: 22
+    Equipamento:
+      Mao: BOW
+  aranha:
+    Tipo: CAVE_SPIDER
+    Nome: '&5Aranha da Cripta'
+    Vida: 14
+  fantasma:
+    Tipo: VEX|ZOMBIE
+    Nome: '&8Assombração'
+    Vida: 18
+    Poderes:
+      Particula: SMOKE_NORMAL
+      Efeitos no golpe: ['WEAKNESS:1:4s']
+      Piscar:
+        Intervalo: '8s'
+  coveiro:
+    Tipo: ZOMBIE
+    Nome: '&8Coveiro'
+    Vida: 48
+    Dano: 1.3
+    Tamanho: 1.2
+    Equipamento:
+      Cabeca: 'LEATHER_HELMET; cor=#1F1F1F'
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#1F1F1F'
+      Mao: 'IRON_SHOVEL|IRON_SPADE; SHARPNESS:2'
+    Poderes:
+      Empurrao no golpe: 1.2
+      Ao morrer:
+        Criaturas: ['zumbi:2']
+  necromante:
+    Tipo: WITCH
+    Nome: '&5Necromante'
+    Vida: 30
+    Poderes:
+      Particula: SPELL_WITCH
+      Aura:
+        Raio: 7
+        Intervalo: '4s'
+        Efeitos: ['WITHER:1:2s']
+        Curar aliados: 4
+
+Hordas:
+  Raio: 14
+  Por jogador extra: 0.35
+  Maximo vivos: 25
+  Elite:
+    Chance: 10
+    Vida: 2.0
+    Dano: 1.3
+    Prefixo: '&5&l☠ '
+  Ondas:
+    1:
+      Atraso: '4s'
+      Mobs: ['zumbi:4', 'esqueleto:3']
+    2:
+      Atraso: '6s'
+      Mobs: ['zumbi:4', 'aranha:4', 'fantasma:2']
+    3:
+      Atraso: '6s'
+      Aviso: '&5Os túmulos se abrem...'
+      Mobs: ['coveiro:1', 'zumbi:4', 'esqueleto:3', 'necromante:1']
+    4:
+      Atraso: '7s'
+      Aviso: '&5Ninguém descansa nesta cripta.'
+      Mobs: ['coveiro:2', 'fantasma:4', 'esqueleto:4', 'aranha:3', 'necromante:1']
+
+Chefe:
+  Criatura:
+    Tipo: WITHER_SKELETON|SKELETON
+    Nome: '&5&lLich Esquecido'
+    Vida: 550
+    Dano: 1.5
+    Tamanho: 1.2
+    Equipamento:
+      Cabeca: WITHER_SKELETON_SKULL|SKELETON_SKULL
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#2A1038; PROTECTION:3'
+      Calca: 'LEATHER_LEGGINGS; cor=#2A1038'
+      Mao: 'STONE_SWORD; SHARPNESS:2'
+    Poderes:
+      Roubo de vida: 20
+  Raio de guarda: 12
+  Retorno: TELEPORTAR
+  Curar ao voltar: 5
+  Resetar sem jogadores: '40s'
+  Bloquear dano de fora: true
+  Bloquear flechas de fora: true
+  Barra:
+    Modo: BOSSBAR
+    Cor: PURPLE
+    Estilo: SEGMENTED_10
+  Fases:
+    filacterio:
+      Abaixo de: 65
+      Titulo: '&5O Filactério'
+      Fala: '{chefe}&5: &dVocês quebram o corpo. A alma está guardada.'
+      Invulneravel: '3s'
+      Curar: 5
+      Criaturas: ['esqueleto:3', 'fantasma:2']
+    ceifa:
+      Abaixo de: 30
+      Titulo: '&5&lA Ceifa'
+      Nome: '&5&lLich Ceifador'
+      Fala: '{chefe}&5: &cJuntem-se aos mortos!'
+      Efeitos: ['SPEED:2', 'STRENGTH:1']
+      Equipamento:
+        Mao: 'NETHERITE_HOE|DIAMOND_HOE; SHARPNESS:4'
+      Tamanho: 1.4
+      Cor da barra: RED
+  Habilidades:
+    trevas:
+      Tipo: NEVOA
+      Intervalo: '20s'
+      Raio: 8
+      Efeitos: ['WITHER:1:4s', 'WEAKNESS:1:5s']
+      Fala: '{chefe}&5: &dA escuridão é minha aliada.'
+    mortos:
+      Tipo: INVOCAR
+      Intervalo: '24s'
+      Criaturas: ['zumbi:2', 'esqueleto:1']
+    teleporte:
+      Tipo: TELEPORTE
+      Intervalo: '18s'
+    puxao:
+      Tipo: PUXAR
+      Intervalo: '22s'
+      Raio: 10
+      Forca: 1.2
+      Acima de: 30
+    tumulos:
+      Tipo: ZONA
+      Intervalo: '16s'
+      Quantidade: 3
+      Raio: 3
+      Dano: 3
+      Duracao: '5s'
+      Aviso: '1500ms'
+      Efeitos: ['WITHER:1:2s']
+      Particula: 'SOUL|SPELL_WITCH'
+      Abaixo de: 65
+    escudo:
+      Tipo: ESCUDO
+      Intervalo: '40s'
+      Duracao: '10s'
+      Criaturas: ['esqueleto:3']
+      Abaixo de: 65
+      Acima de: 30
+    dreno:
+      Tipo: DRENAR
+      Intervalo: '24s'
+      Raio: 7
+      Dano: 3
+      Duracao: '5s'
+      Forca: 2.0
+      Abaixo de: 65
+      Fala: '{chefe}&5: &dSua vida me serve melhor. &7(afaste-se!)'
+    ceifada:
+      Tipo: ANEL
+      Intervalo: '12s'
+      Raio: 10
+      Dano: 7
+      Forca: 1.4
+      Duracao: '2s'
+      Quantidade: 2
+      Efeitos: ['WITHER:1:3s']
+      Particula: 'SOUL_FIRE_FLAME|SPELL_WITCH'
+      Abaixo de: 30
+  Falas:
+    Surgiu: ['&5&lLich Esquecido&5: &dVivos... na minha cripta?']
+    Morte: ['&5&lLich Esquecido&5: &7Eu... voltarei...']
+
+Recompensas:
+  Sorteios: 3
+  Participacao minima: 3
+  Tabela:
+    diamante:
+      Peso: 20
+      Tipo: ITEM
+      Material: DIAMOND
+      Quantidade: '2-4'
+    esmeralda:
+      Peso: 20
+      Tipo: ITEM
+      Material: EMERALD
+      Quantidade: '4-10'
+    cranio:
+      Peso: 4
+      Tipo: ITEM
+      Material: WITHER_SKELETON_SKULL|SKELETON_SKULL
+      Quantidade: 1
+    essencia:
+      Peso: 12
+      Tipo: ESPECIAL
+      Item: essencia_antiga
+      Quantidade: '1-2'
+    amuleto:
+      Peso: 4
+      Tipo: ESPECIAL
+      Item: amuleto_guardiao
+      Quantidade: 1
+    coracao:
+      Peso: 3
+      Tipo: ESPECIAL
+      Item: coracao_abissal
+      Quantidade: 1
+    dinheiro:
+      Peso: 25
+      Tipo: DINHEIRO
+      Valor: '700-1700'
+    xp:
+      Peso: 20
+      Tipo: XP
+      Valor: '50-100'
+  Ranking:
+    1:
+      Sorteios extras: 2
+      Garantidos: ['amuleto']
+    2:
+      Sorteios extras: 1
+    3:
+      Sorteios extras: 1
+  Ultimo golpe:
+    Garantidos: ['cranio']
+  Comandos ao concluir: []

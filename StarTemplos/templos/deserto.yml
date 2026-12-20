@@ -1,0 +1,392 @@
+# ------------------------------------------------------------------
+#  Templo do Sol - zigurate de arenito com santuario no topo.
+#
+#  Este arquivo e o exemplo mais completo: os outros templos seguem o
+#  mesmo formato. Apague uma secao inteira (Ritual, Hordas, Chefe) para
+#  pular aquela parte. 'Ativado: false' desliga o templo.
+# ------------------------------------------------------------------
+
+Ativado: true
+Nome: '&6&lTemplo do Sol'
+# COMUM, RARO, EPICO ou LENDARIO (config.yml -> Raridades).
+Raridade: RARO
+# Chance relativa no sorteio automatico (0 = so por comando/item).
+Peso: 30
+Automatico: true
+Jogadores minimos: 1
+
+# Desenho interno: ZIGURATE, SANTUARIO, CATEDRAL, FORTALEZA, MEGALITOS,
+# CELESTIAL, RUINAS, CRIPTA, PAGODE, COLISEU, FORJA, VAZIO, MARE ou
+# BOSQUE. Variacoes: 1, 2 e/ou 3 (tamanho e partes).
+Desenho: ZIGURATE
+Variacoes: [1, 2, 3]
+# Tema (paleta de blocos): AREIA, AREIA_VERMELHA, SELVA, GELO, ABISMO,
+# PEDRA_ANTIGA, CELESTIAL, RUINAS, SOMBRIO, ORIENTAL, MARMORE, FORJA,
+# VAZIO, MARE, BOSQUE. Qualquer desenho aceita qualquer tema.
+Tema: AREIA
+# Troque papeis do tema se quiser (opcional). Ex.:
+# Paleta:
+#   ALTAR: ['EMERALD_BLOCK']
+#   LUZ: ['SEA_LANTERN|GLOWSTONE']
+Paleta: {}
+
+# Vazio = os mundos do config.yml. Biomas vazio = qualquer um.
+Mundos: []
+Biomas: []
+
+# Tempo de vida se ninguem vencer (conta de novo quando desperta).
+Duracao: '45m'
+# Depois de vencido, quanto tempo o bau de saque fica aberto.
+Tempo de saque: '3m'
+
+Icone:
+  Material: CHISELED_SANDSTONE
+Descricao:
+  - '&7Um zigurate que dorme sob as areias.'
+
+Ativacao:
+  # ITEM (reliquia no altar), PROXIMIDADE (jogadores perto do altar)
+  # ou LIVRE (um clique no altar).
+  Modo: ITEM
+  # Ids do itens.yml que servem (vazio = qualquer ATIVADOR).
+  Itens: ['reliquia_solar', 'chave_ancestral']
+
+Ritual:
+  Tempo limite: '6m'
+  # REINICIAR, AMALDICOAR (inimigos mais fortes, saque maior) ou ENCERRAR.
+  Ao falhar: AMALDICOAR
+  Etapas:
+    oferenda:
+      Tipo: OFERENDA
+      Itens:
+        - 'GOLD_INGOT:8'
+        - 'especial:essencia_antiga:1'
+    obeliscos:
+      Tipo: PILARES
+      Em ordem: true
+    canalizar:
+      Tipo: CANALIZAR
+      Segundos: 25
+      Raio: 4
+      Perturbacao: ['mumia:2']
+      Intervalo da perturbacao: '9s'
+
+# ------------------------------------------------------------------
+#  Criaturas do templo. Alem de Tipo, Nome, Vida (valor), Dano e
+#  Velocidade (multiplicadores):
+#
+#  Equipamento  cada peca e 'MATERIAL; ENCANTO:nivel; cor=#RRGGBB'
+#               (a cor vale para armadura de couro).
+#  Tamanho      escala o corpo (1.20.5+; nas antigas fica do tamanho normal).
+#  Brilho       contorno brilhante (1.9+).
+#  Poderes      o que ela faz alem de bater - tudo opcional:
+#    Efeitos no golpe: ['POISON:1:4s']   quem apanha recebe
+#    Fogo no golpe: '3s'
+#    Empurrao no golpe: 1.2
+#    Roubo de vida: 30                   % do dano que volta como vida
+#    Espinhos: 20                        % do golpe que volta em quem bateu
+#    Imune a projeteis: true
+#    Regeneracao: 1.5                    vida por segundo
+#    Particula: FLAME                    rastro em volta do corpo
+#    Aura:    { Raio, Intervalo, Efeitos (nos jogadores), Curar aliados }
+#    Salto:   { Intervalo, Forca }       pula em cima do alvo
+#    Piscar:  { Intervalo }              some e aparece atras do alvo
+#    Ao morrer:
+#      Explosao: { Raio, Dano }          nao quebra bloco
+#      Efeitos: [...] + Raio             nuvem em quem esta perto
+#      Criaturas: ['id:quantidade']      o que nasce no lugar
+# ------------------------------------------------------------------
+Criaturas:
+  mumia:
+    Tipo: HUSK|ZOMBIE
+    Nome: '&eMúmia Ressecada'
+    Vida: 30
+    Dano: 1.2
+    Equipamento:
+      Cabeca: GOLDEN_HELMET
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#D9C7A0'
+      Calca: 'LEATHER_LEGGINGS; cor=#D9C7A0'
+    Poderes:
+      Efeitos no golpe: ['HUNGER:2:6s', 'SLOWNESS:1:2s']
+  arqueiro:
+    Tipo: SKELETON
+    Nome: '&6Arqueiro do Sol'
+    Vida: 24
+    Equipamento:
+      Cabeca: GOLDEN_HELMET
+      Mao: 'BOW; FLAME:1'
+  escaravelho:
+    Tipo: CAVE_SPIDER|SPIDER
+    Nome: '&8Escaravelho'
+    Vida: 14
+    Velocidade: 1.2
+    Poderes:
+      Salto:
+        Intervalo: '5s'
+        Forca: 1.1
+  sacerdote:
+    Tipo: WITCH
+    Nome: '&6Sacerdote de Rá'
+    Vida: 30
+    Poderes:
+      Particula: FLAME
+      Aura:
+        Raio: 6
+        Intervalo: '4s'
+        Curar aliados: 4
+  guardiao:
+    Tipo: HUSK|ZOMBIE
+    Nome: '&6Guardião do Sarcófago'
+    Vida: 55
+    Dano: 1.4
+    Tamanho: 1.2
+    Resistencia a empurrao: 0.6
+    Equipamento:
+      Cabeca: GOLDEN_HELMET
+      Peitoral: GOLDEN_CHESTPLATE
+      Calca: GOLDEN_LEGGINGS
+      Botas: GOLDEN_BOOTS
+      Mao: 'GOLDEN_SWORD; SHARPNESS:1'
+    Poderes:
+      Espinhos: 15
+      Ao morrer:
+        Criaturas: ['escaravelho:3']
+
+Hordas:
+  # Raio usado para puxar de volta quem se afasta demais (x1,5).
+  Raio: 18
+  # +35% de criaturas por jogador alem do primeiro.
+  Por jogador extra: 0.35
+  Maximo vivos: 30
+  # Chance de cada mob da horda nascer elite: mais vida e dano, maior,
+  # com o prefixo no nome. Apague a secao para nao ter elites.
+  Elite:
+    Chance: 8
+    Vida: 2.0
+    Dano: 1.3
+    Tamanho: 1.15
+    Prefixo: '&6&l✦ '
+    Brilho: true
+    Efeitos: []
+  Ondas:
+    1:
+      Atraso: '4s'
+      Mobs: ['mumia:4', 'escaravelho:3']
+    2:
+      Atraso: '6s'
+      Mobs: ['mumia:4', 'arqueiro:3', 'sacerdote:1']
+    3:
+      Atraso: '6s'
+      Aviso: '&6As areias tremem...'
+      Mobs: ['mumia:5', 'arqueiro:3', 'escaravelho:4', 'sacerdote:1']
+    4:
+      Atraso: '7s'
+      Aviso: '&6Os sarcófagos se abrem!'
+      Mobs: ['guardiao:2', 'mumia:4', 'arqueiro:3']
+
+Chefe:
+  Criatura:
+    Tipo: HUSK|ZOMBIE
+    Nome: '&6&lFaraó Esquecido'
+    Vida: 450
+    Dano: 1.6
+    Velocidade: 1.1
+    Tamanho: 1.3
+    Equipamento:
+      Cabeca: 'GOLDEN_HELMET; PROTECTION:2'
+      Peitoral: 'GOLDEN_CHESTPLATE; PROTECTION:2'
+      Calca: GOLDEN_LEGGINGS
+      Botas: GOLDEN_BOOTS
+      Mao: 'GOLDEN_SWORD; SHARPNESS:2'
+    Efeitos: ['FIRE_RESISTANCE:1']
+  # O tamanho da arena. Saiu dele, o chefe volta para o centro.
+  Raio de guarda: 18
+  # ANDAR (Paper guia o mob; sem Paper, teleporta) ou TELEPORTAR.
+  Retorno: ANDAR
+  # Porcentagem da vida que ele recupera ao voltar.
+  Curar ao voltar: 5
+  # Arena vazia por esse tempo = chefe cura inteiro e volta ao centro.
+  Resetar sem jogadores: '45s'
+  # Quem bate (ou atira) de fora da arena nao causa dano.
+  Bloquear dano de fora: true
+  Bloquear flechas de fora: true
+  Barra:
+    # BOSSBAR (1.9+; na 1.8 vira actionbar), ACTIONBAR ou NENHUMA.
+    Modo: BOSSBAR
+    Cor: YELLOW
+    Estilo: SEGMENTED_10
+
+  # ----------------------------------------------------------------
+  #  Fases: a luta muda quando a vida cruza cada 'Abaixo de'.
+  #  Tudo opcional: Titulo (nome da fase no aviso), Nome (nome novo do
+  #  chefe), Fala, Efeitos (no chefe, ate o fim), Equipamento (so as
+  #  pecas citadas trocam), Tamanho, Invulneravel (tempo intocavel),
+  #  Curar (% da vida), Cor da barra, Criaturas (reforcos).
+  # ----------------------------------------------------------------
+  Fases:
+    maldicao:
+      Abaixo de: 65
+      Titulo: '&6A Maldição das Areias'
+      Fala: '{chefe}&6: &eMeus servos não dormem. Nem eu.'
+      Efeitos: ['SPEED:1']
+      Invulneravel: '3s'
+      Cor da barra: RED
+      Criaturas: ['mumia:3', 'sacerdote:1']
+    ira:
+      Abaixo de: 30
+      Titulo: '&cA Ira do Sol'
+      Nome: '&c&lFaraó em Chamas'
+      Fala: '{chefe}&c: &eEu SOU o sol!'
+      Efeitos: ['STRENGTH:1', 'RESISTANCE:1']
+      Equipamento:
+        Mao: 'GOLDEN_SWORD; SHARPNESS:3; FIRE_ASPECT:2'
+      Tamanho: 1.5
+      Cor da barra: RED
+
+  # ----------------------------------------------------------------
+  #  Habilidades. Toda habilidade aceita:
+  #    Intervalo, Fala, Som, Abaixo de / Acima de (% de vida em que
+  #    vale: com os dois, uma janela - e assim que se liga a habilidade
+  #    a uma fase).
+  #  Tipos e o que cada um usa:
+  #    INVOCAR         Criaturas
+  #    RAIOS           Quantidade, Dano
+  #    NEVOA           Raio, Efeitos
+  #    FURIA           Efeitos (uma vez, ao cruzar 'Abaixo de')
+  #    ONDA_DE_CHOQUE  Raio, Dano, Forca, Aviso (circulo antes do golpe)
+  #    TELEPORTE       -
+  #    PUXAR           Raio, Forca
+  #    ESCUDO          Duracao, Criaturas (cai quando elas morrem)
+  #    METEOROS        Quantidade, Dano, Aviso
+  #    CURA            Porcentagem
+  #    SALTO           Raio, Dano, Forca
+  #    INVESTIDA       Dano, Forca, Aviso, Efeitos - mira o mais distante,
+  #                    desenha a linha no chao e atravessa a arena
+  #    ANEL            Raio, Dano, Forca, Duracao (tempo ate abrir tudo),
+  #                    Quantidade (aneis seguidos), Efeitos - pular desvia
+  #    ZONA            Quantidade, Raio, Dano (a cada meio segundo),
+  #                    Duracao, Aviso, Efeitos - marca o chao sob os jogadores
+  #    CHUVA           Quantidade (flechas por segundo), Raio, Dano, Duracao
+  #    PROJETEIS       Quantidade, Dano, Forca (velocidade), Projetil
+  #                    (ARROW, SNOWBALL, SMALL_FIREBALL, TRIDENT|ARROW...)
+  #    PRISAO          Raio, Duracao, Efeitos - prende quem esta perto
+  #    DRENAR          Raio, Dano (a cada meio segundo), Duracao, Forca
+  #                    (quanto do dano vira vida do chefe) - saia do raio!
+  #    ARREMESSO       Raio, Dano, Forca (altura)
+  #  'Particula' troca o desenho dos golpes (FLAME, CRIT, SPELL_WITCH,
+  #  SNOW_SHOVEL, PORTAL, 'SOUL_FIRE_FLAME|FLAME' para ter reserva...).
+  # ----------------------------------------------------------------
+  Habilidades:
+    lacaios:
+      Tipo: INVOCAR
+      Intervalo: '26s'
+      Criaturas: ['mumia:2', 'escaravelho:2']
+      Fala: '{chefe}&6: &eLevantem-se, servos!'
+    choque:
+      Tipo: ONDA_DE_CHOQUE
+      Intervalo: '14s'
+      Raio: 5
+      Dano: 6
+      Forca: 1.5
+      Aviso: '1s'
+    areia:
+      Tipo: NEVOA
+      Intervalo: '24s'
+      Raio: 7
+      Efeitos: ['SLOWNESS:2:4s', 'HUNGER:2:6s']
+      Acima de: 30
+    ataduras:
+      Tipo: PRISAO
+      Intervalo: '30s'
+      Raio: 6
+      Duracao: '3s'
+      Abaixo de: 65
+      Fala: '{chefe}&6: &eAs ataduras são para todos.'
+    investida:
+      Tipo: INVESTIDA
+      Intervalo: '17s'
+      Dano: 8
+      Forca: 1.5
+      Aviso: '1200ms'
+      Abaixo de: 65
+    tempestade:
+      Tipo: METEOROS
+      Intervalo: '18s'
+      Quantidade: 3
+      Dano: 7
+      Abaixo de: 65
+    anel solar:
+      Tipo: ANEL
+      Intervalo: '15s'
+      Raio: 12
+      Dano: 7
+      Forca: 1.4
+      Duracao: '2500ms'
+      Quantidade: 2
+      Particula: FLAME
+      Abaixo de: 30
+      Fala: '{chefe}&c: &ePulem, mortais. Pulem!'
+  Falas:
+    Surgiu: ['&6&lFaraó Esquecido&6: &eQuem ousa interromper o meu sono?']
+    Voltou: ['&6&lFaraó Esquecido&6: &7Meu templo... eu não o abandono.']
+    Morte: ['&6&lFaraó Esquecido&6: &7O sol... se põe...']
+
+Recompensas:
+  # Linhas sorteadas para cada participante.
+  Sorteios: 3
+  # % minima do dano no chefe para levar recompensa (quem ajudou no
+  # ritual ou abateu criaturas tambem leva).
+  Participacao minima: 3
+  Tabela:
+    ouro:
+      Peso: 40
+      Tipo: ITEM
+      Material: GOLD_INGOT
+      Quantidade: '6-14'
+    diamante:
+      Peso: 14
+      Tipo: ITEM
+      Material: DIAMOND
+      Quantidade: '1-3'
+    espada:
+      Peso: 6
+      Tipo: ITEM
+      Material: GOLDEN_SWORD
+      Nome: '&6Lâmina do Faraó'
+      Lore: ['&7Forjada sob um sol eterno.']
+      Encantamentos: ['SHARPNESS:4', 'FIRE_ASPECT:2', 'UNBREAKING:3']
+    essencia:
+      Peso: 10
+      Tipo: ESPECIAL
+      Item: essencia_antiga
+      Quantidade: 1
+    reliquia:
+      Peso: 4
+      Tipo: ESPECIAL
+      Item: reliquia_solar
+      Quantidade: 1
+    pergaminho:
+      Peso: 3
+      Tipo: ESPECIAL
+      Item: pergaminho_invocacao
+      Quantidade: 1
+    dinheiro:
+      Peso: 25
+      Tipo: DINHEIRO
+      Valor: '500-1500'
+    xp:
+      Peso: 20
+      Tipo: XP
+      Valor: '40-90'
+  # Bonus do ranking de dano no chefe.
+  Ranking:
+    1:
+      Sorteios extras: 2
+      Garantidos: ['reliquia']
+    2:
+      Sorteios extras: 1
+    3:
+      Sorteios extras: 1
+  Ultimo golpe:
+    Garantidos: ['diamante']
+  Comandos ao concluir: []

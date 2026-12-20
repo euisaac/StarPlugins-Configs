@@ -1,0 +1,274 @@
+# Santuario Celeste - colunata de quartzo, cupula de vidro e nuvens.
+# O formato completo, com todas as opcoes explicadas, esta no deserto.yml.
+
+Ativado: true
+Nome: '&e&lSantuário Celeste'
+Raridade: EPICO
+Peso: 12
+Automatico: true
+Jogadores minimos: 2
+Desenho: CELESTIAL
+Variacoes: [1, 2, 3]
+Tema: CELESTIAL
+Paleta: {}
+Mundos: []
+Biomas: []
+Duracao: '45m'
+Tempo de saque: '4m'
+Icone:
+  Material: QUARTZ_BLOCK
+Descricao:
+  - '&7Um pedaço do céu que resolveu'
+  - '&7pousar por algumas horas.'
+
+Ativacao:
+  Modo: ITEM
+  Itens: ['reliquia_solar', 'chave_ancestral']
+
+Ritual:
+  Tempo limite: '6m'
+  Ao falhar: AMALDICOAR
+  Etapas:
+    estrelas:
+      Tipo: SEQUENCIA
+      Tamanho: 6
+      Erros: 1
+    luzes:
+      Tipo: PILARES
+      Em ordem: false
+    canalizar:
+      Tipo: CANALIZAR
+      Segundos: 30
+      Raio: 4
+      Perturbacao: ['vigia:2']
+      Intervalo da perturbacao: '10s'
+
+Criaturas:
+  vigia:
+    Tipo: VEX|BLAZE
+    Nome: '&eVigia Celeste'
+    Vida: 16
+    Poderes:
+      Particula: FIREWORKS_SPARK
+  sentinela:
+    Tipo: SKELETON
+    Nome: '&fSentinela Alada'
+    Vida: 26
+    Equipamento:
+      Cabeca: GOLDEN_HELMET
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#FFFFFF'
+      Mao: 'BOW; POWER:1'
+    Efeitos: ['JUMP_BOOST:2']
+    Poderes:
+      Salto:
+        Intervalo: '6s'
+        Forca: 0.9
+  guardiao:
+    Tipo: ZOMBIE
+    Nome: '&eGuardião de Quartzo'
+    Vida: 36
+    Dano: 1.3
+    Equipamento:
+      Cabeca: GOLDEN_HELMET
+      Peitoral: GOLDEN_CHESTPLATE
+      Calca: 'LEATHER_LEGGINGS; cor=#FFFFFF'
+      Mao: 'GOLDEN_SWORD; SHARPNESS:1'
+    Poderes:
+      Espinhos: 12
+  oraculo:
+    Tipo: WITCH
+    Nome: '&dOráculo'
+    Vida: 28
+    Poderes:
+      Particula: ENCHANTMENT_TABLE
+      Aura:
+        Raio: 7
+        Intervalo: '4s'
+        Efeitos: ['GLOWING:1:4s']
+        Curar aliados: 4
+  cometa:
+    Tipo: MAGMA_CUBE|SLIME
+    Nome: '&6Cometa'
+    Vida: 14
+    Tamanho: 1
+    Velocidade: 1.3
+    Poderes:
+      Particula: FLAME
+      Ao morrer:
+        Explosao:
+          Raio: 3
+          Dano: 5
+
+Hordas:
+  Raio: 16
+  Por jogador extra: 0.35
+  Maximo vivos: 28
+  Elite:
+    Chance: 10
+    Vida: 2.0
+    Dano: 1.3
+    Prefixo: '&e&l✦ '
+  Ondas:
+    1:
+      Atraso: '4s'
+      Mobs: ['sentinela:4', 'guardiao:2']
+    2:
+      Atraso: '6s'
+      Mobs: ['sentinela:3', 'guardiao:3', 'vigia:3']
+    3:
+      Atraso: '6s'
+      Aviso: '&eEstrelas cadentes riscam o céu...'
+      Mobs: ['guardiao:4', 'cometa:5', 'oraculo:1']
+    4:
+      Atraso: '7s'
+      Mobs: ['guardiao:5', 'sentinela:4', 'vigia:4', 'oraculo:1']
+
+Chefe:
+  Criatura:
+    Tipo: ILLUSIONER|WITCH
+    Nome: '&e&lArauto das Estrelas'
+    Vida: 500
+    Dano: 1.4
+    Tamanho: 1.2
+    Resistencia a empurrao: 0.8
+  Raio de guarda: 14
+  Retorno: TELEPORTAR
+  Curar ao voltar: 5
+  Resetar sem jogadores: '45s'
+  Bloquear dano de fora: true
+  Bloquear flechas de fora: true
+  Barra:
+    Modo: BOSSBAR
+    Cor: YELLOW
+    Estilo: SOLID
+  Fases:
+    constelacao:
+      Abaixo de: 60
+      Titulo: '&eA Constelação'
+      Fala: '{chefe}&e: &fVejam como o céu se alinha.'
+      Invulneravel: '3s'
+      Criaturas: ['vigia:4']
+    eclipse:
+      Abaixo de: 30
+      Titulo: '&5O Eclipse'
+      Nome: '&5&lArauto do Eclipse'
+      Fala: '{chefe}&5: &dQuando o sol se apaga, sobra só eu.'
+      Efeitos: ['SPEED:1', 'RESISTANCE:1']
+      Tamanho: 1.4
+      Cor da barra: PURPLE
+      Criaturas: ['cometa:4']
+  Habilidades:
+    raios:
+      Tipo: RAIOS
+      Intervalo: '14s'
+      Quantidade: 3
+      Dano: 5
+      Fala: '{chefe}&e: &fQue os céus julguem vocês!'
+    teleporte:
+      Tipo: TELEPORTE
+      Intervalo: '16s'
+    vigias:
+      Tipo: INVOCAR
+      Intervalo: '26s'
+      Criaturas: ['vigia:3']
+      Acima de: 30
+    estrelas:
+      Tipo: ZONA
+      Intervalo: '15s'
+      Quantidade: 3
+      Raio: 3
+      Dano: 3
+      Duracao: '4s'
+      Aviso: '1500ms'
+      Particula: 'END_ROD|FIREWORKS_SPARK'
+      Abaixo de: 60
+    escudo:
+      Tipo: ESCUDO
+      Intervalo: '38s'
+      Duracao: '8s'
+      Criaturas: ['guardiao:2']
+      Abaixo de: 60
+      Acima de: 30
+    ascensao:
+      Tipo: ARREMESSO
+      Intervalo: '22s'
+      Raio: 6
+      Dano: 3
+      Forca: 1.4
+      Particula: 'END_ROD|CLOUD'
+      Abaixo de: 60
+      Fala: '{chefe}&e: &fSubam. O céu quer ver vocês de perto.'
+    cura:
+      Tipo: CURA
+      Intervalo: '32s'
+      Porcentagem: 6
+      Abaixo de: 60
+      Acima de: 30
+    supernova:
+      Tipo: ANEL
+      Intervalo: '13s'
+      Raio: 12
+      Dano: 7
+      Forca: 1.5
+      Duracao: '2500ms'
+      Quantidade: 2
+      Particula: 'END_ROD|FIREWORKS_SPARK'
+      Abaixo de: 30
+    chuva:
+      Tipo: METEOROS
+      Intervalo: '16s'
+      Quantidade: 4
+      Dano: 6
+      Aviso: '1200ms'
+      Abaixo de: 30
+  Falas:
+    Surgiu: ['&e&lArauto das Estrelas&e: &fAs constelações me trouxeram até vocês.']
+    Morte: ['&e&lArauto das Estrelas&e: &7Volto... para o firmamento...']
+
+Recompensas:
+  Sorteios: 3
+  Participacao minima: 3
+  Tabela:
+    ouro:
+      Peso: 30
+      Tipo: ITEM
+      Material: GOLD_INGOT
+      Quantidade: '8-16'
+    diamante:
+      Peso: 18
+      Tipo: ITEM
+      Material: DIAMOND
+      Quantidade: '1-4'
+    elitro:
+      Peso: 2
+      Tipo: ITEM
+      Material: ELYTRA|DIAMOND_CHESTPLATE
+      Quantidade: 1
+    po:
+      Peso: 12
+      Tipo: ESPECIAL
+      Item: po_estelar
+      Quantidade: '1-3'
+    reliquia:
+      Peso: 4
+      Tipo: ESPECIAL
+      Item: reliquia_solar
+      Quantidade: 1
+    dinheiro:
+      Peso: 25
+      Tipo: DINHEIRO
+      Valor: '800-1800'
+    xp:
+      Peso: 20
+      Tipo: XP
+      Valor: '50-110'
+  Ranking:
+    1:
+      Sorteios extras: 2
+    2:
+      Sorteios extras: 1
+    3:
+      Sorteios extras: 1
+  Ultimo golpe:
+    Garantidos: ['reliquia']
+  Comandos ao concluir: []

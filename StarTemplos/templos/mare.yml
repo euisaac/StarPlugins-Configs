@@ -1,0 +1,329 @@
+# Templo das Mares - prismarinho, espelhos d'agua, corais e um domo aberto.
+# O formato completo, com todas as opcoes explicadas, esta no deserto.yml.
+
+Ativado: true
+Nome: '&3&lTemplo das Marés'
+Raridade: EPICO
+Peso: 12
+Automatico: true
+Jogadores minimos: 2
+Desenho: MARE
+Variacoes: [1, 2, 3]
+Tema: MARE
+Paleta: {}
+Mundos: []
+Biomas: []
+Duracao: '50m'
+Tempo de saque: '4m'
+Icone:
+  Material: PRISMARINE_BRICKS|PRISMARINE
+Descricao:
+  - '&7O mar deixou um templo em terra firme.'
+  - '&7E veio buscar.'
+
+Ativacao:
+  Modo: ITEM
+  Itens: ['perola_das_mares', 'chave_ancestral']
+
+Ritual:
+  Tempo limite: '7m'
+  Ao falhar: AMALDICOAR
+  Etapas:
+    oferenda:
+      Tipo: OFERENDA
+      Itens:
+        - 'PRISMARINE_SHARD:8'
+        - 'PRISMARINE_CRYSTALS:4'
+        - 'especial:po_estelar:1'
+    conchas:
+      Tipo: SEQUENCIA
+      Tamanho: 6
+      Erros: 2
+    mare:
+      Tipo: CANALIZAR
+      Segundos: 30
+      Raio: 5
+      Perturbacao: ['afogado:2']
+      Intervalo da perturbacao: '8s'
+
+Criaturas:
+  afogado:
+    Tipo: DROWNED|ZOMBIE
+    Nome: '&3Afogado'
+    Vida: 28
+    Equipamento:
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#1F5F6B'
+  arpoador:
+    Tipo: DROWNED|SKELETON
+    Nome: '&bArpoador'
+    Vida: 26
+    Equipamento:
+      Cabeca: 'LEATHER_HELMET; cor=#1F5F6B'
+      Mao: 'TRIDENT|BOW'
+  caranguejo:
+    Tipo: CAVE_SPIDER|SPIDER
+    Nome: '&cCaranguejo de Recife'
+    Vida: 16
+    Velocidade: 1.15
+    Poderes:
+      Espinhos: 20
+      Salto:
+        Intervalo: '6s'
+        Forca: 0.9
+  aguaviva:
+    Tipo: SLIME
+    Nome: '&dÁgua-Viva'
+    Vida: 14
+    Tamanho: 2
+    Poderes:
+      Efeitos no golpe: ['SLOWNESS:2:3s', 'POISON:1:3s']
+      Ao morrer:
+        Efeitos: ['SLOWNESS:2:4s']
+        Raio: 3
+  sereia:
+    Tipo: WITCH
+    Nome: '&bSereia'
+    Vida: 30
+    Poderes:
+      Particula: WATER_SPLASH
+      Aura:
+        Raio: 7
+        Intervalo: '4s'
+        Efeitos: ['NAUSEA:1:4s']
+        Curar aliados: 4
+  carcereiro:
+    Tipo: DROWNED|ZOMBIE
+    Nome: '&3Carcereiro das Profundezas'
+    Vida: 68
+    Dano: 1.4
+    Tamanho: 1.3
+    Resistencia a empurrao: 0.7
+    Equipamento:
+      Cabeca: 'TURTLE_HELMET|IRON_HELMET; PROTECTION:2'
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#0E3B43; PROTECTION:3'
+      Mao: 'DIAMOND_SWORD; SHARPNESS:1'
+    Poderes:
+      Efeitos no golpe: ['SLOWNESS:2:3s']
+      Roubo de vida: 25
+
+Hordas:
+  Raio: 17
+  Por jogador extra: 0.35
+  Maximo vivos: 30
+  Elite:
+    Chance: 10
+    Vida: 2.0
+    Dano: 1.3
+    Prefixo: '&3&l≈ '
+  Ondas:
+    1:
+      Atraso: '4s'
+      Mobs: ['afogado:5', 'caranguejo:3']
+    2:
+      Atraso: '6s'
+      Mobs: ['afogado:4', 'arpoador:3', 'aguaviva:3']
+    3:
+      Atraso: '6s'
+      Aviso: '&3A maré está subindo...'
+      Mobs: ['carcereiro:1', 'afogado:4', 'arpoador:3', 'sereia:1']
+    4:
+      Atraso: '7s'
+      Aviso: '&3&lO mar veio buscar o que é dele!'
+      Mobs: ['carcereiro:2', 'arpoador:4', 'aguaviva:4', 'caranguejo:4', 'sereia:1']
+
+Chefe:
+  Criatura:
+    Tipo: DROWNED|ZOMBIE
+    Nome: '&3&lRei das Marés'
+    Vida: 600
+    Dano: 1.6
+    Velocidade: 1.1
+    Tamanho: 1.35
+    Resistencia a empurrao: 0.8
+    Equipamento:
+      Cabeca: 'GOLDEN_HELMET; PROTECTION:3'
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#0F6E7A; PROTECTION:4'
+      Calca: 'LEATHER_LEGGINGS; cor=#0E3B43; PROTECTION:3'
+      Botas: 'LEATHER_BOOTS; cor=#0E3B43'
+      Mao: 'TRIDENT|DIAMOND_SWORD; SHARPNESS:2'
+  Raio de guarda: 16
+  Retorno: ANDAR
+  Curar ao voltar: 5
+  Resetar sem jogadores: '45s'
+  Bloquear dano de fora: true
+  Bloquear flechas de fora: true
+  Barra:
+    Modo: BOSSBAR
+    Cor: BLUE
+    Estilo: SEGMENTED_12
+  Fases:
+    ressaca:
+      Abaixo de: 66
+      Titulo: '&3A Ressaca'
+      Fala: '{chefe}&3: &bA maré recua antes de voltar com tudo.'
+      Invulneravel: '3s'
+      Criaturas: ['arpoador:2', 'aguaviva:2']
+    tempestade:
+      Abaixo de: 33
+      Titulo: '&9&lA Tempestade'
+      Nome: '&9&lRei da Tempestade'
+      Fala: '{chefe}&9: &bO céu e o mar respondem a mim!'
+      Efeitos: ['SPEED:1', 'RESISTANCE:1']
+      Tamanho: 1.6
+      Cor da barra: WHITE
+      Criaturas: ['carcereiro:1']
+  Habilidades:
+    arpoes:
+      Tipo: PROJETEIS
+      Intervalo: '12s'
+      Quantidade: 5
+      Dano: 6
+      Forca: 1.6
+      Projetil: 'TRIDENT|ARROW'
+    onda:
+      Tipo: ANEL
+      Intervalo: '16s'
+      Raio: 11
+      Dano: 5
+      Forca: 2.0
+      Duracao: '2500ms'
+      Quantidade: 1
+      Efeitos: ['SLOWNESS:1:3s']
+      Particula: WATER_SPLASH
+      Fala: '{chefe}&3: &bOnda!'
+    cardume:
+      Tipo: INVOCAR
+      Intervalo: '30s'
+      Criaturas: ['afogado:2', 'caranguejo:2']
+      Acima de: 33
+    correnteza:
+      Tipo: PUXAR
+      Intervalo: '20s'
+      Raio: 11
+      Forca: 1.3
+      Abaixo de: 66
+    redemoinho:
+      Tipo: ZONA
+      Intervalo: '15s'
+      Quantidade: 3
+      Raio: 3
+      Dano: 3
+      Duracao: '5s'
+      Aviso: '1500ms'
+      Efeitos: ['SLOWNESS:2:2s']
+      Particula: WATER_SPLASH
+      Abaixo de: 66
+    bolha:
+      Tipo: PRISAO
+      Intervalo: '26s'
+      Raio: 7
+      Duracao: '3s'
+      Particula: WATER_SPLASH
+      Abaixo de: 66
+      Acima de: 33
+    escudo:
+      Tipo: ESCUDO
+      Intervalo: '42s'
+      Duracao: '10s'
+      Criaturas: ['arpoador:3']
+      Abaixo de: 66
+      Acima de: 33
+    raios:
+      Tipo: RAIOS
+      Intervalo: '12s'
+      Quantidade: 3
+      Dano: 6
+      Abaixo de: 33
+    granizo:
+      Tipo: CHUVA
+      Intervalo: '20s'
+      Quantidade: 12
+      Raio: 6
+      Dano: 4
+      Duracao: '5s'
+      Abaixo de: 33
+    maremoto:
+      Tipo: ANEL
+      Intervalo: '14s'
+      Raio: 13
+      Dano: 7
+      Forca: 2.0
+      Duracao: '2500ms'
+      Quantidade: 3
+      Particula: WATER_SPLASH
+      Abaixo de: 33
+  Falas:
+    Surgiu: ['&3&lRei das Marés&3: &bVocês estão pisando no fundo do meu mar.']
+    Voltou: ['&3&lRei das Marés&3: &7A maré sempre volta.']
+    Morte: ['&3&lRei das Marés&3: &7A maré... baixa...']
+
+Recompensas:
+  Sorteios: 3
+  Participacao minima: 3
+  Tabela:
+    diamante:
+      Peso: 20
+      Tipo: ITEM
+      Material: DIAMOND
+      Quantidade: '2-4'
+    esmeralda:
+      Peso: 20
+      Tipo: ITEM
+      Material: EMERALD
+      Quantidade: '4-10'
+    prismarinho:
+      Peso: 20
+      Tipo: ITEM
+      Material: PRISMARINE_CRYSTALS
+      Quantidade: '8-16'
+    tridente:
+      Peso: 4
+      Tipo: ITEM
+      Material: TRIDENT|DIAMOND_SWORD
+      Nome: '&3Tridente do Rei'
+      Lore: ['&7Ainda tem gosto de sal.']
+      Encantamentos: ['LOYALTY:3', 'IMPALING:4', 'SHARPNESS:4', 'UNBREAKING:3']
+    coracao:
+      Peso: 3
+      Tipo: ITEM
+      Material: HEART_OF_THE_SEA|DIAMOND_BLOCK
+      Quantidade: 1
+    esponja:
+      Peso: 8
+      Tipo: ITEM
+      Material: SPONGE
+      Quantidade: '2-4'
+    perola:
+      Peso: 4
+      Tipo: ESPECIAL
+      Item: perola_das_mares
+      Quantidade: 1
+    essencia:
+      Peso: 12
+      Tipo: ESPECIAL
+      Item: essencia_antiga
+      Quantidade: '1-2'
+    amuleto:
+      Peso: 4
+      Tipo: ESPECIAL
+      Item: amuleto_guardiao
+      Quantidade: 1
+    dinheiro:
+      Peso: 25
+      Tipo: DINHEIRO
+      Valor: '700-1700'
+    xp:
+      Peso: 20
+      Tipo: XP
+      Valor: '50-100'
+  Ranking:
+    1:
+      Sorteios extras: 2
+      Garantidos: ['perola']
+    2:
+      Sorteios extras: 1
+    3:
+      Sorteios extras: 1
+  Ultimo golpe:
+    Garantidos: ['diamante']
+  Comandos ao concluir: []

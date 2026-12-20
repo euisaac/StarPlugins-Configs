@@ -5,11 +5,17 @@
 #  Mensagens com secao aceitam ate quatro partes: Chat, Titulo (use <nl>
 #  para o subtitulo), Actionbar e Som.
 #
+#  Numa lista, a linha que so tem um marcador sem nada para mostrar some.
+#
 #  Valem em quase todas as mensagens de templo: {nome} {raridade} {tipo}
 #  {id} {mundo} {coordenadas} {pressagio}
 # ------------------------------------------------------------------
 
-Versao do modelo: 1
+Versao do modelo: 2
+
+# As mensagens grandes no meio da tela (as partes 'Titulo' daqui).
+# false = os avisos saem so no chat; true = liga todas elas.
+Titulos: false
 
 Prefixo: '&8[&6Templos&8] &7'
 
@@ -60,54 +66,92 @@ Holograma:
   Progresso-chefe: '&4Chefe: &c{vida}%'
 
 Templo:
+  # Para o servidor inteiro. Alem dos marcadores do topo do arquivo:
+  # {distancia} {chefe} {ativacao} e {rastrear} (o botao de clicar).
   Surgiu:
     Chat:
       - ''
-      - '&6&l ✦ UM TEMPLO EMERGIU! ✦'
-      - '&7 {nome} &8(&r{raridade}&8)'
-      - '&7 Mundo: &f{mundo} &8| &7Local: &f{coordenadas}'
-      - '&7 Use &e/templos &7para rastrear.'
+      - ' &6&l✦ UM TEMPLO EMERGIU DA TERRA ✦'
+      - ' {nome} &8• {raridade}'
+      - ''
+      - ' &8▪ &7Local: &f{coordenadas} &8({mundo})'
+      - ' &8▪ &7Distância: &f{distancia}'
+      - ' &8▪ &7Guardião: &f{chefe}'
+      - ' &8▪ &7Presságio: {pressagio}'
+      - ' &8▪ {ativacao}'
+      - ''
+      - ' {rastrear} &8ou use &7/templos'
       - ''
     Titulo: '{nome}<nl>&7emergiu em &f{coordenadas}'
+  # O {rastrear}: clicar liga a seta ate o templo. Quem nao tem a
+  # permissao startemplos.rastrear nao ve a linha do botao.
+  Rastrear:
+    Texto: '&a&l[RASTREAR TEMPLO]'
+    Dica: '&aClique para seguir a seta até o templo'
+  # O {distancia}; a direcao segue a ordem da lista, do norte em sentido horario.
+  Distancia: '{blocos} blocos {direcao}'
+  Distancia-perto: 'bem ao seu lado'
+  Distancia-outro-mundo: 'em outro mundo'
+  Direcoes: ['ao norte', 'ao nordeste', 'a leste', 'ao sudeste', 'ao sul', 'ao sudoeste', 'a oeste', 'ao noroeste']
+  Sem-chefe: '&8nenhum'
+  # So sai quando o Surgiu acima nao mostra o {pressagio}.
   Pressagio: '&5Presságio do templo: {pressagio}'
   Ativado:
-    Chat: '&e{jogador} &7despertou o {nome}&7!'
+    Chat:
+      - ''
+      - ' &c&l⚔ O TEMPLO DESPERTOU!'
+      - ' &f{jogador} &7despertou o {nome}&7. Preparem-se!'
+      - ''
     Titulo: '&c&lO TEMPLO DESPERTOU<nl>&7prepare-se'
   Despertando: '&bO templo desperta em &f{tempo}s&b... fiquem perto do altar!'
   Ainda-surgindo: '&eO templo ainda está surgindo...'
-  Precisa-item: '&cEste altar só desperta com {itens}&c. Segure a relíquia e clique no altar.'
+  Precisa-item: '&7Este altar só desperta com {itens}&7. Segure a relíquia e clique no altar.'
   Precisa-proximidade: '&7Este templo desperta sozinho com &f{jogadores} &7aventureiro(s) a até &f{raio} &7blocos do altar.'
   Modo-de-jogo: '&cSó é possível despertar o templo no modo sobrevivência ou aventura.'
   Altar-RITUAL: '&dO ritual está em andamento.'
   Altar-HORDAS: '&cAs hordas guardam o templo!'
   Altar-CHEFE: '&4O guardião do templo está desperto!'
   Altar-CONCLUIDO: '&aO templo foi vencido. O saque está no baú.'
-  Quase-expirando: '&eO {nome} &evai se desfazer em &f{tempo}&e!'
-  Expirou: '&7O {nome} &7voltou para debaixo da terra...'
-  Fim-do-saque: '&7O {nome} &7está desmoronando.'
+  Quase-expirando: '&e⚠ O {nome} &evai se desfazer em &f{tempo}&e. Corram!'
+  Expirou: '&7O tempo acabou: o {nome} &7voltou para debaixo da terra.'
+  Fim-do-saque: '&7O {nome} &7está desmoronando. Até a próxima, aventureiros!'
   Removido: '&7O {nome} &7foi desfeito pela staff.'
   Evacuado: '&eVocê foi levado para fora antes do templo desmoronar.'
+  # {podio} abre uma linha para cada colocado (os textos do Podio).
   Concluido:
     Chat:
       - ''
-      - '&a&l ✦ TEMPLO VENCIDO! ✦'
-      - '&7 {nome} &7foi conquistado em &f{tempo}&7.'
-      - '&6 1º &f{top1}  &e2º &f{top2}  &c3º &f{top3}'
-      - '&7 Recompensados: &f{participantes}'
+      - ' &a&l✦ TEMPLO VENCIDO ✦'
+      - ' {nome} &8• &7conquistado em &f{tempo}'
       - ''
+      - '{podio}'
+      - ' &8▪ &7Recompensados: &f{participantes}'
+      - ''
+  Podio:
+    - ' &6&l1º &f{jogador} &8- &7{dano} de dano'
+    - ' &e&l2º &f{jogador} &8- &7{dano} de dano'
+    - ' &c&l3º &f{jogador} &8- &7{dano} de dano'
 
 Ritual:
   Etapa:
-    Chat: '&dRitual &7- etapa &f{etapa}/{total}&7: {descricao}&7. {instrucao}'
+    Chat:
+      - ''
+      - ' &d&lRITUAL &8(&f{etapa}&8/&f{total}&8) {descricao}'
+      - ' &7{instrucao}'
+      - ''
     Titulo: '&d{descricao}<nl>&7{instrucao}'
-  Etapa-concluida: '&aEtapa concluída: {descricao}&a!'
+  Etapa-concluida: '&a✔ Etapa concluída: {descricao}&a!'
   Concluido:
-    Chat: '&d&lO ritual foi completado! &7O templo reage...'
+    Chat: '&d&lRitual completo! &7O templo reage...'
     Titulo: '&d&lRITUAL COMPLETO<nl>&7defendam o templo'
-  Falhou-reiniciar: '&cO ritual falhou! Tudo precisa ser feito de novo.'
-  Falhou-encerrar: '&cO ritual falhou e o templo afundou na terra!'
+  Falhou-reiniciar: '&c✖ O ritual falhou! &7Tudo precisa ser feito de novo.'
+  Falhou-encerrar: '&c✖ O ritual falhou &7e o templo afundou na terra!'
   Falhou-maldicao:
-    Chat: '&4O ritual falhou! &cO templo está &4AMALDIÇOADO&c: inimigos mais fortes, saque maior.'
+    Chat:
+      - ''
+      - ' &4&l☠ TEMPLO AMALDIÇOADO!'
+      - ' &7O ritual falhou: &cinimigos mais fortes&7, &asaque maior&7.'
+      - ''
     Titulo: '&4&lAMALDIÇOADO<nl>&cinimigos mais fortes'
   Nome:
     OFERENDA: '&6Oferenda'
@@ -135,13 +179,14 @@ Ritual:
 
 Hordas:
   Comecou:
+    Chat: '&c&l⚔ As hordas despertaram! &7Protejam o templo.'
     Titulo: '&c&lHORDAS<nl>&7protejam o templo'
   Onda:
-    Chat: '&cOnda &f{onda}/{total}&c: &f{mobs} &cinimigo(s) se aproximam!'
+    Chat: '&c⚔ Onda &f{onda}/{total} &8• &f{mobs} &7inimigo(s) se aproximam!'
     Actionbar: '&c⚔ Onda {onda}/{total}'
-  Onda-vencida: '&aOnda &f{onda}/{total} &avencida!'
+  Onda-vencida: '&a✔ Onda &f{onda}/{total} &avencida!'
   Vencidas:
-    Chat: '&aAs hordas foram derrotadas!'
+    Chat: '&a&lAs hordas foram derrotadas!'
 
 Chefe:
   Barra: '{chefe} &8- &c{vida}%{escudo}'
@@ -154,19 +199,28 @@ Chefe:
   Escudo-lacaios: '&b{chefe} &bergueu um escudo! &7Derrotem os guardiões para quebrá-lo.'
   Escudo-caiu: '&e{chefe} &eperdeu o escudo!'
   Furia:
-    Chat: '&4{chefe} &4entrou em FÚRIA!'
+    Chat: '&4⚠ {chefe} &4&lENTROU EM FÚRIA!'
     Titulo: '&4&lFÚRIA<nl>{chefe}'
   Invocou: '&c{chefe} &cconvocou &f{quantos} &clacaio(s)!'
+  # A luta mudou: {fase} de {total}, {titulo} = nome da fase no arquivo do templo.
+  Fase:
+    Chat:
+      - ''
+      - ' &c&l⚔ FASE {fase}/{total} &8• {titulo}'
+      - ' &7{chefe} &7mudou. Prestem atenção nos golpes novos!'
+      - ''
+    Titulo: '{titulo}<nl>&7Fase {fase} de {total}'
+  Preso: '&c{chefe} &cprendeu você no lugar!'
   Meteoros: '&6{chefe} &6faz o céu cair! Saiam das marcas de fogo!'
   Curou: '&a{chefe} &arecuperou parte da vida.'
   Atras-de-voce: '&4{chefe} &4está atrás de você!'
   Derrotado:
-    Chat: '&a{chefe} &afoi derrotado! &7Golpe final: &f{jogador}'
+    Chat: '&a&lVitória! {chefe} &7foi derrotado. Golpe final: &f{jogador}'
     Titulo: '&a&lVITÓRIA<nl>&7{chefe} &7caiu'
 
 Saque:
   Pronto:
-    Chat: '&aSeu saque (&f{itens} &aitem(ns)) está no baú do templo. Ele é só seu!'
+    Chat: '&aSeu saque está no baú do templo: &f{itens} &aitem(ns), só seus!'
     Som: 'ENTITY_PLAYER_LEVELUP|LEVEL_UP;1;1.2'
   Trancado: '&7O baú só abre quando o templo for vencido.'
   Sem-direito: '&cVocê não ajudou o bastante para ter um saque neste templo.'
@@ -176,11 +230,13 @@ Saque:
 
 Recompensas:
   Resumo:
-    - '&8&m------------------------------'
-    - '&6&l Recompensas do templo'
-    - '&7 Sua posição no dano: &f{posicao}º &8(&7{dano}&8)'
-    - '&7 Ganhou: {premios}'
-    - '&8&m------------------------------'
+    - ''
+    - ' &6&lSUAS RECOMPENSAS'
+    - ' &8▪ &7Colocação: &f{colocacao} &8({dano} de dano)'
+    - ' &8▪ &7Ganhou: {premios}'
+    - ''
+  Colocacao: '{posicao}º lugar'
+  Sem-colocacao: 'apoio'
   Nada: '&8nada desta vez'
   Dinheiro: '&a${valor}'
   Xp: '&b{valor} XP'
@@ -231,19 +287,19 @@ Gerar:
 
 Lista:
   Vazia: '&7Nenhum templo de pé agora.'
-  Cabecalho: '&6Templos de pé: &f{quantos}'
-  Linha: '&8#{id} {nome} &8- {fase} &8- &7{mundo} {coordenadas} &8- &f{distancia}m'
+  Cabecalho: '&6&lTEMPLOS DE PÉ &8(&f{quantos}&8)'
+  Linha: '&8▪ #{id} {nome} &8• {fase} &8• &7{coordenadas} &8({mundo}) &8• &f{distancia}m'
 
 Perfil:
-  - '&8&m------------------------------'
-  - '&6&l {jogador} &7nos templos'
-  - '&7 Templos vencidos: &f{templos}'
-  - '&7 Chefes derrotados: &f{chefes}'
-  - '&7 Rituais feitos: &f{rituais}'
-  - '&7 Criaturas abatidas: &f{mobs}'
-  - '&7 Dano em chefes: &f{dano}'
-  - '&7 Vitória mais rápida: &f{melhor}'
-  - '&8&m------------------------------'
+  - ''
+  - ' &6&l{jogador} &7nos templos'
+  - ' &8▪ &7Templos vencidos: &f{templos}'
+  - ' &8▪ &7Chefes derrotados: &f{chefes}'
+  - ' &8▪ &7Rituais feitos: &f{rituais}'
+  - ' &8▪ &7Criaturas abatidas: &f{mobs}'
+  - ' &8▪ &7Dano em chefes: &f{dano}'
+  - ' &8▪ &7Vitória mais rápida: &f{melhor}'
+  - ''
 
 Top:
   Categoria:
@@ -263,7 +319,7 @@ Resultado:
   EXPIROU: '&7Expirou'
 
 Admin:
-  Gerado: '&aTemplo &f#{id} {nome} &asurgindo em &f{mundo} {x}, {y}, {z} &8({desenho}, pressagio: {pressagio}&8)'
+  Gerado: '&aTemplo &f#{id} {nome} &asurgindo em &f{mundo} {x}, {y}, {z} &8({desenho}, presságio: {pressagio}&8)'
   Removido: '&aTemplo &f#{id} &aremovido na hora.'
   Removidos: '&a{quantos} templo(s) removido(s) na hora.'
   Desmoronando: '&eTemplo &f#{id} &edesmoronando.'
@@ -302,13 +358,15 @@ Admin:
 
 Ajuda:
   Jogador:
-    - '&6&lTemplos'
-    - '&e/{comando} &7- templos de pé, seu histórico e o top'
-    - '&e/{comando} lista &7- templos no chat'
-    - '&e/{comando} rastrear [número] &7- seta até o templo'
-    - '&e/{comando} parar &7- desliga o rastreador'
-    - '&e/{comando} top [categoria] &7- melhores caçadores'
-    - '&e/{comando} perfil &7- suas estatísticas'
+    - ''
+    - ' &6&lTEMPLOS'
+    - ' &e/{comando} &8- &7templos de pé, seu histórico e o top'
+    - ' &e/{comando} lista &8- &7templos no chat'
+    - ' &e/{comando} rastrear [número] &8- &7seta até o templo'
+    - ' &e/{comando} parar &8- &7desliga o rastreador'
+    - ' &e/{comando} top [categoria] &8- &7melhores caçadores'
+    - ' &e/{comando} perfil &8- &7suas estatísticas'
+    - ''
   Admin:
     - '&6&lStarTemplos - staff'
     - '&e/{comando} &7- painel'

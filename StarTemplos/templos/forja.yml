@@ -1,0 +1,322 @@
+# Forja Ancestral - galpao de pedra negra com chamines, foles e magma.
+# O formato completo, com todas as opcoes explicadas, esta no deserto.yml.
+
+Ativado: true
+Nome: '&6&lForja Ancestral'
+Raridade: EPICO
+Peso: 12
+Automatico: true
+Jogadores minimos: 2
+Desenho: FORJA
+Variacoes: [1, 2, 3]
+Tema: FORJA
+Paleta: {}
+Mundos: []
+Biomas: []
+Duracao: '50m'
+Tempo de saque: '4m'
+Icone:
+  Material: BLAST_FURNACE|FURNACE
+Descricao:
+  - '&7A fornalha nunca apagou. O ferreiro'
+  - '&7também nunca parou de trabalhar.'
+
+Ativacao:
+  Modo: ITEM
+  Itens: ['brasa_eterna', 'chave_ancestral']
+
+Ritual:
+  Tempo limite: '7m'
+  Ao falhar: AMALDICOAR
+  Etapas:
+    fornalhas:
+      Tipo: PILARES
+      Em ordem: true
+    minerio:
+      Tipo: OFERENDA
+      Itens:
+        - 'IRON_INGOT:12'
+        - 'COAL:16'
+        - 'especial:essencia_antiga:1'
+    foles:
+      Tipo: CANALIZAR
+      Segundos: 30
+      Raio: 4
+      Perturbacao: ['fagulha:3']
+      Intervalo da perturbacao: '8s'
+
+Criaturas:
+  operario:
+    Tipo: ZOMBIE
+    Nome: '&7Operário da Forja'
+    Vida: 30
+    Dano: 1.2
+    Equipamento:
+      Cabeca: IRON_HELMET
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#4A3728'
+      Mao: IRON_PICKAXE
+  fagulha:
+    Tipo: BLAZE
+    Nome: '&6Fagulha'
+    Vida: 22
+  escoria:
+    Tipo: MAGMA_CUBE
+    Nome: '&cEscória Viva'
+    Vida: 26
+    Tamanho: 2
+    Poderes:
+      Fogo no golpe: '4s'
+      Ao morrer:
+        Explosao:
+          Raio: 3
+          Dano: 5
+  aprendiz:
+    Tipo: SKELETON
+    Nome: '&eAprendiz de Ferreiro'
+    Vida: 24
+    Equipamento:
+      Cabeca: 'LEATHER_HELMET; cor=#4A3728'
+      Mao: 'BOW; FLAME:1'
+  automato:
+    Tipo: ZOMBIE
+    Nome: '&fAutômato de Ferro'
+    Vida: 70
+    Dano: 1.4
+    Velocidade: 0.9
+    Tamanho: 1.3
+    Resistencia a empurrao: 0.9
+    Equipamento:
+      Cabeca: 'IRON_HELMET; PROTECTION:3'
+      Peitoral: 'IRON_CHESTPLATE; PROTECTION:3'
+      Calca: 'IRON_LEGGINGS; PROTECTION:2'
+      Botas: IRON_BOOTS
+      Mao: 'IRON_AXE; SHARPNESS:1'
+    Poderes:
+      Imune a projeteis: true
+      Empurrao no golpe: 1.4
+      Espinhos: 15
+  soprador:
+    Tipo: WITCH
+    Nome: '&6Soprador de Foles'
+    Vida: 28
+    Poderes:
+      Particula: FLAME
+      Aura:
+        Raio: 7
+        Intervalo: '4s'
+        Curar aliados: 5
+
+Hordas:
+  Raio: 16
+  Por jogador extra: 0.35
+  Maximo vivos: 30
+  Elite:
+    Chance: 10
+    Vida: 2.0
+    Dano: 1.3
+    Prefixo: '&6&l⚒ '
+    Efeitos: ['FIRE_RESISTANCE:1']
+  Ondas:
+    1:
+      Atraso: '4s'
+      Mobs: ['operario:5', 'aprendiz:2']
+    2:
+      Atraso: '6s'
+      Mobs: ['operario:4', 'fagulha:3', 'escoria:2']
+    3:
+      Atraso: '6s'
+      Aviso: '&6Os foles sopram mais forte...'
+      Mobs: ['automato:1', 'operario:4', 'aprendiz:3', 'soprador:1']
+    4:
+      Atraso: '7s'
+      Aviso: '&c&lA fornalha transborda!'
+      Mobs: ['automato:2', 'escoria:4', 'fagulha:3', 'soprador:1']
+
+Chefe:
+  Criatura:
+    Tipo: WITHER_SKELETON|SKELETON
+    Nome: '&6&lMestre Ferreiro'
+    Vida: 620
+    Dano: 1.6
+    Tamanho: 1.35
+    Resistencia a empurrao: 0.9
+    Equipamento:
+      Cabeca: 'IRON_HELMET; PROTECTION:3'
+      Peitoral: 'IRON_CHESTPLATE; PROTECTION:3'
+      Calca: IRON_LEGGINGS
+      Botas: IRON_BOOTS
+      Mao: 'IRON_AXE; SHARPNESS:2'
+    Efeitos: ['FIRE_RESISTANCE:1']
+    Poderes:
+      Fogo no golpe: '3s'
+  Raio de guarda: 14
+  Retorno: ANDAR
+  Curar ao voltar: 5
+  Resetar sem jogadores: '45s'
+  Bloquear dano de fora: true
+  Bloquear flechas de fora: true
+  Barra:
+    Modo: BOSSBAR
+    Cor: YELLOW
+    Estilo: SEGMENTED_12
+  Fases:
+    tempera:
+      Abaixo de: 66
+      Titulo: '&6A Têmpera'
+      Fala: '{chefe}&6: &eAço bom se faz no fogo. Gente também.'
+      Efeitos: ['RESISTANCE:1']
+      Invulneravel: '3s'
+      Criaturas: ['fagulha:3']
+    brasa:
+      Abaixo de: 33
+      Titulo: '&c&lFerro em Brasa'
+      Nome: '&c&lFerreiro Incandescente'
+      Fala: '{chefe}&c: &eA última peça que eu forjo hoje é a sua lápide!'
+      Efeitos: ['SPEED:1', 'STRENGTH:1']
+      Equipamento:
+        Mao: 'NETHERITE_AXE|DIAMOND_AXE; SHARPNESS:3; FIRE_ASPECT:2'
+      Tamanho: 1.6
+      Cor da barra: RED
+      Criaturas: ['automato:1']
+  Habilidades:
+    martelada:
+      Tipo: ONDA_DE_CHOQUE
+      Intervalo: '12s'
+      Raio: 6
+      Dano: 7
+      Forca: 1.7
+      Aviso: '1s'
+      Particula: LAVA
+      Som: 'BLOCK_ANVIL_LAND|ANVIL_LAND;1;0.6'
+    fagulhas:
+      Tipo: PROJETEIS
+      Intervalo: '13s'
+      Quantidade: 6
+      Dano: 5
+      Forca: 1.2
+      Projetil: SMALL_FIREBALL
+      Som: 'ENTITY_BLAZE_SHOOT|GHAST_FIREBALL;1;0.9'
+    aprendizes:
+      Tipo: INVOCAR
+      Intervalo: '30s'
+      Criaturas: ['operario:2', 'aprendiz:1']
+      Acima de: 33
+    magma:
+      Tipo: ZONA
+      Intervalo: '16s'
+      Quantidade: 3
+      Raio: 3
+      Dano: 3
+      Duracao: '6s'
+      Aviso: '1500ms'
+      Particula: LAVA
+      Abaixo de: 66
+      Fala: '{chefe}&6: &eCuidado onde pisam.'
+    escudo:
+      Tipo: ESCUDO
+      Intervalo: '42s'
+      Duracao: '10s'
+      Criaturas: ['automato:1', 'fagulha:2']
+      Abaixo de: 66
+      Acima de: 33
+    investida:
+      Tipo: INVESTIDA
+      Intervalo: '14s'
+      Dano: 9
+      Forca: 1.6
+      Aviso: '1100ms'
+      Particula: FLAME
+      Abaixo de: 33
+    bigorna:
+      Tipo: METEOROS
+      Intervalo: '15s'
+      Quantidade: 4
+      Dano: 7
+      Aviso: '1300ms'
+      Abaixo de: 33
+    anel:
+      Tipo: ANEL
+      Intervalo: '13s'
+      Raio: 11
+      Dano: 7
+      Forca: 1.5
+      Duracao: '2500ms'
+      Quantidade: 2
+      Particula: FLAME
+      Abaixo de: 33
+  Falas:
+    Surgiu: ['&6&lMestre Ferreiro&6: &eQuem mexeu no meu fogo?']
+    Voltou: ['&6&lMestre Ferreiro&6: &7A bigorna não vai sozinha até vocês.']
+    Morte: ['&6&lMestre Ferreiro&6: &7O fogo... apaga...']
+
+Recompensas:
+  Sorteios: 3
+  Participacao minima: 3
+  Tabela:
+    ferro:
+      Peso: 35
+      Tipo: ITEM
+      Material: IRON_INGOT
+      Quantidade: '12-28'
+    ouro:
+      Peso: 25
+      Tipo: ITEM
+      Material: GOLD_INGOT
+      Quantidade: '8-16'
+    diamante:
+      Peso: 20
+      Tipo: ITEM
+      Material: DIAMOND
+      Quantidade: '2-5'
+    netherita:
+      Peso: 4
+      Tipo: ITEM
+      Material: NETHERITE_SCRAP|DIAMOND
+      Quantidade: '1-2'
+    machado:
+      Peso: 5
+      Tipo: ITEM
+      Material: DIAMOND_AXE
+      Nome: '&6Machado do Mestre'
+      Lore: ['&7Ainda está quente.']
+      Encantamentos: ['SHARPNESS:4', 'FIRE_ASPECT:2', 'UNBREAKING:3']
+    picareta:
+      Peso: 5
+      Tipo: ITEM
+      Material: DIAMOND_PICKAXE
+      Nome: '&6Picareta da Forja'
+      Encantamentos: ['EFFICIENCY:5', 'FORTUNE:2', 'UNBREAKING:3']
+    brasa:
+      Peso: 4
+      Tipo: ESPECIAL
+      Item: brasa_eterna
+      Quantidade: 1
+    essencia:
+      Peso: 12
+      Tipo: ESPECIAL
+      Item: essencia_antiga
+      Quantidade: '1-2'
+    amuleto:
+      Peso: 4
+      Tipo: ESPECIAL
+      Item: amuleto_guardiao
+      Quantidade: 1
+    dinheiro:
+      Peso: 25
+      Tipo: DINHEIRO
+      Valor: '700-1700'
+    xp:
+      Peso: 20
+      Tipo: XP
+      Valor: '50-100'
+  Ranking:
+    1:
+      Sorteios extras: 2
+      Garantidos: ['brasa']
+    2:
+      Sorteios extras: 1
+    3:
+      Sorteios extras: 1
+  Ultimo golpe:
+    Garantidos: ['diamante']
+  Comandos ao concluir: []

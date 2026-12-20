@@ -1,0 +1,292 @@
+# Coliseu dos Campeoes - arena oval de marmore com arquibancada e arcos.
+# As hordas sao as rodadas da arena; o chefe e o campeao.
+# O formato completo, com todas as opcoes explicadas, esta no deserto.yml.
+
+Ativado: true
+Nome: '&f&lColiseu dos Campeões'
+Raridade: RARO
+Peso: 20
+Automatico: true
+Jogadores minimos: 2
+Desenho: COLISEU
+Variacoes: [1, 2, 3]
+Tema: MARMORE
+Paleta: {}
+Mundos: []
+Biomas: []
+Duracao: '45m'
+Tempo de saque: '3m'
+Icone:
+  Material: QUARTZ_PILLAR|QUARTZ_BLOCK
+Descricao:
+  - '&7A plateia já morreu faz séculos,'
+  - '&7mas ainda pede sangue.'
+
+Ativacao:
+  Modo: ITEM
+  Itens: ['medalha_da_arena', 'chave_ancestral']
+
+Ritual:
+  Tempo limite: '5m'
+  Ao falhar: REINICIAR
+  Etapas:
+    tochas:
+      Tipo: PILARES
+      Em ordem: false
+    desafio:
+      Tipo: ALMAS
+      Almas: 10
+      Maximo vivos: 5
+      Criaturas: ['gladiador:1', 'reciario:1']
+
+Criaturas:
+  gladiador:
+    Tipo: ZOMBIE
+    Nome: '&fGladiador'
+    Vida: 30
+    Dano: 1.2
+    Equipamento:
+      Cabeca: IRON_HELMET
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#8B5A2B'
+      Mao: 'IRON_SWORD'
+      Segunda: SHIELD
+  reciario:
+    Tipo: DROWNED|ZOMBIE
+    Nome: '&bReciário'
+    Vida: 26
+    Equipamento:
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#3A6EA5'
+      Mao: 'TRIDENT|IRON_SWORD'
+    Poderes:
+      Efeitos no golpe: ['SLOWNESS:2:3s']
+  sagitario:
+    Tipo: SKELETON
+    Nome: '&eSagitário'
+    Vida: 22
+    Equipamento:
+      Cabeca: GOLDEN_HELMET
+      Mao: 'BOW; POWER:1'
+  fera:
+    Tipo: POLAR_BEAR|WOLF
+    Nome: '&6Fera da Arena'
+    Vida: 44
+    Dano: 1.3
+    Poderes:
+      Salto:
+        Intervalo: '6s'
+        Forca: 1.2
+  mirmilao:
+    Tipo: ZOMBIE
+    Nome: '&7Mirmilão'
+    Vida: 60
+    Dano: 1.4
+    Tamanho: 1.25
+    Resistencia a empurrao: 0.7
+    Equipamento:
+      Cabeca: 'IRON_HELMET; PROTECTION:2'
+      Peitoral: 'IRON_CHESTPLATE; PROTECTION:2'
+      Calca: IRON_LEGGINGS
+      Botas: IRON_BOOTS
+      Mao: 'IRON_SWORD; SHARPNESS:2'
+      Segunda: SHIELD
+    Poderes:
+      Espinhos: 15
+      Empurrao no golpe: 1.2
+
+Hordas:
+  Raio: 16
+  Por jogador extra: 0.35
+  Maximo vivos: 28
+  # Na arena, os favoritos da plateia aparecem mais.
+  Elite:
+    Chance: 14
+    Vida: 2.0
+    Dano: 1.3
+    Tamanho: 1.15
+    Prefixo: '&6&lFavorito '
+  Ondas:
+    1:
+      Atraso: '4s'
+      Aviso: '&f&lPRIMEIRA RODADA! &7Os novatos entram na areia.'
+      Mobs: ['gladiador:5', 'sagitario:2']
+    2:
+      Atraso: '6s'
+      Aviso: '&f&lSEGUNDA RODADA! &7Redes e tridentes.'
+      Mobs: ['reciario:4', 'gladiador:3', 'sagitario:2']
+    3:
+      Atraso: '6s'
+      Aviso: '&6&lTERCEIRA RODADA! &7Soltem as feras!'
+      Mobs: ['fera:4', 'gladiador:3']
+    4:
+      Atraso: '7s'
+      Aviso: '&c&lRODADA FINAL! &7Os veteranos.'
+      Mobs: ['mirmilao:2', 'reciario:3', 'sagitario:3', 'fera:2']
+
+Chefe:
+  Criatura:
+    Tipo: ZOMBIE
+    Nome: '&f&lCampeão Invicto'
+    Vida: 460
+    Dano: 1.5
+    Velocidade: 1.1
+    Tamanho: 1.3
+    Resistencia a empurrao: 0.8
+    Equipamento:
+      Cabeca: 'IRON_HELMET; PROTECTION:2'
+      Peitoral: 'IRON_CHESTPLATE; PROTECTION:2'
+      Calca: IRON_LEGGINGS
+      Botas: IRON_BOOTS
+      Mao: 'IRON_SWORD; SHARPNESS:2'
+      Segunda: SHIELD
+  Raio de guarda: 16
+  Retorno: ANDAR
+  Curar ao voltar: 5
+  Resetar sem jogadores: '45s'
+  Bloquear dano de fora: true
+  Bloquear flechas de fora: true
+  Barra:
+    Modo: BOSSBAR
+    Cor: WHITE
+    Estilo: SEGMENTED_10
+  Fases:
+    veterano:
+      Abaixo de: 66
+      Titulo: '&eO Veterano'
+      Fala: '{chefe}&f: &7A plateia quer mais. Eu também.'
+      Efeitos: ['SPEED:1']
+      Equipamento:
+        Mao: 'DIAMOND_AXE; SHARPNESS:2'
+      Invulneravel: '2s'
+      Criaturas: ['fera:2']
+    imortal:
+      Abaixo de: 33
+      Titulo: '&6&lO Imortal'
+      Nome: '&6&lCampeão Imortal'
+      Fala: '{chefe}&6: &fNinguém sai desta areia antes de mim!'
+      Efeitos: ['STRENGTH:1', 'REGENERATION:1']
+      Equipamento:
+        Cabeca: 'GOLDEN_HELMET; PROTECTION:4'
+        Peitoral: 'GOLDEN_CHESTPLATE; PROTECTION:4'
+        Mao: 'DIAMOND_SWORD; SHARPNESS:3'
+      Tamanho: 1.5
+      Cor da barra: YELLOW
+  Habilidades:
+    investida:
+      Tipo: INVESTIDA
+      Intervalo: '13s'
+      Dano: 8
+      Forca: 1.6
+      Aviso: '1100ms'
+    escudada:
+      Tipo: ONDA_DE_CHOQUE
+      Intervalo: '16s'
+      Raio: 5
+      Dano: 5
+      Forca: 1.8
+      Aviso: '900ms'
+    arremesso:
+      Tipo: ARREMESSO
+      Intervalo: '20s'
+      Raio: 4
+      Dano: 4
+      Forca: 1.3
+      Abaixo de: 66
+    feras:
+      Tipo: INVOCAR
+      Intervalo: '30s'
+      Criaturas: ['fera:2']
+      Abaixo de: 66
+      Acima de: 33
+      Fala: '{chefe}&f: &7Abram as jaulas!'
+    plateia:
+      Tipo: CHUVA
+      Intervalo: '22s'
+      Quantidade: 10
+      Raio: 6
+      Dano: 4
+      Duracao: '5s'
+      Abaixo de: 66
+      Fala: '&7A plateia atira o que tem nas mãos!'
+    salto:
+      Tipo: SALTO
+      Intervalo: '15s'
+      Raio: 5
+      Dano: 7
+      Forca: 1.6
+      Abaixo de: 33
+    giro:
+      Tipo: ANEL
+      Intervalo: '14s'
+      Raio: 9
+      Dano: 6
+      Forca: 1.6
+      Duracao: '2s'
+      Quantidade: 2
+      Particula: CRIT
+      Abaixo de: 33
+  Falas:
+    Surgiu: ['&f&lCampeão Invicto&f: &7Mais desafiantes? A areia agradece.']
+    Voltou: ['&f&lCampeão Invicto&f: &7A luta é aqui, no centro.']
+    Morte: ['&f&lCampeão Invicto&f: &7A plateia... tem um novo campeão.']
+
+Recompensas:
+  Sorteios: 3
+  Participacao minima: 3
+  Tabela:
+    ouro:
+      Peso: 35
+      Tipo: ITEM
+      Material: GOLD_INGOT
+      Quantidade: '6-14'
+    ferro:
+      Peso: 25
+      Tipo: ITEM
+      Material: IRON_INGOT
+      Quantidade: '8-18'
+    diamante:
+      Peso: 14
+      Tipo: ITEM
+      Material: DIAMOND
+      Quantidade: '1-3'
+    gladio:
+      Peso: 6
+      Tipo: ITEM
+      Material: IRON_SWORD
+      Nome: '&fGládio do Campeão'
+      Lore: ['&7A plateia gritava o nome dele.']
+      Encantamentos: ['SHARPNESS:5', 'UNBREAKING:3']
+    elmo:
+      Peso: 5
+      Tipo: ITEM
+      Material: GOLDEN_HELMET
+      Nome: '&6Coroa de Louros'
+      Encantamentos: ['PROTECTION:4', 'UNBREAKING:3']
+    medalha:
+      Peso: 4
+      Tipo: ESPECIAL
+      Item: medalha_da_arena
+      Quantidade: 1
+    essencia:
+      Peso: 10
+      Tipo: ESPECIAL
+      Item: essencia_antiga
+      Quantidade: 1
+    dinheiro:
+      Peso: 25
+      Tipo: DINHEIRO
+      Valor: '600-1600'
+    xp:
+      Peso: 20
+      Tipo: XP
+      Valor: '40-90'
+  Ranking:
+    1:
+      Sorteios extras: 2
+      Garantidos: ['medalha']
+    2:
+      Sorteios extras: 1
+    3:
+      Sorteios extras: 1
+  Ultimo golpe:
+    Garantidos: ['diamante']
+  Comandos ao concluir: []

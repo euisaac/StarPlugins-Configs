@@ -1,0 +1,219 @@
+# Circulo de Pedras - trilitos em anel, ferradura interna e pedra-altar.
+# Desperta sozinho quando aventureiros se reunem no circulo.
+# O formato completo, com todas as opcoes explicadas, esta no deserto.yml.
+
+Ativado: true
+Nome: '&7&lCírculo de Pedras'
+Raridade: COMUM
+Peso: 30
+Automatico: true
+Jogadores minimos: 1
+Desenho: MEGALITOS
+Variacoes: [1, 2, 3]
+Tema: PEDRA_ANTIGA
+Paleta: {}
+Mundos: []
+Biomas: []
+Duracao: '35m'
+Tempo de saque: '3m'
+Icone:
+  Material: MOSSY_STONE_BRICKS
+Descricao:
+  - '&7Pedras mais velhas que o mapa.'
+  - '&7Basta chegar perto do altar.'
+
+Ativacao:
+  Modo: PROXIMIDADE
+  Jogadores: 1
+  Raio: 6
+
+Ritual:
+  Tempo limite: '4m'
+  Ao falhar: REINICIAR
+  Etapas:
+    pedras:
+      Tipo: PILARES
+      Em ordem: true
+    canalizar:
+      Tipo: CANALIZAR
+      Segundos: 20
+      Raio: 3
+      Perturbacao: ['espirito:2']
+      Intervalo da perturbacao: '8s'
+
+Criaturas:
+  espirito:
+    Tipo: ZOMBIE
+    Nome: '&7Espírito da Pedra'
+    Vida: 22
+    Equipamento:
+      Cabeca: CHAINMAIL_HELMET
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#8A8A8A'
+  lobo:
+    Tipo: WOLF
+    Nome: '&8Lobo Cinzento'
+    Vida: 18
+    Dano: 1.2
+    Poderes:
+      Salto:
+        Intervalo: '5s'
+        Forca: 1.1
+  druida:
+    Tipo: WITCH
+    Nome: '&2Druida Esquecido'
+    Vida: 24
+    Poderes:
+      Aura:
+        Raio: 6
+        Intervalo: '5s'
+        Curar aliados: 3
+  sentinela:
+    Tipo: SKELETON
+    Nome: '&7Sentinela de Musgo'
+    Vida: 22
+    Equipamento:
+      Cabeca: 'LEATHER_HELMET; cor=#5E7F4E'
+      Mao: BOW
+  pedregulho:
+    Tipo: SILVERFISH
+    Nome: '&8Pedregulho Vivo'
+    Vida: 10
+    Poderes:
+      Ao morrer:
+        Explosao:
+          Raio: 2
+          Dano: 3
+
+Hordas:
+  Raio: 16
+  Por jogador extra: 0.3
+  Maximo vivos: 22
+  Elite:
+    Chance: 6
+    Vida: 1.8
+    Dano: 1.25
+    Prefixo: '&7&l✦ '
+  Ondas:
+    1:
+      Atraso: '3s'
+      Mobs: ['espirito:4', 'lobo:2']
+    2:
+      Atraso: '5s'
+      Mobs: ['espirito:4', 'sentinela:2', 'pedregulho:4']
+    3:
+      Atraso: '6s'
+      Aviso: '&7As pedras começam a zumbir...'
+      Mobs: ['espirito:5', 'lobo:3', 'sentinela:2', 'druida:1']
+
+Chefe:
+  Criatura:
+    Tipo: IRON_GOLEM
+    Nome: '&7&lColosso de Pedra'
+    Vida: 300
+    Dano: 1.2
+    Velocidade: 1.2
+    Tamanho: 1.25
+    Poderes:
+      Empurrao no golpe: 1.4
+  Raio de guarda: 15
+  Retorno: ANDAR
+  Curar ao voltar: 5
+  Resetar sem jogadores: '40s'
+  Bloquear dano de fora: true
+  Bloquear flechas de fora: true
+  Barra:
+    Modo: BOSSBAR
+    Cor: WHITE
+    Estilo: SEGMENTED_6
+  Fases:
+    pedra viva:
+      Abaixo de: 40
+      Titulo: '&7A Pedra Viva'
+      Nome: '&8&lColosso Desperto'
+      Fala: '&7&lColosso de Pedra &8racha, e algo brilha por dentro.'
+      Efeitos: ['RESISTANCE:1', 'SPEED:1']
+      Tamanho: 1.5
+      Invulneravel: '2s'
+      Criaturas: ['pedregulho:4']
+  Habilidades:
+    salto:
+      Tipo: SALTO
+      Intervalo: '16s'
+      Raio: 5
+      Dano: 6
+      Forca: 1.7
+    choque:
+      Tipo: ONDA_DE_CHOQUE
+      Intervalo: '18s'
+      Raio: 6
+      Dano: 5
+      Forca: 2.0
+      Aviso: '1s'
+    arremesso:
+      Tipo: ARREMESSO
+      Intervalo: '20s'
+      Raio: 4
+      Dano: 4
+      Forca: 1.3
+    investida:
+      Tipo: INVESTIDA
+      Intervalo: '15s'
+      Dano: 7
+      Forca: 1.5
+      Aviso: '1300ms'
+      Abaixo de: 40
+    tremor:
+      Tipo: ANEL
+      Intervalo: '14s'
+      Raio: 10
+      Dano: 5
+      Forca: 1.6
+      Duracao: '2500ms'
+      Quantidade: 1
+      Particula: CRIT
+      Abaixo de: 40
+  Falas:
+    Surgiu: ['&7&lColosso de Pedra &8se ergue do chão com um estrondo.']
+    Morte: ['&7&lColosso de Pedra &8desmorona em cascalho.']
+
+Recompensas:
+  Sorteios: 2
+  Participacao minima: 3
+  Tabela:
+    ferro:
+      Peso: 35
+      Tipo: ITEM
+      Material: IRON_INGOT
+      Quantidade: '6-14'
+    lapis:
+      Peso: 20
+      Tipo: ITEM
+      Material: LAPIS_LAZULI
+      Quantidade: '8-16'
+    livro:
+      Peso: 8
+      Tipo: ITEM
+      Material: EXPERIENCE_BOTTLE
+      Quantidade: '4-10'
+    essencia:
+      Peso: 8
+      Tipo: ESPECIAL
+      Item: essencia_antiga
+      Quantidade: 1
+    bussola:
+      Peso: 6
+      Tipo: ESPECIAL
+      Item: bussola_templaria
+      Quantidade: 1
+    dinheiro:
+      Peso: 25
+      Tipo: DINHEIRO
+      Valor: '200-600'
+    xp:
+      Peso: 20
+      Tipo: XP
+      Valor: '20-50'
+  Ranking:
+    1:
+      Sorteios extras: 1
+  Comandos ao concluir: []

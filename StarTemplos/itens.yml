@@ -1,0 +1,200 @@
+# ------------------------------------------------------------------
+#  StarTemplos - itens especiais
+#
+#  Funcao:
+#    ATIVADOR   - desperta um templo adormecido (clique no altar).
+#                 'Templos' limita a quais tipos (vazio = qualquer um).
+#    INVOCADOR  - faz um templo surgir. 'Templo' = id ou 'aleatorio'.
+#                 'Onde estiver': true = bem onde o jogador pisa;
+#                 false = num ponto sorteado perto dele. Terrenos e bases
+#                 sempre sao respeitados. 'Espera' = recarga por jogador.
+#    RASTREADOR - aponta o templo mais proximo (seta + bussola).
+#                 'Usos' = quantas vezes ({usos} na lore).
+#    OFERENDA   - item raro pedido nos rituais de oferenda
+#                 (no templo: 'especial:<id>:quantidade').
+#    AMULETO    - no inventario, reduz o dano das criaturas dos templos
+#                 ('Protecao' em %, vale o amuleto mais forte, maximo 80).
+#
+#  Entregue com /startemplos dar <jogador> <id> [quantidade], pelo
+#  painel, ou como premio (Tipo: ESPECIAL) nos templos.
+# ------------------------------------------------------------------
+
+Itens:
+  reliquia_solar:
+    Funcao: ATIVADOR
+    Templos: ['deserto', 'celestial']
+    Material: SUNFLOWER
+    Nome: '&6&lRelíquia Solar'
+    Lore:
+      - '&7Um disco dourado que ainda guarda'
+      - '&7o calor de um sol antigo.'
+      - ''
+      - '&eDesperta: &fTemplo do Sol, Santuário Celeste'
+      - '&8Clique no altar de um templo adormecido.'
+    Brilho: true
+  chave_ancestral:
+    Funcao: ATIVADOR
+    Templos: []
+    Material: TRIPWIRE_HOOK
+    Nome: '&b&lChave Ancestral'
+    Lore:
+      - '&7Abre qualquer altar adormecido.'
+      - ''
+      - '&8Clique no altar de um templo.'
+    Brilho: true
+  coracao_abissal:
+    Funcao: ATIVADOR
+    Templos: ['abissal', 'cripta']
+    Material: MAGMA_CREAM
+    Nome: '&c&lCoração Abissal'
+    Lore:
+      - '&7Pulsa no ritmo das profundezas.'
+      - ''
+      - '&eDesperta: &fFortaleza Abissal, Cripta Esquecida'
+    Brilho: true
+  cristal_glacial:
+    Funcao: ATIVADOR
+    Templos: ['gelido']
+    Material: PRISMARINE_CRYSTALS
+    Nome: '&3&lCristal Glacial'
+    Lore:
+      - '&7Frio ao toque, mesmo no deserto.'
+      - ''
+      - '&eDesperta: &fCatedral Glacial'
+    Brilho: true
+  semente_ancia:
+    Funcao: ATIVADOR
+    Templos: ['selva', 'megalitos', 'ruinas']
+    Material: WHEAT_SEEDS
+    Nome: '&2&lSemente Anciã'
+    Lore:
+      - '&7Uma semente que nunca germinou.'
+      - ''
+      - '&eDesperta: &fSantuário da Selva, Círculo de Pedras, Ruínas'
+    Brilho: true
+  talisma_de_jade:
+    Funcao: ATIVADOR
+    Templos: ['pagode']
+    Material: SLIME_BALL
+    Nome: '&a&lTalismã de Jade'
+    Lore:
+      - '&7Uma pedra verde entalhada com'
+      - '&7um dragão enrolado.'
+      - ''
+      - '&eDesperta: &fPagode do Dragão'
+    Brilho: true
+  medalha_da_arena:
+    Funcao: ATIVADOR
+    Templos: ['coliseu']
+    Material: GOLD_NUGGET
+    Nome: '&6&lMedalha da Arena'
+    Lore:
+      - '&7Quem a apresenta no altar'
+      - '&7aceita o desafio da areia.'
+      - ''
+      - '&eDesperta: &fColiseu dos Campeões'
+    Brilho: true
+  brasa_eterna:
+    Funcao: ATIVADOR
+    Templos: ['forja']
+    Material: BLAZE_POWDER
+    Nome: '&6&lBrasa Eterna'
+    Lore:
+      - '&7Não apaga nem debaixo d''água.'
+      - ''
+      - '&eDesperta: &fForja Ancestral'
+    Brilho: true
+  perola_das_mares:
+    Funcao: ATIVADOR
+    Templos: ['mare']
+    Material: HEART_OF_THE_SEA|PRISMARINE_SHARD
+    Nome: '&3&lPérola das Marés'
+    Lore:
+      - '&7Encoste no ouvido: dá para'
+      - '&7escutar a maré subindo.'
+      - ''
+      - '&eDesperta: &fTemplo das Marés'
+    Brilho: true
+  orbe_do_vazio:
+    Funcao: ATIVADOR
+    Templos: ['vazio']
+    Material: ENDER_EYE|EYE_OF_ENDER
+    Nome: '&5&lOrbe do Vazio'
+    Lore:
+      - '&7Olha de volta para você.'
+      - ''
+      - '&eDesperta: &fSantuário do Vazio'
+    Brilho: true
+
+  pergaminho_invocacao:
+    Funcao: INVOCADOR
+    Templo: aleatorio
+    Onde estiver: false
+    Espera: '15m'
+    Material: PAPER
+    Nome: '&d&lPergaminho de Invocação'
+    Lore:
+      - '&7Rasgue para chamar um templo'
+      - '&7para perto de você.'
+      - ''
+      - '&8Não funciona em terrenos de jogadores.'
+    Brilho: true
+  pergaminho_solar:
+    Funcao: INVOCADOR
+    Templo: deserto
+    Onde estiver: true
+    Espera: '30m'
+    Material: MAP
+    Nome: '&6&lPergaminho do Sol'
+    Lore:
+      - '&7Faz o Templo do Sol surgir'
+      - '&7bem onde você está.'
+      - ''
+      - '&8Precisa de espaço livre e fora de terrenos.'
+    Brilho: true
+
+  bussola_templaria:
+    Funcao: RASTREADOR
+    Usos: 25
+    Material: COMPASS
+    Nome: '&e&lBússola Templária'
+    Lore:
+      - '&7Aponta o templo mais próximo.'
+      - ''
+      - '&7Usos restantes: &f{usos}'
+    Brilho: true
+
+  essencia_antiga:
+    Funcao: OFERENDA
+    Material: GHAST_TEAR
+    Nome: '&f&lEssência Antiga'
+    Lore:
+      - '&7Pedida nos rituais de oferenda.'
+    Brilho: true
+  po_estelar:
+    Funcao: OFERENDA
+    Material: GLOWSTONE_DUST
+    Nome: '&e&lPó Estelar'
+    Lore:
+      - '&7Brilha mesmo no escuro.'
+      - '&7Pedido nos rituais de oferenda.'
+    Brilho: true
+
+  amuleto_guardiao:
+    Funcao: AMULETO
+    Protecao: 15
+    Material: TOTEM_OF_UNDYING|GOLD_NUGGET
+    Nome: '&a&lAmuleto do Guardião'
+    Lore:
+      - '&7No inventário: &a-15% &7de dano das'
+      - '&7criaturas dos templos.'
+    Brilho: true
+  amuleto_ancestral:
+    Funcao: AMULETO
+    Protecao: 30
+    Material: NETHER_STAR
+    Nome: '&5&lAmuleto Ancestral'
+    Lore:
+      - '&7No inventário: &a-30% &7de dano das'
+      - '&7criaturas dos templos.'
+    Brilho: true

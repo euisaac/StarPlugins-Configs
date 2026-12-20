@@ -1,0 +1,197 @@
+# Ruinas Esquecidas - o santuario caido: paredes com buracos, colunas
+# tombadas e mato por cima. Desperta com um clique no altar.
+# O formato completo, com todas as opcoes explicadas, esta no deserto.yml.
+
+Ativado: true
+Nome: '&8&lRuínas Esquecidas'
+Raridade: COMUM
+Peso: 35
+Automatico: true
+Jogadores minimos: 1
+Desenho: RUINAS
+Variacoes: [1, 2, 3]
+Tema: RUINAS
+Paleta: {}
+Mundos: []
+Biomas: []
+Duracao: '30m'
+Tempo de saque: '3m'
+Icone:
+  Material: CRACKED_STONE_BRICKS
+Descricao:
+  - '&7O que sobrou de um santuário.'
+  - '&7Bom para quem está começando.'
+
+Ativacao:
+  Modo: LIVRE
+
+Ritual:
+  Tempo limite: '4m'
+  Ao falhar: REINICIAR
+  Etapas:
+    oferenda:
+      Tipo: OFERENDA
+      Itens:
+        - 'BONE:8'
+        - 'ROTTEN_FLESH:8'
+
+Criaturas:
+  saqueador:
+    Tipo: PILLAGER|SKELETON
+    Nome: '&8Saqueador de Ruínas'
+    Vida: 22
+    Equipamento:
+      Mao: CROSSBOW|BOW
+  morto:
+    Tipo: ZOMBIE
+    Nome: '&7Morto-Vivo'
+    Vida: 20
+    Equipamento:
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#5A4A3A'
+    Poderes:
+      Efeitos no golpe: ['HUNGER:1:4s']
+  rato:
+    Tipo: SILVERFISH
+    Nome: '&8Rato das Ruínas'
+    Vida: 8
+    Velocidade: 1.2
+    Poderes:
+      Salto:
+        Intervalo: '5s'
+        Forca: 0.9
+  bruto:
+    Tipo: VINDICATOR|ZOMBIE
+    Nome: '&8Bruto Saqueador'
+    Vida: 38
+    Dano: 1.2
+    Tamanho: 1.15
+    Equipamento:
+      Cabeca: IRON_HELMET
+      Mao: IRON_AXE
+    Poderes:
+      Empurrao no golpe: 1.1
+
+Hordas:
+  Raio: 16
+  Por jogador extra: 0.3
+  Maximo vivos: 20
+  Elite:
+    Chance: 5
+    Vida: 1.7
+    Dano: 1.2
+    Prefixo: '&f&l✦ '
+  Ondas:
+    1:
+      Atraso: '3s'
+      Mobs: ['morto:4', 'rato:4']
+    2:
+      Atraso: '5s'
+      Mobs: ['morto:4', 'saqueador:3']
+    3:
+      Atraso: '6s'
+      Aviso: '&8O bando do capitão chegou.'
+      Mobs: ['morto:4', 'saqueador:3', 'bruto:1']
+
+Chefe:
+  Criatura:
+    Tipo: ZOMBIE
+    Nome: '&8&lCapitão das Ruínas'
+    Vida: 220
+    Dano: 1.3
+    Tamanho: 1.15
+    Equipamento:
+      Cabeca: IRON_HELMET
+      Peitoral: IRON_CHESTPLATE
+      Calca: CHAINMAIL_LEGGINGS
+      Botas: IRON_BOOTS
+      Mao: 'IRON_SWORD; SHARPNESS:1'
+      Segunda: SHIELD
+  Raio de guarda: 14
+  Retorno: ANDAR
+  Curar ao voltar: 5
+  Resetar sem jogadores: '35s'
+  Bloquear dano de fora: true
+  Bloquear flechas de fora: true
+  Barra:
+    Modo: BOSSBAR
+    Cor: WHITE
+    Estilo: SEGMENTED_6
+  Fases:
+    folego:
+      Abaixo de: 40
+      Titulo: '&7O Último Fôlego'
+      Fala: '{chefe}&7: &fEu não caio duas vezes!'
+      Efeitos: ['SPEED:1', 'STRENGTH:1']
+      Criaturas: ['bruto:1', 'morto:2']
+  Habilidades:
+    chamado:
+      Tipo: INVOCAR
+      Intervalo: '24s'
+      Criaturas: ['morto:2']
+      Fala: '{chefe}&7: &fÀs armas, rapazes!'
+    salto:
+      Tipo: SALTO
+      Intervalo: '16s'
+      Raio: 4
+      Dano: 5
+      Forca: 1.4
+    investida:
+      Tipo: INVESTIDA
+      Intervalo: '18s'
+      Dano: 6
+      Forca: 1.4
+      Aviso: '1400ms'
+    flechas:
+      Tipo: CHUVA
+      Intervalo: '22s'
+      Quantidade: 6
+      Raio: 5
+      Dano: 3
+      Duracao: '4s'
+      Abaixo de: 40
+      Fala: '{chefe}&7: &fArqueiros! Fogo!'
+  Falas:
+    Surgiu: ['&8&lCapitão das Ruínas&8: &7Estas pedras são minhas.']
+    Morte: ['&8&lCapitão das Ruínas&8: &7...']
+
+Recompensas:
+  Sorteios: 2
+  Participacao minima: 3
+  Tabela:
+    ferro:
+      Peso: 35
+      Tipo: ITEM
+      Material: IRON_INGOT
+      Quantidade: '4-10'
+    flechas:
+      Peso: 20
+      Tipo: ITEM
+      Material: ARROW
+      Quantidade: '16-32'
+    pao:
+      Peso: 15
+      Tipo: ITEM
+      Material: BREAD
+      Quantidade: '8-16'
+    semente:
+      Peso: 5
+      Tipo: ESPECIAL
+      Item: semente_ancia
+      Quantidade: 1
+    chave:
+      Peso: 3
+      Tipo: ESPECIAL
+      Item: chave_ancestral
+      Quantidade: 1
+    dinheiro:
+      Peso: 25
+      Tipo: DINHEIRO
+      Valor: '150-450'
+    xp:
+      Peso: 20
+      Tipo: XP
+      Valor: '15-40'
+  Ranking:
+    1:
+      Sorteios extras: 1
+  Comandos ao concluir: []

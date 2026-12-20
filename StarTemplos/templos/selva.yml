@@ -1,0 +1,227 @@
+# Santuario da Selva - salao de colunas com portico, tomado pelo mato.
+# O formato completo, com todas as opcoes explicadas, esta no deserto.yml.
+
+Ativado: true
+Nome: '&2&lSantuário da Selva'
+Raridade: COMUM
+Peso: 35
+Automatico: true
+Jogadores minimos: 1
+Desenho: SANTUARIO
+Variacoes: [1, 2, 3]
+Tema: SELVA
+Paleta: {}
+Mundos: []
+Biomas: []
+Duracao: '40m'
+Tempo de saque: '3m'
+Icone:
+  Material: MOSSY_COBBLESTONE
+Descricao:
+  - '&7Colunas cobertas de musgo e um xamã'
+  - '&7que fala com as raízes.'
+
+Ativacao:
+  Modo: ITEM
+  Itens: ['semente_ancia', 'chave_ancestral']
+
+Ritual:
+  Tempo limite: '5m'
+  Ao falhar: REINICIAR
+  Etapas:
+    braseiros:
+      Tipo: PILARES
+      Em ordem: false
+    runas:
+      Tipo: SEQUENCIA
+      Tamanho: 5
+      Erros: 2
+
+Criaturas:
+  cacador:
+    Tipo: ZOMBIE
+    Nome: '&2Caçador da Mata'
+    Vida: 26
+    Equipamento:
+      Cabeca: 'LEATHER_HELMET; cor=#3B5E2B'
+      Peitoral: 'LEATHER_CHESTPLATE; cor=#3B5E2B'
+      Mao: STONE_AXE
+  aranha:
+    Tipo: SPIDER
+    Nome: '&8Aranha da Copa'
+    Vida: 20
+    Velocidade: 1.15
+    Poderes:
+      Efeitos no golpe: ['POISON:1:3s']
+      Salto:
+        Intervalo: '6s'
+        Forca: 1.0
+  feiticeira:
+    Tipo: WITCH
+    Nome: '&5Feiticeira do Pântano'
+    Vida: 26
+    Poderes:
+      Aura:
+        Raio: 6
+        Intervalo: '5s'
+        Curar aliados: 3
+  zarabatana:
+    Tipo: STRAY|SKELETON
+    Nome: '&aAtirador de Zarabatana'
+    Vida: 20
+    Equipamento:
+      Cabeca: 'LEATHER_HELMET; cor=#6B8E23'
+      Mao: BOW
+    Poderes:
+      Efeitos no golpe: ['POISON:1:4s']
+  brotinho:
+    Tipo: SLIME
+    Nome: '&aBroto Venenoso'
+    Vida: 12
+    Tamanho: 2
+    Poderes:
+      Ao morrer:
+        Efeitos: ['POISON:1:4s']
+        Raio: 3
+
+Hordas:
+  Raio: 16
+  Por jogador extra: 0.3
+  Maximo vivos: 25
+  Elite:
+    Chance: 6
+    Vida: 1.8
+    Dano: 1.25
+    Prefixo: '&a&l✦ '
+  Ondas:
+    1:
+      Atraso: '3s'
+      Mobs: ['cacador:4', 'aranha:2']
+    2:
+      Atraso: '5s'
+      Mobs: ['cacador:3', 'zarabatana:2', 'brotinho:3']
+    3:
+      Atraso: '6s'
+      Aviso: '&2A mata inteira acordou...'
+      Mobs: ['cacador:4', 'aranha:3', 'zarabatana:2', 'feiticeira:1']
+
+Chefe:
+  Criatura:
+    Tipo: VINDICATOR|ZOMBIE
+    Nome: '&2&lXamã da Selva'
+    Vida: 320
+    Dano: 1.4
+    Tamanho: 1.2
+    Equipamento:
+      Cabeca: 'LEATHER_HELMET; cor=#2E4A1E'
+      Mao: 'IRON_AXE; SHARPNESS:1'
+  Raio de guarda: 14
+  Retorno: ANDAR
+  Curar ao voltar: 5
+  Resetar sem jogadores: '40s'
+  Bloquear dano de fora: true
+  Bloquear flechas de fora: true
+  Barra:
+    Modo: BOSSBAR
+    Cor: GREEN
+    Estilo: SEGMENTED_10
+  Fases:
+    mata:
+      Abaixo de: 45
+      Titulo: '&2A Fúria da Mata'
+      Nome: '&2&lXamã Enraizado'
+      Fala: '{chefe}&2: &aA floresta luta comigo!'
+      Efeitos: ['SPEED:1', 'REGENERATION:1']
+      Tamanho: 1.4
+      Invulneravel: '2s'
+      Criaturas: ['aranha:2', 'brotinho:2']
+  Habilidades:
+    raizes:
+      Tipo: PRISAO
+      Intervalo: '20s'
+      Raio: 7
+      Duracao: '3s'
+      Efeitos: ['POISON:1:3s']
+      Particula: VILLAGER_HAPPY
+      Fala: '{chefe}&2: &aAs raízes não deixam ninguém fugir!'
+    puxao:
+      Tipo: PUXAR
+      Intervalo: '24s'
+      Raio: 10
+      Forca: 1.1
+    esporos:
+      Tipo: ZONA
+      Intervalo: '16s'
+      Quantidade: 2
+      Raio: 3
+      Dano: 2
+      Duracao: '5s'
+      Aviso: '1500ms'
+      Efeitos: ['POISON:1:2s']
+      Particula: SLIME
+    lacaios:
+      Tipo: INVOCAR
+      Intervalo: '30s'
+      Criaturas: ['aranha:2']
+      Acima de: 45
+    dardos:
+      Tipo: PROJETEIS
+      Intervalo: '14s'
+      Quantidade: 5
+      Dano: 4
+      Forca: 1.6
+      Projetil: ARROW
+      Abaixo de: 45
+    cura:
+      Tipo: CURA
+      Intervalo: '35s'
+      Porcentagem: 6
+      Abaixo de: 45
+  Falas:
+    Surgiu: ['&2&lXamã da Selva&2: &aA floresta tem fome...']
+    Morte: ['&2&lXamã da Selva&2: &7A selva... vai crescer de novo...']
+
+Recompensas:
+  Sorteios: 2
+  Participacao minima: 3
+  Tabela:
+    esmeralda:
+      Peso: 35
+      Tipo: ITEM
+      Material: EMERALD
+      Quantidade: '3-8'
+    ferro:
+      Peso: 30
+      Tipo: ITEM
+      Material: IRON_INGOT
+      Quantidade: '8-16'
+    mudas:
+      Peso: 15
+      Tipo: ITEM
+      Material: JUNGLE_SAPLING
+      Quantidade: '4-8'
+    semente:
+      Peso: 6
+      Tipo: ESPECIAL
+      Item: semente_ancia
+      Quantidade: 1
+    bussola:
+      Peso: 5
+      Tipo: ESPECIAL
+      Item: bussola_templaria
+      Quantidade: 1
+    dinheiro:
+      Peso: 25
+      Tipo: DINHEIRO
+      Valor: '250-800'
+    xp:
+      Peso: 20
+      Tipo: XP
+      Valor: '25-60'
+  Ranking:
+    1:
+      Sorteios extras: 1
+      Garantidos: ['semente']
+  Ultimo golpe:
+    Sorteios extras: 1
+  Comandos ao concluir: []
