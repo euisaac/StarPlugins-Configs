@@ -45,6 +45,9 @@ geral:
     &a/starloja boost [sortear] &7- vê ou sorteia de novo os boosts.
     &a/starloja meta [reiniciar] &7- vê ou reinicia a meta de venda.
     &a/starloja lojas &7- lista lojas e categorias no chat.
+    &a/starloja categoria criar <loja> <categoria> [nome] &7- abre o editor para montar e criar.
+    &a/starloja categoria editar <loja> <categoria> &7- abre o editor da categoria.
+    &a/starloja categoria apagar <loja> <categoria> &7- apaga (vai para lixeira/).
     &a/starloja layout criar <nome> [atual|vazio|layout] &7- cria e abre o editor visual.
     &a/starloja layout editar <nome> &7- reabre o editor visual de um layout.
     &a/starloja layout salvar [nome] &7- guarda menus/lojas num layout.
@@ -54,6 +57,17 @@ geral:
     &a/starloja machado captcha|liberar <jogador> &7- força ou tira o captcha do machado.
     &a/starloja recarregar &7- recarrega as configurações.
     &8&m--------------------------------------------
+
+# /starloja categoria criar|apagar|editar
+categoria:
+  criada: '&aCategoria &f{categoria} &acriada na loja &f{loja}&a. Adicione itens com &f/starloja adicionar {loja} {categoria}&a.'
+  rascunho: '&aMonte a categoria &f{categoria} &ano editor e clique em &fCriar categoria&a. Se fechar, o rascunho fica salvo: repita o comando para continuar.'
+  cancelada: '&7Rascunho da categoria &f{categoria} &7descartado.'
+  slot-definida: '&aCategoria &f{categoria} &aagora fica na slot &f{slot}&a do menu da loja.'
+  slot-ocupada: '&cA slot &f{slot} &cjá é da categoria &f{categoria}&c. Escolha outra.'
+  apagada: '&aCategoria &f{categoria} &aapagada da loja &f{loja}&a. O arquivo foi para &f{arquivo}&a.'
+  ja-existe: '&cJá existe a categoria &f{categoria} &cna loja &f{loja}&c.'
+  id-invalido: '&cNome de categoria inválido: &f{categoria}&c. Use letras minúsculas, números, - ou _.'
 
 # Simbolos usados nas lores e nos placeholders.
 simbolos:
@@ -94,6 +108,7 @@ venda:
   actionbar: '&c-{quantia}x {item} &8| &a+{total}'
   desativada: '&cO item &f{item} &cnão pode ser vendido.'
   sem-item: '&cVocê não tem esse item no inventário.'
+  item-danificado: '&cItens danificados não podem ser vendidos. Conserte antes.'
   item-sem-preco: '&cEsse item não tem preço de venda em nenhuma loja.'
 
 venda-rapida:
@@ -176,8 +191,8 @@ editor:
   pedir-lore: '&aDigite a linha que será adicionada na lore. Use &f&&a para cores.'
   pedir-comando: '&aDigite o comando. Use &fjogador: &aantes para executar como o jogador.'
   pedir-permissao: '&aDigite a permissão necessária para usar esse item.'
-  pedir-ordem: '&aDigite a ordem do item na categoria (&f1 &ae o primeiro) ou &f0 &apara o fim da fila.'
-  pedir-slot: '&aDigite a slot (0 a {maximo}) ou &f-1 &apara automática.'
+  pedir-ordem: '&aDigite a ordem do item na categoria (&f1 &ae o primeiro), &f0 &apara o fim da fila ou &f-1 &apara tirar do menu (continua no /vender).'
+  pedir-slot: '&aDigite a slot (0 a {maximo}) ou &f-1 &apara tirar do menu (continua no /vender). Clique direito volta para automática.'
   pedir-libera: '&aDigite a data de liberação no formato &fdd/MM/aaaa-HH:mm &a(ex.: &f15/11/2026-12:00&a). Clique direito no botão para liberar sem data.'
   pedir-estoque: '&aDigite o novo estoque de referência.'
   pedir-elasticidade: '&aDigite a nova elasticidade (ex: &f1.0&a).'
