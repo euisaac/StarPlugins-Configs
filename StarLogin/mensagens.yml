@@ -10,7 +10,7 @@
 #          link (abre o site) ou copiar (copia o valor; 1.15+)
 # ==========================================================================
 
-Versao do modelo: 2
+Versao do modelo: 3
 
 Prefixo: '&b&lStarLogin &7'
 
@@ -135,6 +135,17 @@ Original:
     &8(Se não conseguir entrar, nada muda: a senha continua valendo.)
   Confirmado: '&aConta original confirmada! A partir de agora você entra sem senha.'
   Falhou: '&cA confirmação de conta original não deu certo. Sua conta continua com senha.'
+  Falhou sem conta: '&cNão foi possível confirmar a conta original. &fCrie a sua senha para jogar.'
+  Pergunta: |-
+    {prefixo}&fO nick &b{jogador} &fexiste como conta original.
+    {prefixo}&eVocê está jogando pelo Minecraft original?
+    {prefixo}{botao:&a&l[SIM, É ORIGINAL]|comando|/original|&fEntrar sem senha (você vai entrar de novo para confirmar)} &8ou {botao:&c&l[NÃO]|comando|/pirata|&fCriar uma senha normalmente}
+  Pergunta lembrete: '&eSua conta é original? {botao:&a&l[SIM]|comando|/original|&fEntrar sem senha} {botao:&c&l[NÃO]|comando|/pirata|&fCriar uma senha} &8• &f{tempo}s'
+  Reconecte novo: |-
+    &b&lStarLogin
+    &aQuase lá! &fEntre de novo pelo &bMinecraft original&f.
+    &7Se a conta for mesmo sua, você entra direto, sem registrar.
+    &8(Se não conseguir entrar, é só entrar de novo e criar a senha.)
   Sessao invalida: |-
     &b&lStarLogin
     &cNão foi possível confirmar a sua conta original.
@@ -360,6 +371,7 @@ Titulos:
   Codigo email: '&b&lCÓDIGO<nl>&fVeja o código no seu e-mail'
   Discord: '&9&lDISCORD<nl>&fConfirme o login no Discord'
   Configurar 2FA: '&e&lAUTENTICADOR<nl>&fConfigure o app do celular'
+  Pergunta: '&6&lCONTA ORIGINAL?<nl>&fResponda para continuar'
   Logado: '&a&lBEM-VINDO<nl>&7Bom jogo!'
   Registrado: '&a&lCONTA CRIADA<nl>&7Bom jogo!'
 
@@ -368,12 +380,14 @@ Actionbar:
   Registro: '&7Crie a sua senha &8• &f{tempo}s'
   Codigo: '&7Digite o código &8• &f{tempo}s'
   Discord: '&7Confirme no Discord &8• &f{tempo}s'
+  Pergunta: '&7Sua conta é original? &8• &f{tempo}s'
 
 Bossbar:
   Login: '&bEntre na sua conta &8- &f{tempo}s'
   Registro: '&bCrie a sua conta &8- &f{tempo}s'
   Codigo: '&bDigite o código &8- &f{tempo}s'
   Discord: '&9Confirme no Discord &8- &f{tempo}s'
+  Pergunta: '&6Sua conta é original? &8- &f{tempo}s'
 
 # Como cada evento aparece no histórico.
 Historico:
@@ -441,8 +455,9 @@ Etiquetas:
   Offline: '&8offline'
   Sem conta: '&eSem conta'
   Sem limite: 'sem limite'
-  Nick da Mojang NAO: '&7entra pirata e registra'
-  Nick da Mojang TENTAR: '&etenta o original na 1ª entrada'
+  Nick da Mojang NAO: '&7todos registram a senha'
+  Nick da Mojang AUTOMATICO: '&aoriginal entra direto'
+  Nick da Mojang PERGUNTAR: '&epergunta se é original'
   Nick da Mojang EXIGIR: '&csó pelo Minecraft original'
   Etapa carregando: '&7carregando'
   Etapa aguardando_proxy: '&7esperando o proxy'

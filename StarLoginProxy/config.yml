@@ -11,7 +11,7 @@
 #  Depois de editar: /starloginproxy reload
 # ==========================================================================
 
-Versao do modelo: 2
+Versao do modelo: 3
 
 # O mesmo MySQL dos servidores. Obrigatório: é por ele que proxy e servidores
 # enxergam as mesmas contas (e a chave que assina as mensagens da rede).
@@ -44,15 +44,22 @@ Originais:
   #   OFFLINE   o mesmo de quando era pirata (inventário e dados continuam)
   #   ORIGINAL  o UUID da Mojang
   UUID dos originais: 'OFFLINE'
-  # Nick que existe na Mojang e ainda NÃO tem conta:
-  #   NAO     entra como pirata e registra a senha; quem tem o original liga
-  #           depois com /original
-  #   TENTAR  a primeira entrada tenta o original e ele entra direto, sem
-  #           registro; o cliente pirata vê "Sessão inválida" uma vez e na
-  #           entrada seguinte registra normalmente
-  #   EXIGIR  só entra pelo Minecraft original (ninguém registra o nick de um
-  #           original antes dele)
-  Nick da Mojang sem conta: 'NAO'
+  # Nick que existe na Mojang e ainda NÃO tem conta (em rede vale o que
+  # estiver AQUI; o servidor de login só segue):
+  #   AUTOMATICO  quem está no Minecraft original entra direto, sem registrar
+  #               e sem senha. Quem só tem o nick (cliente pirata) registra
+  #               normalmente. O cliente da 1.19.3 em diante já diz de cara se
+  #               é original; nas versões mais antigas (1.8 a 1.19.2) não diz,
+  #               então o pirata vê "Sessão inválida" na PRIMEIRA entrada e na
+  #               seguinte registra.
+  #   PERGUNTAR   igual ao automático, mas nas versões antigas, em vez de
+  #               tentar, o servidor de login pergunta "Sua conta é original?"
+  #               (menu ou chat: 'Originais > Pergunta' no config do servidor).
+  #               Nenhum pirata vê erro de sessão.
+  #   NAO         todos registram a senha; quem tem o original liga depois
+  #               com /original
+  #   EXIGIR      o nick de uma conta original só entra pelo Minecraft original
+  Nick da Mojang sem conta: 'AUTOMATICO'
   # Segundos esperando a Mojang responder.
   Tempo limite: 5
 
