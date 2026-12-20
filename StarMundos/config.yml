@@ -47,6 +47,7 @@ mundos:
     slot: 10                 # Slot no inventário (GUI 3 linhas = slots 0-26)
     material: GRASS_BLOCK
     relogar-spawn: false     # Ao relogar neste mundo, teleporta ao spawn do mundo
+    rtp: false               # true = clicar no /mundos faz um RTP neste mundo | false = vai ao spawn do mundo
     mensagem-entrada: "&8[&a✦&8] &7Bem-vindo ao &aExploração I&7! Mobs dropam &a+25%&7 e você tem &fResistência I&7."
     lore:
       - "&7Mundo de exploração e construção"
@@ -68,6 +69,7 @@ mundos:
     slot: 11
     material: OAK_LOG
     relogar-spawn: false
+    rtp: false
     mensagem-entrada: "&8[&2✦&8] &7Bem-vindo ao &2Exploração II&7! Plantações crescem &a+25%&7 e você tem &fRespiração I&7."
     lore:
       - "&7Mundo de exploração e construção"
@@ -114,6 +116,7 @@ mundos:
     slot: 15
     material: NETHERRACK
     relogar-spawn: false
+    rtp: false
     mensagem-entrada: "&8[&c✦&8] &7Você entrou no &cNether&7. Cuidado com o calor!"
     lore:
       - "&7O submundo em chamas"
@@ -130,6 +133,7 @@ mundos:
     slot: 16
     material: END_STONE
     relogar-spawn: false
+    rtp: false
     mensagem-entrada: "&8[&5✦&8] &7Você entrou no &5The End&7. O vazio te aguarda..."
     lore:
       - "&7O vazio entre dimensões"
@@ -383,8 +387,8 @@ rtp:
 
   # Segurança aplicada a TODO RTP, independente do mundo
   seguranca:
-    # Impede que o jogador seja teleportado para dentro/perto de blocos perigosos
-    # (água, lava, cactos, folhas, ar, bedrock, etc). Recomendado: true
+    # Impede que o jogador seja teleportado para dentro de blocos perigosos (a
+    # blacklist abaixo) ou a menos de 2 blocos de lava e fogo. Recomendado: true
     evitar-terrenos-perigosos: true
 
     # Quantas tentativas o plugin faz até desistir e avisar o jogador
@@ -403,7 +407,7 @@ rtp:
     # em mundos onde gerar terreno novo está demorando muito.
     tempo-limite-segundos: 8
 
-    # Blocos nos quais o RTP NUNCA vai pousar (topo, chão ou "cabeça" do local sorteado)
+    # Blocos nos quais o RTP NUNCA vai pousar (chão, pés ou cabeça do local sorteado)
     blacklist-blocos:
       - WATER
       - LAVA
