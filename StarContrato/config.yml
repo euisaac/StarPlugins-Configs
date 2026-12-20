@@ -11,7 +11,7 @@
 #  Valores: 500, 1.5k, 2m (mil/milhao).
 # ==========================================================================
 
-Versao do modelo: 1
+Versao do modelo: 2
 
 # Mostra no console detalhes extras (cacadas barradas e por que).
 Debug: false
@@ -173,6 +173,59 @@ Localizacao:
   # Mostrar o setor de quem esta na zona segura? (false = "em zona segura")
   Mostrar em zona segura: false
 
+# Modo opcional, feito para semi-anarquia: o alvo ganha um tempo para se equipar
+# e sair da base; depois disso as coordenadas dele aparecem para todos, e fugir do
+# PvP (ficar no spawn, usar /spawn, deslogar em combate) tem punicao.
+Procurado:
+  Ativar: false
+  # So vale para contratos com pelo menos este valor total (0 = todos).
+  Valor minimo: 0
+  # Quanto tempo o alvo tem para se preparar. Ate la ninguem ve onde ele esta (nem
+  # a bussola). 0 = exposto na hora.
+  Preparacao: 5m
+  # Quem voltar ao jogo depois de 5 minutos ou mais fora ganha este tempo antes de
+  # aparecer de novo (0 = aparece na hora).
+  Preparacao ao voltar: 1m
+  # 1 = coordenada exata. 50 = o centro de um quadrado de 50 blocos.
+  Precisao: 1
+  # Repete as coordenadas no chat a cada (0 = so uma vez). A lista do /contratos
+  # mostra sempre.
+  Repetir no chat a cada: 5m
+  Fuga:
+    # As regras abaixo ja valem durante a preparacao? (false = so depois que as
+    # coordenadas aparecem, e o alvo ainda pode usar /home para se equipar)
+    Valer na preparacao: false
+    # Comandos que o alvo nao pode usar (os apelidos do mesmo comando tambem contam).
+    # Da para barrar so um subcomando: 'clan base'.
+    Comandos barrados:
+      - spawn
+      - lobby
+      - hub
+      - home
+      - warp
+      - back
+      - rtp
+      - tpa
+      - tpahere
+      - tpaccept
+    # Na zona segura (veja Protecoes > Zona segura) ele e avisado e, passado este
+    # tempo, punido. Continuou la, e punido de novo a cada tempo destes. 0 = desliga.
+    Tempo na zona segura: 1m
+    # Deslogar ate este tempo depois de bater ou apanhar de um jogador e fuga (ser
+    # expulso do servidor nao conta; cair a internet conta). 0 = desliga.
+    Deslogar em combate: 15s
+    Punicao:
+      # Quanto (%) do valor do contrato sai da conta do alvo (no maximo o que ele tem).
+      Multa: 10
+      # A multa aumenta a recompensa pela cabeca dele (false = some).
+      Multa vai para a recompensa: true
+      # Perde o tempo ja sobrevivido.
+      Zerar o tempo sobrevivido: true
+      # Pego na zona segura, volta para o ultimo lugar em que pisou fora dela.
+      Tirar da zona segura: true
+      # Comandos do console. Variaveis: {jogador} {multa} {total}
+      Comandos: []
+
 Bussola:
   # Bussola rastreadora: clique direito aponta para o alvo escolhido na lista
   # por um tempo, com um erro de alguns blocos. Cada clique gasta um uso.
@@ -219,6 +272,7 @@ Sons:
   Sobreviveu: ENTITY_PLAYER_LEVELUP
   Relampago: ENTITY_LIGHTNING_BOLT_THUNDER;0.6;1
   Bussola: BLOCK_NOTE_BLOCK_PLING;1;2
+  Aviso de fuga: BLOCK_NOTE_BLOCK_BASS;1;0.6
 
 Menus:
   # Milissegundos minimos entre dois cliques (evita clique duplo).

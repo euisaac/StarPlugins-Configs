@@ -8,7 +8,7 @@
 #  Titulos: "Titulo\nSubtitulo". Aceita placeholders do PlaceholderAPI.
 # ==========================================================================
 
-Versao do modelo: 1
+Versao do modelo: 2
 
 Prefixo: '&#E04545&lCONTRATO &8> &7'
 
@@ -64,6 +64,25 @@ Alvo:
   Contrato acabou: '&7O contrato pela sua cabeca venceu.'
   Cancelado: '&7A staff cancelou o contrato pela sua cabeca.'
 
+# Modo Procurado (config.yml > Procurado): avisos para o alvo.
+Procurado:
+  Preparacao: |-
+    &c&lVOCE ESTA SENDO PROCURADO!
+    &7Voce tem &f{tempo} &7para se equipar e &fsair da sua base&7.
+    &7Depois disso, &csuas coordenadas serao mostradas para todos&7.
+  Titulo preparacao: "&c&lSAIA DA BASE\n&7Coordenadas expostas em &f{tempo}"
+  Barra preparacao: '&cSua cabeca: &f{total} &8| &7coordenadas expostas em &e{tempo}'
+  Falta pouco: '&eFaltam &f{tempo} &epara suas coordenadas aparecerem para todos!'
+  Exposto: '&c&lEXPOSTO! &cSuas coordenadas estao a mostra. Fugir do PvP (spawn, deslogar em combate) tem punicao.'
+  Titulo exposto: "&c&lEXPOSTO\n&7Todos sabem onde voce esta"
+  Aviso de fuga: '&c&lNAO FUJA! &cSaia da zona segura em &f{tempo} &cou voce sera punido por correr do PvP.'
+  Titulo fuga: "&c&lSAIA DAQUI\n&7Punicao por fugir do PvP em &f{tempo}"
+  Barra fuga: '&cSaia da zona segura: punicao em &f{tempo}'
+  Punido: '&c&lPUNIDO! &cVoce {motivo}. Multa: &f{multa}&c. Sua cabeca agora vale &f{total}&c.'
+  Titulo punido: "&4&lPUNIDO\n&7Voce {motivo}"
+  Levado para fora: '&7Voce foi levado de volta para fora da zona segura.'
+  Comando barrado: '&cVoce esta sendo procurado: nao da para usar esse comando para fugir.'
+
 Pagador:
   Vencido: '&7Seu contrato por &f{alvo} &7venceu: &f{valor} &7voltou para voce.'
   Alvo sobreviveu: '&7&f{alvo} &7sobreviveu ao contrato: &f{valor} &7voltou para voce.'
@@ -78,6 +97,10 @@ Anuncio:
   Sequencia: '&f{jogador} &7esta com &e{abates} &7abates seguidos: o servidor pos &a{valor} &7pela cabeca dele (total &a{total}&7)!'
   Relampago: '&e&lRELAMPAGO! &7A cabeca de &c{alvo} &7vale &a{valor} &7pelos proximos &f{tempo}&7! &8(/contratos)'
   Relampago sobreviveu: '&e&lRELAMPAGO &c{alvo} &7sobreviveu e levou &a{valor}&7!'
+  Procurado preparando: '&c{alvo} &7tem &f{tempo} &7para se preparar. Depois, as coordenadas dele serao reveladas!'
+  Procurado exposto: '&c&lPROCURADO! &c{alvo} &8(&a{total}&8) &7esta em &f{x}, {z} &8({mundo})'
+  Procurado na zona segura: '&c&lPROCURADO! &c{alvo} &8(&a{total}&8) &7esta escondido na zona segura!'
+  Procurado punido: '&c{alvo} &7{motivo} e foi punido: a cabeca dele agora vale &a{total}&7!'
 
 Bussola:
   Desligada: '&cA bussola rastreadora esta desligada neste servidor.'
@@ -92,6 +115,7 @@ Bussola:
   Alvo offline: '&f{alvo} &cnao esta online agora.'
   Outro mundo: '&f{alvo} &cesta em outro mundo (&f{mundo}&c).'
   Zona segura: '&f{alvo} &cesta na zona segura: a bussola nao consegue achar.'
+  Preparando: '&f{alvo} &cainda esta se preparando: a localizacao aparece em &f{tempo}&c.'
   Rastreando: '&eRastreando &f{alvo} &epor &f{tempo}&e...'
   Barra: '&cRastreando &f{alvo} &8| &f~{blocos} blocos &7{direcao} &8| &7{tempo}'
   Fim: '&7O rastreio acabou.'
@@ -112,6 +136,8 @@ Local:
   Setor: '&f{x}, {z}'
   Distancia: '&f~{blocos} blocos'
   Linha: '&f{setor} &8(&7{distancia} {direcao}&8)'
+  Linha exposta: '&c&lEXPOSTO &f{setor} &8(&7{distancia} {direcao}&8)'
+  Preparando: '&eaparece em {tempo}'
 
 Admin:
   Uso: '&7Use &f/{comando}&7.'
@@ -183,6 +209,7 @@ Etiquetas:
     SEQUENCIA: '&6Sequencia de abates'
     RELAMPAGO: '&eRelampago'
     ADMIN: '&cServidor'
+    FUGA: '&4Multa por fugir'
   Grupo:
     clan: 'clan'
     faccao: 'faccao'
@@ -222,3 +249,7 @@ Etiquetas:
     SEQUENCIA: 'SEQUENCIA'
     RELAMPAGO: 'RELAMPAGO'
     ADMIN: 'SERVIDOR'
+    FUGA: 'FUGA'
+  Fuga:
+    Zona segura: 'se escondeu na zona segura'
+    Deslogou: 'deslogou no meio do combate'
