@@ -4,7 +4,7 @@
 #  {fundo:pacote:id} desenha uma imagem por tras do inventario.
 #  Material aceita item do conteudo com reserva: 'exemplo:botao_fechar|RED_DYE'.
 # ============================================================
-Versao do modelo: 2
+Versao do modelo: 3
 
 Guarda-roupa:
   Titulo: '&8Guarda-roupa &7({pagina}/{paginas})'
@@ -201,7 +201,37 @@ Conteudo:
     - '&7{detalhe}'
     - '&7Esquerdo: &fpegar 1 &8| &7Shift: &fpilha'
     - '&7Direito: &feditor visual'
+  # Linhas que entram depois das de cima. Desligado = fora do servidor e do download; os arquivos
+  # continuam em conteudo/. {peso} = quanto o pacote ocupa no que o jogador baixa.
+  Desligar o pacote:
+    - '&7Peso no download: &f{peso}'
+    - '&cClique direito: &fdesligar'
+  Desligar o item:
+    - '&7Q: &fdesligar'
+  Vai ligar:
+    - '&aVai ligar quando voce fechar o menu.'
   Botoes:
+    Pacote desligado:
+      Material: GRAY_DYE
+      Nome: '&7&m{nome}&r &8(desligado)'
+      Lore:
+        - '&8{id}'
+        - ''
+        - '&7Fora do servidor e do download.'
+        - '&aClique: &fligar'
+    Item desligado:
+      Material: GRAY_DYE
+      Nome: '&7{nome} &8(desligado)'
+      Lore:
+        - '&8{id}'
+        - ''
+        - '&7Fora do servidor e do download.'
+        - '&aClique: &fligar'
+    # Aparece no lugar de "Montar o pacote" quando ha mudancas marcadas.
+    Aplicar:
+      Material: ANVIL
+      Nome: '&aAplicar {total} mudanca(s)'
+      Lore: ['&7Monta o pacote e reenvia uma vez so.', '&7Fechar o menu tambem aplica.']
     Aba PACOTES:
       Material: CHEST
       Nome: '&ePacotes &7({total})'
