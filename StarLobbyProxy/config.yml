@@ -101,6 +101,31 @@ voltar-apos-queda:
   # volta para o servidor em que a pessoa estava.
   so-quedas: true
 
+# Quem sempre joga no mesmo servidor é levado para ele ao entrar na rede.
+# A entrada continua sendo pelo lobby: só depois de LOGAR a pessoa é levada
+# para o servidor em que mais jogou nos últimos dias (lobbies e o spawn deste
+# proxy não contam). Acontece uma vez por entrada; com o servidor fora do ar,
+# ela fica no lobby. Quem escolheu um servidor em /autoreconectar segue indo
+# para o escolhido, pela fila.
+#
+# Quem confirma o login é o StarLobby instalado no lobby (StarLogin, AuthMe
+# ou nLogin; sem plugin de login, todo mundo conta como logado). Ele precisa
+# estar na 1.0.64 ou mais nova, senão ninguém é levado.
+servidor-favorito:
+  ativado: false
+  # Quantos dias para trás contam. Quem troca de servidor passa a ir para o
+  # novo conforme os dias antigos saem da conta. O tempo só é contado enquanto
+  # "ativado" estiver em true.
+  dias: 14
+  # Tempo mínimo jogado no servidor, em minutos, para ele virar o favorito.
+  minimo-minutos: 60
+  # Quanto do tempo total da pessoa (%) precisa ser naquele servidor. Quem
+  # divide o tempo entre vários fica no lobby.
+  porcentagem-minima: 60
+  # Quantos segundos esperar no lobby, já logado, antes de levar (mínimo 2).
+  # Nesse tempo o /lobby cancela e a pessoa fica.
+  espera-segundos: 3
+
 # Linha no CONSOLE do proxy a cada vez que alguém troca de servidor (nada é
 # enviado ao jogador). Deixe em branco ("") para desligar.
 #
@@ -167,6 +192,10 @@ mensagens:
   autoreconectar-sem-gui: "&cO servidor atual não tem suporte a menu visual. Use &6/autoreconectar <servidor>&c diretamente."
   # Ao voltar direto para o servidor de onde caiu. Deixe vazia ("") para não mandar.
   voltou-apos-queda: "&aVocê caiu e voltou para &6{servidor}&a, onde estava."
+  # Antes de levar ao servidor favorito. Deixe vazia ("") para não mandar.
+  # Aceita {servidor} e {servidor_id}, como as mensagens de fila abaixo.
+  favorito-indo: "&aLevando você para {servidor}&a, onde você mais joga. Use &6/lobby &apara ficar aqui."
+  favorito-cancelado: "&aCerto, você fica no lobby."
   fila-falha-removido: "&cNão foi possível conectar você ao servidor {servidor}&c depois de várias tentativas. Você foi removido da fila."
   # ---- Fila de auto-reconectar (chat e actionbar) ----
   # Placeholders (valem em todas as mensagens de fila):
@@ -179,6 +208,7 @@ mensagens:
   # Segunda linha, CLICÁVEL. Deixe vazia ("") para não mandar.
   fila-entrou-sair: "&aClique &e&lAQUI &apara sair da fila."
   fila-entrou-sair-hover: "&7Sair da fila do {servidor}&7."
+  fila-saiu: "&eVocê saiu da fila do {servidor}&e."
   # Comando que o clique executa (sem a barra). Aceita {servidor_id}. O padrão
   # desliga o auto-reconectar daquele servidor, o que tira o jogador da fila.
   fila-comando-sair: "starlobbyproxy autoreconectar {servidor_id}"
