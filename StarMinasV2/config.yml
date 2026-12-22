@@ -24,15 +24,55 @@ Banco de dados:
 Economia:
   # VAULT: qualquer economia registrada no Vault.
   # COMANDO: para economias que nao usam Vault (saldo por placeholder).
-  # Tambem aceita o id de uma moeda (precisa do loader StarPlugins 2.0.82 ou mais novo):
-  #   stareconomia-<moeda>  uma moeda do StarEconomia (ex.: stareconomia-cash)
-  #   yeconomias-<moeda>    uma moeda do yEconomias (ex.: yeconomias-coins)
-  #   yeconomy              o yEconomy
+  # Tambem aceita o id de uma moeda, no padrao <produto>-<moeda>:
+  #   stareconomia-<moeda>      uma moeda do StarEconomia (ex.: stareconomia-cash)
+  #   starrankup-fragmentos     os fragmentos do StarRankup
+  #   starrankup-cabeca-<id>    as cabecas do StarRankup (o id do cabecas.yml dele)
+  #   starcampo-graos           os graos do StarCampo
+  #   starfloresta-lenha        a lenha do StarFloresta
+  #   playerpoints              os pontos do PlayerPoints
+  #   xp                        niveis de experiencia
+  #   yeconomias-<moeda>        uma moeda do yEconomias (ex.: yeconomias-coins)
+  #   yeconomy                  o yEconomy
+  # Os ids (fora VAULT/COMANDO) precisam do loader StarPlugins 2.0.82 ou mais novo.
+  # As pepitas e os blocos daqui tambem viram moeda para os outros plugins:
+  # starminasv2-pepitas e starminasv2-blocos.
   Tipo: VAULT
   Comando dar: 'eco give {jogador} {valor}'
   Comando retirar: 'eco take {jogador} {valor}'
   Placeholder do saldo: '%vault_eco_balance%'
   Simbolo: '&2$&a'
+  # Moedas pagas JUNTO com a venda automatica, alem da moeda acima
+  # (ex.: vender e ganhar cash e fragmentos ao mesmo tempo). Crie quantas
+  # quiser, cada uma com um nome livre:
+  #   Ativar: liga/desliga so esta.
+  #   Moeda: um id da lista acima, ou COMANDO (paga rodando o 'Comando').
+  #   Comando: so no COMANDO, rodado pelo console. {jogador} {valor} (inteiro).
+  #   Proporcao: parte do dinheiro da venda. 0.01 = 1 a cada 100 vendidos.
+  #   Por bloco: quanto cada bloco vendido rende.
+  #   Usar bonus: o 'Por bloco' tambem sobe com bonus, booster e combo.
+  #   Minas: so nestas minas (vazio = todas).
+  #   Formato: como aparece na actionbar da venda ({valor}). Use {extras} na
+  #     mensagem Venda.Actionbar para escolher o lugar; sem ela, vai no fim.
+  # Fragmentos, pontos, niveis e COMANDO so pagam inteiros: a fracao fica
+  # guardada e soma na proxima venda.
+  Moedas extras:
+    fragmentos:
+      Ativar: false
+      Moeda: 'starrankup-fragmentos'
+      Proporcao: 0.0
+      Por bloco: 0.02
+      Usar bonus: true
+      Minas: []
+      Formato: '&b+{valor} Fragmentos'
+    cash:
+      Ativar: false
+      Moeda: 'stareconomia-cash'
+      Proporcao: 0.001
+      Por bloco: 0.0
+      Usar bonus: true
+      Minas: []
+      Formato: '&6+{valor} Cash'
 
 # Moeda propria das minas, ganha quebrando blocos e usada para evoluir
 # a picareta. Fica no banco do plugin: nao precisa de outro plugin.
