@@ -1,0 +1,173 @@
+# ============================================================
+#  StarResourcePacks - efeitos de texto animados
+#  Cada efeito tem um Codigo (#RRGGBB): texto nessa cor sai animado para quem esta com o pacote.
+#  Nos textos do plugin: <id>texto</id> ou {efeito:id}.  Em outros plugins e no prefixo de grupo:
+#  o codigo em hex (&#RRGGBB, <#RRGGBB>) ou %starresourcepacks_efeito_<id>%.  Lista e codigos: /srp efeito lista
+#  Cor > Tipo: COR, ARCO_IRIS, DEGRADE, BRILHO, PULSAR, PISCAR ou CINTILAR
+#    Cores: lista #RRGGBB (DEGRADE e PULSAR usam todas; BRILHO e CINTILAR usam base e brilho; COR e PISCAR a 1a)
+#    Velocidade: voltas por segundo (negativa = ao contrario).  Tamanho: pixels de uma volta inteira.
+#    Saturacao e Brilho (0 a 1): so ARCO_IRIS.  Largura: pixels do brilho.  Minimo (0 a 1): o quanto PISCAR apaga.
+#  Movimento > Tipo: NENHUM, ONDA, PULAR, FLUTUAR, BALANCAR ou TREMER (so nos textos da tela: chat, menus,
+#    tab, scoreboard, titulos; no mundo - placas, nomes - fica so a cor).  Altura: pixels.  Velocidade e Tamanho.
+#  Sombra: COLORIDA (acompanha o efeito), NORMAL (sombra de sempre) ou NENHUMA (sem sombra).
+#  Codigo vazio = o plugin escolhe um livre e grava aqui.  Codigos extras: outros #RRGGBB que tambem ligam.
+#  Permissao para jogadores usarem no chat/placas/bigorna/livros: vazia = starresourcepacks.efeito.<id>
+#  Precisa de jogo 1.17+ (com o pacote) e servidor 1.16+ (cor hex).
+# ============================================================
+Ativo: true
+
+# Onde os jogadores podem escrever <id>texto</id> (cada efeito ainda pede a permissao dele).
+Jogadores:
+  Chat: true
+  Placas: true
+  Bigorna: true
+  Livros: true
+
+Efeitos:
+  arco_iris:
+    Nome: Arco-iris
+    Cor:
+      Tipo: ARCO_IRIS
+      Velocidade: 0.5
+      Tamanho: 80
+      Saturacao: 0.8
+      Brilho: 1.0
+    Sombra: COLORIDA
+    Codigo: ''
+    # Codigos que pacotes de outros sistemas ja usam: texto antigo continua saindo com o efeito.
+    Codigos extras: ['#E6FFFE']
+  arco_iris_onda:
+    Nome: Arco-iris com onda
+    Cor:
+      Tipo: ARCO_IRIS
+      Velocidade: 0.5
+      Tamanho: 80
+    Movimento:
+      Tipo: ONDA
+      Altura: 1.5
+      Velocidade: 1.0
+      Tamanho: 40
+    Codigo: ''
+    Codigos extras: ['#E6FBFE']
+  arco_iris_pulando:
+    Nome: Arco-iris pulando
+    Cor:
+      Tipo: ARCO_IRIS
+      Velocidade: 0.5
+      Tamanho: 80
+    Movimento:
+      Tipo: PULAR
+      Altura: 2.0
+      Velocidade: 0.8
+      Tamanho: 50
+    Codigo: ''
+    Codigos extras: ['#E6F7FE']
+  ondulando:
+    Nome: Ondulando
+    Cor:
+      Tipo: COR
+      Cores: ['#FFFFFF']
+    Movimento:
+      Tipo: ONDA
+      Altura: 1.5
+      Velocidade: 1.0
+      Tamanho: 40
+    Codigo: ''
+    Codigos extras: ['#E6FFFA']
+  pulando:
+    Nome: Pulando
+    Cor:
+      Tipo: COR
+      Cores: ['#FFFFFF']
+    Movimento:
+      Tipo: PULAR
+      Altura: 2.0
+      Velocidade: 0.8
+      Tamanho: 50
+    Codigo: ''
+    Codigos extras: ['#E6FBFA']
+  piscando:
+    Nome: Piscando
+    Cor:
+      Tipo: PISCAR
+      Cores: ['#FFFFFF']
+      Velocidade: 1.0
+      Minimo: 0.1
+    Codigo: ''
+    Codigos extras: ['#E6F7FA']
+  sem_sombra:
+    Nome: Sem sombra
+    Cor:
+      Tipo: COR
+      Cores: ['#FFFFFF']
+    Sombra: NENHUMA
+    Codigo: ''
+    Codigos extras: ['#4E5C24']
+  fogo:
+    Nome: Fogo
+    Cor:
+      Tipo: DEGRADE
+      Cores: ['#FF3B00', '#FF9500', '#FFE14D']
+      Velocidade: 0.6
+      Tamanho: 50
+    Movimento:
+      Tipo: ONDA
+      Altura: 0.6
+      Velocidade: 1.5
+      Tamanho: 18
+    Codigo: ''
+  oceano:
+    Nome: Oceano
+    Cor:
+      Tipo: DEGRADE
+      Cores: ['#0052D4', '#4FC3F7', '#B2FEFA']
+      Velocidade: 0.3
+      Tamanho: 90
+    Codigo: ''
+  ouro:
+    Nome: Ouro brilhante
+    Cor:
+      Tipo: BRILHO
+      Cores: ['#E8A800', '#FFF6C7']
+      Velocidade: 0.4
+      Tamanho: 140
+      Largura: 14
+    Codigo: ''
+  diamante:
+    Nome: Diamante
+    Cor:
+      Tipo: CINTILAR
+      Cores: ['#3FD8E8', '#FFFFFF']
+      Velocidade: 2.0
+    Codigo: ''
+  neon:
+    Nome: Neon
+    Cor:
+      Tipo: PULSAR
+      Cores: ['#FF2BD6', '#7B2BFF', '#2BE4FF']
+      Velocidade: 0.35
+    Codigo: ''
+  perigo:
+    Nome: Perigo
+    Cor:
+      Tipo: PISCAR
+      Cores: ['#FF3030']
+      Velocidade: 2.0
+      Minimo: 0.35
+    Movimento:
+      Tipo: TREMER
+      Altura: 0.7
+      Velocidade: 1.0
+    Codigo: ''
+  flutuando:
+    Nome: Flutuando
+    Cor:
+      Tipo: DEGRADE
+      Cores: ['#C9A7FF', '#FFFFFF']
+      Velocidade: 0.25
+      Tamanho: 60
+    Movimento:
+      Tipo: FLUTUAR
+      Altura: 1.5
+      Velocidade: 0.5
+    Codigo: ''
