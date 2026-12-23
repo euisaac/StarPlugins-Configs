@@ -1,4 +1,22 @@
 # Configuração dos menus do StarSinalizador
+# Os efeitos (preço, níveis, requisitos) ficam no efeitos.yml.
+#
+# Ações dos botões do menu principal:
+#   activate_beacon   liga/desliga o sinalizador
+#   open_effects      abre o menu de efeitos
+#   toggle_target     troca quem recebe os efeitos (todos / membros / só o dono)
+#   show_range        mostra o alcance com partículas por alguns segundos
+#   upgrade_distance  compra mais alcance
+#   toggle_bypass     compra/liga o bypass de obstrução
+#   remove_beacon     remove o sinalizador (devolve o item)
+#
+# Marcadores na lore: %pyramid_layers% %beacon_tipo% %beacon_status% %distance%
+# %distancia% %action_text% %alvo% %efeitos_ativos% %efeitos_comprados% %dono%
+
+# Tirar dos ícones as linhas que o próprio Minecraft escreve (dano, armadura,
+# encantamentos, poção, "Vazio" da bolsa...), deixando só o nome e a lore:
+# tire o # da linha abaixo.
+# esconder-atributos: true
 
 beacon_menu:
   title: "Sinalizador"
@@ -8,7 +26,6 @@ beacon_menu:
   decorative_items:
     - slot: [0,1,2,3,4,5,6,7,8,9,17,18,26,27,35,36,44,45,46,47,48,49,50,51,52,53]
       material: GRAY_STAINED_GLASS_PANE
-      data: 0
       name: "&7"
       lore: []
 
@@ -18,14 +35,50 @@ beacon_menu:
       material: BEACON
       name: "&bSinalizador"
       lore:
+        - "&7Dono: &f%dono%"
         - ""
         - "%pyramid_layers%"
         - ""
         - "&7Tipo: %beacon_tipo%"
         - "&7Status: %beacon_status%"
         - ""
-        - "&bClique para ativar o sinalizador"
+        - "&bClique para ligar/desligar"
       action: activate_beacon
+    - slot: 29
+      material: BREWING_STAND
+      name: "&dEfeitos"
+      lore:
+        - "&7Compre, suba de nível e ligue"
+        - "&7os efeitos do sinalizador."
+        - ""
+        - "&7Comprados: &f%efeitos_comprados%"
+        - "&7Ligados: &a%efeitos_ativos%"
+        - ""
+        - "&dClique para abrir"
+      action: open_effects
+    - slot: 31
+      material: ARMOR_STAND
+      name: "&6Quem recebe os efeitos"
+      lore:
+        - "&7Agora: &f%alvo%"
+        - ""
+        - "&7Todos: qualquer jogador no alcance"
+        - "&7Membros: dono e membros do terreno"
+        - "&7Só o dono: apenas quem colocou"
+        - ""
+        - "&6Clique para trocar"
+      action: toggle_target
+    - slot: 33
+      material: ENDER_EYE
+      name: "&aMostrar alcance"
+      lore:
+        - "&7Alcance: &f%distance% blocos"
+        - ""
+        - "&7Desenha a borda do alcance"
+        - "&7com partículas por alguns segundos."
+        - ""
+        - "&aClique para ver"
+      action: show_range
     - slot: 39
       material: FEATHER
       name: "&bUpgrade Distância"
@@ -51,162 +104,63 @@ beacon_menu:
         - "&7%action_text%"
       action: toggle_bypass
 
-# Todos os efeitos do beacon organizados
-custom_effects:
-  speed:
-    pagina: 1
-    slot: 19
-    upgrade-slot: 28
-    display_name: "Velocidade"
-    effect: speed
-    max_level: 4
-    price: 25000
-    upgrades:
-      upgrade1:
-       level: 1
-       camadas: 1
-       tipo_necessario: "TODAS"
-      upgrade2:
-       level: 2
-       camadas: 2
-       tipo_necessario: "TODAS"
-      upgrade3:
-       level: 3 # Nesse nivel será nessesario:
-       camadas: 4 # Quantas camadas de piramide sao necessarias. tendo 1,2,3,4
-       tipo_necessario: "NETHERITE" # Tipo de piramide necessario. tendo TODAS, MISTA, FERRO, OURO, DIAMANTE, ESMERALDA, NETHERITE
-      upgrade4:
-       level: 4
-       camadas: 4
-       tipo_necessario: "NETHERITE"
-  haste:
-    pagina: 1
-    slot: 20
-    upgrade-slot: 29
-    display_name: "Pressa"
-    effect: haste
-    max_level: 3
-    price: 25000
-    upgrades:
-      upgrade1:
-       level: 1
-       camadas: 1
-       tipo_necessario: "TODAS"
-      upgrade2:
-       level: 2
-       camadas: 3
-       tipo_necessario: "OURO"
-      upgrade3:
-       level: 3
-       camadas: 4
-       tipo_necessario: "OURO"
-  strength:
-    pagina: 1
-    slot: 21
-    upgrade-slot: 30
-    display_name: "Força"
-    effect: strength
-    max_level: 3
-    price: 25000
-    upgrades:
-      upgrade1:
-       level: 1
-       camadas: 1
-       tipo_necessario: "TODAS"
-      upgrade2:
-       level: 2
-       camadas: 3
-       tipo_necessario: "DIAMANTE"
-      upgrade3:
-       level: 3
-       camadas: 4
-       tipo_necessario: "DIAMANTE"
-  jump_boost:
-    pagina: 1
-    slot: 22
-    upgrade-slot: 31
-    display_name: "Super Pulo"
-    effect: jump_boost
-    max_level: 2
-    price: 25000
-    upgrades:
-      upgrade1:
-       level: 1
-       camadas: 1
-       tipo_necessario: "TODAS"
-      upgrade2:
-       level: 2
-       camadas: 3
-       tipo_necessario: "TODAS"
-  regeneration:
-    pagina: 1
-    slot: 23
-    upgrade-slot: 32
-    display_name: "Regeneração"
-    effect: regeneration
-    max_level: 2
-    price: 15000
-    upgrades:
-      upgrade1:
-       level: 1
-       camadas: 4
-       tipo_necessario: "TODAS"
-      upgrade2:
-       level: 2
-       camadas: 4
-       tipo_necessario: "NETHERITE"
-  resistance:
-    pagina: 1
-    slot: 24
-    upgrade-slot: 33
-    display_name: "Resistência"
-    effect: resistance
-    max_level: 2
-    price: 50000
-    upgrades:
-      upgrade1:
-       level: 1
-       camadas: 2
-       tipo_necessario: "TODAS"
-      upgrade2:
-       level: 2
-       camadas: 4
-       tipo_necessario: "TODAS"
-  night_vision:
-    pagina: 1
-    slot: 25
-    upgrade-slot: 34
-    display_name: "Visão Noturna"
-    effect: night_vision
-    max_level: 1
-    price: 80000
-    upgrades:
-      upgrade1:
-       level: 1
-       camadas: 3
-       tipo_necessario: "DIAMANTE"
-  fire_resistance:
-    pagina: 2
-    slot: 19
-    upgrade-slot: 28
-    display_name: "Resistência ao Fogo"
-    effect: fire_resistance
-    max_level: 1
-    price: 50000
-    upgrades:
-      upgrade1:
-       level: 1
-       camadas: 2
-       tipo_necessario: "OURO"
-  luck:
-    pagina: 2
-    slot: 20
-    upgrade-slot: 29
-    display_name: "Sorte"
-    effect: luck
-    max_level: 1
-    price: 20000
-    upgrades:
-      upgrade1:
-       level: 1
-       camadas: 2
-       tipo_necessario: "ESMERALDA"
+# Menu de efeitos (os efeitos em si ficam no efeitos.yml)
+effects_menu:
+  title: "Sinalizador - Efeitos"
+  size: 54
+
+  decorative_items:
+    - slot: [0,1,2,3,5,6,7,8,9,17,18,26,27,35,36,44,46,47,48,50,51,52]
+      material: GRAY_STAINED_GLASS_PANE
+      name: "&7"
+      lore: []
+
+  # Botão de cada efeito. Marcadores: %nome% %nivel% %max% %preco% %requisito% %acao%
+  effect_item:
+    name: "&bEfeito: %nome%"
+    material_not_purchased: BOWL
+    material_off: GRAY_DYE
+    material_on: LIME_DYE
+    lore:
+      - "&7Nível: &f%nivel%&7/&f%max%"
+      - "%preco%"
+      - "%requisito%"
+      - ""
+      - "%acao%"
+
+  # Botão de subir o nível. Marcadores: %nome% %nivel% %proximo% %preco% %requisito%
+  upgrade_item:
+    name: "&eUpgrade: %nome%"
+    material: NETHER_STAR
+    lore:
+      - "&7Nível atual: &f%nivel%"
+      - "&7Próximo nível: &f%proximo%"
+      - "&7Preço: &f%preco%"
+      - "%requisito%"
+      - ""
+      - "&eClique para subir"
+
+  buttons:
+    disable_all:
+      slot: 4
+      material: GRAY_DYE
+      name: "&cDesligar todos"
+      lore:
+        - "&7Desliga todos os efeitos"
+        - "&7deste sinalizador."
+    previous:
+      slot: 45
+      material: ARROW
+      name: "&bPágina anterior"
+      lore: []
+    back:
+      slot: 49
+      material: RED_DYE
+      name: "&cVoltar"
+      lore:
+        - "&7Volta para o sinalizador"
+    next:
+      slot: 53
+      material: ARROW
+      name: "&bPróxima página"
+      lore: []
