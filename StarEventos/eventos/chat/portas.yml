@@ -1,0 +1,232 @@
+# ---------------------------------------------------------------------------
+#  Portas da Sorte -- atras de uma delas ha uma armadilha
+#
+#  Nao precisa saber nada, so ter sorte: o novato ganha do veterano. De tempos em
+#  tempos entra mais uma armadilha, ate sobrar uma porta segura so.
+#
+#  Evento de chat AO VIVO: ninguem e teleportado, e muita gente joga junto.
+#
+#  Marcadores que valem nos textos deste arquivo:
+#    {evento} {comando} {jogador} {resposta} {rodada} {segundos}
+#    {botoes} {portas} {quantas portas} {armadilhas} {vivos} {eliminados}
+#  Um pedaco pode virar botao: <click:run_command:/portasdasorte>AQUI</click>
+# ---------------------------------------------------------------------------
+
+Versao do modelo: 1
+
+# NAO ALTERE: e o tipo que decide como o evento funciona.
+Tipo: PORTAS
+
+Nome: 'Portas da Sorte'
+
+# Use "comando|apelido|apelido" para dar mais de um nome ao comando.
+Comando: 'portasdasorte|portasorte'
+
+Ativar: true
+
+# Jogar direto no chat, alem do comando. Vale o chat normal e os comandos de chat
+# do servidor (/g, /l...), listados no config.yml. So a jogada some do chat: o
+# resto da conversa continua normal.
+Aceitar resposta no chat: true
+
+#
+# ══════════════════════════  AS REGRAS DO JOGO  ═══════════════════════════
+#
+Opcoes:
+  # Segundos entre o convite e o comeco: o tempo de ler a regra.
+  Comeca em: 8
+  # Quantas rodadas no maximo. Quem sobrar no fim divide a vitoria.
+  Rodadas: 10
+  # Antes desta rodada o evento nao acaba, mesmo com um so de pe.
+  Rodadas minimas: 3
+  Segundos por rodada: 12
+  Segundos entre rodadas: 5
+  # Sobrou mais gente que isto no fim: ganham os que escolheram mais rapido.
+  Vencedores maximos: 3
+  # De 2 a 9 portas.
+  Portas: 3
+  # Portas com armadilha no comeco.
+  Armadilhas: 1
+  # A cada quantas rodadas entra mais uma. 0 desliga. Sempre sobra uma segura.
+  Mais uma armadilha a cada: 3
+  Botao: '&6&l[ PORTA {numero} ]'
+  Porta segura: ' &a✔ Porta {numero} &8- &asegura &8(&7escolhida por {votos}&8)'
+  Porta ruim: ' &c✘ Porta {numero} &8- &c{armadilha} &8(&7escolhida por {votos}&8)'
+
+#
+# ══════════════════════════════  ARMADILHAS  ══════════════════════════════
+#
+# O que pode estar atras da porta errada.
+Armadilhas:
+  - 'um creeper aceso'
+  - 'um buraco sem fundo'
+  - 'lava'
+  - 'uma TNT armada'
+  - 'um ninho de aranhas'
+  - 'um enderman irritado'
+  - 'uma bigorna caindo'
+  - 'uma bruxa mal-humorada'
+  - 'flechas por todo lado'
+  - 'um warden acordado'
+
+#
+# ═══════════════════════════════  NO MENU  ════════════════════════════════
+#
+Menu:
+  Ordem: 65
+  Aparecer: true
+  Aparecer no TOP: true
+
+  Item:
+    Material: 'OAK_DOOR'
+    Nome: '&e&lPORTAS DA SORTE'
+    Lore:
+      - '&7Escolha uma porta e torca.'
+      - '&7O ultimo de pe leva.'
+      - ''
+      - ' &8» &fSuas vitorias: &7{vitorias}'
+      - ' &8» &fEstado: {estado}'
+      - ' &8» &fJogar custa: &7{entrada}'
+
+#
+# ══════════════════════════  COMPRAR A ATIVACAO  ══════════════════════════
+#
+Comprar:
+  Ativar: true
+  Permissao: ''
+  Espera: 900
+  Economias:
+    dinheiro: 4000.0
+
+#
+# ═════════════════════════════  JOGAR CUSTA  ══════════════════════════════
+#
+# Cobrado uma vez so por evento, na primeira jogada. Se o evento for cancelado,
+# quem pagou recebe de volta. Com custo, so entra quem usar o botao ou o comando:
+# a conversa do chat nunca cobra ninguem.
+Custos:
+  Tempo online: 0
+  Economias: {}
+
+#
+# ════════════════════════════════  REGRAS  ════════════════════════════════
+#
+Regras:
+  Tag: '&e[Portas da Sorte]'
+
+#
+# ═════════════════════════════════  SONS  ═════════════════════════════════
+#
+# "SOM;volume;tom". Vazio desliga.
+Sons:
+  Escolha: 'UI_BUTTON_CLICK;0.6;1.4'
+  Rodada: 'BLOCK_NOTE_BLOCK_PLING;1;1.2'
+  Passou: 'ENTITY_EXPERIENCE_ORB_PICKUP;1;1.4'
+  Eliminado: 'ENTITY_ITEM_BREAK;1;0.8'
+
+#
+# ══════════════════════════════  MENSAGENS  ═══════════════════════════════
+#
+Mensagens:
+  Nao esta aberto: '&cO &f{evento} &cnao esta acontecendo agora. Espere o proximo!'
+  Sem permissao: '&cVoce nao tem permissao para isso.'
+  Sem saldo: '&cVoce precisa de &f{custo} &cpara jogar.'
+  Aguarde: '&eCalma, ainda nao abriu!'
+  Opcao desconhecida: '&cEssa opcao nao existe.'
+  Escolheu: '&7Voce escolheu {escolha}&7. Da para trocar ate o tempo acabar.'
+  Eliminado: '&c&lVoce caiu! &7Agora e torcer.'
+  Nao escolheu: '&cVoce nao escolheu a tempo e caiu.'
+  Voce ja caiu: '&cVoce ja caiu neste evento.'
+  Ja comecou: '&cEste ja comecou. Entre na primeira rodada do proximo!'
+
+  Ajuda: |
+    &8&m----------------------------------------
+    &6&l{evento}
+    &7Clique na porta, ou escreva o &fnumero &7dela no chat.
+    &7Caiu na armadilha, esta fora.
+    &e/{comando} <numero> &8- &7escolher a porta
+    &8&m----------------------------------------
+  Ajuda staff: |
+    &8&m----------------------------------------
+    &6&l{evento}
+    &7Clique na porta, ou escreva o &fnumero &7dela no chat.
+    &7Caiu na armadilha, esta fora.
+    &e/{comando} <numero> &8- &7escolher a porta
+    &e/{comando} iniciar &8- &7comecar agora
+    &e/{comando} forcar &8- &7pular a espera do comeco
+    &e/{comando} parar &8- &7derrubar o evento
+    &8&m----------------------------------------
+
+#
+# ══════════════════════════  ANUNCIOS DE TEXTO  ═══════════════════════════
+#
+# O Convite e o resultado vao tambem para o Discord; os lances ficam no servidor.
+# Texto vazio desliga a linha.
+Anuncios de texto:
+  Convite: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &fEscolha uma porta por rodada. Atras de alguma ha uma &carmadilha&f!
+    &f&7Para entrar, basta escolher na primeira.
+    &8&m----------------------------------------
+
+  Primeira rodada: |
+
+    &6&lPORTAS DA SORTE &8| &eRodada {rodada} &8- &c{armadilhas} armadilha(s)
+    {botoes}  &7{segundos}s - escolha para entrar!
+
+  Rodada: |
+
+    &6&lPORTAS DA SORTE &8| &eRodada {rodada} &8- &c{armadilhas} armadilha(s) &8- &a{vivos} de pe
+    {botoes}  &7{segundos}s
+
+  Actionbar rodada: '&eRodada {rodada} &8| &f{segundos}s'
+
+  Resultado: |
+    {portas}
+    &7Cairam: &c{eliminados} &8| &7De pe: &a{vivos}
+
+  Todos erraram: |
+    {portas}
+    &eTodo mundo caiu junto, entao ninguem sai.
+
+  Vitoria: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &e&l{jogador} &fpassou por &e{rodada} portas&f!
+    &8&m----------------------------------------
+
+  Ninguem sobrou: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &cAs portas venceram. Ninguem ficou de pe.
+    &8&m----------------------------------------
+
+  Ninguem jogou: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &cNinguem quis arriscar.
+    &8&m----------------------------------------
+
+  Cancelado: |
+
+    &6&l{evento}
+    &cO evento foi cancelado pela equipe.
+
+  Sem jogadores: ''
+  Comecou: ''
+
+#
+# ══════════════════════════════  PREMIACAO  ═══════════════════════════════
+#
+Recompensas:
+  - '100.0,vencedor'
+
+# Para quem jogou e nao ganhou.
+Recompensa por participacao:
+  Dar aos vencedores: false
+  Lista: []

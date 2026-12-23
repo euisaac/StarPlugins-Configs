@@ -28,7 +28,7 @@
 # menu. Para um icone fixo use sempre "Textura".
 # ---------------------------------------------------------------------------
 
-Versao do modelo: 2
+Versao do modelo: 3
 
 #
 # ═══════════════════════════════  MENU PRINCIPAL  ═══════════════════════════
@@ -338,6 +338,259 @@ Times:
       Material: 'RED_DYE'
       Nome: '&cFechar'
       Lore: [ '&7O time sai no sorteio se voce nao escolher.' ]
+
+#
+# ═══════════════════════════════  MENU DA STAFF  ════════════════════════════
+#
+# Abre no /stareventos admin.
+Staff:
+  Titulo: '&8Staff - Eventos'
+  Linhas: 3
+
+  Enfeite:
+    Ativar: true
+    Material: 'GRAY_STAINED_GLASS_PANE'
+    Nome: ' '
+
+  Botoes:
+    Categorias:
+      Slot: 10
+      Material: 'CHEST'
+      Nome: '&e&lEVENTOS'
+      Lore:
+        - '&7Ligue e desligue categorias e eventos,'
+        - '&7e mude os ajustes de cada um.'
+        - ''
+        - ' &8» &fEventos ligados: &7{ligados}/{eventos}'
+        - ''
+        - '&aClique para abrir.'
+    Sortear:
+      Slot: 12
+      Material: 'NETHER_STAR'
+      Nome: '&a&lSORTEAR UM EVENTO'
+      Lore:
+        - '&7Comeca um evento qualquer que esteja'
+        - '&7pronto e ligado.'
+        - ''
+        - '&aEsquerdo: &7qualquer evento'
+        - '&eDireito: &7so eventos de chat'
+    Rodando:
+      Slot: 13
+      Material: 'CLOCK'
+      Nome: '&6&lACONTECENDO AGORA'
+      # {lista} vira uma linha por evento em andamento.
+      Lore:
+        - '{lista}'
+        - ''
+        - '&cShift + clique: &7parar todos'
+    Arenas:
+      Slot: 14
+      Material: 'GRASS_BLOCK'
+      Nome: '&b&lMONTAR ARENAS'
+      Lore:
+        - '&7O mesmo do &f/stareventos editor&7.'
+        - ''
+        - '&aClique para abrir.'
+    Recarregar:
+      Slot: 16
+      Material: 'REPEATER'
+      Nome: '&d&lRECARREGAR'
+      Lore:
+        - '&7Rele os arquivos do plugin.'
+        - '&cQuem estiver em evento sai dele.'
+        - ''
+        - '&eShift + clique para recarregar.'
+    Fechar:
+      Slot: 22
+      Material: 'RED_DYE'
+      Nome: '&cFechar'
+      Lore: []
+
+Staff categorias:
+  Titulo: '&8Categorias de eventos'
+  Linhas: 4
+
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25 ]
+
+  Enfeite:
+    Ativar: true
+    Material: 'GRAY_STAINED_GLASS_PANE'
+    Nome: ' '
+
+  # O icone e o nome de cada categoria. As chaves sao as pastas de eventos/;
+  # uma pasta sua (eventos/natal/) aparece com o icone "padrao".
+  Categorias:
+    chat:
+      Nome: '&e&lCHAT'
+      Material: 'NAME_TAG'
+    pessoalmente:
+      Nome: '&a&lARENA'
+      Material: 'IRON_SWORD'
+    times:
+      Nome: '&9&lTIMES'
+      Material: 'WHITE_BANNER'
+    customizados:
+      Nome: '&d&lCUSTOMIZADOS'
+      Material: 'COMMAND_BLOCK'
+    padrao:
+      Nome: '&f&l{categoria}'
+      Material: 'CHEST'
+
+  Item:
+    Lore:
+      - ''
+      - ' &8» &fEstado: {estado}'
+      - ' &8» &fEventos ligados: &7{ligados}/{eventos}'
+      - ''
+      - '&aEsquerdo: &7abrir a categoria'
+      - '&eDireito: &7ligar ou desligar tudo'
+
+  Botoes:
+    Anterior:
+      Slot: 45
+      Material: 'ARROW'
+      Nome: '&aPagina anterior'
+      Lore: []
+    Proxima:
+      Slot: 53
+      Material: 'ARROW'
+      Nome: '&aProxima pagina'
+      Lore: []
+    Voltar:
+      Slot: 31
+      Material: 'RED_DYE'
+      Nome: '&cVoltar'
+      Lore: []
+
+Staff eventos:
+  Titulo: '&8Categoria: {categoria}'
+  Linhas: 6
+
+  Slots: [ 10, 11, 12, 13, 14, 15, 16,
+           19, 20, 21, 22, 23, 24, 25,
+           28, 29, 30, 31, 32, 33, 34,
+           37, 38, 39, 40, 41, 42, 43 ]
+
+  Enfeite:
+    Ativar: true
+    Material: 'GRAY_STAINED_GLASS_PANE'
+    Nome: ' '
+
+  # O icone de um evento desligado; o ligado usa o icone do proprio evento.
+  Desligado:
+    Material: 'GRAY_DYE'
+
+  Item:
+    Nome: '&f&l{evento} {estado}'
+    Lore:
+      - ''
+      - ' &8» &fComando: &7/{comando}'
+      - ' &8» &fMontagem: {pronto}'
+      - ' &8» &fAgora: {agora}'
+      - ''
+      - '&aEsquerdo: &7ajustes do evento'
+      - '&eDireito: &7ligar ou desligar'
+
+  Botoes:
+    Anterior:
+      Slot: 45
+      Material: 'ARROW'
+      Nome: '&aPagina anterior'
+      Lore: []
+    Proxima:
+      Slot: 53
+      Material: 'ARROW'
+      Nome: '&aProxima pagina'
+      Lore: []
+    Voltar:
+      Slot: 49
+      Material: 'RED_DYE'
+      Nome: '&cVoltar'
+      Lore: []
+
+Staff evento:
+  Titulo: '&8Ajustes: {evento}'
+  Linhas: 5
+
+  # Onde entram os ajustes; so aparecem os que o evento usa.
+  Slots: [ 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34 ]
+
+  Enfeite:
+    Ativar: true
+    Material: 'GRAY_STAINED_GLASS_PANE'
+    Nome: ' '
+
+  Botoes:
+    Estado:
+      Slot: 10
+      Ligado: 'LIME_DYE'
+      Desligado: 'GRAY_DYE'
+      Nome: '&f&l{evento} {estado}'
+      Lore:
+        - '&7Desligado, o evento nao comeca por nada'
+        - '&7e some dos menus dos jogadores.'
+        - ''
+        - '&eClique para ligar ou desligar.'
+    Iniciar:
+      Slot: 12
+      Material: 'EMERALD'
+      Nome: '&a&lINICIAR AGORA'
+      Lore:
+        - ' &8» &fAgora: {agora}'
+        - ' &8» &fMontagem: {pronto}'
+    Forcar:
+      Slot: 13
+      Material: 'FEATHER'
+      Nome: '&e&lPULAR OS ANUNCIOS'
+      Lore: [ '&7Fecha as inscricoes e comeca ja.' ]
+    Parar:
+      Slot: 14
+      Material: 'BARRIER'
+      Nome: '&c&lPARAR'
+      Lore: [ '&7Derruba o evento em andamento.' ]
+    Arena:
+      Slot: 16
+      Material: 'GRASS_BLOCK'
+      Nome: '&b&lMONTAR A ARENA'
+      Lore: [ '&7So para eventos com arena.' ]
+    Voltar:
+      Slot: 40
+      Material: 'RED_DYE'
+      Nome: '&cVoltar'
+      Lore: []
+
+  # Como cada ajuste aparece. O valor vai direto para o arquivo do evento, sem
+  # mexer nos comentarios nem no resto dele.
+  Ajustes:
+    Numero:
+      Lore:
+        - ' &8» &fAtual: &a{valor}'
+        - ''
+        - '&aEsquerdo: &7+{passo}   &eDireito: &7-{passo}'
+        - '&7Com shift, de {passo grande} em {passo grande}.'
+    Liga:
+      Lore:
+        - ' &8» &fAtual: {valor}'
+        - ''
+        - '&eClique para trocar.'
+    # O nome de cada ajuste.
+    Nomes:
+      repeticoes: '&eRepeticoes do anuncio'
+      intervalo: '&eSegundos entre os anuncios'
+      comeca: '&eSegundos ate comecar'
+      minimo: '&eMinimo de jogadores'
+      minimochat: '&eMinimo de participantes'
+      maximo: '&eMaximo de jogadores &7(0 = sem limite)'
+      aquecimento: '&eAquecimento em segundos'
+      tempo: '&eTempo maximo em segundos &7(0 = sem limite)'
+      duracao: '&eDuracao em segundos'
+      rodadas: '&eRodadas'
+      rodada: '&eSegundos por rodada'
+      tentativas: '&eTentativas por jogador &7(0 = sem limite)'
+      chat: '&eAceitar resposta no chat'
+      compra: '&eJogadores podem comprar a ativacao'
+      menu: '&eAparecer no menu de eventos'
+      top: '&eAparecer no TOP'
 
 #
 # ══════════════════════════════════  EDITOR  ════════════════════════════════

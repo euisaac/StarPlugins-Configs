@@ -1,0 +1,260 @@
+# ---------------------------------------------------------------------------
+#  Verdade ou Falso -- errou, caiu
+#
+#  A primeira rodada e a porta de entrada: quem responder esta dentro. Dali em diante
+#  quem errar (ou nao responder) cai. Se todos errarem juntos, ninguem cai.
+#
+#  Evento de chat AO VIVO: ninguem e teleportado, e muita gente joga junto.
+#
+#  Marcadores que valem nos textos deste arquivo:
+#    {evento} {comando} {jogador} {resposta} {rodada} {segundos}
+#    {afirmacao} {explicacao} {botoes} {vivos} {eliminados} {votos v} {votos f}
+#  Um pedaco pode virar botao: <click:run_command:/vouf>AQUI</click>
+# ---------------------------------------------------------------------------
+
+Versao do modelo: 1
+
+# NAO ALTERE: e o tipo que decide como o evento funciona.
+Tipo: VERDADEOUFALSO
+
+Nome: 'Verdade ou Falso'
+
+# Use "comando|apelido|apelido" para dar mais de um nome ao comando.
+Comando: 'vouf|verdadeoufalso'
+
+Ativar: true
+
+# Jogar direto no chat, alem do comando. Vale o chat normal e os comandos de chat
+# do servidor (/g, /l...), listados no config.yml. So a jogada some do chat: o
+# resto da conversa continua normal.
+Aceitar resposta no chat: true
+
+#
+# ══════════════════════════  AS REGRAS DO JOGO  ═══════════════════════════
+#
+Opcoes:
+  # Segundos entre o convite e o comeco: o tempo de ler a regra.
+  Comeca em: 8
+  # Quantas rodadas no maximo. Quem sobrar no fim divide a vitoria.
+  Rodadas: 10
+  # Antes desta rodada o evento nao acaba, mesmo com um so de pe.
+  Rodadas minimas: 3
+  Segundos por rodada: 14
+  Segundos entre rodadas: 5
+  # Sobrou mais gente que isto no fim: ganham os que escolheram mais rapido.
+  Vencedores maximos: 3
+  Botao verdade: '&a&l[ VERDADE ]'
+  Botao falso: '&c&l[ FALSO ]'
+
+#
+# ══════════════════════════════  AFIRMACOES  ══════════════════════════════
+#
+# "V | texto" ou "F | texto | explicacao". A explicacao e opcional e sai no
+# resultado. Nenhuma se repete na mesma partida.
+Afirmacoes:
+  - 'V | Creepers tem medo de gatos.'
+  - 'F | Da para dormir tranquilo no Nether. | A cama explode la.'
+  - 'V | A obsidiana so cai com picareta de diamante ou melhor.'
+  - 'F | Zumbis queimam na chuva. | E o sol que queima.'
+  - 'V | O Enderman se irrita se voce olhar nos olhos dele.'
+  - 'F | O Ghast vive no End. | Ele vive no Nether.'
+  - 'V | O bolo leva tres baldes de leite.'
+  - 'F | Ovos empilham ate 64. | So ate 16.'
+  - 'V | Perolas do ender empilham ate 16.'
+  - 'F | A cama leva quatro blocos de la. | Sao tres.'
+  - 'V | O golem de ferro leva quatro blocos de ferro.'
+  - 'F | O Wither tem quatro cabecas. | Sao tres.'
+  - 'V | A bancada de trabalho leva quatro tabuas.'
+  - 'F | A fornalha leva nove pedregulhos. | Sao oito.'
+  - 'V | Um slime grande se divide quando morre.'
+  - 'F | Vacas dao la. | Quem da la e a ovelha.'
+  - 'V | Usar uma abobora na cabeca evita irritar o Enderman.'
+  - 'V | Um bloco de ferro leva nove barras.'
+  - 'F | A TNT leva carvao e areia. | E polvora e areia.'
+  - 'V | A lava anda mais rapido no Nether do que no mundo normal.'
+  - 'F | O Sol gira em volta da Terra. | E a Terra que gira em volta do Sol.'
+  - 'F | A baleia e um peixe. | Ela e um mamifero.'
+  - 'F | A capital da Australia e Sydney. | E Camberra.'
+  - 'V | O polvo tem tres coracoes.'
+  - 'F | A aranha e um inseto. | Ela e um aracnideo.'
+  - 'V | Marte e conhecido como o planeta vermelho.'
+  - 'F | Um ano bissexto tem 365 dias. | Tem 366.'
+  - 'V | O morcego e um mamifero.'
+  - 'F | A Grande Muralha fica no Japao. | Fica na China.'
+  - 'V | Um adulto tem 206 ossos no corpo.'
+  - 'F | O rio Amazonas fica na Africa. | Fica na America do Sul.'
+  - 'V | O tomate e uma fruta.'
+  - 'F | O maior planeta do sistema solar e Saturno. | E Jupiter.'
+  - 'V | A Lua nao tem luz propria.'
+  - 'F | O Atlantico e o maior oceano do mundo. | E o Pacifico.'
+  - 'V | Um dia tem 1440 minutos.'
+  - 'F | O tubarao e um mamifero. | Ele e um peixe.'
+  - 'V | O diamante e feito de carbono.'
+  - 'F | O Brasil faz fronteira com o Chile. | Chile e Equador nao fazem.'
+  - 'V | O som nao se propaga no vacuo.'
+
+#
+# ═══════════════════════════════  NO MENU  ════════════════════════════════
+#
+Menu:
+  Ordem: 64
+  Aparecer: true
+  Aparecer no TOP: true
+
+  Item:
+    Material: 'LEVER'
+    Nome: '&e&lVERDADE OU FALSO'
+    Lore:
+      - '&7Verdade ou falso? Errou, caiu.'
+      - '&7O ultimo de pe leva.'
+      - ''
+      - ' &8» &fSuas vitorias: &7{vitorias}'
+      - ' &8» &fEstado: {estado}'
+      - ' &8» &fJogar custa: &7{entrada}'
+
+#
+# ══════════════════════════  COMPRAR A ATIVACAO  ══════════════════════════
+#
+Comprar:
+  Ativar: true
+  Permissao: ''
+  Espera: 900
+  Economias:
+    dinheiro: 4000.0
+
+#
+# ═════════════════════════════  JOGAR CUSTA  ══════════════════════════════
+#
+# Cobrado uma vez so por evento, na primeira jogada. Se o evento for cancelado,
+# quem pagou recebe de volta. Com custo, so entra quem usar o botao ou o comando:
+# a conversa do chat nunca cobra ninguem.
+Custos:
+  Tempo online: 0
+  Economias: {}
+
+#
+# ════════════════════════════════  REGRAS  ════════════════════════════════
+#
+Regras:
+  Tag: '&e[Verdade ou Falso]'
+
+#
+# ═════════════════════════════════  SONS  ═════════════════════════════════
+#
+# "SOM;volume;tom". Vazio desliga.
+Sons:
+  Escolha: 'UI_BUTTON_CLICK;0.6;1.4'
+  Rodada: 'BLOCK_NOTE_BLOCK_PLING;1;1.2'
+  Passou: 'ENTITY_EXPERIENCE_ORB_PICKUP;1;1.4'
+  Eliminado: 'ENTITY_ITEM_BREAK;1;0.8'
+
+#
+# ══════════════════════════════  MENSAGENS  ═══════════════════════════════
+#
+Mensagens:
+  Nao esta aberto: '&cO &f{evento} &cnao esta acontecendo agora. Espere o proximo!'
+  Sem permissao: '&cVoce nao tem permissao para isso.'
+  Sem saldo: '&cVoce precisa de &f{custo} &cpara jogar.'
+  Aguarde: '&eCalma, ainda nao abriu!'
+  Opcao desconhecida: '&cEssa opcao nao existe.'
+  Escolheu: '&7Voce escolheu {escolha}&7. Da para trocar ate o tempo acabar.'
+  Eliminado: '&c&lVoce caiu! &7Agora e torcer.'
+  Nao escolheu: '&cVoce nao escolheu a tempo e caiu.'
+  Voce ja caiu: '&cVoce ja caiu neste evento.'
+  Ja comecou: '&cEste ja comecou. Entre na primeira rodada do proximo!'
+
+  Ajuda: |
+    &8&m----------------------------------------
+    &6&l{evento}
+    &7Clique no botao, ou escreva &fv &7ou &ff &7no chat.
+    &7Quem errar cai. O ultimo de pe ganha.
+    &e/{comando} v &8- &7verdade
+    &e/{comando} f &8- &7falso
+    &8&m----------------------------------------
+  Ajuda staff: |
+    &8&m----------------------------------------
+    &6&l{evento}
+    &7Clique no botao, ou escreva &fv &7ou &ff &7no chat.
+    &7Quem errar cai. O ultimo de pe ganha.
+    &e/{comando} v &8- &7verdade
+    &e/{comando} f &8- &7falso
+    &e/{comando} iniciar &8- &7comecar agora
+    &e/{comando} forcar &8- &7pular a espera do comeco
+    &e/{comando} parar &8- &7derrubar o evento
+    &8&m----------------------------------------
+
+#
+# ══════════════════════════  ANUNCIOS DE TEXTO  ═══════════════════════════
+#
+# O Convite e o resultado vao tambem para o Discord; os lances ficam no servidor.
+# Texto vazio desliga a linha.
+Anuncios de texto:
+  Convite: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &fErrou, caiu! O ultimo de pe leva o premio.
+    &f&7Para entrar, basta responder a primeira.
+    &8&m----------------------------------------
+
+  Primeira rodada: |
+
+    &6&lVERDADE OU FALSO &8| &eRodada {rodada}
+    &f{afirmacao}
+    {botoes}  &7{segundos}s - responda para entrar!
+
+  Rodada: |
+
+    &6&lVERDADE OU FALSO &8| &eRodada {rodada} &8- &a{vivos} de pe
+    &f{afirmacao}
+    {botoes}  &7{segundos}s
+
+  Actionbar rodada: '&eRodada {rodada} &8| &f{segundos}s'
+
+  Resultado: |
+    &7Era {resposta}&7!{explicacao}
+    &7Cairam: &c{eliminados} &8| &7De pe: &a{vivos}
+
+  Todos erraram: |
+    &7Era {resposta}&7!{explicacao}
+    &eTodo mundo errou junto, entao ninguem cai.
+
+  Vitoria: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &e&l{jogador} &fsobreviveu a &e{rodada} rodadas&f!
+    &8&m----------------------------------------
+
+  Ninguem sobrou: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &cNinguem ficou de pe.
+    &8&m----------------------------------------
+
+  Ninguem jogou: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &cNinguem respondeu desta vez.
+    &8&m----------------------------------------
+
+  Cancelado: |
+
+    &6&l{evento}
+    &cO evento foi cancelado pela equipe.
+
+  Sem jogadores: ''
+  Comecou: ''
+
+#
+# ══════════════════════════════  PREMIACAO  ═══════════════════════════════
+#
+Recompensas:
+  - '100.0,vencedor'
+
+# Para quem jogou e nao ganhou.
+Recompensa por participacao:
+  Dar aos vencedores: false
+  Lista: []

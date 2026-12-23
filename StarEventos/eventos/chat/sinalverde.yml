@@ -1,0 +1,197 @@
+# ---------------------------------------------------------------------------
+#  Sinal Verde -- reflexo, com pegadinha
+#
+#  Depois de um silencio aparece o AGORA! Antes dele podem vir umas pegadinhas, e quem
+#  clicar nelas esta fora da rodada. Os tres mais rapidos pontuam: 3, 2 e 1.
+#
+#  Evento de chat AO VIVO: ninguem e teleportado, e muita gente joga junto.
+#
+#  Marcadores que valem nos textos deste arquivo:
+#    {evento} {comando} {jogador} {rodada} {rodadas}
+#    {botao} {lugar} {reacao} {pontos} {placar}
+#  Um pedaco pode virar botao: <click:run_command:/sinalverde>AQUI</click>
+# ---------------------------------------------------------------------------
+
+Versao do modelo: 1
+
+# NAO ALTERE: e o tipo que decide como o evento funciona.
+Tipo: SINALVERDE
+
+Nome: 'Sinal Verde'
+
+# Use "comando|apelido|apelido" para dar mais de um nome ao comando.
+Comando: 'sinalverde|sinal'
+
+Ativar: true
+
+# Jogar direto no chat, alem do comando. Vale o chat normal e os comandos de chat
+# do servidor (/g, /l...), listados no config.yml. So a jogada some do chat: o
+# resto da conversa continua normal.
+Aceitar resposta no chat: true
+
+#
+# ══════════════════════════  AS REGRAS DO JOGO  ═══════════════════════════
+#
+Opcoes:
+  # Segundos entre o convite e o comeco: o tempo de ler a regra.
+  Comeca em: 8
+  Rodadas: 3
+  # Segundos de silencio, sorteados entre os dois.
+  Espera minima: 4
+  Espera maxima: 14
+  Segundos para clicar: 8
+  Pegadinhas por rodada: 2
+  Verdadeiro: '&a&l[ AGORA! ]'
+  Falsos:
+    - '&a&l[ AGUA! ]'
+    - '&a&l[ AGOSTO! ]'
+    - '&c&l[ AGORA NAO! ]'
+    - '&e&l[ AINDA NAO! ]'
+    - '&a&l[ ANGORA! ]'
+    - '&c&l[ PARE! ]'
+  # Quem joga pelo celular ou console (Bedrock) nao clica no chat: digitar isto vale.
+  Palavra no chat: 'agora'
+
+#
+# ═══════════════════════════════  NO MENU  ════════════════════════════════
+#
+Menu:
+  Ordem: 68
+  Aparecer: true
+  Aparecer no TOP: true
+
+  Item:
+    Material: 'LIME_DYE'
+    Nome: '&e&lSINAL VERDE'
+    Lore:
+      - '&7Espere o AGORA! e clique.'
+      - '&7Leia antes: ha pegadinhas.'
+      - ''
+      - ' &8» &fSuas vitorias: &7{vitorias}'
+      - ' &8» &fEstado: {estado}'
+      - ' &8» &fJogar custa: &7{entrada}'
+
+#
+# ══════════════════════════  COMPRAR A ATIVACAO  ══════════════════════════
+#
+Comprar:
+  Ativar: true
+  Permissao: ''
+  Espera: 900
+  Economias:
+    dinheiro: 3000.0
+
+#
+# ═════════════════════════════  JOGAR CUSTA  ══════════════════════════════
+#
+# Cobrado uma vez so por evento, na primeira jogada. Se o evento for cancelado,
+# quem pagou recebe de volta. Com custo, so entra quem usar o botao ou o comando:
+# a conversa do chat nunca cobra ninguem.
+Custos:
+  Tempo online: 0
+  Economias: {}
+
+#
+# ════════════════════════════════  REGRAS  ════════════════════════════════
+#
+Regras:
+  Tag: '&e[Sinal Verde]'
+
+#
+# ═════════════════════════════════  SONS  ═════════════════════════════════
+#
+# "SOM;volume;tom". Vazio desliga.
+Sons:
+  Acertou: 'ENTITY_EXPERIENCE_ORB_PICKUP;1;1.6'
+  Errou: 'BLOCK_NOTE_BLOCK_BASS;1;0.7'
+
+#
+# ══════════════════════════════  MENSAGENS  ═══════════════════════════════
+#
+Mensagens:
+  Nao esta aberto: '&cO &f{evento} &cnao esta acontecendo agora. Espere o proximo!'
+  Sem permissao: '&cVoce nao tem permissao para isso.'
+  Sem saldo: '&cVoce precisa de &f{custo} &cpara jogar.'
+  Aguarde: '&eCalma, ainda nao abriu!'
+  Tarde demais: '&7Esse sinal nao vale mais.'
+  Queimado: '&cVoce esta fora desta rodada.'
+  Caiu na pegadinha: '&c&lERA PEGADINHA! &7Voce esta fora desta rodada.'
+  Chegou depois: '&7Voce reagiu em &f{reacao}s&7, mas os tres primeiros ja tinham chegado.'
+
+  Ajuda: |
+    &8&m----------------------------------------
+    &6&l{evento}
+    &7Espere aparecer &aAGORA! &7e clique, ou escreva &fagora &7no chat.
+    &7Clicou na pegadinha, esta fora da rodada.
+    &e/{comando} ajuda &8- &7esta ajuda
+    &8&m----------------------------------------
+  Ajuda staff: |
+    &8&m----------------------------------------
+    &6&l{evento}
+    &7Espere aparecer &aAGORA! &7e clique, ou escreva &fagora &7no chat.
+    &7Clicou na pegadinha, esta fora da rodada.
+    &e/{comando} ajuda &8- &7esta ajuda
+    &e/{comando} iniciar &8- &7comecar agora
+    &e/{comando} forcar &8- &7pular a espera do comeco
+    &e/{comando} parar &8- &7derrubar o evento
+    &8&m----------------------------------------
+
+#
+# ══════════════════════════  ANUNCIOS DE TEXTO  ═══════════════════════════
+#
+# O Convite e o resultado vao tambem para o Discord; os lances ficam no servidor.
+# Texto vazio desliga a linha.
+Anuncios de texto:
+  Convite: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &fQuando aparecer &a&lAGORA!&f, clique o mais rapido que puder.
+    &f&7Leia antes de clicar: ha pegadinhas!
+    &8&m----------------------------------------
+
+  Preparar: |
+
+    &6&lSINAL VERDE &8| &eRodada {rodada}/{rodadas}&f. Preparados...
+
+  Sinal: '&6&lSINAL VERDE &8| &r{botao}'
+
+  Clicou: '&6&lSINAL VERDE &8| &e{lugar}º &f{jogador} &7em &a{reacao}s &8(+{pontos})'
+
+  Queimou: '&6&lSINAL VERDE &8| &c{jogador} caiu na pegadinha!'
+
+  Ninguem clicou: '&7Ninguem clicou a tempo.'
+
+  Vitoria: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &e&l{jogador} &fvenceu com &a{pontos} ponto(s)&f!
+    {placar}
+    &8&m----------------------------------------
+
+  Ninguem pontuou: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &cNinguem pontuou desta vez.
+    &8&m----------------------------------------
+
+  Cancelado: |
+
+    &6&l{evento}
+    &cO evento foi cancelado pela equipe.
+
+  Sem jogadores: ''
+  Comecou: ''
+
+#
+# ══════════════════════════════  PREMIACAO  ═══════════════════════════════
+#
+Recompensas:
+  - '100.0,vencedor'
+
+# Para quem jogou e nao ganhou.
+Recompensa por participacao:
+  Dar aos vencedores: false
+  Lista: []

@@ -1,0 +1,223 @@
+# ---------------------------------------------------------------------------
+#  Chefao do Chat -- o servidor junto contra um chefe
+#
+#  A cada golpe aparece um ponto fraco: uma palavra, uma conta, uma palavra ao
+#  contrario ou com letras faltando. Digitou, bateu. Ganha quem causar mais dano.
+#
+#  Evento de chat AO VIVO: ninguem e teleportado, e muita gente joga junto.
+#
+#  Marcadores que valem nos textos deste arquivo:
+#    {evento} {comando} {jogador} {chefe} {desafio} {golpe}
+#    {vida} {vida total} {barra} {dano} {total} {combo} {ranking} {ultimo}
+#  Um pedaco pode virar botao: <click:run_command:/chefao>AQUI</click>
+# ---------------------------------------------------------------------------
+
+Versao do modelo: 1
+
+# NAO ALTERE: e o tipo que decide como o evento funciona.
+Tipo: CHEFAO
+
+Nome: 'Chefao do Chat'
+
+# Use "comando|apelido|apelido" para dar mais de um nome ao comando.
+Comando: 'chefao'
+
+Ativar: true
+
+# Jogar direto no chat, alem do comando. Vale o chat normal e os comandos de chat
+# do servidor (/g, /l...), listados no config.yml. So a jogada some do chat: o
+# resto da conversa continua normal.
+Aceitar resposta no chat: true
+
+#
+# ══════════════════════════  AS REGRAS DO JOGO  ═══════════════════════════
+#
+Opcoes:
+  # Segundos entre o convite e o comeco: o tempo de ler a regra.
+  Comeca em: 8
+  # Segundos ate o chefe fugir.
+  Duracao: 240
+  # Vida do chefe, e quanto ela cresce a cada jogador que entra na briga (so quem
+  # bate conta; quem esta so online nao deixa o chefe mais forte).
+  Vida: 50
+  Vida por jogador: 40
+  Segundos por golpe: 12
+  # O primeiro a digitar causa o maximo; cada um depois causa 2 a menos.
+  Dano maximo: 12
+  Dano minimo: 4
+  # Cada golpe seguido sem falhar soma 1 de dano, ate este limite.
+  Combo maximo: 5
+  # Chance, de 0 a 100, de o golpe causar o dobro.
+  Chance de critico: 10
+  # Palavras dos golpes. Vazio usa a lista do plugin.
+  Palavras: []
+
+#
+# ═══════════════════════════════  CHEFOES  ════════════════════════════════
+#
+# Um deles e sorteado a cada evento.
+Chefoes:
+  - 'Golem Ancestral'
+  - 'Rei Esqueleto'
+  - 'Aranha Colossal'
+  - 'Slime Soberano'
+  - 'Bruxa do Pantano'
+  - 'Guardiao das Profundezas'
+  - 'Fantasma do Servidor'
+  - 'Creeper Gigante'
+
+#
+# ═══════════════════════════════  NO MENU  ════════════════════════════════
+#
+Menu:
+  Ordem: 63
+  Aparecer: true
+  Aparecer no TOP: true
+
+  Item:
+    Material: 'DRAGON_EGG'
+    Nome: '&e&lCHEFAO DO CHAT'
+    Lore:
+      - '&7Digite o ponto fraco para bater.'
+      - '&7Quem causar mais dano leva.'
+      - ''
+      - ' &8» &fSuas vitorias: &7{vitorias}'
+      - ' &8» &fEstado: {estado}'
+      - ' &8» &fJogar custa: &7{entrada}'
+
+#
+# ══════════════════════════  COMPRAR A ATIVACAO  ══════════════════════════
+#
+Comprar:
+  Ativar: true
+  Permissao: ''
+  Espera: 900
+  Economias:
+    dinheiro: 6000.0
+
+#
+# ═════════════════════════════  JOGAR CUSTA  ══════════════════════════════
+#
+# Cobrado uma vez so por evento, na primeira jogada. Se o evento for cancelado,
+# quem pagou recebe de volta. Com custo, so entra quem usar o botao ou o comando:
+# a conversa do chat nunca cobra ninguem.
+Custos:
+  Tempo online: 0
+  Economias: {}
+
+#
+# ════════════════════════════════  REGRAS  ════════════════════════════════
+#
+Regras:
+  Tag: '&e[Chefao do Chat]'
+
+#
+# ═════════════════════════════════  SONS  ═════════════════════════════════
+#
+# "SOM;volume;tom". Vazio desliga.
+Sons:
+  Acertou: 'ENTITY_EXPERIENCE_ORB_PICKUP;1;1.6'
+  Critico: 'ENTITY_PLAYER_ATTACK_CRIT;1;1'
+
+#
+# ══════════════════════════════  MENSAGENS  ═══════════════════════════════
+#
+Mensagens:
+  Nao esta aberto: '&cO &f{evento} &cnao esta acontecendo agora. Espere o proximo!'
+  Sem permissao: '&cVoce nao tem permissao para isso.'
+  Sem saldo: '&cVoce precisa de &f{custo} &cpara jogar.'
+  Aguarde: '&eCalma, ainda nao abriu!'
+  Calma: '&eDevagar!'
+  Errou: '&cErrou o golpe!'
+  Ja bateu: '&eVoce ja bateu neste golpe. Espere o proximo!'
+  Acertou: '&aAcertou! &c-{dano} &8(&7combo {combo}&8, &7total {total}&8)'
+  Critico: '&6&lCRITICO! &c-{dano} &8(&7combo {combo}&8, &7total {total}&8)'
+
+  Ajuda: |
+    &8&m----------------------------------------
+    &6&l{evento}
+    &7Digite o &fponto fraco &7no chat antes do tempo acabar.
+    &7Os primeiros batem mais forte, e golpes seguidos dao combo.
+    &e/{comando} <resposta> &8- &7bater pelo comando
+    &8&m----------------------------------------
+  Ajuda staff: |
+    &8&m----------------------------------------
+    &6&l{evento}
+    &7Digite o &fponto fraco &7no chat antes do tempo acabar.
+    &7Os primeiros batem mais forte, e golpes seguidos dao combo.
+    &e/{comando} <resposta> &8- &7bater pelo comando
+    &e/{comando} iniciar &8- &7comecar agora
+    &e/{comando} forcar &8- &7pular a espera do comeco
+    &e/{comando} parar &8- &7derrubar o evento
+    &8&m----------------------------------------
+
+#
+# ══════════════════════════  ANUNCIOS DE TEXTO  ═══════════════════════════
+#
+# O Convite e o resultado vao tambem para o Discord; os lances ficam no servidor.
+# Texto vazio desliga a linha.
+Anuncios de texto:
+  Convite: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &f&c&l{chefe} &finvadiu o chat!
+    &fDigite os &epontos fracos &fque aparecerem para bater nele.
+    &8&m----------------------------------------
+
+  Golpe: |
+    &c&l{chefe} &8[{barra}&8] &7{vida}/{vida total}
+    &fPonto fraco: &e&l{desafio}
+
+  Golpe ao contrario: |
+    &c&l{chefe} &8[{barra}&8] &7{vida}/{vida total}
+    &fEsta ao contrario, digite certo: &d&l{desafio}
+
+  Golpe com buracos: |
+    &c&l{chefe} &8[{barra}&8] &7{vida}/{vida total}
+    &fComplete a palavra: &b&l{desafio}
+
+  Golpe de conta: |
+    &c&l{chefe} &8[{barra}&8] &7{vida}/{vida total}
+    &fQuanto e &a&l{desafio}&f?
+
+  Fim do golpe: '&7Acertos: &a{quantos} &8| &7Dano: &c{dano}&7. Melhor golpe: &f{melhor} &8(&c{dano do melhor}&8)'
+
+  Ninguem bateu: '&7Ninguem acertou. &c{chefe} &7deu risada.'
+
+  Vitoria: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &c&l{chefe} &fcaiu! O golpe final foi de &e{ultimo}&f.
+    {ranking}
+    &e&l{jogador} &flevou o premio!
+    &8&m----------------------------------------
+
+  Tempo esgotado: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &c&l{chefe} &cfugiu com &f{vida} &cde vida.
+    {ranking}
+    &8&m----------------------------------------
+
+  Cancelado: |
+
+    &6&l{evento}
+    &cO evento foi cancelado pela equipe.
+
+  Sem jogadores: ''
+  Comecou: ''
+
+#
+# ══════════════════════════════  PREMIACAO  ═══════════════════════════════
+#
+Recompensas:
+  - '100.0,vencedor'
+
+# Para quem jogou e nao ganhou.
+Recompensa por participacao:
+  Dar aos vencedores: false
+  Lista: 
+    - '100.0,participacao'

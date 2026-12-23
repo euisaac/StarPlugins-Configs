@@ -1,0 +1,242 @@
+# ---------------------------------------------------------------------------
+#  Forca -- o servidor inteiro contra a mesma palavra
+#
+#  Cada letra no chat e um palpite, e quem disser a palavra inteira ganha na hora.
+#  O boneco e de todo mundo: errou demais, perdem todos juntos.
+#
+#  Evento de chat AO VIVO: ninguem e teleportado, e muita gente joga junto.
+#
+#  Marcadores que valem nos textos deste arquivo:
+#    {evento} {comando} {jogador} {resposta}
+#    {quadro} {dica} {letras} {letra} {erradas} {erros} {maximo}
+#  Um pedaco pode virar botao: <click:run_command:/forca>AQUI</click>
+# ---------------------------------------------------------------------------
+
+Versao do modelo: 1
+
+# NAO ALTERE: e o tipo que decide como o evento funciona.
+Tipo: FORCA
+
+Nome: 'Forca'
+
+# Use "comando|apelido|apelido" para dar mais de um nome ao comando.
+Comando: 'forca'
+
+Ativar: true
+
+# Jogar direto no chat, alem do comando. Vale o chat normal e os comandos de chat
+# do servidor (/g, /l...), listados no config.yml. So a jogada some do chat: o
+# resto da conversa continua normal.
+Aceitar resposta no chat: true
+
+#
+# ══════════════════════════  AS REGRAS DO JOGO  ═══════════════════════════
+#
+Opcoes:
+  # Segundos entre o convite e o comeco: o tempo de ler a regra.
+  Comeca em: 8
+  # Segundos ate o evento desistir.
+  Duracao: 180
+  # Letras erradas que o servidor inteiro pode somar.
+  Erros maximos: 8
+  # Letras erradas de cada jogador; depois disso ele so pode dizer a palavra.
+  Erros por jogador: 3
+  Segundos entre palpites: 3
+  # Abre uma letra sozinho de tempos em tempos. 0 desliga.
+  Letra de graca a cada: 45
+  # Mostra o quadro de novo, para quem perdeu no meio da conversa. 0 desliga.
+  Repetir a cada: 30
+
+#
+# ═══════════════════════════════  PALAVRAS  ═══════════════════════════════
+#
+# "palavra | dica". Pode ter espaco e acento; o acento nao e exigido na resposta.
+Palavras:
+  - 'picareta | Ferramenta de quem mora na caverna'
+  - 'diamante | O azul que todo mundo procura'
+  - 'obsidiana | Nasce quando a agua encontra a lava'
+  - 'enderman | Alto, escuro e nao gosta de ser encarado'
+  - 'creeper | Chega em silencio e vai embora fazendo barulho'
+  - 'bigorna | Conserta, renomeia e machuca se cair'
+  - 'fornalha | Transforma minerio em barra'
+  - 'encantamento | Gasta nivel e deixa o item brilhando'
+  - 'abobora | Da para usar na cabeca'
+  - 'cogumelo | Cresce no escuro'
+  - 'esmeralda | A moeda dos aldeoes'
+  - 'aldeao | Troca, resmunga e balanca a cabeca'
+  - 'foguete | Sobe e faz festa'
+  - 'caverna | Escura e cheia de minerio'
+  - 'biblioteca | Tem livro ate o teto'
+  - 'melancia | Fruta verde por fora'
+  - 'armadura | Quatro pecas que salvam a vida'
+  - 'bussola | Aponta sempre para o mesmo lugar'
+  - 'trilhos | O caminho do carrinho'
+  - 'fogueira | Assa comida e faz fumaca'
+  - 'golem de ferro | O guarda da vila'
+  - 'portal do nether | A porta roxa'
+  - 'mesa de trabalho | Onde tudo comeca'
+  - 'carne podre | Ninguem come por gosto'
+  - 'olho do ender | Voa e mostra o caminho'
+  - 'espada de ouro | Bonita e fraca'
+  - 'balde de lava | Quente demais para a mochila'
+  - 'pocao de cura | Vermelha e salva na hora'
+  - 'ovelha | Da la e come grama'
+  - 'galinha | Bota ovo e cai devagar'
+  - 'tartaruga | Anda devagar com a casa nas costas'
+  - 'computador | Tem teclado e mouse'
+  - 'chocolate | Doce feito de cacau'
+  - 'bicicleta | Duas rodas e pedal'
+  - 'astronauta | Trabalha fora do planeta'
+  - 'elefante | Grande, cinza e de tromba'
+  - 'pirata | Procura tesouro no mar'
+  - 'girafa | O pescoco mais longo'
+  - 'vulcao | Montanha que cospe fogo'
+  - 'guarda chuva | So sai de casa em dia molhado'
+
+#
+# ═══════════════════════════════  NO MENU  ════════════════════════════════
+#
+Menu:
+  Ordem: 61
+  Aparecer: true
+  Aparecer no TOP: true
+
+  Item:
+    Material: 'LEAD'
+    Nome: '&e&lFORCA'
+    Lore:
+      - '&7Uma letra por vez, no chat.'
+      - '&7Quem fechar a palavra leva.'
+      - ''
+      - ' &8» &fSuas vitorias: &7{vitorias}'
+      - ' &8» &fEstado: {estado}'
+      - ' &8» &fJogar custa: &7{entrada}'
+
+#
+# ══════════════════════════  COMPRAR A ATIVACAO  ══════════════════════════
+#
+Comprar:
+  Ativar: true
+  Permissao: ''
+  Espera: 900
+  Economias:
+    dinheiro: 3000.0
+
+#
+# ═════════════════════════════  JOGAR CUSTA  ══════════════════════════════
+#
+# Cobrado uma vez so por evento, na primeira jogada. Se o evento for cancelado,
+# quem pagou recebe de volta. Com custo, so entra quem usar o botao ou o comando:
+# a conversa do chat nunca cobra ninguem.
+Custos:
+  Tempo online: 0
+  Economias: {}
+
+#
+# ════════════════════════════════  REGRAS  ════════════════════════════════
+#
+Regras:
+  Tag: '&e[Forca]'
+
+#
+# ═════════════════════════════════  SONS  ═════════════════════════════════
+#
+# "SOM;volume;tom". Vazio desliga.
+Sons:
+  Acertou: 'ENTITY_EXPERIENCE_ORB_PICKUP;1;1.6'
+  Errou: 'BLOCK_NOTE_BLOCK_BASS;1;0.7'
+
+#
+# ══════════════════════════════  MENSAGENS  ═══════════════════════════════
+#
+Mensagens:
+  Nao esta aberto: '&cO &f{evento} &cnao esta acontecendo agora. Espere o proximo!'
+  Sem permissao: '&cVoce nao tem permissao para isso.'
+  Sem saldo: '&cVoce precisa de &f{custo} &cpara jogar.'
+  Aguarde: '&eCalma, ainda nao abriu!'
+  Calma: '&eEspere &f{tempo}s &eentre um palpite e outro.'
+  Errou: '&cNao e essa a palavra.'
+  Letra repetida: '&eA letra &f{letra} &eja foi usada.'
+  Sem letras: '&cVoce ja errou letras demais. Agora so vale a palavra inteira!'
+
+  Ajuda: |
+    &8&m----------------------------------------
+    &6&l{evento}
+    &7Escreva &fuma letra &7no chat para arriscar.
+    &7Sabe a palavra? Escreva &finteira &7e ganhe na hora.
+    &e/{comando} <letra ou palavra> &8- &7jogar pelo comando
+    &8&m----------------------------------------
+  Ajuda staff: |
+    &8&m----------------------------------------
+    &6&l{evento}
+    &7Escreva &fuma letra &7no chat para arriscar.
+    &7Sabe a palavra? Escreva &finteira &7e ganhe na hora.
+    &e/{comando} <letra ou palavra> &8- &7jogar pelo comando
+    &e/{comando} iniciar &8- &7comecar agora
+    &e/{comando} forcar &8- &7pular a espera do comeco
+    &e/{comando} parar &8- &7derrubar o evento
+    &8&m----------------------------------------
+
+#
+# ══════════════════════════  ANUNCIOS DE TEXTO  ═══════════════════════════
+#
+# O Convite e o resultado vao tambem para o Discord; os lances ficam no servidor.
+# Texto vazio desliga a linha.
+Anuncios de texto:
+  Convite: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &fUma palavra de &e{letras} letras&f. Dica: &e{dica}
+    &fEscreva &euma letra &fno chat, ou &ea palavra inteira &fpara ganhar!
+    &8&m----------------------------------------
+
+  Quadro: |
+    &6&lFORCA &8| &r{quadro}
+    &7Dica: &f{dica} &8| &7Erradas: &c{erradas} &8(&c{erros}&8/&c{maximo}&8)
+
+  Letra de graca: '&6&lFORCA &8| &eDe graca, a letra &f{letra}&e: &r{quadro}'
+
+  Acertou a letra: '&6&lFORCA &8| &a{jogador} &7achou a letra &a{letra}&7: &r{quadro}'
+
+  Errou a letra: '&6&lFORCA &8| &c{jogador} &7errou com &c{letra} &8(&c{erros}&8/&c{maximo}&8)&7: &r{quadro}'
+
+  Vitoria: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &e&l{jogador} &ffechou a palavra: &a{resposta}&f!
+    &8&m----------------------------------------
+
+  Enforcado: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &cEnforcados! A palavra era &e{resposta}&c.
+    &8&m----------------------------------------
+
+  Tempo esgotado: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &cO tempo acabou. A palavra era &e{resposta}&c.
+    &8&m----------------------------------------
+
+  Cancelado: |
+
+    &6&l{evento}
+    &cO evento foi cancelado pela equipe.
+
+  Sem jogadores: ''
+  Comecou: ''
+
+#
+# ══════════════════════════════  PREMIACAO  ═══════════════════════════════
+#
+Recompensas:
+  - '100.0,vencedor'
+
+# Para quem jogou e nao ganhou.
+Recompensa por participacao:
+  Dar aos vencedores: false
+  Lista: []

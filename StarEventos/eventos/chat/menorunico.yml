@@ -1,0 +1,184 @@
+# ---------------------------------------------------------------------------
+#  Menor Unico -- o menor numero que so voce escolheu
+#
+#  Escolher 1 parece obvio, e por isso outro tambem escolhe, e os dois perdem. Os
+#  palpites sao secretos ate o fim.
+#
+#  Evento de chat AO VIVO: ninguem e teleportado, e muita gente joga junto.
+#
+#  Marcadores que valem nos textos deste arquivo:
+#    {evento} {comando} {jogador} {numero} {numero maximo}
+#    {quantidade} {minimo} {segundos} {resultado}
+#  Um pedaco pode virar botao: <click:run_command:/menorunico>AQUI</click>
+# ---------------------------------------------------------------------------
+
+Versao do modelo: 1
+
+# NAO ALTERE: e o tipo que decide como o evento funciona.
+Tipo: MENORUNICO
+
+Nome: 'Menor Unico'
+
+# Use "comando|apelido|apelido" para dar mais de um nome ao comando.
+Comando: 'menorunico|menor'
+
+Ativar: true
+
+# Jogar direto no chat, alem do comando. Vale o chat normal e os comandos de chat
+# do servidor (/g, /l...), listados no config.yml. So a jogada some do chat: o
+# resto da conversa continua normal.
+Aceitar resposta no chat: true
+
+#
+# ══════════════════════════  AS REGRAS DO JOGO  ═══════════════════════════
+#
+Opcoes:
+  # Segundos entre o convite e o comeco: o tempo de ler a regra.
+  Comeca em: 8
+  # Segundos para escolher.
+  Duracao: 60
+  Numero maximo: 50
+  # Com menos gente que isto o evento nao vale, e quem pagou recebe de volta.
+  Minimo de participantes: 3
+
+#
+# ═══════════════════════════════  NO MENU  ════════════════════════════════
+#
+Menu:
+  Ordem: 66
+  Aparecer: true
+  Aparecer no TOP: true
+
+  Item:
+    Material: 'GOLD_NUGGET'
+    Nome: '&e&lMENOR UNICO'
+    Lore:
+      - '&7Escolha um numero em segredo.'
+      - '&7Ganha o menor que ninguem repetiu.'
+      - ''
+      - ' &8» &fSuas vitorias: &7{vitorias}'
+      - ' &8» &fEstado: {estado}'
+      - ' &8» &fJogar custa: &7{entrada}'
+
+#
+# ══════════════════════════  COMPRAR A ATIVACAO  ══════════════════════════
+#
+Comprar:
+  Ativar: true
+  Permissao: ''
+  Espera: 900
+  Economias:
+    dinheiro: 3000.0
+
+#
+# ═════════════════════════════  JOGAR CUSTA  ══════════════════════════════
+#
+# Cobrado uma vez so por evento, na primeira jogada. Se o evento for cancelado,
+# quem pagou recebe de volta. Com custo, so entra quem usar o botao ou o comando:
+# a conversa do chat nunca cobra ninguem.
+Custos:
+  Tempo online: 0
+  Economias: {}
+
+#
+# ════════════════════════════════  REGRAS  ════════════════════════════════
+#
+Regras:
+  Tag: '&e[Menor Unico]'
+
+#
+# ═════════════════════════════════  SONS  ═════════════════════════════════
+#
+# "SOM;volume;tom". Vazio desliga.
+Sons:
+  Escolha: 'UI_BUTTON_CLICK;0.6;1.4'
+
+#
+# ══════════════════════════════  MENSAGENS  ═══════════════════════════════
+#
+Mensagens:
+  Nao esta aberto: '&cO &f{evento} &cnao esta acontecendo agora. Espere o proximo!'
+  Sem permissao: '&cVoce nao tem permissao para isso.'
+  Sem saldo: '&cVoce precisa de &f{custo} &cpara jogar.'
+  Aguarde: '&eCalma, ainda nao abriu!'
+  Escolheu: '&aSeu numero e o &f{numero}&a. Segredo guardado!'
+  Ja escolheu: '&eVoce ja escolheu o &f{numero}&e.'
+  Numero fora: '&cEscolha um numero de &f1 &ca &f{numero maximo}&c.'
+
+  Ajuda: |
+    &8&m----------------------------------------
+    &6&l{evento}
+    &7Escreva um numero de &f1 &7a &f{numero maximo} &7no chat. Ninguem ve.
+    &7Ganha o menor numero que so uma pessoa escolheu.
+    &e/{comando} <numero> &8- &7escolher em segredo
+    &8&m----------------------------------------
+  Ajuda staff: |
+    &8&m----------------------------------------
+    &6&l{evento}
+    &7Escreva um numero de &f1 &7a &f{numero maximo} &7no chat. Ninguem ve.
+    &7Ganha o menor numero que so uma pessoa escolheu.
+    &e/{comando} <numero> &8- &7escolher em segredo
+    &e/{comando} iniciar &8- &7comecar agora
+    &e/{comando} forcar &8- &7pular a espera do comeco
+    &e/{comando} parar &8- &7derrubar o evento
+    &8&m----------------------------------------
+
+#
+# ══════════════════════════  ANUNCIOS DE TEXTO  ═══════════════════════════
+#
+# O Convite e o resultado vao tambem para o Discord; os lances ficam no servidor.
+# Texto vazio desliga a linha.
+Anuncios de texto:
+  Convite: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &fGanha o &emenor numero &fque &eso uma pessoa &fescolher!
+    &fEscreva um numero de &e1 &fa &e{numero maximo} &fno chat. &7Ninguem mais ve.
+    &8&m----------------------------------------
+
+  Abriu: '&6&lMENOR UNICO &8| &fValendo! Voce tem &e{segundos}s &fpara escolher.'
+
+  Lembrete: '&6&lMENOR UNICO &8| &e{quantidade} &fja escolheram. Faltam &e{segundos}s&f!'
+
+  Vitoria: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &e&l{jogador} &fganhou com o numero &a{numero}&f!
+    {resultado}
+    &8&m----------------------------------------
+
+  Ninguem unico: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &cNenhum numero ficou sozinho. Ninguem ganhou!
+    {resultado}
+    &8&m----------------------------------------
+
+  Poucos jogadores: |
+
+    &8&m----------------------------------------
+    &6&l{evento}
+    &cPouca gente jogou &8(&f{quantidade}&8/&f{minimo}&8)&c. Fica para a proxima!
+    &8&m----------------------------------------
+
+  Cancelado: |
+
+    &6&l{evento}
+    &cO evento foi cancelado pela equipe.
+
+  Sem jogadores: ''
+  Comecou: ''
+
+#
+# ══════════════════════════════  PREMIACAO  ═══════════════════════════════
+#
+Recompensas:
+  - '100.0,vencedor'
+
+# Para quem jogou e nao ganhou.
+Recompensa por participacao:
+  Dar aos vencedores: false
+  Lista: []
