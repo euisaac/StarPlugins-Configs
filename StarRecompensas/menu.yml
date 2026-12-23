@@ -1,0 +1,67 @@
+#  Menu do StarRecompensas.
+#
+#  Aqui fica so a moldura da tela -- titulo, tamanho, fundo e os botoes.
+#  As recompensas (e os slots delas) ficam no recompensas.yml.
+#
+#  "Versao do modelo" e o numero deste arquivo dentro do jar. Quando ele sobe
+#  numa atualizacao, o plugin guarda o seu arquivo como menu-antigo-vX.yml e
+#  escreve o modelo novo no lugar -- e assim que os itens novos chegam.
+# Tirar dos ícones as linhas que o próprio Minecraft escreve (dano, armadura,
+# encantamentos, poção, "Vazio" da bolsa...), deixando só o nome e a lore:
+# tire o # da linha abaixo. Vale para o arquivo todo; dentro de um item,
+# vale só para ele.
+# esconder-atributos: true
+
+Versao do modelo: 1
+
+#  ─────────────────────────  Como configurar um item  ─────────────────────────
+#
+#  Slot / Slots      Onde o item aparece (0 e o canto superior esquerdo).
+#  Material          Nome moderno (PLAYER_HEAD, BARRIER...). Funciona da 1.8 a 1.21.
+#  Dono              Nick de quem empresta a skin, quando o material e uma cabeca.
+#  Textura           Base64, URL ou hash de textura; tem prioridade sobre o Dono.
+#  Quantidade        Tamanho da pilha.
+#  Nome / Lore       Textos com cores &a e &#RRGGBB.
+#  Encantamentos     Lista no formato ENCANTAMENTO:NIVEL.
+#  Brilho            true deixa o item brilhando sem mostrar encantamento.
+#  Permissao         Permissao necessaria para usar o item.
+#  Esconder sem permissao   true esconde de quem nao tem a permissao acima.
+#  Acoes             O que acontece ao clicar (lista, de cima para baixo).
+#
+#  Acoes: fechar, atualizar, comando: <cmd>, console: <cmd>, op: <cmd>,
+#         mensagem: <texto>, anuncio: <texto>, titulo: <texto<nl>subtitulo>,
+#         actionbar: <texto>, som: <SOM;volume;tom>
+#
+#  Substituicoes: {jogador}  {disponiveis}  {recompensas}
+#  Placeholders do PlaceholderAPI funcionam em todos os textos.
+
+Menu:
+  Titulo: '&8Recompensas'
+  Linhas: 4
+
+  Preencher:
+    Ativar: false
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+
+  Itens:
+
+    fechar:
+      Slot: 31
+      Material: BARRIER
+      Nome: '&c&lFECHAR'
+      Lore:
+        - '&7Clique para fechar o menu.'
+      Acoes:
+        - 'fechar'
+
+    # Um exemplo desligado por padrao: tire o "#" para mostrar a sua cabeca com
+    # o resumo do que da para pegar agora.
+    #resumo:
+    #  Slot: 4
+    #  Material: PLAYER_HEAD
+    #  Dono: '{jogador}'
+    #  Nome: '&e{jogador}'
+    #  Lore:
+    #    - '&7Recompensas disponiveis: &a{disponiveis}'
+    #    - '&7Recompensas no total: &f{recompensas}'
