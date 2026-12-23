@@ -207,6 +207,12 @@ stack-mobs:
   # Nome (nametag) mostrado acima do mob quando ele representa uma pilha (quantidade > 1).
   # Placeholders: %mob%, %quantidade%. Use "&" para cores.
   formato-nome-empilhado: "&e%mob% &7x&e%quantidade%"
+  # Se false, o nome da pilha NÃO aparece através das paredes: só é visto quando
+  # nada está na frente (fica um pouco mais apagado, como o nome de um jogador
+  # agachado). Precisa de Paper, ou Spigot até a 1.16. Atenção: a pilha fica
+  # "agachada" para o jogo, então não toma dano de bloco de magma (se a sua farm
+  # mata com magma, deixe true) e não quica em bloco de slime.
+  atravessar-paredes: true
   # Se true, a quantidade de cada pilha de mob é salva em disco (mobs-empilhados.yml)
   # e restaurada quando o plugin recarrega/o servidor reinicia. Sem isso, a
   # pilha "esquece" a quantidade ao reiniciar e volta como se fosse 1 mob só,
@@ -223,6 +229,9 @@ stack-itens:
   # Nome (nametag) mostrado acima do item quando ele representa uma pilha maior
   # que o stack vanilla. Placeholders: %item%, %quantidade%. Use "&" para cores.
   formato-nome-empilhado: "&e%item% &7x&e%quantidade%"
+  # Se false, o nome da pilha NÃO aparece através das paredes (fica um pouco mais
+  # apagado). Precisa de Paper, ou Spigot até a 1.16.
+  atravessar-paredes: true
   # Mesma ideia do persistir-entre-reinicios do stack-mobs, mas pra pilhas de
   # item no chão (itens-empilhados.yml).
   persistir-entre-reinicios: true
@@ -424,6 +433,10 @@ holograma:
   # escolhido no config do StarPlugins.
   distancia-entre-linhas: 0.25
   intervalo-atualizacao-ticks: 20
+  # Se false, o holograma do spawner NÃO aparece através das paredes (fica um
+  # pouco mais apagado). Precisa de Paper, ou Spigot até a 1.16. Não vale quando
+  # quem desenha é o DecentHolograms: lá o holograma é controlado por ele.
+  atravessar-paredes: true
   # Linhas do holograma (empilhadas de baixo pra cima).
   # Placeholders: %mob%, %quantidade%. Use "&" para cores.
   formato:
