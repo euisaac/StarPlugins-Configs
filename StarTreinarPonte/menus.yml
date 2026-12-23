@@ -1,0 +1,155 @@
+# ---------------------------------------------------------------------------
+# Os menus do StarTreinarPonte.
+#
+# "Item" aceita o nome de um material (WHITE_TERRACOTTA), o formato antigo com
+# dado (STAINED_CLAY:0) ou a textura de uma cabeca (o hash comprido). Para usar
+# a cabeca do proprio jogador, escreva %jogador%.
+#
+# Para esconder um item, coloque -1 no Slot dele.
+# ---------------------------------------------------------------------------
+
+# Tirar dos ícones as linhas que o próprio Minecraft escreve (dano, armadura,
+# encantamentos, poção, "Vazio" da bolsa...), deixando só o nome e a lore:
+# tire o # da linha abaixo. Vale para o arquivo todo; dentro de um item,
+# vale só para ele.
+# esconder-atributos: true
+
+Versao do modelo: 1
+
+# Itens que aparecem em mais de um menu.
+Itens:
+  Voltar:
+    Nome: '&aVoltar'
+    Item: ARROW
+    Brilho: false
+    Lore: []
+  Anterior:
+    Nome: '&aPagina %pagina%'
+    Item: ARROW
+    Brilho: false
+    Lore: []
+  Proximo:
+    Nome: '&aPagina %pagina%'
+    Item: ARROW
+    Brilho: false
+    Lore: []
+
+# Menu que abre no /treinar e no clique do NPC.
+Treino:
+  Titulo: 'Treino: %treino%'
+  Linhas: 3
+  Itens:
+    Solo:
+      Slot: 12
+      Nome: '&aSolo'
+      Item: POTION
+      Brilho: false
+      Lore:
+        - '&7Treine sozinho, no seu ritmo.'
+        - ''
+        - '&eClique para entrar'
+    Aberto:
+      Slot: 13
+      Nome: '&bTreino aberto'
+      Item: BEACON
+      Brilho: false
+      Lore:
+        - '&7Treine ao lado dos outros:'
+        - '&7as pontes ficam lado a lado e'
+        - '&7so vale a linha reta ate a sua'
+        - '&7ilha de chegada.'
+        - ''
+        - '&eClique para entrar'
+    Top:
+      Slot: 14
+      Nome: '&6Melhores tempos'
+      Item: GOLD_INGOT
+      Brilho: false
+      Lore:
+        - '&7Veja o top de cada distancia'
+        - '&7deste treino.'
+        - ''
+        - '&eClique para ver'
+
+# Tela dos melhores tempos, aberta pelo item "Top" do menu do treino.
+#
+# Uma distancia por icone, com os melhores tempos na lore. O icone e o mesmo
+# da tela de modos, entao mexer nele la vale aqui tambem.
+Top:
+  Titulo: 'Top: %treino%'
+  Linhas: 5
+  # Slot do botao de voltar; -1 tira o botao.
+  Voltar: 40
+  # Quantos lugares aparecem em cada distancia (ate 10).
+  Quantos: 5
+  # Linha acima da lista. Deixe vazio ('') para nao mostrar.
+  Cabecalho: ' &fMelhores tempos:'
+  # Uma linha por lugar.
+  Formato: ' &e#%posicao% &f%jogador% &7- &a%tempo%'
+  # Quando ninguem completou aquela distancia ainda.
+  Vazio: ' &7Ninguem completou ainda.'
+  # Linha final com o tempo de quem esta olhando.
+  O seu: ' &fO seu: &a%melhor_tempo%'
+
+# Menu das categorias e distancias, aberto pelo NPC da ilha e pelo item da
+# hotbar. As distancias vem da pasta treinos/, cada uma com o seu slot.
+Selecionar modo:
+  Titulo: 'Selecionar modo'
+  Linhas: 5
+  # Uma entrada por categoria dos arquivos de treino.
+  Categorias:
+    reto:
+      Slot: 12
+      Nome: '&aReto'
+      Item: d568b968108e94cee49a390d0f8449a3bdc1b1e58555f09aeda4cfb6ca710c11
+      Brilho: false
+      Lore: []
+    diagonal:
+      Slot: 21
+      Nome: '&aDiagonal'
+      Item: 456e6d14cf68e25c8ea2e9b2f5ec4f267aebcc9a1926abfc4a006b05a15442fc
+      Brilho: false
+      Lore: []
+    especial:
+      Slot: 30
+      Nome: '&aEspecial'
+      Item: a0fc67d513d3260a28903b482f97ae3a47b7da65b9c0af00eb31fe12ca93babc
+      Brilho: false
+      Lore: []
+
+# Menu de categorias dos cosmeticos.
+Cosmeticos:
+  Titulo: 'Cosmeticos'
+  Linhas: 3
+  Itens:
+    Blocos:
+      Slot: 13
+      Nome: '&aBlocos de construcao'
+      Item: d75528959f6591771805677078535a8712bfff383eece4f250376fb7826e24af
+      Brilho: false
+      Lore:
+        - ''
+        - ' &8> &fDesbloqueados: &c%desbloqueados%/%total% &8(%porcentagem%)'
+        - ''
+        - '&aClique para ver'
+
+# Menu com os blocos do blocos.yml, paginado.
+Blocos:
+  Titulo: 'Cosmeticos - Blocos'
+  Linhas: 6
+  Voltar: 50
+  Anterior: 19
+  Proximo: 27
+  # Slots que recebem os blocos, na ordem.
+  Slots: [ 11, 12, 13, 14, 15, 20, 21, 22, 23, 24, 29, 30, 31, 32, 33 ]
+  Itens:
+    Limpar:
+      Slot: 49
+      Nome: '&aLimpar bloco'
+      Item: 3ed1aba73f639f4bc42bd48196c715197be2712c3b962c97ebf9e9ed8efa025
+      Brilho: false
+      Lore:
+        - '&7Volte para o bloco padrao'
+        - '&7da area de treino.'
+        - ''
+        - '&aClique para limpar'
