@@ -1,0 +1,47 @@
+# =====================================================
+#            StarMissoes - tela de entrega
+# =====================================================
+#
+#  Usada so pelas missoes de objetivo ENTREGAR.
+#  "Slots" sao os quadrados onde o jogador larga os itens -- eles ficam sempre
+#  vazios, e o que sobrar neles volta para o inventario quando a tela fecha.
+#
+# Tirar dos ícones as linhas que o próprio Minecraft escreve (dano, armadura,
+# encantamentos, poção, "Vazio" da bolsa...), deixando só o nome e a lore:
+# tire o # da linha abaixo. Vale para o arquivo todo; dentro de um item,
+# vale só para ele.
+# esconder-atributos: true
+
+Versao do modelo: 1
+
+Menu:
+  Titulo: '&8Entregar itens'
+  Linhas: 3
+
+  Preencher:
+    Ativar: true
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+
+  Slots: [9,10,11,12,13,14,15,16,17]
+
+  Itens:
+    pedido:
+      Slot: 4
+      Material: PAPER
+      Nome: '&e{nome}'
+      Lore:
+        - '&7Objetivo: &f{objetivo}'
+        - '&7Progresso: &f{progresso}&7/&f{necessario} &8({porcentagem}%)'
+        - '&7{barra}'
+        - ''
+        - '&7Largue os itens na linha do meio.'
+
+    voltar:
+      Slot: 22
+      Material: BARRIER
+      Nome: '&c&lFechar'
+      Lore:
+        - '&7O que sobrar volta para voce.'
+      Acoes:
+        - 'fechar'

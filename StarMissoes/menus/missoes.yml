@@ -1,0 +1,124 @@
+# =====================================================
+#         StarMissoes - lista de missoes da categoria
+# =====================================================
+#
+#  A lista "Slots" e onde as missoes aparecem; o resto e moldura e botao.
+#  Quantos slots houver aqui, tantas missoes cabem por pagina.
+#
+# Tirar dos ícones as linhas que o próprio Minecraft escreve (dano, armadura,
+# encantamentos, poção, "Vazio" da bolsa...), deixando só o nome e a lore:
+# tire o # da linha abaixo. Vale para o arquivo todo; dentro de um item,
+# vale só para ele.
+# esconder-atributos: true
+
+Versao do modelo: 1
+
+Menu:
+  Titulo: '&8Missoes &7(pagina {pagina}/{paginas})'
+  Linhas: 6
+
+  Preencher:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+
+  Slots: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44]
+
+  Itens:
+    anterior:
+      Slot: 48
+      Material: ARROW
+      Nome: '&e&lPagina anterior'
+      Acoes:
+        - 'anterior'
+
+    voltar:
+      Slot: 49
+      Material: BARRIER
+      Nome: '&c&lVoltar'
+      Lore:
+        - '&7Volta para as categorias.'
+      Acoes:
+        - 'voltar'
+
+    proxima:
+      Slot: 50
+      Material: ARROW
+      Nome: '&a&lProxima pagina'
+      Acoes:
+        - 'proxima'
+
+    informacoes:
+      Slot: 45
+      Material: BOOK
+      Nome: '{categoria}'
+      Lore:
+        - '&7Concluidas: &f{concluidas}&7/&f{total}'
+        - '&7Em andamento: &f{iniciadas}'
+        - ''
+        - '&7Clique esquerdo: comecar ou resgatar'
+        - '&7Clique direito: largar a missao'
+
+# A barra de progresso usada na lore e nas mensagens.
+Barra:
+  Tamanho: 20
+  Cheio: '|'
+  Vazio: '|'
+  Cor cheia: '&a'
+  Cor vazia: '&7'
+
+Missao:
+  Nome: '&d{nome}'
+  # A missao trancada nao mostra nem o icone nem o nome verdadeiro: saber o que
+  # vem pela frente tira a graca da cadeia.
+  Nome bloqueada: '&8Missao bloqueada'
+  Icone bloqueada: GRAY_DYE
+  Brilho quando pronta: true
+
+  Lore disponivel:
+    - '&7Colha os recursos necessarios'
+    - '&7para reivindicar sua recompensa.'
+    - ''
+    - '&7Informacao:'
+    - ' &8- &7Objetivo: &e{objetivo}'
+    - ' &8- &7Progresso: &e{progresso}&7/&e{necessario}'
+    - ' &8- &7Dificuldade: {dificuldade}'
+    - ' &8- &7Recompensa: &a{recompensa}'
+    - ''
+    - '&8> &aClique Esquerdo: &fComecar esta missao'
+
+  Lore iniciada:
+    - '&7Em andamento.'
+    - ''
+    - '&7Informacao:'
+    - ' &8- &7Objetivo: &e{objetivo}'
+    - ' &8- &7Progresso: &e{progresso}&7/&e{necessario} &8({porcentagem}%)'
+    - ' &8- &7{barra}'
+    - ' &8- &7Recompensa: &a{recompensa}'
+    - ''
+    - '&8> &cClique Direito: &fLargar esta missao'
+
+  Lore pronta:
+    - '&a&lPRONTA PARA RESGATAR'
+    - ''
+    - '&7Informacao:'
+    - ' &8- &7Objetivo: &e{objetivo}'
+    - ' &8- &7Progresso: &a{progresso}&7/&a{necessario}'
+    - ' &8- &7Recompensa: &a{recompensa}'
+    - ''
+    - '&8> &aClique Esquerdo: &fResgatar a recompensa'
+
+  Lore concluida:
+    - '&aMissao concluida.'
+    - ''
+    - ' &8- &7Objetivo: &e{objetivo}'
+    - ' &8- &7Recompensa recebida: &a{recompensa}'
+
+  Lore bloqueada:
+    - '&8&m-----'
+    - '&fVoce ainda nao desbloqueou esta missao.'
+    - ''
+    - '&7Complete primeiro:'
+    - '&f{anterior}'
+    - ''
+    - '&c&lX Missao bloqueada'
