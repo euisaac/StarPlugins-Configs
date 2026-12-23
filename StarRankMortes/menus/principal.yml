@@ -1,0 +1,83 @@
+# Tirar dos ícones as linhas que o próprio Minecraft escreve (dano, armadura,
+# encantamentos, poção, "Vazio" da bolsa...), deixando só o nome e a lore:
+# tire o # da linha abaixo. Vale para o arquivo todo; dentro de um item,
+# vale só para ele.
+# esconder-atributos: true
+
+Versao do modelo: 1
+
+Menu:
+  Titulo: '&c&lRANK &8» &f{jogador}'
+  Linhas: 3
+
+  Preencher:
+    Ativar: true
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+
+  Itens:
+    Perfil:
+      Slot: 4
+      Material: PLAYER_HEAD
+      Dono: '{jogador}'
+      Nome: '&c&l{jogador}'
+      Lore:
+        - ''
+        - '&fRank atual: &f{rank_tag} &f{rank}'
+        - '&7{barra} &f{faltam_kills}&7 p/ {proximo_rank}'
+        - ''
+        - '&fKills: &c{kills}  &7| &fMortes: &c{mortes}  &7| &fKD: &c{kd}'
+        - '&fSequencia atual: &c{sequencia}  &7| &fRecorde: &c{sequencia_recorde}'
+        - '&fEm cacada: {em_cacada}'
+        - ''
+        - '&fPosicao no top de kills: &c{posicao_kills}'
+        - '&fPosicao no top de sequencia: &c{posicao_sequencia}'
+        - ''
+
+    Ranks:
+      Slot: 11
+      Material: BOOK
+      Nome: '&e&lRANKS'
+      Lore:
+        - ''
+        - '&7Veja todos os ranks de kills'
+        - '&7e o seu progresso entre eles.'
+        - ''
+      Acoes:
+        - 'ranks'
+        - 'som: UI_BUTTON_CLICK;1;1'
+
+    Recompensas:
+      Slot: 13
+      Material: CHEST
+      Nome: '&6&lRECOMPENSAS'
+      Lore:
+        - ''
+        - '&7Recompensas por marco de kills.'
+        - '&fDisponiveis agora: &a{recompensas_disponiveis}'
+        - '&fColetadas: &f{recompensas_coletadas}&7/&f{recompensas_total}'
+        - ''
+      Acoes:
+        - 'recompensas'
+        - 'som: UI_BUTTON_CLICK;1;1'
+
+    Top:
+      Slot: 15
+      Material: GOLDEN_HELMET
+      Nome: '&b&lTOP DE MORTES'
+      Lore:
+        - ''
+        - '&7O ranking de kills e de sequencia'
+        - '&7do servidor inteiro.'
+        - ''
+      Acoes:
+        - 'top kills'
+        - 'som: UI_BUTTON_CLICK;1;1'
+
+    Fechar:
+      Slot: 22
+      Material: RED_DYE
+      Nome: '&c&lFechar'
+      Acoes:
+        - 'fechar'
+        - 'som: UI_BUTTON_CLICK;1;1'

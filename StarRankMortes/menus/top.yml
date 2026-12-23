@@ -1,0 +1,94 @@
+# Tirar dos ícones as linhas que o próprio Minecraft escreve (dano, armadura,
+# encantamentos, poção, "Vazio" da bolsa...), deixando só o nome e a lore:
+# tire o # da linha abaixo. Vale para o arquivo todo; dentro de um item,
+# vale só para ele.
+# esconder-atributos: true
+
+Versao do modelo: 1
+
+Menu:
+  Titulo: '&b&lTOP {tipo} &8» &7Pagina {pagina}/{paginas}'
+  Linhas: 6
+
+  Preencher:
+    Ativar: true
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+
+  # Onde o ranking entra: 4 linhas do meio (9 a 44).
+  Slots: [9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44]
+
+  # Como cada posicao do ranking aparece.
+  Jogador:
+    Material: PLAYER_HEAD
+    Usar a cabeca do jogador: true
+    Nome: '&e#{posicao} &f{jogador}'
+    Lore:
+      - ''
+      - '&7Valor: &c{valor}'
+    Brilho no primeiro: true
+
+  Vazio:
+    Mostrar: true
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: '&7#{posicao}. &8Vazio'
+    Lore: []
+
+  Abas:
+    Selecionada:
+      Brilho: true
+      Lore:
+        - ''
+        - '&aAba selecionada'
+    Nao selecionada:
+      Brilho: false
+      Lore:
+        - ''
+        - '&7Clique para ver'
+
+  Itens:
+    kills:
+      Slot: 2
+      Material: IRON_SWORD
+      Nome: '&c&lTOP KILLS'
+      Lore:
+        - ''
+        - '&7Quem mais matou no servidor.'
+        - '&fSua posicao: &c{posicao_kills}'
+      Acoes:
+        - 'top kills'
+        - 'som: UI_BUTTON_CLICK;1;1'
+
+    sequencia:
+      Slot: 6
+      Material: BLAZE_POWDER
+      Nome: '&6&lTOP SEQUENCIA'
+      Lore:
+        - ''
+        - '&7A maior sequencia de kills ja feita.'
+        - '&fSua posicao: &c{posicao_sequencia}'
+      Acoes:
+        - 'top sequencia'
+        - 'som: UI_BUTTON_CLICK;1;1'
+
+    Anterior:
+      Slot: 48
+      Material: STONE_BUTTON
+      Nome: '&a◀ Pagina anterior'
+      Acoes:
+        - 'anterior'
+
+    Voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&c&lVoltar'
+      Acoes:
+        - 'principal'
+        - 'som: UI_BUTTON_CLICK;1;1'
+
+    Proxima:
+      Slot: 50
+      Material: STONE_BUTTON
+      Nome: '&aProxima pagina ▶'
+      Acoes:
+        - 'proxima'
