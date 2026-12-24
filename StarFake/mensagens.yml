@@ -1,0 +1,189 @@
+# ============================================================
+#                    StarFake - mensagens
+# ============================================================
+# Mensagem vazia ('') nao e enviada. Lista = varias linhas.
+# As que tem Chat/Titulo/Actionbar/Som sao avisos: cada parte so sai
+# se estiver preenchida. Titulo usa <nl> para o subtitulo.
+#
+# Trocas do disfarce: {nick} {nome_real} {cargo} {prefixo} {sufixo}
+#                     {cor} {skin} {tempo}
+# ============================================================
+
+Versao do modelo: 1
+
+Prefixo: '&8[&dFake&8] &7'
+
+Geral:
+  SemPermissao: '&cVoce nao tem permissao para isso.'
+  SoJogador: '&cSo jogadores podem usar este comando.'
+  JogadorOffline: '&cO jogador &f{jogador} &cnao esta online.'
+  Cancelado: '&7Cancelado.'
+  Recarregado: '&aStarFake recarregado.'
+  Indisponivel: '&cO disfarce nao funciona neste servidor (authlib nao encontrada). Avise a staff.'
+
+Uso:
+  Nick: '&cUse: &f/fake nick <nick>'
+  Perfil: '&cUse: &f/fake perfil <salvar|usar|apagar> <nome>'
+  Quem: '&cUse: &f/starfake quem <nick>'
+  Historico: '&cUse: &f/starfake historico <nome ou nick> [pagina]'
+  Jogador: '&cUse: &f/starfake jogador <jogador> <aleatorio|remover|nick> [skin] [cargo]'
+
+Disfarce:
+  Aplicado:
+    Chat: '&aDisfarce aplicado! &7Agora voce e {prefixo}{cor}{nick}&7.'
+    Titulo: '&d&lDISFARCADO<nl>&7Voce agora e {cor}{nick}'
+    Actionbar: ''
+    Som: 'ENTITY_ENDERMAN_TELEPORT;1;1.2'
+  Trocado:
+    Chat: '&aDisfarce trocado! &7Agora voce e {prefixo}{cor}{nick}&7.'
+    Titulo: ''
+    Actionbar: '&dDisfarce: {cor}{nick}'
+    Som: 'ENTITY_ENDERMAN_TELEPORT;1;1.4'
+  AplicadoOutro: '&aVoce disfarcou &f{jogador} &acomo {prefixo}{cor}{nick}&a.'
+  Removido:
+    Chat: '&aDisfarce removido. &7Voce voltou a ser voce mesmo.'
+    Titulo: ''
+    Actionbar: ''
+    Som: 'ENTITY_ITEM_PICKUP;1;0.8'
+  RemovidoOutro: '&aO disfarce de &f{jogador} &afoi removido.'
+  RemovidoPelaStaff:
+    Chat: '&cA staff removeu o seu disfarce.'
+    Som: 'BLOCK_NOTE_BLOCK_BASS;1;0.8'
+  NaoDisfarcado: '&cVoce nao esta disfarcado.'
+  NaoDisfarcadoOutro: '&c{jogador} nao esta disfarcado.'
+  Mantido:
+    Chat: '&7Voce continua disfarcado como {prefixo}{cor}{nick}&7. &8(/fake remover para sair)'
+    Som: ''
+  Perdido:
+    Chat: '&cSeu disfarce &f{nick} &cfoi removido: um jogador com esse nick entrou no servidor.'
+  Expirou:
+    Chat: '&eSeu disfarce acabou: o tempo maximo passou.'
+    Som: 'BLOCK_NOTE_BLOCK_PLING;1;0.6'
+  Espera: '&cEspere &f{tempo} &cpara trocar de disfarce de novo.'
+  Combate: '&cVoce esta em combate! Espere &f{tempo} &cpara se disfarcar.'
+  EsperandoLogin: '&cFaca o login primeiro: seu disfarce volta logo depois.'
+  Falhou: '&cNao foi possivel aplicar o disfarce neste servidor. Avise a staff (/starfake diagnostico).'
+  Bloqueado: '&cVoce nao pode se disfarcar agora.'
+  NadaMudou: '&7Voce ja esta com esse disfarce.'
+  Info:
+    - '&8&m                                        '
+    - '&d&lSEU DISFARCE'
+    - ''
+    - ' &7Nick: {prefixo}{cor}{nick}{sufixo}'
+    - ' &7Skin: &f{skin}'
+    - ' &7Cargo: {cargo}'
+    - ' &7Disfarcado ha: &f{tempo}'
+    - ' &7Nome real: &f{nome_real}'
+    - '&8&m                                        '
+  # Barra de acao que aparece de tempos em tempos (Visual.Lembrete no config).
+  Lembrete: '&dDisfarcado como {cor}{nick} &8| &7/fake remover'
+
+Nick:
+  Invalido: '&cNick invalido: use de {min} a {max} letras, numeros ou _ .'
+  EmUso: '&cO nick &f{nick} &cja esta em uso.'
+  JaJogou: '&cO nick &f{nick} &ce de um jogador do servidor.'
+  Bloqueado: '&cEsse nick tem uma palavra bloqueada.'
+  Proprio: '&cEsse e o seu nick de verdade. Para voltar a ele use &f/fake remover&c.'
+  ContaOriginal: '&cO nick &f{nick} &ce de uma conta original e nao pode ser usado.'
+  Conferindo: '&7Conferindo o nick &f{nick}&7...'
+  SemNickLivre: '&cNao consegui sortear um nick livre. Tente de novo.'
+  Pergunta:
+    - '&dDigite no chat o nick do disfarce.'
+    - '&7Digite &fcancelar &7para desistir.'
+
+Skin:
+  Buscando: '&7Buscando a skin de &f{skin}&7...'
+  AindaBuscando: '&7Ainda estou buscando a skin, aguarde um instante.'
+  NaoEncontrada: '&cNao existe conta original com o nick &f{skin}&c.'
+  Limite: '&cA Mojang esta recusando consultas agora. Tente de novo em um minuto.'
+  Erro: '&cNao foi possivel falar com a Mojang agora. Tente de novo.'
+  Pergunta:
+    - '&dDigite no chat o nick da conta original com a skin que voce quer.'
+    - '&7Digite &fcancelar &7para desistir.'
+  # Como cada tipo de skin aparece em {skin}.
+  Nomes:
+    Aleatoria: 'sorteada'
+    Padrao: 'padrao'
+    Propria: 'a sua'
+
+Cargo:
+  NaoExiste: '&cO cargo &f{cargo} &cnao existe.'
+  SemPermissao: '&cVoce nao pode usar o cargo {cargo}&c.'
+
+Perfil:
+  Salvo: '&aPerfil &f{perfil} &asalvo! Use &f/fake perfil usar {perfil}&a.'
+  Substituido: '&aPerfil &f{perfil} &aatualizado com o disfarce atual.'
+  Apagado: '&aPerfil &f{perfil} &aapagado.'
+  NaoExiste: '&cVoce nao tem um perfil chamado &f{perfil}&c.'
+  Limite: '&cVoce ja tem {limite} perfis salvos. Apague um para salvar outro.'
+  NomeInvalido: '&cNome de perfil invalido: use ate 24 letras, numeros, _ ou -.'
+  SemDisfarce: '&cSe disfarce primeiro: o perfil guarda o disfarce que voce esta usando.'
+  Pergunta:
+    - '&dDigite no chat o nome do perfil.'
+    - '&7Digite &fcancelar &7para desistir.'
+
+Prontos:
+  NaoExiste: '&cNao existe perfil pronto chamado &f{perfil}&c.'
+  SemPermissao: '&cVoce nao pode usar o perfil {perfil}&c.'
+
+# Mensagens falsas de entrada e saida (Mensagens falsas no config).
+# Deixe parecidas com as do seu servidor, senao o truque aparece.
+Falsas:
+  Entrada: '&e{nome} entrou no jogo'
+  Saida: '&e{nome} saiu do jogo'
+
+Staff:
+  Lista:
+    Cabecalho: '&d{total} &7jogador(es) disfarcado(s):'
+    Linha: ' &8- {prefixo}{cor}{nick} &7-> &e{nome_real} &8({tempo})'
+    Vazia: '&7Ninguem esta disfarcado agora.'
+  Quem:
+    Ativo: '&f{nick} &7e &e{nome_real} &7(disfarcado ha {tempo}, cargo {cargo}&7).'
+    Guardado: '&f{nick} &7e o disfarce guardado de &e{nome_real} &7(offline).'
+    Usou: '&f{nick} &7nao esta em uso agora; foi usado por &e{nome_real} &7em {data}.'
+    Nada: '&7Ninguem usou o nick &f{nick} &7como disfarce.'
+  Historico:
+    Cabecalho: '&dHistorico de &f{busca} &7(pagina {pagina}):'
+    Linha: ' &8- &7{data} &e{nome_real} &7como &f{nick} &8({cargo}&8, {duracao})'
+    Vazio: '&7Nenhum disfarce registrado para &f{busca}&7.'
+    Mais: '&7Mais: &f/starfake historico {busca} {proxima}'
+    Agora: 'em uso'
+  RemovidosTodos: '&a{total} disfarce(s) removido(s).'
+  CacheLimpo: '&aCache de skins limpo; as skins aleatorias estao sendo baixadas de novo.'
+  Info:
+    - '&d&lStarFake &7v{versao}'
+    - ' &7Banco: &f{banco}'
+    - ' &7Disfarcados online: &f{online} &7| guardados: &f{guardados}'
+    - ' &7Cargos: &f{cargos} &7| Skins guardadas: &f{skins}'
+    - ' &7Nicks conhecidos (usercache): &f{usercache}'
+  Diagnostico: '&d&lStarFake &7- diagnostico:'
+
+Ajuda:
+  Jogador:
+    - '&8&m                                        '
+    - '&d&lSTARFAKE &7- disfarce'
+    - ''
+    - ' &f/fake &7- abre o menu'
+    - ' &f/fake aleatorio &7- nick, skin e cargo sorteados'
+    - ' &f/fake <nick> [skin] [cargo] &7- escolhe tudo'
+    - ' &f/fake nick <nick> &7- troca so o nick'
+    - ' &f/fake skin <nick|aleatoria|padrao|propria> &7- troca a skin'
+    - ' &f/fake cargo [cargo] &7- troca o cargo'
+    - ' &f/fake perfil <salvar|usar|apagar> <nome> &7- perfis'
+    - ' &f/fake pronto [perfil] &7- perfis prontos'
+    - ' &f/fake info &7- o seu disfarce'
+    - ' &f/fake remover &7- tira o disfarce'
+    - '&8&m                                        '
+  Admin:
+    - '&8&m                                        '
+    - '&d&lSTARFAKE &7- staff'
+    - ''
+    - ' &f/starfake lista &7- quem esta disfarcado'
+    - ' &f/starfake quem <nick> &7- o nome real de um nick'
+    - ' &f/starfake historico <nome|nick> &7- quem usou cada nick'
+    - ' &f/starfake jogador <jogador> <aleatorio|remover|nick> &7- disfarca outro'
+    - ' &f/starfake removertodos &7- tira todos os disfarces'
+    - ' &f/starfake limparcache &7- baixa as skins de novo'
+    - ' &f/starfake diagnostico [jogador] &7- confere o servidor'
+    - ' &f/starfake recarregar &7- rele os arquivos'
+    - '&8&m                                        '

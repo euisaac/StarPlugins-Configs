@@ -1,0 +1,265 @@
+# ============================================================
+#                       StarFake - config
+# ============================================================
+# Disfarce completo: o jogador troca de nick, de skin e de cargo, e
+# todo mundo passa a ve-lo como outra pessoa -- no chat, no tab, em
+# cima da cabeca, nas mensagens de entrada/saida e nas placeholders.
+#
+# Cargos falsos ficam no cargos.yml, perfis prontos no perfis.yml,
+# textos no mensagens.yml e telas no menus.yml.
+# ============================================================
+
+Versao do modelo: 2
+
+Banco de dados:
+  # SQLITE (arquivo local, nao precisa configurar nada) ou MYSQL.
+  # Se o MySQL nao responder, o plugin cai para o SQLite sozinho.
+  Tipo: SQLITE
+  Host: 'localhost'
+  Porta: 3306
+  Banco: 'minecraft'
+  Usuario: 'root'
+  Senha: ''
+  Prefixo das tabelas: 'starfake_'
+
+Nick:
+  # Tamanho e letras aceitas no nick falso (o proprio Minecraft so
+  # aceita letras, numeros e _ , de 3 a 16).
+  Minimo: 3
+  Maximo: 16
+  # Partes que NAO podem aparecer no nick escolhido pelo jogador (sem
+  # diferenciar maiusculas). Quem tiver starfake.nick.livre DADA POR
+  # EXTENSO passa por cima.
+  Palavras bloqueadas:
+    - 'admin'
+    - 'staff'
+    - 'moder'
+    - 'dono'
+    - 'owner'
+    - 'ajudante'
+    - 'helper'
+    - 'gerente'
+    - 'console'
+  # Recusa o nick de quem ja entrou neste servidor (lido do usercache.json):
+  # sem isso alguem poderia se passar por outro jogador da casa.
+  Recusar nick de quem ja jogou: true
+  # Recusa nick de conta ORIGINAL (consulta a Mojang quando o jogador escolhe
+  # o nick). Bom para ninguem se passar por um youtuber famoso.
+  Recusar nick de conta original: false
+
+# Como o "fake aleatorio" inventa um nick. Cada formato e sorteado com o
+# mesmo peso; as partes entre chaves sao sorteadas das listas abaixo.
+#   {nome} {prefixo} {sufixo} {numero} {ano} {letra}
+Nick aleatorio:
+  Formatos:
+    - '{nome}{numero}'
+    - '{nome}_{sufixo}'
+    - '{nome}{sufixo}'
+    - '{prefixo}{nome}'
+    - '{nome}_{ano}'
+    - '{nome}{letra}{numero}'
+    - 'x{nome}x'
+    - '{nome}_'
+  Nomes:
+    - 'Pedro'
+    - 'Lucas'
+    - 'Gabriel'
+    - 'Rafael'
+    - 'Bruno'
+    - 'Felipe'
+    - 'Matheus'
+    - 'Gustavo'
+    - 'Thiago'
+    - 'Diego'
+    - 'Enzo'
+    - 'Davi'
+    - 'Arthur'
+    - 'Miguel'
+    - 'Heitor'
+    - 'Caio'
+    - 'Vitor'
+    - 'Kaua'
+    - 'Joao'
+    - 'Nicolas'
+    - 'Ana'
+    - 'Julia'
+    - 'Maria'
+    - 'Bia'
+    - 'Lari'
+    - 'Camila'
+    - 'Duda'
+    - 'Leticia'
+    - 'Amanda'
+    - 'Bianca'
+    - 'Sofia'
+    - 'Luna'
+    - 'Gabi'
+    - 'Manu'
+  Prefixos:
+    - 'Sr'
+    - 'Lil'
+    - 'The'
+    - 'Its'
+    - 'Mr'
+    - 'Dark'
+    - 'Super'
+    - 'Mega'
+  Sufixos:
+    - 'Gamer'
+    - 'PvP'
+    - 'BR'
+    - 'Craft'
+    - 'Pro'
+    - 'Zika'
+    - 'MC'
+    - 'Play'
+    - 'Games'
+    - 'Top'
+    - 'Lindo'
+    - 'Gamer2'
+  # Faixas de sorteio dos numeros.
+  Numeros: '1-999'
+  Anos: '2005-2015'
+  # Tentativas antes de desistir (todos os nicks sorteados ja em uso).
+  Tentativas: 60
+
+Skin:
+  # Skins que o "fake aleatorio" sorteia: nicks de contas ORIGINAIS (a skin
+  # e buscada na Mojang e guardada no banco), ou PADRAO (Steve/Alex).
+  # Elas sao baixadas em segundo plano quando o servidor liga, para o
+  # sorteio sair na hora.
+  Aleatorias:
+    - 'Pedro'
+    - 'Lucas'
+    - 'Gabriel'
+    - 'Rafael'
+    - 'Felipe'
+    - 'Matheus'
+    - 'Gustavo'
+    - 'Thiago'
+    - 'Diego'
+    - 'Julia'
+    - 'Maria'
+    - 'Beatriz'
+    - 'Larissa'
+    - 'Camila'
+    - 'Fernanda'
+    - 'Amanda'
+    - 'Bianca'
+  # Quando o jogador escolhe um nick (/fake <nick>), qual skin vai junto:
+  #   NICK      -> a da conta original com aquele nick (se nao existir, ALEATORIA)
+  #   ALEATORIA -> uma da lista acima
+  #   PROPRIA   -> continua com a sua skin
+  Ao escolher nick: NICK
+  # Quanto tempo a skin buscada na Mojang fica guardada antes de ser buscada
+  # de novo. Ex.: 30m, 12h, 7d
+  Validade do cache: 7d
+  # Espera maxima de cada consulta a Mojang, em segundos.
+  Tempo limite da Mojang: 6
+
+Cargo:
+  # Cargo do cargos.yml usado quando o jogador nao escolhe nenhum.
+  Padrao: 'membro'
+
+Visual:
+  # Nome usado no chat por plugins que leem o "display name" do jogador.
+  # {prefixo} {sufixo} {cor} {nick} {cargo}
+  Nome de exibicao: '{prefixo}{cor}{nick}{sufixo}'
+  # Nome que aparece na lista do TAB. Deixe vazio para nao mexer.
+  Tab: '{prefixo}{cor}{nick}{sufixo}'
+  # Prefixo/sufixo em cima da cabeca (por time do placar). Ate a 1.12 cada
+  # parte tem no maximo 16 letras e o resto e cortado.
+  Nametag:
+    Ativar: true
+    # O time e conferido de tempos em tempos: plugins de placar que trocam o
+    # scoreboard do jogador fariam o prefixo sumir.
+    Conferir a cada: 5s
+  # Barra de acao lembrando o jogador de que ele esta disfarcado.
+  Lembrete:
+    Ativar: true
+    A cada: 3s
+
+# Troca a tag tambem no LuckPerms: %luckperms_prefix%, %vault_prefix% e os
+# plugins de chat e de TAB que leem a tag dele passam a ver o prefixo e o sufixo
+# do cargo falso. E temporario e so na memoria: nada e gravado no LuckPerms, e
+# as permissoes e o grupo do jogador nao mudam.
+LuckPerms:
+  Trocar a tag: true
+  # Nome de exibicao usado quando a tag foi trocada no LuckPerms. Sem o prefixo,
+  # porque o plugin de chat ja poe a tag do LuckPerms na frente. Se no seu chat
+  # a tag falsa sumir, use '{prefixo}{cor}{nick}{sufixo}'.
+  Nome de exibicao: '{cor}{nick}'
+
+# Ao se disfarcar com o jogo aberto, o servidor mostra o nick real SAINDO e o
+# falso ENTRANDO, como se fosse outra pessoa. Ao tirar o disfarce, o contrario.
+# Os textos ficam no mensagens.yml (Falsas.Entrada / Falsas.Saida).
+Mensagens falsas:
+  Ao disfarcar: true
+  Ao remover: true
+  # Na entrada de quem ja estava disfarcado, a mensagem de entrada normal (que
+  # traria o nick REAL) e trocada pela falsa, com o nick do disfarce.
+  # false = quem entra disfarcado entra sem mensagem nenhuma.
+  Na entrada: true
+
+Ao reentrar:
+  # O disfarce continua depois de sair e entrar de novo (e de reiniciar).
+  Manter: true
+  # Servidor com plugin de login NESTE servidor (AuthMe, LoginSecurity...):
+  # o disfarce so volta depois que o jogador se autentica -- o plugin de
+  # login procuraria a conta pelo nick falso. O sinal de "autenticado" e o
+  # primeiro passo livre que o jogador da.
+  #   AUTO -> espera so se um dos plugins abaixo estiver instalado
+  #   SIM  -> sempre espera     NAO -> nunca espera
+  Esperar login: AUTO
+  Plugins de login:
+    - 'AuthMe'
+    - 'LoginSecurity'
+    - 'nLogin'
+    - 'OpeNLogin'
+    - 'JPremium'
+    - 'LibreLogin'
+    - 'xAuth'
+
+Tempo:
+  # Espera entre uma troca de disfarce e outra. 0 desliga.
+  # starfake.espera.ignorar DADA POR EXTENSO pula.
+  Espera entre trocas: 10s
+  # O disfarce cai sozinho depois deste tempo. 0 = nunca.
+  Duracao maxima: 0
+  # Nao deixa se disfarcar (nem trocar de disfarce) logo depois de bater ou
+  # apanhar de outro jogador: ninguem some do meio de uma briga. 0 desliga.
+  Bloquear apos combate: 10s
+
+Atualizacao:
+  # Em Paper (1.12.2+) o proprio jogador ve o novo nick e a nova skin na hora.
+  # Em Spigot puro os OUTROS veem na hora, mas a propria skin so aparece para
+  # ele depois de trocar de mundo ou entrar de novo. Ligado, o plugin faz um
+  # vai e volta rapido para outro mundo (pode disparar eventos de outros
+  # plugins, por isso vem desligado).
+  Trocar de mundo no Spigot: false
+
+Perfis:
+  # Quantos perfis cada jogador pode salvar. Para dar mais, de a permissao
+  # starfake.perfis.limite.<numero> (ex.: starfake.perfis.limite.10).
+  Limite padrao: 3
+
+Chat:
+  # Para servidores SEM plugin de chat: com isto ligado o StarFake monta a
+  # linha do chat de quem esta disfarcado com o cargo falso.
+  # Com plugin de chat, use as placeholders %starfake_prefixo% e
+  # %starfake_nome% no lugar do prefixo e do nome dele.
+  Formatar: false
+  Formato: '{prefixo}{cor}{nick}{sufixo}&7: &f{mensagem}'
+
+Placeholders:
+  # O que %starfake_prefixo% / %starfake_sufixo% devolvem para quem NAO esta
+  # disfarcado (aceita outras placeholders, ex.: %vault_prefix%). Assim da
+  # para usar a do StarFake no chat no lugar da do seu plugin de cargos.
+  Prefixo real: '%vault_prefix%'
+  Sufixo real: '%vault_suffix%'
+
+Historico:
+  # Guarda quem usou cada nick e quando (/starfake historico).
+  Ativar: true
+  # Dias que cada registro fica guardado. 0 = para sempre.
+  Dias: 90
