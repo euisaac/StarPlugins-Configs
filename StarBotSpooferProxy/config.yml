@@ -1,0 +1,49 @@
+# StarBotSpooferRede - o StarBotSpoofer na proxy Velocity.
+#
+# Os servidores com o StarBotSpoofer conversam com este modulo de um destes jeitos:
+#  - pelo BANCO: o mesmo MySQL do 'Banco de dados' dos servidores. Serve para
+#    servidor em outra maquina/container. Com o banco global do StarPlugins Proxy
+#    ligado, a secao abaixo e preenchida sozinha.
+#  - por HTTP local (127.0.0.1): so servidor na mesma maquina (Rede.Proxy no
+#    config.yml deles, com a porta e o segredo abaixo).
+
+Banco de dados:
+  # MYSQL liga a conversa pelo banco; NENHUM deixa so o HTTP local.
+  Tipo: 'NENHUM'
+  Endereco: 'localhost'
+  Porta: 3306
+  Banco: 'minecraft'
+  Usuario: 'root'
+  Senha: ''
+  # O mesmo 'Prefixo das tabelas' dos servidores.
+  Prefixo das tabelas: 'starbotspoofer_'
+
+HTTP:
+  # Porta local (so 127.0.0.1) por onde servidores da mesma maquina conversam.
+  Porta: 25595
+  # Senha compartilhada com eles (Rede.Segredo). Vazio = gerada sozinha.
+  Segredo: ''
+
+# Lobbies da rede, em ordem de preferencia (nomes do velocity.toml). Para la vao os
+# bots quando o servidor deles reinicia, e por la passam os que vao entrar num
+# servidor (modo lobby, com o StarLobby). Vazio = o primeiro do try.
+Lobbies: []
+
+# Segundos entre um bot e o proximo indo para o lobby / voltando. [min, max]
+Ida entre bots: [ 0, 2 ]
+Volta entre bots: [ 2, 8 ]
+# Depois de quantos segundos sem o servidor voltar os bots desistem e saem do lobby.
+Tempo maximo: 300
+# Servidor que para de conversar por tantos segundos conta como caido (crash/kill).
+Sem resposta: 10
+# Somar os bots no numero de jogadores da lista de servidores.
+Contar no ping: true
+# Servidor que desliga ou cai: SAIR = os bots dele saem da rede e, quando ele
+# ligar, entram de novo aos poucos; LOBBY = esperam no lobby e voltam com ele.
+Ao cair um servidor: SAIR
+
+# ATENCAO: so quem tem o UUID nesta lista consegue usar o /botsrede no jogo.
+# O UUID abaixo e o do autor, de exemplo: TROQUE PELO SEU (com ou sem tracos).
+# Para os outros jogadores o comando nao existe. O console sempre pode.
+Autorizados:
+  - 'ae7086c9-befe-460e-8932-882d4024ef76'

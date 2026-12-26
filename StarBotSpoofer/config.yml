@@ -1,0 +1,614 @@
+#  ╔══════════════════════════════════════════════════════════════════════╗
+#  ║                     StarBotSpoofer - configuracao                    ║
+#  ║   Jogadores falsos que parecem gente. Entram e saem sozinhos         ║
+#  ║   conforme o horario e quantos jogadores de verdade estao online,    ║
+#  ║   com nick, skin, ping, inventario, chat e comandos.                 ║
+#  ║                                                                      ║
+#  ║   Os bots sao jogadores DE VERDADE para o servidor e para os outros  ║
+#  ║   plugins: aparecem no tab, disparam eventos, tem inventario.        ║
+#  ╚══════════════════════════════════════════════════════════════════════╝
+
+Versao do modelo: 2
+
+# Manda no console o que o plugin esta fazendo. So ligue para investigar.
+Depuracao: false
+
+# ATENCAO: SO QUEM TEM O UUID NESTA LISTA CONSEGUE USAR O /STARBOTSPOOFER (/SBS).
+# O UUID abaixo e o do autor, de exemplo: TROQUE PELO SEU (com ou sem tracos).
+# Para por mais gente da staff, uma linha por UUID.
+# Para os outros jogadores o comando nem aparece: some do tab e, digitado,
+# responde como comando desconhecido -- mesmo para OP. O console sempre pode.
+# Depois de trocar, rode no console: starbotspoofer recarregar
+Autorizados:
+  - 'ae7086c9-befe-460e-8932-882d4024ef76'
+
+#
+# ═════════════════════════════  BANCO DE DADOS  ═════════════════════════════
+#
+# Guarda os bots (para o mesmo nick voltar outro dia, com o mesmo UUID) e o
+# cache das skins.
+Banco de dados:
+  # SQLITE (arquivo) ou MYSQL (varios servidores compartilham os mesmos bots).
+  Tipo: SQLITE
+  Endereco: localhost
+  Porta: 3306
+  Banco: minecraft
+  Usuario: root
+  Senha: ''
+  Prefixo das tabelas: 'starbotspoofer_'
+
+#
+# ════════════════════════════════  QUANTIDADE  ══════════════════════════════
+#
+# Quantos bots ficam online. A meta e recalculada de tempos em tempos e os
+# bots entram e saem aos poucos, nunca todos de uma vez.
+Quantidade:
+  Ativar: true
+
+  # De quanto em quanto tempo (segundos) a meta e recalculada.
+  Recalcular a cada: 300
+
+  # Meta = base do horario + (jogadores reais x multiplicador), limitada
+  # entre Minimo e Maximo.
+  Minimo: 8
+  Maximo: 40
+  Multiplicador: 0.8
+
+  # A base por faixa de horario (hora do servidor). 'HH-HH: min-max'; a base
+  # e sorteada dentro da faixa a cada recalculo, para o numero balancar.
+  Por horario:
+    - '00-06: 4-8'
+    - '06-12: 8-14'
+    - '12-18: 12-20'
+    - '18-24: 16-28'
+
+  # Segundos entre uma entrada e a proxima quando faltam bots. [min, max]
+  Intervalo de entrada: [ 20, 90 ]
+  # Segundos entre uma saida e a proxima quando sobram bots. [min, max]
+  Intervalo de saida: [ 40, 160 ]
+
+  # Quanto tempo (minutos) um bot fica online antes de sair por conta
+  # propria, sorteado entre os dois. Outro entra no lugar se a meta pedir.
+  Tempo online: [ 25, 240 ]
+
+  # Porcentagem dos bots que sao "conhecidos" (ja entraram antes; o mesmo
+  # nick, UUID e skin). O resto e gente nova, que nasce na hora.
+  Conhecidos: 85
+
+#
+# ══════════════════════════════════  REDE  ══════════════════════════════════
+#
+# Para servidores atras de uma proxy Velocity. Com o modulo da proxy
+# (StarBotSpooferRede.jar na pasta plugins da Velocity), os bots:
+#  - contam no numero de jogadores da proxy (lista de servidores);
+#  - quando este servidor reinicia, vao para o lobby (os MESMOS bots: nick,
+#    UUID e skin) e voltam sozinhos, em fila, quando ele ligar de novo.
+# Ligue tambem no lobby (ele recebe os bots de passagem).
+Rede:
+  Ativar: false
+  # Endereco do modulo na proxy (porta do config.properties dele).
+  Proxy: 'http://127.0.0.1:25595'
+  # O mesmo "segredo" do config.properties do modulo da proxy.
+  Segredo: ''
+  # De quantos em quantos segundos este servidor conversa com a proxy.
+  Atualizar a cada: 2
+  # Por onde conversar: REDIS (o endereco abaixo -- o mais leve, serve para
+  # servidor em outra maquina), BANCO (o MySQL do 'Banco de dados'), HTTP (o
+  # endereco acima, so na mesma maquina) ou AUTO (REDIS se o endereco abaixo
+  # estiver preenchido, senao BANCO quando o banco e MYSQL, senao HTTP).
+  Conexao: AUTO
+  # Redis da rede, o MESMO do config.yml do modulo da proxy. Formato:
+  # redis://:SENHA@ENDERECO:6379/0  (o /0 e o numero do banco do Redis).
+  Redis: ''
+  # Comeco das chaves no Redis (igual ao da proxy).
+  Prefixo no Redis: 'starbotspoofer:'
+  # O nome deste servidor no velocity.toml. Obrigatorio para servidor em
+  # outra maquina; vazio = a proxy acha pela porta.
+  Nome do servidor: ''
+  # Com um lobby em modo lobby na rede (StarLobby), os bots deste servidor
+  # entram primeiro pelo lobby, andam ate o NPC daqui e so entao aparecem.
+  Entrar pelo lobby: true
+  # A proxy caiu ou reiniciou (sem resposta por tantos segundos): os bots daqui
+  # saem, como os jogadores de verdade que cairam junto. Quando ela responde de
+  # novo, eles voltam a entrar aos poucos. 0 = os bots ficam.
+  Tirar os bots sem a proxy depois de: 15
+
+#
+# ═════════════════════════════════  LOBBY  ══════════════════════════════════
+#
+# Modo lobby (servidor com o StarLobby): nenhum bot fica parado no lobby. Os
+# bots que vao entrar nos servidores da rede passam por aqui, andam ate o
+# NPC do servidor e saem por ele. Para encher o lobby (lancamento de um
+# servidor, evento), use /starbotspoofer lancamento.
+Lobby:
+  # AUTO = liga sozinho quando o StarLobby esta neste servidor; SIM; NAO.
+  Modo: AUTO
+  # Segundos que o bot fica no lobby antes de ir ao NPC. [minimo, maximo]
+  Tempo antes de ir: [ 3, 12 ]
+  # Sem chegar ao NPC em tantos segundos (caminho bloqueado), ele sai assim mesmo.
+  Desistir depois de: 45
+  # Bots que ficam no lobby (passeiam, fazem PvP), alem dos que so passam.
+  # [minimo, maximo]; [0, 0] = o lobby so tem os de passagem.
+  Bots que ficam no lobby: [ 3, 8 ]
+  # Chance (0-100) de ir correndo ate o NPC e, correndo, de ir pulando.
+  Chance de correr: 45
+  Chance de pular correndo: 60
+#
+# ═════════════════════════════════  NOMES  ══════════════════════════════════
+#
+# Os nicks vem do nomes.yml (bases, prefixos, sufixos e modelos).
+Nomes:
+  # Chance (0-100) de o bot ser "Bedrock": ganha o prefixo do Floodgate no
+  # nick, como quem entra pelo Geyser.
+  Chance de bedrock: 12
+  # Usar o prefixo do Floodgate (username-prefix): o deste servidor ou, no
+  # modo rede, o da proxy (o modulo da proxy le e repassa). Sem Floodgate
+  # em lugar nenhum, vale o 'Prefixo bedrock' abaixo.
+  Detectar do Floodgate: true
+  Prefixo bedrock: '.'
+
+#
+# ═════════════════════════════════  SKINS  ══════════════════════════════════
+#
+# A skin e a textura assinada de um perfil real da Mojang. O plugin busca os
+# perfis destes nicks (e, se quiser, dos jogadores que ja passaram pelo
+# servidor), guarda no banco e sorteia uma para cada bot.
+Skins:
+  Ativar: true
+  # Usar as skins dos jogadores que ja entraram no servidor (usercache).
+  Usar jogadores do servidor: true
+  # Nicks reais da Mojang para buscar skins. Quanto mais, mais variedade.
+  Nicks:
+    - Notch
+    - jeb_
+    - Dinnerbone
+    - Grumm
+    - Technoblade
+    - Dream
+    - GeorgeNotFound
+    - Sapnap
+    - TommyInnit
+    - Tubbo_
+    - Ranboo
+    - Philza
+    - WilburSoot
+    - Skeppy
+    - BadBoyHalo
+    - Fundy
+    - Punz
+    - Quackity
+    - Karl
+    - Nihachu
+    - CaptainSparklez
+    - Xisuma
+    - Grian
+    - Mumbo
+    - Iskall85
+    - Etho
+    - Docm77
+    - BdoubleO100
+    - Keralis
+    - Tango
+    - Stressmonster101
+    - Cubfan135
+    - FalseSymmetry
+    - impulseSV
+    - Zedaph
+    - joehills
+    - GoodTimesWithScar
+    - Rendog
+    - PearlescentMoon
+    - GeminiTay
+    - Smallishbeans
+    - LDShadowLady
+    - Solidarity
+    - fWhip
+    - Shubble
+    - Katherine
+    - Pixlriffs
+    - Sausage
+    - Owen
+    - Jimmy
+  # Segundos entre uma busca e outra na Mojang (a API tem limite).
+  Intervalo entre buscas: 4
+  # Dias que uma skin fica no cache antes de ser buscada de novo.
+  Validade do cache: 30
+
+#
+# ═══════════════════════════════════  PING  ═════════════════════════════════
+#
+Ping:
+  Ativar: true
+  # Ping (ms) de cada bot, sorteado por faixas com peso: 'min-max: peso'.
+  # O mesmo bot tem sempre o mesmo ping (mora no mesmo lugar). O padrao e o
+  # de quem joga do Brasil num servidor em Sao Paulo: a maioria baixo, poucos
+  # acima de 70 ms.
+  Faixas:
+    - '5-25: 50'
+    - '25-45: 30'
+    - '45-70: 15'
+    - '70-110: 5'
+  # O ping balanca de tempos em tempos (segundos). 0 desliga.
+  Variar a cada: 20
+  # Quanto ele pode balancar em volta do ping dele (ms). Ping baixo balanca
+  # menos (no maximo 1/4 dele).
+  Variacao: 10
+
+#
+# ═══════════════════════════════  LUGARES  ══════════════════════════════════
+#
+# Onde o bot nasce e fica. Sem nenhum, nasce em volta do spawn do servidor.
+# O spawn e o do StarLobby, do StarEssentials ou do EssentialsSpawn (o que
+# tiver), senao o do mundo principal.
+Lugares:
+  spawn:
+    Chance: 100
+    # true = X e Z contados a partir do spawn do servidor (o Mundo e
+    # ignorado). false = coordenadas fixas no Mundo abaixo.
+    Em volta do spawn: true
+    Mundo: world
+    # Faixa de X e Z; Y = -1 usa o chao.
+    X: [ -6, 6 ]
+    Y: -1
+    Z: [ -6, 6 ]
+
+#
+# ══════════════════════════════  COMPORTAMENTO  ═════════════════════════════
+#
+Comportamento:
+  # O bot olha em volta, agacha, troca o item da mao e da uns passos. Sem
+  # isto ele fica parado feito estatua.
+  Ativar: true
+  # Segundos entre uma acao e outra, por bot. [min, max]
+  Intervalo: [ 6, 30 ]
+  # Raio (blocos) dos passinhos em volta do lugar dele. 0 = nao anda.
+  Raio de passeio: 4
+
+  # O que o bot faz quando chega a vez dele. Os numeros sao PESOS (nao
+  # precisam somar 100): quanto maior, mais vezes. 0 desliga o gesto.
+  Gestos:
+    # Vira a cabeca aos poucos (as vezes para alguem por perto).
+    Olhar: 35
+    # Agacha por um instante.
+    Agachar: 10
+    # Troca o item da mao (slot da hotbar).
+    Trocar item: 12
+    # Caminha ate um ponto em volta do lugar dele.
+    Passear: 25
+    # Pula no lugar.
+    Pular: 5
+    # Balanca o braco, como quem bate ou usa um item (1.15+).
+    Balancar o braco: 5
+    # Caminha ate perto de um jogador de verdade que esteja por perto e olha
+    # para ele.
+    Ir ate alguem: 8
+
+  Caminhada:
+    # Chance (0-100) de ir correndo em vez de andando.
+    Chance de correr: 15
+    # Chance (0-100) de, ao virar a cabeca, olhar para alguem por perto.
+    Chance de olhar para jogadores: 35
+    # Ate quantos blocos ele "percebe" jogadores por perto.
+    Alcance para ver jogadores: 8
+
+  # Quando um jogador de verdade chega perto, o bot pode olhar para ele e dar
+  # umas agachadinhas (o "oi" do Minecraft).
+  Cumprimentar:
+    # Chance (0-100) por jogador que chega perto.
+    Chance: 20
+    # Minutos ate o mesmo bot poder cumprimentar o mesmo jogador de novo.
+    De novo depois de: 10
+
+  # Bot nao leva dano de queda, fogo, afogamento etc. e nao sente fome. O
+  # golpe de jogador ou monstro segue o "Ao apanhar" (Pode morrer).
+  Invulneravel: true
+
+  # PvP de lobby do StarLobby (a "espada de combate"): o bot as vezes segura
+  # a espada, entra no modo de combate e luta com quem tambem estiver nele --
+  # jogadores e outros bots. Sem o StarLobby isto nao faz nada.
+  Combate do lobby:
+    Ativar: true
+    # Quantos (%) dos bots gostam de PvP: so esses pegam a espada. E sempre o
+    # mesmo bot (pelo UUID): quem luta hoje luta amanha, quem nao luta nunca.
+    Porcentagem de bots que lutam: 40
+    # Chance (0-100) de aceitar um x1 do StarLobby (/batalha desafiar). Bot
+    # que nao gosta de PvP aceita bem menos (1/4 disso).
+    Chance de aceitar x1: 60
+    # Chance (0-100), por minuto, de um bot entrar no combate sozinho.
+    Chance por minuto: 3
+    # Chance (0-100), por minuto, quando alguem por perto ja esta em combate.
+    Chance por minuto com alguem em combate perto: 35
+    # Segundos que ele fica no modo combate antes de guardar a espada (nunca
+    # no meio de uma luta). [min, max]
+    Tempo em combate: [ 60, 240 ]
+    # Com quem ele procura briga (so quem esta com o combate ligado).
+    Lutar com jogadores: true
+    # Macas extras que o bot leva ao entrar no combate (as que sobrarem somem
+    # quando ele guarda a espada). O kit do StarLobby ja da 16 douradas; so
+    # use se tirou a maca do kit. 0 = nenhuma.
+    Macas: 0
+    Tipo da maca: GOLDEN_APPLE
+    Lutar com bots: true
+    # Ate quantos blocos ele enxerga alguem em combate.
+    Alcance: 12
+
+  # Reflexos e brincadeiras. Os "espertos" sao sempre os mesmos bots (pelo
+  # UUID): quem desvia de flecha hoje desvia amanha.
+  Esperteza:
+    # Quantos (%) dos bots sao espertos.
+    Porcentagem de espertos: 35
+    # Ser empurrado como um jogador quando um plugin da impulso nele: o NPC do
+    # lobby afastando quem chega perto, jump pad, pulo duplo, explosao.
+    Ser empurrado: true
+    # Encostou em outro bot ou jogador: um empurra o outro, como entre
+    # jogadores (respeita a regra de colisao do time e nao desce de beirada).
+    Colisao: true
+    # Flecha, tridente, bola de neve ou ovo vindo na direcao dele: ele corre
+    # para o lado (os espertos as vezes pulando). Quem esta muito perto de quem
+    # atirou nao tem tempo de reagir.
+    Desviar de flechas:
+      Ativar: true
+      # Chance (0-100) de desviar.
+      Chance dos espertos: 75
+      Chance dos outros: 15
+    # Um esperto as vezes corre aos pulinhos atras de quem passa correndo
+    # perto dele, por alguns segundos, e larga quando a pessoa para.
+    Correr atras de quem corre:
+      Ativar: true
+      # So no lobby (modo lobby, com o StarLobby). false = em qualquer servidor.
+      So no lobby: true
+      # Chance (0-100) a cada vez que alguem passa correndo perto.
+      Chance: 30
+      # Ate quantos blocos ele percebe alguem correndo.
+      Alcance: 10
+      # Quanto tempo ele corre atras. [min, max] em segundos
+      Segundos: [ 5, 15 ]
+      # Minutos ate o mesmo bot fazer isso de novo.
+      De novo depois de: 2
+      # No maximo quantos bots atras da mesma pessoa.
+      Por jogador: 2
+
+  # Quando alguem bate nele.
+  Ao apanhar:
+    # O golpe aparece (pisca vermelho, som de dano) e ele e empurrado para
+    # tras, como um jogador. false = o golpe nem pega (como antes).
+    Reagir: true
+    # De quem ele apanha. O que ficar false nao pega nele.
+    De jogadores: true
+    De monstros: true
+    # Monstros enxergam o bot e vao atras dele (zumbi, esqueleto...), como
+    # fariam com um jogador. false = ignoram o bot.
+    Monstros atacam o bot: true
+    # Perde vida de verdade com o golpe, pode morrer e renasce sozinho (como
+    # jogador). false = o golpe aparece mas a vida volta na hora.
+    Pode morrer: true
+    # Milissegundos ate ele perceber o golpe e virar (ninguem vira na hora). [min, max]
+    Tempo para reagir: [ 400, 1200 ]
+    # Chance (0-100) de virar para quem bateu.
+    Chance de olhar para quem bateu: 80
+    # Chance (0-100) de bater de volta (so o movimento do braco, sem dano).
+    Chance de revidar: 30
+    # Chance (0-100) de reclamar no chat (no maximo uma vez a cada 15 s).
+    Chance de reclamar: 25
+    # (no PvP do lobby ninguem reclama: os dois escolheram lutar)
+    Reclamacoes:
+      - 'para'
+      - 'ei'
+      - 'oxi'
+      - 'q isso mano'
+      - 'para de me bater'
+      - '??'
+      - 'pq ta me batendo'
+      - 'sai fora'
+      - 'ow'
+      - 'vou te pegar hein'
+      - 'mano??'
+      - 'que isso'
+      - 'para ai'
+      - 'q foi'
+      - 'ta loko'
+      - 'eu hein'
+      - 'para pf'
+      - 'calma ai'
+      - 'vai bater em outro'
+      - 'serio isso?'
+      - 'to afk mano'
+      - 'kkk para'
+      - 'pq isso'
+      - 'ce ta bem?'
+      - 'que chato'
+    # No servidor inteiro, no maximo uma fala de luta (reclamar, vencer,
+    # morrer) a cada tantos segundos -- sorteado a cada fala. [min, max]
+    Uma fala de luta a cada: [ 20, 45 ]
+    # Ao morrer, o corpo some numa fumacinha ~1 s depois e o bot renasce no
+    # lugar dele, como um jogador que clica em renascer.
+
+    # Quando insistem em bater, ele luta de verdade: pega a melhor arma do
+    # inventario, corre atras e bate ate matar, morrer ou desistir.
+    Lutar:
+      Ativar: true
+      # Quantos golpes do mesmo atacante (em 10 s) ate ele comecar a lutar.
+      Golpes para comecar: 3
+      # Luta tambem contra monstros que batem nele.
+      Contra monstros: true
+      # Milissegundos entre um golpe e o proximo. [min, max]
+      Intervalo entre golpes: [ 350, 700 ]
+      # Chance (0-100) de cada golpe acertar.
+      Chance de acertar: 75
+      # Desiste depois de tantos segundos sem acertar ninguem.
+      Desistir depois de: 20
+      # Desiste se o alvo fugir para mais longe que isto (blocos).
+      Distancia maxima: 16
+      # Troca para a melhor espada/machado do inventario antes de lutar.
+      Pegar a melhor arma: true
+      # Jeito de lutar, sorteado a cada luta (pesos):
+      #   Agressivo = cola no alvo e pula para o golpe critico
+      #   Lateral   = anda de lado em volta do alvo (strafe), trocando de lado
+      #   Cauteloso = mantem distancia e recua para comer mais cedo
+      Estrategia:
+        Agressivo: 35
+        Lateral: 45
+        Cauteloso: 20
+        # Chance (0-100) de pular antes do golpe para acertar o critico (x1,5).
+        Chance de pular para o critico: 35
+      # Com a vida baixa, corre para longe em zigue-zague, come a maca (1,6 s,
+      # como no jogo) e volta. Dourada: absorcao + regeneracao; encantada:
+      # mais forte. So come o que tiver no inventario.
+      Comer maca:
+        Ativar: true
+        # Abaixo de quanto (% da vida) ele pensa em fugir para comer.
+        Vida para fugir e comer: 40
+        # Chance (0-100), a cada segundo com a vida baixa, de ir comer.
+        Chance de fugir para comer: 70
+      # Chance (0-100) de falar ao matar alguem; no PvP do lobby (espada de
+      # combate) bem menos, que la morre gente o tempo todo.
+      Chance de falar ao vencer: 35
+      Chance de falar ao vencer no PvP do lobby: 10
+      # O que ele as vezes fala quando mata quem estava batendo nele. Frase
+      # dita ha pouco (por qualquer bot) fica de fora ate outras sairem.
+      Falas ao vencer:
+        - 'gg'
+        - 'gg ez'
+        - 'kkkkk'
+        - 'quem mandou'
+        - 'gg mano'
+        - 'ez'
+        - 'gg wp'
+        - 'ggs'
+        - 'izi'
+        - 'next'
+        - 'tmj'
+        - 'kkk'
+        - 'mais um'
+        - 'treina mais'
+        - 'gg boa luta'
+        - 'quase hein'
+        - 'bora de novo?'
+        - 'vem x1 dnv'
+        - 'eita'
+        - 'gg bem jogado'
+        - 'rapidinho'
+        - 'pega a espada de novo ai'
+        - 'foi mal kkk'
+        - 'tava facil'
+      # Chance (0-100) de falar quando morre para alguem, e o que fala.
+      Chance de falar ao morrer: 10
+      Falas ao morrer:
+        - 'gg'
+        - 'ah nao'
+        - 'lag'
+        - 'tava lagado'
+        - 'quase'
+        - 'bora de novo'
+        - 'kkk morri'
+        - 'mds'
+        - 'gg vc e bom'
+        - 'na proxima eu ganho'
+        - 'aff'
+        - 'q isso'
+  # Bot nunca e expulso (idle-timeout, plugins de AFK que kickam...).
+  Nunca expulsar: true
+  # Chunks que o bot carrega em volta (Paper). Menor = menos custo. 0 = padrao.
+  Distancia de visao: 2
+
+#
+# ══════════════════════════════  PULAR LOGIN  ═══════════════════════════════
+#
+# O bot entra sem passar pelo plugin de login (nLogin, AuthMe...): esses
+# plugins deixam de enxergar os bots (nao pedem /login, nao prendem, nao
+# derrubam com "sessao nao encontrada"). Jogador de verdade continua igual.
+Pular login:
+  Ativar: true
+  # Nome do plugin (como no /plugins). Produtos StarPlugins pelo nome tambem.
+  Plugins:
+    - 'nLogin'
+    - 'AuthMe'
+    - 'LoginSecurity'
+    - 'OpeNLogin'
+    - 'OpenLogin'
+    - 'LibreLogin'
+    - 'JPremium'
+    - 'nexAuth'
+    - 'LockLogin'
+    - 'UltraAuth'
+    - 'xAuth'
+    - 'FastLogin'
+    - 'StarLogin'
+
+#
+# ════════════════════════════════  ENDERECO  ════════════════════════════════
+#
+# O IP que os plugins enxergam no bot. Cada bot ganha um IP fixo, guardado
+# no banco, para plugins de contas alternativas nao acharem que e a mesma
+# pessoa.
+Endereco:
+  # ALEATORIO = um IP publico plausivel por bot; LOCAL = 127.0.0.1.
+  Modo: ALEATORIO
+
+#
+# ═════════════════════════════════  CHAT  ═══════════════════════════════════
+#
+Chat:
+  Ativar: true
+  # Chance (0-100) por minuto de cada bot falar algo do conversas.yml.
+  Chance por minuto: 3
+  # Chance (0-100) de responder quando alguem cita o nick do bot no chat.
+  Chance de responder quando citado: 80
+  # Chance (0-100) de um bot responder a uma frase qualquer de um jogador real.
+  Chance de responder aos outros: 6
+  # Segundos que o bot "digita" antes da resposta sair. [min, max]
+  Tempo de digitacao: [ 2, 7 ]
+
+  # Respostas por inteligencia artificial (opcional). Qualquer API no formato
+  # do OpenAI (chat/completions): OpenAI, OpenRouter, Groq, LM Studio local...
+  IA:
+    Ativar: false
+    Url: 'https://api.openai.com/v1/chat/completions'
+    Chave: ''
+    Modelo: 'gpt-4o-mini'
+    # Quantas mensagens por hora, no total, o plugin deixa a IA responder.
+    Limite por hora: 60
+    # A regra base. {nick} e o nick do bot, {personalidade} a sorteada abaixo.
+    Regra: |-
+      Voce e {nick}, um jogador brasileiro de Minecraft num servidor de survival. Personalidade: {personalidade}.
+      Responda como quem digita rapido no chat do jogo: curto (no maximo 12 palavras), informal, sem pontuacao caprichada, sem emoji, em portugues do Brasil. Fale so de coisas do jogo. Nunca diga que e uma IA ou um bot. Nao use letras maiusculas demais.
+    Personalidades:
+      - minerador obcecado por diamante
+      - construtor que so pensa na casa nova
+      - pvpzeiro que se acha
+      - novato perdido pedindo ajuda
+      - farmer de cenoura
+      - explorador que so anda de elytra
+      - tiozao tranquilo que joga a noite
+      - fa de redstone que nao entende redstone
+
+# Atualizar ou recarregar o plugin com o servidor ligado: os bots continuam
+# online (ninguem ve sair e entrar, o tab nao pisca) e a copia nova adota.
+# Reiniciar o servidor tira os bots como sempre. Precisa de Paper.
+Manter bots ao recarregar: true
+
+#
+# ═══════════════════════════════  COMANDOS  ═════════════════════════════════
+#
+# Comandos com chance. Formato: 'chance:quem:comando'
+#   quem = console ou bot. Marcadores: {bot}, {uuid}, {aleatorio:x-y}
+Comandos:
+  # A cada entrada do bot (depois de Atraso segundos).
+  Ao entrar:
+    Atraso: 30
+    Lista: []
+  # Pelo console, logo depois que o bot recebe as permissoes do LuckPerms
+  # (elas chegam um instante depois da entrada). Plugins que decidem tudo na
+  # entrada nao veem as permissoes: o UnlimitedNameTags so poe o nome em cima
+  # da cabeca de quem tem nametag.default. Comando que nao existe e pulado.
+  Depois das permissoes:
+    Lista:
+      - 'unt refresh {bot}'
+  # Uma vez so, na primeira vez que o bot existe.
+  Uma vez:
+    Atraso: 30
+    Lista: []
+  # De tempos em tempos, com um bot online sorteado.
+  Periodicos:
+    Intervalo: 600
+    Lista: []

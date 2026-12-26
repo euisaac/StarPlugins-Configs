@@ -29,7 +29,7 @@
 # menu. Para um icone fixo use sempre "Textura".
 # ---------------------------------------------------------------------------
 
-Versao do modelo: 1
+Versao do modelo: 2
 
 Bots:
   Titulo: '&8Bots ({quantidade}/{meta})'
@@ -52,7 +52,8 @@ Bots:
       - '&7Ping: &f{ping}ms'
       - '&7Skin: {skin}'
       - ''
-      - '&cClique para tirar do servidor.'
+      - '&aClique para ver e mexer no bot.'
+      - '&cShift + direito: tirar do servidor.'
 
   Botoes:
     Voltar:
@@ -88,3 +89,123 @@ Bots:
         - '&7automatico da quantidade.'
         - ''
         - '&7Agora: &f{modo}'
+    # Cala os bots no chat (fala sozinha, respostas, falas de luta e o eco
+    # do "gg" do StarBotInstruir). Fica salvo ate clicar de novo.
+    Chat:
+      Slot: 46
+      Material: 'PAPER'
+      Nome: '&b&lCHAT DOS BOTS'
+      Lore:
+        - '&7Conversas, respostas, falas de luta'
+        - '&7e o eco do "gg" (StarBotInstruir).'
+        - ''
+        - '&7Agora: {estado}'
+        - ''
+        - '&eClique para {acao}.'
+    # Os parabens quando alguem ativa um vip (StarVips + StarBotInstruir).
+    Parabens:
+      Slot: 47
+      Material: 'GOLD_INGOT'
+      Nome: '&6&lPARABENS DE VIP'
+      Lore:
+        - '&7Os bots dando parabens quando'
+        - '&7alguem ativa um vip (StarVips).'
+        - ''
+        - '&7Agora: {estado}'
+        - '{aviso}'
+        - '&eClique para {acao}.'
+
+# A tela de um bot (clique na cabeca dele na lista).
+# Marcadores: {bot} {tempo} {restante} {ping} {skin} {ip} {local} {origem}
+Bot:
+  Titulo: '&8Bot: {bot}'
+  Linhas: 5
+
+  Enfeite:
+    Ativar: true
+    Material: 'GRAY_STAINED_GLASS_PANE'
+    Nome: ' '
+
+  Botoes:
+    Informacoes:
+      Slot: 4
+      Nome: '&f&l{bot}'
+      Lore:
+        - '&7Online ha: &f{tempo}'
+        - '&7Sai em: &f{restante}'
+        - '&7Ping: &f{ping}ms'
+        - '&7Skin: {skin}'
+        - '&7IP: &f{ip}'
+        - '&7Onde esta: &f{local}'
+        - '&7Veio de: &f{origem}'
+    Ir ate ele:
+      Slot: 19
+      Material: 'ENDER_PEARL'
+      Nome: '&a&lIR ATE ELE'
+      Lore:
+        - '&7Teleporta voce ate o bot.'
+    Trazer:
+      Slot: 20
+      Material: 'LEAD'
+      Nome: '&a&lTRAZER ATE VOCE'
+      Lore:
+        - '&7O bot vem ate voce e passa'
+        - '&7a passear por aqui.'
+    Falar:
+      Slot: 21
+      Material: 'PAPER'
+      Nome: '&a&lFAZER FALAR'
+      Lore:
+        - '&7Ele manda no chat uma fala'
+        - '&7sorteada do conversas.yml.'
+    Gesto:
+      Slot: 22
+      Material: 'FEATHER'
+      Nome: '&a&lGESTO'
+      Lore:
+        - '&7Esquerdo: &fagachadinhas (oi)'
+        - '&7Direito: &fpular'
+        - '&7Shift: &fbalancar o braco'
+    Inventario:
+      Slot: 23
+      Material: 'CHEST'
+      Nome: '&a&lVER INVENTARIO'
+      Lore:
+        - '&7Abre o inventario do bot'
+        - '&7(da para por e tirar itens).'
+    Ping:
+      Slot: 24
+      Material: 'COMPASS'
+      Nome: '&a&lPING: &f{ping}ms'
+      Lore:
+        - '&7Esquerdo: &f+10ms &8| &7Direito: &f-10ms'
+        - '&7Com shift: &f50ms &7por clique.'
+    Tempo:
+      Slot: 25
+      Material: 'CLOCK'
+      Nome: '&a&lTEMPO ONLINE'
+      Lore:
+        - '&7Sai em: &f{restante}'
+        - '&7Esquerdo: &f+30 min &8| &7Direito: &f-30 min'
+        - '&7Com shift: &f2 horas &7por clique.'
+    Tirar:
+      Slot: 39
+      Material: 'BARRIER'
+      Nome: '&c&lTIRAR DO SERVIDOR'
+      Lore:
+        - '&7Ele sai agora, como quem desloga.'
+        - '&7Pode voltar outro dia.'
+    Voltar:
+      Slot: 40
+      Material: 'ARROW'
+      Nome: '&cVoltar'
+      Lore: []
+    Aposentar:
+      Slot: 41
+      Material: 'TNT'
+      Nome: '&4&lAPOSENTAR O NICK'
+      Lore:
+        - '&7Ele sai e esse nick nunca'
+        - '&7mais volta como bot.'
+        - ''
+        - '&cShift + clique para confirmar.'
