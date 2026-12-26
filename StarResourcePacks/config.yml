@@ -6,7 +6,7 @@
 #  conteudo/exemplo/  ->  exemplo:cartola, exemplo:cadeira...
 #  Depois de mexer: /srp recarregar (le tudo e monta o pacote de novo).
 # ============================================================
-Versao do modelo: 13
+Versao do modelo: 16
 
 Debug: false
 
@@ -81,6 +81,13 @@ Protecao:
   # Modelos, texturas e sons viram codigos dentro do pacote. A lista com o nome de verdade de cada
   # um fica em pacote/nomes.txt (so para voce). Desligue se um mod do jogo precisar dos nomes.
   Esconder nomes dos arquivos: true
+  # Quem joga pelo Minecraft no navegador baixa o pacote protegido e nao consegue abrir. true = so
+  # para esses jogadores (os que baixaram e o jogo nao abriu) vai uma versao sem o bloqueio de
+  # extracao e com as imagens normais; os nomes continuam escondidos e todos os outros seguem com
+  # a protegida. Quem recebe essa versao consegue copiar as texturas. Precisa de um link https: a
+  # hospedagem da StarPlugins (Premium) ou o seu dominio em "Endereco publico" (nesse caso, desligue
+  # tambem o "Baixar so pelo jogo").
+  Versao aberta para navegador: false
   # Hospedagem INTERNA: o link so responde ao Minecraft, nao ao navegador.
   Baixar so pelo jogo: true
 
@@ -98,6 +105,9 @@ Envio:
   # A staff (starresourcepacks.admin) nunca e expulsa.
   Ao recusar: AVISAR
   Ao falhar: AVISAR
+  # O download caiu no meio: manda o pacote de novo sozinho, ate este tanto de vezes (0 a 5),
+  # esperando 5 s, 10 s... So depois da ultima vale o "Ao falhar". 0 = nao tenta de novo.
+  Tentar de novo ao falhar: 2
   # Enquanto o pacote carrega o jogador nao leva dano (o jogo trava a tela).
   Protecao durante o carregamento: true
   Tempo limite: 90
@@ -212,6 +222,11 @@ Menu ESC:
 # mais nova entre o jogo e o painel. Acao "console:" de botao so nasce no jogo.
 Painel do site:
   Sincronizar: true
+  # true = a aba Imagens do painel tambem mostra o prefixo dos grupos, o placar e a
+  # lista de jogadores dos outros plugins deste servidor, para o dono por imagens
+  # neles. So esses textos: nenhum outro arquivo, nenhum comando. Antes de cada troca
+  # o arquivo e copiado em copias/textos. false = o painel nao ve nem mexe em nada disso.
+  Editar textos de outros plugins: true
 
 Provador:
   # Quanto tempo o manequim fica na frente do jogador (segundos).
