@@ -1,0 +1,755 @@
+#  ╔══════════════════════════════════════════════════════════════════════╗
+#  ║                    StarBotInstruir - configuracao                    ║
+#  ║   Da vida aos jogadores falsos do servidor: clan, sequencia de       ║
+#  ║   dias, vinculo no Discord, vip com kit equipado, inventario de      ║
+#  ║   gente de verdade e acoes com chance.                               ║
+#  ║                                                                      ║
+#  ║   O plugin NAO cria os bots: ele reconhece os que ja existem (pelo   ║
+#  ║   Asteroid ou pela lista manual) e cuida deles.                      ║
+#  ╚══════════════════════════════════════════════════════════════════════╝
+
+Versao do modelo: 1
+
+# Manda no console o que o plugin esta fazendo com cada bot. So ligue para
+# investigar algum problema.
+Depuracao: false
+
+# ATENCAO: SO QUEM TEM O UUID NESTA LISTA CONSEGUE USAR O /STARBOTINSTRUIR (/SBI).
+# O UUID abaixo e o do autor, de exemplo: TROQUE PELO SEU (com ou sem tracos).
+# Para por mais gente da staff, uma linha por UUID.
+# Para os outros jogadores o comando nem aparece: some do tab e, digitado,
+# responde como comando desconhecido -- mesmo para OP. O console sempre pode.
+# Depois de trocar, rode no console: starbotinstruir recarregar
+Autorizados:
+  - 'ae7086c9-befe-460e-8932-882d4024ef76'
+
+#
+# ═════════════════════════════  BANCO DE DADOS  ═════════════════════════════
+#
+# Guarda o "perfil" de cada bot: em que clan ele esta, se e vinculado, qual
+# vip ganhou, qual sequencia recebeu. E o que faz o bot voltar amanha do mesmo
+# jeito que saiu hoje.
+Banco de dados:
+  # SQLITE (arquivo, nao precisa de nada) ou MYSQL (varios servidores no mesmo
+  # banco -- assim o bot tem o mesmo perfil em toda a rede).
+  Tipo: SQLITE
+
+  Endereco: localhost
+  Porta: 3306
+  Banco: minecraft
+  Usuario: root
+  Senha: ''
+
+  # Mude se voce roda mais de uma rede no mesmo banco.
+  Prefixo das tabelas: 'starbotinstruir_'
+
+#
+# ═══════════════════════════════  DETECCAO  ════════════════════════════════
+#
+Deteccao:
+  # Segundos entre o bot entrar e o plugin comecar a mexer nele. Da tempo de
+  # os outros plugins (vips, sequencia, kits) carregarem os dados do bot.
+  Atraso apos entrar: 8
+
+  # Reconhecer os bots pelo registro do spoofer. E o jeito certo: nenhum
+  # jogador de verdade e confundido com bot.
+  Asteroid: true
+  StarBotSpoofer: true
+
+  # Tratar como bot quem esta online SEM endereco de rede. Jogador de verdade
+  # sempre tem; bot injetado no servidor costuma nao ter. Fica desligado por
+  # padrao porque, em servidor com proxy, alguns forks tambem devolvem nulo.
+  Sem endereco: false
+
+  # Nicks marcados a mao (/starbotinstruir marcar <nick>). Serve para quem usa
+  # outro spoofer ou quer tratar uma conta especifica como bot.
+  Lista manual: []
+
+# Quando a proxy cai, os jogadores de verdade caem juntos mas os bots do
+# Asteroid continuariam online sozinhos. O plugin percebe a queda (pelo
+# StarBotSpoofer, ou por todos os jogadores de verdade saindo de uma vez), roda
+# os comandos "Ao cair" no console para os bots sairem e, quando a proxy volta
+# (entra um jogador de verdade), os "Ao voltar" para eles entrarem de novo.
+Queda da proxy:
+  Ativar: true
+  # Quantos jogadores de verdade saindo em 5 s, sem sobrar nenhum, contam como queda.
+  Jogadores que caem juntos: 3
+  Ao cair:
+    - 'asteroid toggle'
+  Ao voltar:
+    - 'asteroid toggle'
+
+#
+# ═══════════════════════════════  PERFIS  ══════════════════════════════════
+#
+# Cada bot ganha um perfil quando e conhecido, e o perfil decide o inventario
+# dele (inventarios.yml). Os pesos definem a proporcao.
+Perfis:
+  Pesos:
+    Minerador: 30
+    Construtor: 25
+    PvP: 20
+    Explorador: 15
+    Fazendeiro: 10
+
+#
+# ════════════════════════════════  CLANS  ══════════════════════════════════
+#
+# Precisa do StarClans. Os clans dos bots ficam no clans.yml; o plugin cria
+# cada um no StarClans na primeira vez que precisa dele e vai enchendo com
+# os bots que chegam.
+Clans:
+  Ativar: true
+
+  # Tag dos clans dos bots em negrito? false = sem negrito, mesmo que o
+  # clans.yml traga &l nas cores -- e os clans de bots que JA existem no
+  # StarClans perdem o negrito sozinhos quando o plugin liga ou recarrega
+  # (so os liderados por bot; clan de gente nao e tocado). true = respeita
+  # o &l do clans.yml e nao mexe nos que ja existem.
+  Tag em negrito: false
+
+  # Chance (0-100) de um bot recem-conhecido entrar num clan.
+  Chance de entrar: 65
+
+  # Chance (0-100), por visita, de um bot que esta SEM clan entrar num
+  # clan com vaga -- quem ficou de fora porque estava tudo lotado, ou quem
+  # nao quis na hora, acaba entrando com o tempo. 0 desliga.
+  Chance de entrar por visita: 10
+
+  # Quantos bots cada clan aceita (contando os offline), um numero fixo por
+  # clan tirado dessa faixa. O spoofer nao poe todos online juntos: com uns
+  # 20% dos bots online por vez, um clan de 20 membros mostra uns 4 no tab.
+  # Clan pequeno = 1 bot de cada clan no tab. O plugin aumenta o limite de
+  # membros do clan no StarClans quando precisa.
+  Membros por clan: [ 12, 25 ]
+
+  # Quantos clans do clans.yml existem ao mesmo tempo. Com o limite cheio,
+  # bot novo so entra nos que ja existem; com todos lotados, fica sem clan
+  # (como muito jogador de verdade). 0 = sem limite.
+  # O /sbi clan reagrupar junta os bots que ja estao espalhados: fica com os
+  # maiores clans de bots ate este numero e muda os membros dos outros.
+  Maximo de clans: 6
+
+  # Abates e mortes sorteados para o clan e para cada bot, para o KDR nao
+  # nascer zerado. [minimo, maximo]. Deixe [0, 0] para nao mexer.
+  Abates: [ 0, 140 ]
+  Mortes: [ 0, 110 ]
+
+  # Chance (0-100), por visita, de um bot sair do clan onde esta. Bem baixa:
+  # e so para a lista nao ficar congelada para sempre.
+  Chance de sair por visita: 1
+
+  # Cargo do bot dentro do clan, sorteado UMA vez quando ele entra (depois
+  # nao muda mais; so se sair e entrar de novo). O sorteio e entre os cargos
+  # da hierarquia daquele clan no StarClans, menos o de lider -- quem criou o
+  # clan ja e o lider. Os pesos vao por posicao, de baixo para cima: o 1o e o
+  # cargo mais baixo (o padrao, onde todo mundo entra), o 2o o seguinte...
+  # Posicao sem peso aqui fica fora do sorteio. Bots que ja estao num clan
+  # ganham o cargo na proxima entrada.
+  Cargos:
+    Ativar: true
+    Pesos por posicao: [ 60, 25, 10, 5 ]
+
+  # Companhia: bot de clan nao fica sozinho no tab. Quem esta online puxa os
+  # colegas, e quem chega de novo prefere o clan que ja tem gente jogando.
+  Companhia:
+    Ativar: true
+    # Ao escolher o clan de um bot novo, quanto pesa um clan que ja tem bot
+    # online agora (1 = tanto faz; 5 = cinco vezes mais provavel).
+    Peso de clan com bots online: 5
+    # Chance (0-100), por visita, de um bot SEM clan entrar num clan que tem
+    # bots online neste momento (foi recrutado por quem esta jogando).
+    Chance de ser recrutado por visita: 12
+    # So com o StarBotSpoofer: quando um bot de clan entra e nenhum colega
+    # esta online, chama [minimo, maximo] colegas conhecidos para entrar.
+    # Eles contam na meta do StarBotSpoofer (os mais antigos saem para abrir
+    # espaco). [0, 0] desliga.
+    Chamar colegas: [ 1, 2 ]
+    # Chance (0-100) de chamar, cada vez que entra sem colega online.
+    Chance de chamar: 70
+    # Cada colega chamado chega entre tantos segundos depois do anterior.
+    Espalhar chamada em: [ 8, 60 ]
+
+#
+# ══════════════════════════════  SEQUENCIA  ════════════════════════════════
+#
+# Precisa do StarSequencia. Quando o bot e conhecido, recebe uma sequencia de
+# dias ja andando; dali em diante o StarSequencia conta sozinho, porque o bot
+# entra todo dia como qualquer jogador.
+Sequencia:
+  # false = os bots ficam SEM sequencia: a de todos os bots conhecidos e
+  # zerada (dia atual, recorde e historico, online e offline), e a que o
+  # StarSequencia contaria sozinho com as entradas deles tambem.
+  Ativar: true
+
+  # 'peso:minimo-maximo'. O peso e a proporcao; a faixa e em dias.
+  Faixas:
+    - '40:1-5'
+    - '30:6-20'
+    - '20:21-60'
+    - '10:61-200'
+
+  # De vez em quando um bot "esquece de entrar" e perde a sequencia -- e o
+  # que acontece com gente de verdade. Chance (0-100) por visita.
+  Quebrar:
+    Ativar: true
+    Chance por visita: 3
+    # Depois de quebrar, a sequencia recomeca com este valor.
+    Recomecar em: 1
+
+#
+# ═══════════════════════════════  DISCORD  ═════════════════════════════════
+#
+# Precisa do StarDiscord. Uma parte dos bots aparece como "vinculado" (o
+# selo do tab e do chat). O vinculo e so o registro no banco do StarDiscord:
+# nao existe conta de verdade do outro lado.
+Discord:
+  Ativar: true
+
+  # Chance (0-100) de um bot recem-conhecido ser vinculado.
+  Chance de vinculado: 55
+
+  # Modelos do nome de usuario do Discord. {nick} e o nick do bot,
+  # {minusculo} e o nick em minusculas e {numero} um numero de 1 a 3 digitos.
+  Nomes:
+    - '{minusculo}'
+    - '{minusculo}_'
+    - '{minusculo}{numero}'
+    - '{minusculo}.{numero}'
+    - '_{minusculo}'
+    - '{minusculo}mc'
+    - '{minusculo}yt'
+
+#
+# ═════════════════════════════════  VIPS  ══════════════════════════════════
+#
+# Precisa do StarVips (e do StarKits para o kit). O vip e dado pelo mesmo
+# comando que a staff usa, entao o bot aparece nos menus, no top e nos
+# anuncios do StarVips como qualquer comprador.
+Vips:
+  Ativar: true
+
+  # Chance (0-100) de um bot recem-conhecido ganhar um vip.
+  Chance de ganhar: 8
+
+  # Chance (0-100), por visita, de um bot SEM vip ganhar um. Mantem o fluxo de
+  # "ativou vip" vivo ao longo do tempo, e nao so no primeiro dia.
+  Chance por visita: 0.5
+
+  # Comando rodado no console. {bot} = nick, {vip} = id do vip, {duracao} =
+  # duracao do vip escolhido.
+  Comando: 'setarvip {bot} {vip} {duracao}'
+
+  # Os vips possiveis, com o peso (proporcao) e a duracao de cada um. O id
+  # precisa ser o nome do arquivo do vip no StarVips.
+  Opcoes:
+    astro:
+      Peso: 70
+      Duracao: '30d'
+    estelar:
+      Peso: 25
+      Duracao: '30d'
+    galactico:
+      Peso: 5
+      Duracao: 'permanente'
+
+  Kit:
+    # Depois de ganhar o vip, o bot recolhe o kit do vip no StarKits e o
+    # plugin equipa o que veio (armadura, ferramentas na hotbar).
+    Pegar kit do vip: true
+    # Segundos entre o vip ser dado e o kit ser recolhido.
+    Atraso: 20
+    # true = so recolhe se o StarVips deixou uma ativacao pendente do kit
+    # (o caminho normal). false = entrega o kit direto, mesmo sem ativacao.
+    Somente com ativacao pendente: true
+
+#
+# ═════════════════════════════  INVENTARIO  ════════════════════════════════
+#
+# O bot ganha um inventario que parece de jogador: ferramentas, blocos,
+# comida, tochas... conforme o perfil (inventarios.yml).
+Inventario:
+  Ativar: true
+  # No lobby (StarLobby no servidor) o bot fica com os itens que o lobby da a
+  # todo mundo: nada de inventario de sobrevivencia, kit de vip ou armadura
+  # trocada. true = gerar la tambem.
+  No lobby: false
+
+  # O material mais forte que o bot carrega: armadura, ferramenta e arma
+  # acima disto viram a mesma peca deste material (com os encantamentos), e
+  # diamante/netherite soltos saem do inventario. Vale para o inventario
+  # gerado, o kit do vip, as conquistas e o que ele minera.
+  # NETHERITE (sem teto), DIAMOND, IRON, CHAINMAIL, GOLD, STONE, LEATHER.
+  Material maximo: 'IRON'
+
+  # Gera o inventario quando o bot e conhecido.
+  Gerar ao conhecer: true
+
+  # Chance (0-100), por visita, de refazer o inventario (o bot "jogou" desde
+  # a ultima vez e agora tem outras coisas).
+  Chance de refazer por visita: 12
+
+  # Nivel de XP sorteado entre os dois numeros. [0, 0] nao mexe.
+  Nivel de xp: [ 0, 45 ]
+
+  Equipar:
+    # Veste a melhor armadura que o bot tiver e organiza o resto.
+    Ativar: true
+
+    # Materiais que vao para a segunda mao (1.9+). Serve para a asa
+    # cosmetica que e um papel renomeado, o escudo, o totem.
+    Segunda mao:
+      - PAPER
+      - SHIELD
+      - TOTEM_OF_UNDYING
+
+    # Ferramentas e armas ficam na hotbar (espada primeiro).
+    Ferramentas na hotbar: true
+
+    # Segura uma ferramenta da hotbar na mao (e nao a mao vazia).
+    Segurar ferramenta: true
+
+    # O que fazer com o que sobra do kit e nao e ferramenta, armadura,
+    # segunda mao nem esta em "Manter".
+    Descartar:
+      # SUMIR  = some do inventario.
+      # COMANDO = roda o comando abaixo como o bot (util quando o servidor tem
+      #           um comando de lixeira que apaga o inventario). Atencao: se o
+      #           comando abrir um MENU, o bot nao vai clicar em nada.
+      # NADA   = deixa como esta.
+      Modo: SUMIR
+      Comando: 'lixo'
+
+    # Categorias que ficam no inventario mesmo assim:
+    #   COMIDA, BLOCOS, TOCHAS, MINERIOS, POCOES, FLECHAS, MADEIRA, CABECAS
+    Manter:
+      - COMIDA
+      - BLOCOS
+      - TOCHAS
+      - MINERIOS
+      - FLECHAS
+      - MADEIRA
+
+#
+# ═════════════════════════════════  CHAT  ══════════════════════════════════
+#
+# O que os bots respondem em bloco no chat. Vale para qualquer bot que o
+# plugin reconheca (Asteroid, StarBotSpoofer, lista manual).
+Chat:
+  # Eco: quando um jogador de verdade manda "gg" (no chat ou por um comando
+  # de chat, tipo /g gg), uma parte dos bots manda tambem.
+  #
+  # DESLIGADO por padrao: um "gg" solto no chat (ainda mais no local, que so
+  # quem esta perto ve) virando onda de bots denuncia o bot. Os parabens de
+  # vip, logo abaixo, cobrem o momento em que um "gg" em bloco e natural.
+  Eco:
+    Ativar: false
+    # Porcentagem (0-100) dos bots online que repetem.
+    Porcentagem: 30
+    # O que dispara o eco: a mensagem precisa COMECAR com uma destas palavras.
+    Gatilhos:
+      - gg
+      - ggwp
+      - gg wp
+      - ggs
+    # Se a mensagem e SO o gatilho ("gg"), cada bot escreve de um jeito destes.
+    # Se tem mais coisa ("gg engravidei do fulano"), o bot copia exatamente.
+    Variacoes:
+      - gg
+      - GG
+      - ggg
+      - gg!
+      - ggwp
+      - gg boa
+      - GGG
+    # Os ecos saem espalhados entre estes segundos depois da mensagem. [min, max]
+    Espalhar em: [ 1, 9 ]
+    # Comandos de chat (sem a barra) que contam como gatilho: "/g gg". Por
+    # padrao so o global -- o chat local nao dispara nada.
+    Comandos de chat:
+      - g
+      - global
+    # Se o chat normal (sem comando) tambem dispara. Em servidor com chat
+    # local, o chat normal e o LOCAL: deixe false.
+    Chat normal dispara: false
+    # Por onde os bots respondem:
+    #   um comando de chat sem a barra (ex.: 'g') = sempre por ele (o global);
+    #   'mesmo' = pelo canal em que o gg foi mandado;
+    #   'chat'  = pelo chat normal (que em muito servidor e o LOCAL, so para
+    #             quem esta perto).
+    # Se o comando nao existir no servidor, cai no chat normal.
+    Canal: g
+    # Segundos de espera entre uma onda de eco e a proxima (uma so por "gg").
+    Intervalo minimo: 25
+
+  # Parabens: quando alguem ativa um vip (StarVips 1.0.36+), uma parte dos
+  # bots da os parabens no chat. Enquanto isso o Eco fica quieto: o "gg" de
+  # verdade que vem junto nao vira uma segunda onda.
+  Parabens:
+    Ativar: true
+    # Porcentagem (0-100) dos bots online que respondem. Baixa de proposito:
+    # com 30 bots online, 25% sao uns 7 -- mais que isso parece combinado.
+    Porcentagem: 25
+    # O que cada bot escreve. {jogador} = quem ganhou, {vip} = nome do vip.
+    # Numa mesma onda cada frase sai uma vez so (enquanto houver frase sobrando).
+    # Quanto mais variacoes, menos cara de bot.
+    Variacoes:
+      - 'gg'
+      - 'GG'
+      - 'ggg'
+      - 'gg!'
+      - 'ggwp'
+      - 'gg {jogador}'
+      - 'GG {jogador}'
+      - 'gg {jogador} rico'
+      - 'gg {jogador} ricao'
+      - 'gg o rico'
+      - 'gg pro rico'
+      - 'gg {jogador}, rico demais'
+      - 'gg cria'
+      - 'gg mano'
+      - 'gg boa'
+      - 'gg boa {jogador}'
+      - 'gg parabens'
+      - 'gg {jogador} parabens'
+      - 'parabens {jogador}'
+      - 'parabens {jogador}!'
+      - 'parabens {jogador} pelo vip'
+      - 'parabens pelo {vip} {jogador}'
+      - 'parabens pelo {vip}'
+      - 'parabens {jogador} kkk'
+      - 'parabens ai {jogador}'
+      - 'parabens mano'
+      - 'parabens man'
+      - 'parabens cria'
+      - 'parabens pra ele'
+      - 'parabenss'
+      - 'boa {jogador}'
+      - 'boa {jogador}!'
+      - 'boa demais {jogador}'
+      - 'boaa'
+      - 'boa rico'
+      - 'vip novo na area'
+      - 'vip novo kkkk'
+      - 'temos um rico novo'
+      - 'mais um {vip} no server'
+      - '{jogador} de {vip} agora'
+      - '{jogador} virou {vip} kkkk'
+      - '{jogador} ta rico'
+      - '{jogador} ta rico demais'
+      - '{jogador} comprou vip, ta rico'
+      - '{jogador} rico'
+      - 'rico'
+      - 'ricao'
+      - 'o rico'
+      - 'olha o rico'
+      - 'olha o rico ai'
+      - 'eita rico'
+      - 'eita {jogador} rico'
+      - 'q rico'
+      - 'ricooo'
+      - 'bora {jogador}'
+      - 'aproveita o vip {jogador}'
+      - 'aproveita ai {jogador}'
+      - 'gg, me da o kit {jogador} kkkk'
+      - 'me da um kit ai {jogador} kkk'
+      - 'divide o vip ai {jogador}'
+      - 'agora vai {jogador}'
+      - 'agora vai'
+      - 'esse ta rico'
+      - 'fazendo chover'
+      - 'chove dinheiro'
+      - 'um dia eu chego la'
+      - 'um dia eu compro tbm'
+      - 'queria eu kkk'
+      - 'queria ser rico assim'
+      - 'inveja n'
+      - 'top {jogador}'
+      - 'top demais'
+      - 'monstro'
+      - '{jogador} monstro'
+      - 'brabo'
+      - '{jogador} brabo'
+      - 'tmj {jogador}'
+      - 'gg tmj'
+      - 'vlw por apoiar o server {jogador}'
+      - 'obg por apoiar {jogador}'
+      - 'ajudando o server, gg'
+      - '{vip} e bom demais'
+      - '{vip} vale a pena'
+      - 'o {vip} e o melhor'
+      - '{vip} top'
+      - 'eu tenho {vip} tbm, vale mto'
+    # Os parabens saem espalhados entre estes segundos. [min, max]
+    Espalhar em: [ 2, 20 ]
+    # Por onde sair: um comando de chat sem a barra (ex.: 'g', o global) ou
+    # 'chat' para o chat normal (que em muito servidor e o LOCAL). Se o
+    # comando nao existir no servidor, cai no chat normal.
+    Canal: g
+    # Segundos em que o Eco fica desligado depois de uma ativacao.
+    Silenciar eco por: 60
+
+#
+# ═══════════════════════════════  AREA AFK  ════════════════════════════════
+#
+# Precisa do StarAfk com a Area AFK setada. Uma parte dos bots vai para a
+# area pelo comando do proprio StarAfk (como um jogador), sai da entrada
+# para um ponto livre da regiao, fica um tempo e vai embora. Alguns sentam.
+# Bot que chega a area por outro meio (um warp, por exemplo) tambem conta.
+AreaAfk:
+  Ativar: true
+
+  # Chance (0-100) de um bot ir para a area quando entra no servidor.
+  Chance ao entrar: 15
+
+  # De tempos em tempos (segundos), cada bot fora da area tem esta chance
+  # (0-100) de ir.
+  Rodada:
+    Intervalo: 300
+    Chance: 4
+
+  # No maximo esta porcentagem dos bots online fica na area ao mesmo tempo.
+  Maximo na area: 35
+
+  # Comando rodado COMO o bot, sem a barra. O "/afk" sozinho abre o menu do
+  # StarAfk; o "areaafk ir" teleporta para a entrada da area.
+  Comando para ir: 'areaafk ir'
+
+  # Sair da entrada e ir para um ponto livre sorteado dentro da regiao, para
+  # os bots nao ficarem empilhados no mesmo bloco.
+  Espalhar pela area: true
+
+  # Quanto tempo fica, em minutos [minimo, maximo]; depois sai com o comando
+  # abaixo (rodado como o bot, sem a barra). [0, 0] = fica ate deslogar.
+  Tempo na area: [ 20, 90 ]
+  Comando para sair: 'spawn'
+
+  # Sentar pela area (StarSentar). Os comandos alternam (sentar de novo
+  # levanta): o plugin manda uma vez so por estadia.
+  Sentar:
+    # Chance (0-100) de cada bot que chega sentar.
+    Chance: 40
+    # Um destes, sorteado, rodado como o bot (ex.: sentar, deitar).
+    Comandos:
+      - sentar
+    # Segundos depois de chegar ao ponto [minimo, maximo].
+    Espera: [ 3, 20 ]
+
+  # Com a extensao de invisibilidade do spoofer, os bots andam invisiveis.
+  # Na area eles ficam VISIVEIS e, ao sair, voltam a ficar invisiveis.
+  # O plugin le e define o estado pela API da extensao. Sem ela, alterna pelo
+  # comando abaixo (no console) e guarda no banco se foi ele que deixou o bot
+  # visivel -- o comando so alterna e nao diz como estava.
+  Visibilidade:
+    Ativar: true
+    # Porcentagem (0-100) dos bots NA AREA que ficam visiveis.
+    Visiveis: 100
+    # {bot} = nick. Vazio = nunca usar o comando.
+    Comando para alternar: 'asteroid extension packet_invisibility {bot}'
+    # Comandos (console) ao deixar o bot visivel e ao esconder de novo, para
+    # o nome na cabeca acompanhar (ex.: UnlimitedNameTags). {bot} = nick.
+    # So rodam se o comando existir no servidor.
+    Comandos ao aparecer:
+      - 'unt show {bot}'
+    Comandos ao sumir:
+      - 'unt hide {bot}'
+
+#
+# ═════════════════════════════════  FUGA  ══════════════════════════════════
+#
+# Um jogador matou um bot: os bots em volta fogem, como gente que ve alguem
+# cair do lado (sem isso, quem acha os bots parados na Area AFK mata um atras
+# do outro). Quem morreu e quem estava perto ficam um tempo sem voltar para a
+# Area AFK. Nao vale no lobby do StarLobby (PvP de lobby e combinado).
+#
+Fuga:
+  Ativar: true
+  # Bots ate esta distancia (blocos) de quem morreu.
+  Raio: 24
+  # Chance (0-100) de cada um fugir.
+  Chance: 70
+  # Segundos ate fugir [minimo, maximo] -- ninguem reage no mesmo instante.
+  Espera: [ 1, 6 ]
+  # Comando rodado como o bot para fugir, sem a barra.
+  Comando: 'spawn'
+  # Minutos sem voltar para a Area AFK [minimo, maximo].
+  Longe da Area AFK por: [ 20, 60 ]
+
+#
+# ══════════════════════════════════  PVP  ══════════════════════════════════
+#
+# Com o StarCombate (1.0.13+): o bot entra com o PVP desativado (o mesmo do
+# /pvp). Golpe de jogador nele e cancelado pelo StarCombate, entao o bot nao
+# reage, nao revida e o PVP dele nao liga. Nos mundos e regioes de PVP
+# forcado do StarCombate o PVP vale igual (e ele reage como jogador).
+#
+PVP:
+  Desativar ao entrar: true
+
+#
+# ════════════════════════════════  DORMIR  ═════════════════════════════════
+#
+# Precisa do StarDormir. Quando um jogador de verdade vai dormir (cama ou
+# /dormir), uma parte dos bots daquele mundo que PODE usar o /dormir manda
+# o comando tambem, cada um num instante. Uma onda so por noite e por mundo.
+Dormir:
+  Ativar: true
+  # Porcentagem (0-100) dos bots que podem dormir que vao dormir.
+  Porcentagem: 50
+  # So bots com esta permissao (os vips, ou quem a tiver). Vazio = todos.
+  Permissao: 'stardormir.dormir'
+  # Comando rodado como o bot, sem a barra.
+  Comando: 'dormir'
+  # Segundos depois do jogador ir dormir [minimo, maximo].
+  Espalhar em: [ 3, 40 ]
+
+#
+# ════════════════════════════════  ROTINA  ═════════════════════════════════
+#
+# O que o bot faz no servidor, como um jogador daquele modo de jogo:
+#   ONEBLOCK      = (precisa do StarOneBlock) passeia pelo spawn, cria a ilha
+#                   dele (/ilha criar), vai para ela e quebra o bloco, fase a
+#                   fase. Depois de um tempo volta ao spawn, vai a Area AFK ou
+#                   continua.
+#   SOBREVIVENCIA = passeia pelo spawn, da /rtp, explora um tempo e depois
+#                   volta ao spawn, vai a Area AFK, da outro /rtp ou continua.
+#   AUTO          = ONEBLOCK com o StarOneBlock; SOBREVIVENCIA quando o
+#                   comando de rtp existe (e o servidor nao e lobby do
+#                   StarLobby); senao nenhum.
+#   NENHUM        = desligado: o bot fica onde o spoofer o poe.
+Rotina:
+  Modo: AUTO
+  # Minutos no spawn ao entrar (e ao voltar), antes de ir para a ilha ou dar
+  # /rtp. [minimo, maximo]
+  Tempo no spawn: [ 0, 2 ]
+  # Comando para voltar ao spawn, rodado como o bot, sem a barra.
+  Comando do spawn: 'spawn'
+  OneBlock:
+    Comando para criar: 'ilha criar'
+    Comando para ir: 'ilha ir'
+    # Minutos na ilha antes de decidir o que fazer (0 = fica ate sair do
+    # servidor). [minimo, maximo]
+    Tempo na ilha: [ 20, 90 ]
+    # Ritmo de quebra do bloco: milissegundos entre uma quebra e outra,
+    # quantas quebras seguidas e a pausa (segundos) entre uma leva e outra.
+    Intervalo entre quebras: [ 700, 2200 ]
+    Quebras seguidas: [ 15, 80 ]
+    Pausa: [ 5, 40 ]
+    # Ao dar o tempo na ilha (pesos).
+    Depois:
+      Voltar ao spawn: 30
+      Area AFK: 20
+      Continuar: 50
+  Sobrevivencia:
+    # 'rtp' com o BetterRTP = 'betterrtp:rtp player <bot>' pelo console (rodado como o
+    # bot, o atraso, o tempo entre usos e o custo do BetterRTP seguram ele
+    # no spawn). Outro plugin de rtp: o comando, rodado como o bot. Para
+    # rodar qualquer comando pelo console: 'console: comando {bot}'.
+    Comando de rtp: 'rtp'
+    # Quantos bots podem estar fora do spawn ao mesmo tempo (% dos bots
+    # online) e segundos entre um /rtp de bot e outro -- cada /rtp pode
+    # gerar terreno novo, que pesa no servidor.
+    Maximo explorando: 90
+    Intervalo entre rtps: 5
+    # Ate quantos blocos do ponto onde o bot entrou ainda conta como spawn.
+    Raio do spawn: 150
+    # Minutos explorando antes de decidir o que fazer. [minimo, maximo]
+    Tempo explorando: [ 10, 40 ]
+    # Ao dar o tempo explorando (pesos).
+    Depois:
+      Area AFK: 10
+      Voltar ao spawn: 5
+      Outro rtp: 25
+      Continuar: 60
+    # Minerar: depois do /rtp o bot cava uma escada para baixo e abre tuneis,
+    # como quem foi minerar -- fica no subsolo, longe da vista. Cada bloco
+    # passa pelo evento de quebra (terreno protegido: ele vira para outro
+    # lado), o que cai vai para o inventario dele, e ele desvia de lava,
+    # agua, cavernas, baus e geradores.
+    Minerar:
+      # Chance (0-100) de ir minerar em vez de andar pela superficie.
+      Chance: 80
+      # Minutos minerando antes do "Depois" acima. [minimo, maximo]
+      Tempo minerando: [ 15, 60 ]
+      # Ate onde ele desce, em blocos acima do fundo do mundo (1.18+ o fundo
+      # e o Y -64: [10, 45] = Y -54 a -19; antes da 1.18, Y 10 a 45).
+      Altura acima do fundo: [ 10, 45 ]
+      # Milissegundos por bloco (pedra com picareta; minerio e deepslate
+      # demoram mais, terra e areia menos).
+      Tempo por bloco: [ 350, 900 ]
+      # Blocos em linha reta antes de virar para um lado.
+      Tunel reto: [ 12, 40 ]
+      # Poe tocha pelo caminho (das que ele tiver).
+      Por tochas: true
+      # Cava agachado (shift): o nome nao aparece atraves dos blocos.
+      Agachado: true
+      # Jogador de verdade chegando a menos de tantos blocos: ele para de
+      # cavar e da outro /rtp na hora, antes de ser achado. 0 desliga.
+      Fugir de jogadores a: 40
+  # Tumulos do StarMorte (4.7.15+): o bot que morreu volta ao tumulo dele e
+  # pega tudo, como um jogador -- renasce, espera, vai ate o bau e coleta.
+  # Vale tambem para quem entra com um tumulo pendente.
+  Tumulos:
+    Ativar: true
+    # Segundos depois de renascer (ou entrar) ate ir ao tumulo. [minimo, maximo]
+    Espera: [ 15, 60 ]
+
+#
+# ══════════════════════════════  CONQUISTAS  ═══════════════════════════════
+#
+# Conquistas do Minecraft (1.12+) que o bot faz com o tempo, como um jogador:
+# saem no chat quando a regra announceAdvancements esta ligada.
+# Cada linha: 'chave: condicoes', condicoes separadas por '|':
+#   item A,B        quando ele tiver um desses itens (o que caiu do bloco)
+#   minutos a-b     depois de a..b minutos de jogo dele (sorteado por bot)
+#   dar ITEM [qtd]  ao fazer pelos minutos, ganha o item (o inventario combina)
+# Uma condicao basta. Conquista que ele ja tem e pulada; chave que a versao
+# do servidor nao tem tambem.
+Conquistas:
+  Ativar: true
+  # So nos servidores com rotina (OneBlock ou Sobrevivencia).
+  Somente com rotina: true
+  # No maximo quantas por minuto no servidor inteiro (nada de enxurrada).
+  Maximo por minuto: 3
+  Lista:
+    - 'story/mine_stone: item COBBLESTONE,COBBLED_DEEPSLATE | minutos 2-8 | dar COBBLESTONE 12'
+    - 'story/upgrade_tools: item STONE_PICKAXE | minutos 6-18 | dar STONE_PICKAXE'
+    - 'husbandry/plant_seed: item WHEAT_SEEDS,WHEAT | minutos 5-25'
+    - 'adventure/kill_a_mob: minutos 8-30'
+    - 'story/smelt_iron: item IRON_INGOT | minutos 15-45 | dar IRON_INGOT 5'
+    - 'adventure/sleep_in_bed: minutos 20-80'
+    - 'story/iron_tools: item IRON_PICKAXE | minutos 25-70 | dar IRON_PICKAXE'
+    - 'story/obtain_armor: item IRON_HELMET,IRON_CHESTPLATE,IRON_LEGGINGS,IRON_BOOTS | minutos 30-90'
+    - 'husbandry/breed_an_animal: minutos 30-120'
+    - 'story/lava_bucket: item LAVA_BUCKET | minutos 40-140'
+    - 'adventure/trade: minutos 60-200'
+    - 'story/mine_diamond: item DIAMOND | minutos 60-200 | dar DIAMOND 2'
+    - 'story/form_obsidian: item OBSIDIAN | minutos 90-260'
+    - 'story/enter_the_nether: minutos 120-400'
+    - 'story/enchant_item: minutos 150-450'
+    - 'story/shiny_gear: item DIAMOND_HELMET,DIAMOND_CHESTPLATE,DIAMOND_LEGGINGS,DIAMOND_BOOTS | minutos 240-700'
+
+#
+# ═════════════════════════════════  ACOES  ═════════════════════════════════
+#
+# Comandos com chance. Formato: 'chance:quem:comando'
+#   chance  de 0 a 100 (aceita decimal: 0.5)
+#   quem    console  -> roda no console
+#           bot      -> roda como o bot (ele precisa ter permissao)
+# Marcadores: {bot} = nick, {uuid}, {clan} = tag do clan (ou vazio),
+#             {aleatorio:x-y} = numero entre x e y.
+Acoes:
+  # Uma vez so, quando o bot e conhecido. Exemplos:
+  #   - '100:console:lp user {bot} parent add membro'
+  #   - '30:console:money give {bot} {aleatorio:500-5000}'
+  #   - '10:console:tags dar {bot} veterano'
+  Ao conhecer: []
+
+  # A cada entrada do bot (depois do atraso da deteccao).
+  Ao entrar: []
+
+  # De tempos em tempos, com um bot online sorteado.
+  Periodicas:
+    # Segundos entre uma rodada e outra. 0 desliga.
+    Intervalo: 300
+    Comandos: []
