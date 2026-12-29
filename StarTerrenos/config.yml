@@ -200,8 +200,8 @@ Ferramenta:
   #
   # E um item normal do jogo: qualquer pa dourada do bau do jogador serve, nao
   # precisa ser a que o plugin entregou. Clique com a direita num canto, depois
-  # no outro, e o terreno nasce. Clicar num canto de um terreno seu muda o
-  # tamanho dele; clique esquerdo cancela a marcacao.
+  # no outro, e o terreno nasce. Clicar na ponta ou dentro de um terreno seu e
+  # depois fora faz ele crescer para aquele lado; clique esquerdo cancela.
   #
   # Exemplos: GOLDEN_SHOVEL, WOODEN_SHOVEL, GOLDEN_HOE, BLAZE_ROD
   Criar: 'GOLDEN_SHOVEL'
@@ -234,9 +234,52 @@ Ferramenta:
   # starterrenos.admin nunca espera.
   Espera do comando: 0
 
-  # Com um canto marcado e a ferramenta na mao, a actionbar mostra o tamanho
-  # da selecao ate onde o jogador esta pisando e quantos blocos ela gasta.
+  # Com um canto marcado e a ferramenta na mao, a actionbar mostra como o
+  # terreno vai ficar se o jogador clicar agora: tamanho, blocos que gasta e o
+  # que esta impedindo (vizinho no caminho, pequeno demais, faltam blocos).
   Custo na actionbar: true
+
+  # O mesmo, desenhado no chao em particulas: verde quando o clique da certo,
+  # vermelho quando nao.
+  Contorno da selecao: true
+
+  # O que fazer com a selecao (ou o redimensionamento) de quem tira a ferramenta
+  # da mao no meio:
+  #   PERGUNTAR -> abre um menu: quer mesmo cancelar? sim ou nao
+  #   CANCELAR  -> cancela sem perguntar
+  #   MANTER    -> nao faz nada; o ponto continua marcado
+  Ao tirar da mao: 'PERGUNTAR'
+
+#
+# ════════════════════════════  PROTEGER O BAU  ══════════════════════════════
+#
+# Quem coloca um bau fora de qualquer terreno recebe um menu perguntando se quer
+# proteger aquele lugar: um terreno temporario, que nao gasta blocos e acaba
+# sozinho, ou um terreno fixo, pago com blocos de terreno.
+Protecao de bau:
+  Ativar: true
+
+  # PRIMEIRO -> pergunta uma vez so por jogador, no primeiro bau dele
+  # SEMPRE   -> pergunta em todo bau colocado fora de terreno
+  Quando: 'PRIMEIRO'
+
+  # Os blocos que fazem a pergunta. Aceita * (ex.: '*SHULKER_BOX').
+  # Outros exemplos: FURNACE, HOPPER, ENCHANTING_TABLE, SPAWNER
+  Blocos: [ CHEST, TRAPPED_CHEST, BARREL ]
+
+  # O lado do terreno, com o bau no meio (5 = 5x5). O "Lado minimo" e a "Area
+  # minima" dos terrenos nao valem aqui.
+  Lado: 5
+
+  # Quantos dias o terreno temporario dura. 0 tira a opcao do menu.
+  Dias: 7
+
+  # Quantos temporarios cada jogador pode ter ao mesmo tempo. Eles nao gastam
+  # blocos nem contam no limite de terrenos, entao cuidado com numero alto.
+  Temporarios por jogador: 1
+
+  # No modo SEMPRE, espera isto antes de perguntar de novo a mesma pessoa.
+  Segundos entre perguntas: 60
 
 #
 # ═════════════════════════════  VISUALIZACAO  ═══════════════════════════════
@@ -320,6 +363,8 @@ Visualizacao:
       Subterreno: '255,255,255'
       Outros: '255,85,85'
       Administrativo: '255,170,0'
+      Selecao: '85,255,85'
+      Selecao invalida: '255,60,60'
 
 #
 # ══════════════════════════════════  AVISOS  ════════════════════════════════

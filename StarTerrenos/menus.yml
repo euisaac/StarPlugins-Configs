@@ -91,6 +91,17 @@ Menu do terreno:
         - ''
         - '&aCLIQUE &fpara escolher'
 
+    # So aparece em terreno temporario (veja "Protecao de bau" no config.yml).
+    Fixar:
+      Slot: 28
+      Material: 'CLOCK'
+      Nome: '&e&lTORNAR FIXO'
+      Lore:
+        - '&7 ⤷ Estado: {estado}'
+        - '&7 ⤷ Custa: &f{area} &7blocos de terreno'
+        - ''
+        - '&aCLIQUE &fpara ficar com ele'
+
     Bandeiras:
       Slot: 13
       Material: 'REDSTONE_TORCH'
@@ -281,11 +292,10 @@ Menu de membros:
       Material: 'LIME_DYE'
       Nome: '&a&lADICIONAR MEMBRO'
       Lore:
-        - '&7Escreva o nome no chat.'
-        - '&7Para um grupo de permissao,'
-        - '&7escreva &f#grupo&7.'
+        - '&7Escolha entre quem esta online'
+        - '&7ou digite o nick no chat.'
         - ''
-        - '&aCLIQUE &fpara adicionar'
+        - '&aCLIQUE &fpara escolher'
 
     Publico:
       Slot: 50
@@ -781,3 +791,149 @@ Menu de visualizacao:
       Slot: 31
       Material: 'BARRIER'
       Nome: '&cVoltar'
+
+#
+# ═══════════════════════════  ADICIONAR MEMBRO  ═════════════════════════════
+#
+# Quem esta online, do cargo mais alto para o mais baixo (o peso do grupo no
+# LuckPerms). Staff invisivel nao aparece.
+Menu de adicionar membro:
+  Titulo: '&8Adicionar membro'
+  Linhas: 6
+  Slots: [ 10,11,12,13,14,15,16,19,20,21,22,23,24,25,28,29,30,31,32,33,34 ]
+
+  Enfeite:
+    Ativar: true
+    Material: 'GRAY_STAINED_GLASS_PANE'
+    Nome: ' '
+
+  Jogador:
+    Nome: '&a{jogador}'
+    Lore:
+      - '&7 ⤷ Cargo: &f{cargo}'
+      - ''
+      - '&aCLIQUE &fpara deixar construir'
+      - '&eBOTAO DIREITO &fso para deixar entrar'
+
+  # Quem acabou de ser adicionado, ate a tela fechar.
+  Adicionado:
+    Nome: '&7{jogador}'
+    Lore:
+      - '&7 ⤷ Cargo: &f{cargo}'
+      - '&7 ⤷ Nivel: {nivel}'
+      - ''
+      - '&aJa adicionado!'
+
+  Ninguem:
+    Slot: 22
+    Material: 'PAPER'
+    Nome: '&cNinguem para adicionar'
+    Lore:
+      - '&7Digite o nick de quem'
+      - '&7esta fora do servidor.'
+
+  Botoes:
+    Digitar:
+      Slot: 48
+      Material: 'OAK_SIGN'
+      Nome: '&a&lDIGITAR O NICK'
+      Lore:
+        - '&7Escreva o nome no chat; vale'
+        - '&7para quem esta offline.'
+        - '&7Para um grupo de permissao,'
+        - '&7escreva &f#grupo&7.'
+        - ''
+        - '&aCLIQUE &fpara digitar'
+
+    Voltar:
+      Slot: 49
+      Material: 'RED_DYE'
+      Nome: '&cVoltar'
+      Lore: []
+
+    Anterior:
+      Slot: 45
+      Material: 'ARROW'
+      Nome: '&aPagina anterior'
+      Lore: []
+
+    Proxima:
+      Slot: 53
+      Material: 'ARROW'
+      Nome: '&aProxima pagina &7({pagina}/{paginas})'
+      Lore: []
+
+#
+# ═══════════════════════════  CANCELAR SELECAO  ═════════════════════════════
+#
+# Aparece quando alguem tira a ferramenta da mao no meio da marcacao (veja
+# "Ao tirar da mao" no config.yml).
+Menu de cancelar selecao:
+  Titulo: '&8Cancelar {acao}?'
+  Linhas: 3
+
+  Enfeite:
+    Ativar: true
+    Material: 'GRAY_STAINED_GLASS_PANE'
+    Nome: ' '
+
+  Botoes:
+    Confirmar:
+      Slot: 11
+      Material: 'LIME_WOOL'
+      Nome: '&a&lSIM'
+      Lore:
+        - '&7Cancela {acao}.'
+
+    Cancelar:
+      Slot: 15
+      Material: 'RED_WOOL'
+      Nome: '&c&lNAO'
+      Lore:
+        - '&7Continua de onde parou, com'
+        - '&7a ferramenta na mao.'
+
+#
+# ═════════════════════════════  PROTEGER O BAU  ═════════════════════════════
+#
+# Aparece ao colocar um bau fora de terreno (veja "Protecao de bau" no config.yml).
+Menu de proteger bau:
+  Titulo: '&8Proteger este bau?'
+  Linhas: 3
+
+  Enfeite:
+    Ativar: true
+    Material: 'GRAY_STAINED_GLASS_PANE'
+    Nome: ' '
+
+  Botoes:
+    Temporario:
+      Slot: 11
+      Material: 'CLOCK'
+      Nome: '&e&lPROTEGER POR {dias} DIAS'
+      Lore:
+        - '&7Um terreno de &f{tamanho} &7em volta'
+        - '&7do bau, de graca.'
+        - '&7Depois de &f{dias} dias &7ele acaba.'
+        - ''
+        - '&aCLIQUE &fpara proteger'
+
+    Fixo:
+      Slot: 13
+      Material: 'GOLDEN_SHOVEL'
+      Nome: '&a&lPROTEGER PARA SEMPRE'
+      Lore:
+        - '&7Um terreno de &f{tamanho} &7que e seu.'
+        - ''
+        - '&7 ⤷ Custa: &f{custo} &7blocos de terreno'
+        - '&7 ⤷ Voce tem: &a{restante}'
+        - ''
+        - '&aCLIQUE &fpara proteger'
+
+    Nao:
+      Slot: 15
+      Material: 'RED_DYE'
+      Nome: '&c&lNAO, OBRIGADO'
+      Lore:
+        - '&7Para proteger depois, use'
+        - '&f/terreno ferramenta&7.'
