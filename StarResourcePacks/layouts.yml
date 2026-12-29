@@ -1,0 +1,160 @@
+# ============================================================
+#  LAYOUTS DA TELA: moedas, progresso, bussola, placar e avisos
+#  em qualquer canto, com 27 visuais prontos que voce mistura do seu jeito.
+#  Precisa de servidor 1.20.2+ (o jogador, de 1.19 ate 26.3) e do pacote de texturas carregado.
+#
+#  Mais facil de montar pelo painel do site (aba Layouts), arrastando e vendo como fica,
+#  ou no jogo com /srp hud. O jogador muda o lado e desliga cada bloco em /pacote hud.
+#
+#  Cada bloco:
+#    Modelo: LATERAL, CARTOES, PILULAS, FAIXA, PLACAR, NEON, LIMPO, FITA, VIDRO, HOLOGRAMA,
+#            CHANFRO, CAIXA, BLOCO, MEDALHA, VITRINE, SELO, COLUNA, CONTORNO, SUBLINHADO, NUMEROS,
+#            DEGRADE, TRILHO, TABELA, MADEIRA, PERGAMINHO, PEDRA ou OURO
+#    Posicao: TOPO_ESQUERDA, TOPO, TOPO_DIREITA, ESQUERDA, MEIO, DIREITA,
+#             BAIXO_ESQUERDA, BAIXO ou BAIXO_DIREITA
+#      Blocos no mesmo lugar se empilham sozinhos. X e Y afastam da borda.
+#    Escala: 75 a 200. Cor e Fundo: #RRGGBB. Opacidade do fundo: 0 a 100 (-1 = a do modelo)
+#    Fonte do titulo / Fonte do valor: NORMAL, CHEIA ou MINI. Lado do icone: ESQUERDA ou DIREITA
+#    Para misturar em qualquer modelo (vazio ou AUTO = como o modelo e):
+#      Arranjo: DOIS_ANDARES, VALOR_EM_CIMA, UMA_LINHA, NAS_PONTAS ou SO_VALOR
+#      Cantos: RETO, REDONDO, PILULA, CHANFRO ou CORTE
+#      Contorno: NENHUM, LINHA, EM_CIMA, EMBAIXO, LADO, PONTAS ou CAMADA (sombra solida embaixo)
+#      Moldura do icone: NENHUMA, QUADRADO, REDONDO ou COLUNA. Colunas: 1 a 4
+#    Estilo da barra: CHEIA, SEGMENTOS, FINA, DEGRADE ou QUADROS
+#    Quando: SEMPRE, MUDOU (so uns segundos depois de mudar), AGACHADO, CORRENDO, VOANDO, VIDA_BAIXA,
+#            FOME_BAIXA, LEVOU_DANO, COMBATE, FORA_DE_COMBATE, DIA, NOITE, CHUVA, NA_AGUA, EM_FOGO,
+#            ENVENENADO, LUGAR_FRIO, LUGAR_QUENTE, CAVERNA, NETHER ou END (vale tambem em cada linha)
+#    Condicao: uma regra sua, como '{nivel} >= 10' ou '%algum_valor% == sim' (junte com && ou ||)
+#    Permissao, Mundos e Intervalo (20 = 1 segundo) sao opcionais.
+#  Cada linha:
+#    Tipo: VALOR (icone, titulo e valor), BARRA (Progresso, Maximo e Rodape), TEXTO,
+#          JOGADOR (rosto dele), BUSSOLA ou ESPACO
+#    Icone: id de um glifo (pacote:id). Acender: AO_MUDAR, SEMPRE ou NUNCA
+#    Marcos (BUSSOLA): "Nome;mundo;x;z;#cor"
+#  Cada overlay (so com "Usar overlays: true"; cobre a tela inteira, por baixo dos blocos):
+#    Tipo: VINHETA, BORDA, CINEMA, MOLDURA, CANTOS, GELO, SANGUE, RACHADURA, VELOCIDADE, VARREDURA,
+#          NEVOA, NEVE, CHUVA, BRASAS, FOLHAS, CORACOES, CONFETE, FOGO, AGUA, LUNETA, FOCO, RAIOS,
+#          COR ou IMAGEM (com Imagem: pacote:id, a sua, esticada na tela)
+#    Cor, Forca (0 a 100) e Entrada (tiques para aparecer e sumir)
+#    Animacao: PARADO, PULSAR, CORACAO, PISCAR, RESPIRAR, TREMER, DESCER, SUBIR, DESCER_RAPIDO, LADO ou SURTO
+#    Quando, Condicao, Permissao e Mundos: iguais aos dos blocos
+#    Medidor: a forca acompanha um valor (VIDA, FOME, {nivel}...): nada em "Vazio em", tudo em "Cheio em"
+#    Mostrar na hora: /srp overlay mostrar <jogador|todos> <tipo ou id> [segundos] [#cor] [forca] [animacao]
+#  Variaveis: {jogador} {saldo} {saldo_curto} {saldo:moeda} {saldo_curto:moeda} {online} {maximo}
+#    {mundo} {nivel} {vida} {vida_maxima} {fome} {ping} {x} {y} {z} {direcao} {hora}
+#    {porcentagem} (na BARRA) e as do PlaceholderAPI (%exemplo%).
+#  Progresso e Maximo aceitam numero, variavel ou VIDA, VIDA_MAXIMA, FOME, AR, XP, NIVEL, ARMADURA.
+# ============================================================
+
+# Desligado de fabrica: confira os blocos abaixo e troque para true.
+Ativo: false
+
+# O jogador pode mudar o lugar e desligar cada bloco em /pacote hud
+Jogador pode mudar: true
+
+# Quanto tempo a linha fica acesa depois que o valor muda
+Segundos aceso: 3
+
+# Some com partes da tela do jogo (muda o pacote): CORACOES, FOME, ARMADURA, AR, XP, MIRA, BARRA_DE_ITENS
+Esconder do jogo: []
+
+# Avisos que entram deslizando: /srp aviso <jogador|todos> <segundos> <icone|-> <titulo> | <texto>
+Avisos:
+  Modelo: CARTOES
+  Posicao: TOPO_DIREITA
+  X: 4
+  Y: 4
+  Escala: 100
+  Cor: '#FFB02E'
+  Maximo: 3
+  Som: ''
+  # Imagens que os avisos podem usar (entram no pacote)
+  Icones: []
+
+# Efeitos que cobrem a tela inteira (vinheta, gelo, chuva...). Desligado: nada disso entra no pacote.
+Usar overlays: false
+
+Overlays:
+  pouca_vida:
+    Nome: Pouca vida
+    Ativo: false
+    Tipo: VINHETA
+    Cor: '#C01020'
+    Forca: 90
+    Animacao: CORACAO
+    Quando: SEMPRE
+    # Comeca com 4 coracoes e fica forte com 1
+    Medidor: VIDA
+    Vazio em: 8
+    Cheio em: 2
+  frio:
+    Nome: Gelo nos biomas frios
+    Ativo: false
+    Tipo: GELO
+    Forca: 55
+    Entrada: 60
+    Quando: LUGAR_FRIO
+  correndo:
+    Nome: Linhas de velocidade
+    Ativo: false
+    Tipo: VELOCIDADE
+    Forca: 45
+    Entrada: 12
+    Quando: CORRENDO
+  levou_dano:
+    Nome: Respingo ao levar dano
+    Ativo: false
+    Tipo: SANGUE
+    Animacao: PARADO
+    Forca: 70
+    Entrada: 4
+    Quando: LEVOU_DANO
+
+Blocos:
+  carteira:
+    Nome: Carteira
+    Ativo: true
+    Modelo: LATERAL
+    Posicao: DIREITA
+    X: 0
+    Y: 0
+    Escala: 100
+    Cor: '#3AD86A'
+    Mostrar diferenca: true
+    Intervalo: 10
+    Linhas:
+      nivel:
+        Tipo: BARRA
+        Icone: exemplo:estrela
+        Titulo: 'NIVEL {nivel}'
+        Valor: '{porcentagem}%'
+        Rodape: ''
+        Progresso: XP
+        Maximo: '1'
+        Cor: '#FFB02E'
+      coins:
+        Tipo: VALOR
+        Icone: exemplo:hud_moeda
+        Titulo: COINS
+        Valor: '{saldo_curto}'
+        Cor: '#3AD86A'
+      online:
+        Tipo: VALOR
+        Icone: exemplo:coroa
+        Titulo: ONLINE
+        Valor: '{online}/{maximo}'
+        Cor: '#4FB3FF'
+  bussola:
+    Nome: Bussola
+    Ativo: false
+    Modelo: LIMPO
+    Posicao: TOPO
+    Y: 4
+    Cor: '#FF5C5C'
+    Intervalo: 2
+    Linhas:
+      rumo:
+        Tipo: BUSSOLA
+        Tamanho: 160
+        Marcos:
+          - 'Spawn;;0;0;#FFD84A'

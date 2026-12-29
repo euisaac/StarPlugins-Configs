@@ -10,7 +10,7 @@
 # vale só para ele.
 # esconder-atributos: true
 
-Versao do modelo: 4
+Versao do modelo: 5
 
 Guarda-roupa:
   Titulo: '&8Guarda-roupa &7({pagina}/{paginas})'
@@ -199,6 +199,116 @@ Mobs:
       Material: ARROW
       Nome: '&fVoltar ao conteudo'
 
+# /pacote hud (o jogador) e /srp hud (a staff): os blocos do layouts.yml
+Tela:
+  Titulo: '&8Minha tela'
+  Titulo com pacote: ''
+  Lugares:
+    TOPO_ESQUERDA: 'em cima, na esquerda'
+    TOPO: 'em cima, no centro'
+    TOPO_DIREITA: 'em cima, na direita'
+    ESQUERDA: 'na esquerda'
+    MEIO: 'no meio'
+    DIREITA: 'na direita'
+    BAIXO_ESQUERDA: 'embaixo, na esquerda'
+    BAIXO: 'embaixo, no centro'
+    BAIXO_DIREITA: 'embaixo, na direita'
+  Sim: '&asim'
+  Nao: '&cnao'
+  Lore do jogador:
+    - '&7Lugar: &f{lugar}'
+    - ''
+    - '&7Esquerdo: &fmudar de lugar'
+    - '&7Direito: &fligar/desligar'
+  Lore da staff:
+    - '&7Lugar: &f{lugar}'
+    - '&7Modelo: &f{modelo} &8| &7Tamanho: &f{escala}%'
+    - ''
+    - '&7Esquerdo: &fmudar de lugar'
+    - '&7Direito: &fligar/desligar'
+    - '&7Shift + esquerdo: &foutro modelo'
+    - '&7Shift + direito: &foutro tamanho'
+  Botoes:
+    Bloco:
+      Material: PAINTING
+      Nome: '&b{nome}'
+    Bloco desligado:
+      Material: GRAY_DYE
+      Nome: '&7{nome} &8(desligado)'
+    Vazio:
+      Material: PAPER
+      Nome: '&eNenhum bloco aqui'
+      Lore: ['&7Os blocos ficam no &flayouts.yml&7', '&7ou no painel do site, aba Layouts.']
+    Overlays:
+      Material: GLASS
+      Nome: '&bOverlays &7({total})'
+      Lore: ['&7O que cobre a tela inteira:', '&7vinheta, gelo, chuva, cinema...']
+    Overlays ligados:
+      Material: LIME_DYE
+      Nome: '&aEfeitos de tela cheia ligados'
+      Lore: ['&7Vinheta, chuva, gelo e outros.', '&7Clique para nao ver.']
+    Overlays desligados:
+      Material: GRAY_DYE
+      Nome: '&cEfeitos de tela cheia desligados'
+      Lore: ['&7Clique para voltar a ver.']
+    Tela ligada:
+      Material: LIME_DYE
+      Nome: '&aTela ligada'
+      Lore: ['&7Clique para esconder tudo.']
+    Tela desligada:
+      Material: GRAY_DYE
+      Nome: '&cTela desligada'
+      Lore: ['&7Clique para mostrar de novo.']
+    Padrao:
+      Material: ARROW
+      Nome: '&fVoltar ao padrao'
+      Lore: ['&7Tudo volta para o lugar', '&7que o servidor escolheu.']
+    Layouts ligados:
+      Material: LIME_DYE
+      Nome: '&aLayouts ligados'
+      Lore: ['&7Clique para desligar no servidor.']
+    Layouts desligados:
+      Material: GRAY_DYE
+      Nome: '&cLayouts desligados'
+      Lore: ['&7Clique para ligar no servidor.', '&7O pacote e montado de novo.']
+    Jogador muda:
+      Material: NAME_TAG
+      Nome: '&fO jogador pode mudar a tela dele: {estado}'
+      Lore: ['&7Pelo comando &f/pacote hud']
+Tela da staff:
+  Titulo: '&8Layouts da tela'
+  Titulo com pacote: ''
+Overlays:
+  Titulo: '&8Overlays &7({pagina}/{paginas})'
+  Titulo com pacote: ''
+  Lore do overlay:
+    - '&7Tipo: &f{tipo} &8| &7Forca: &f{forca}%'
+    - '&7Animacao: &f{animacao}'
+    - '&7Aparece: &f{quando}'
+    - ''
+    - '&7Esquerdo: &fver por 5 segundos'
+    - '&7Direito: &fligar/desligar'
+    - '&7Shift + esquerdo: &foutra animacao'
+    - '&7Shift + direito: &foutra forca'
+  Lore do pronto:
+    - '&7Animacao: &f{animacao}'
+    - ''
+    - '&7Esquerdo: &fver por 5 segundos'
+    - '&7Mostrar para todos: &f/srp overlay mostrar todos {tipo}'
+  Botoes:
+    Overlay:
+      Material: GLASS
+      Nome: '&b{nome}'
+    Overlay desligado:
+      Material: GRAY_DYE
+      Nome: '&7{nome} &8(desligado)'
+    Pronto:
+      Material: PAPER
+      Nome: '&f{tipo}'
+    Voltar:
+      Material: ARROW
+      Nome: '&fVoltar'
+
 Conteudo:
   Titulo: '&8Conteudo: {aba} &7({pagina}/{paginas})'
   Titulo com pacote: ''
@@ -292,6 +402,10 @@ Conteudo:
     Fechar:
       Material: RED_DYE
       Nome: '&cFechar'
+    Tela:
+      Material: PAINTING
+      Nome: '&bLayouts da tela'
+      Lore: ['&7Moedas, progresso, bussola e avisos', '&7em qualquer canto da tela.']
     Info:
       Material: BOOK
       Nome: '&bResumo'
