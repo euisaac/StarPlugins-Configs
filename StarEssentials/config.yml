@@ -270,8 +270,15 @@ randomtp:
   # Depois de mudar, reinicie o servidor (o reload tambem aplica, mas o
   # reinicio garante que o outro plugin fique com o comando).
   ativado: true
+  # De quantos ate quantos blocos do centro o jogador cai (vale para X e para Z).
+  # Estes valem para os mundos que NAO estao na lista "mundos", la embaixo.
   raio-minimo: 100
   raio-maximo: 5000
+  # De onde o raio e contado:
+  #   spawn   = do spawn do mundo
+  #   jogador = de onde o jogador esta (cada /rtp leva para mais longe)
+  #   "0, 0"  = de uma coordenada X, Z
+  centro: spawn
   tentativas-maximas: 20
   custo:
     valor: 0.0
@@ -296,15 +303,17 @@ randomtp:
     spawn: world
     creative_world: world
 
-  # Configuracoes proprias por mundo - sobrescrevem raio-minimo/raio-maximo/
-  # preco so' pra esse mundo (nao precisa listar todos, so' os diferentes do
-  # padrao acima). "usar-worldborder" impede sortear um ponto fora da
-  # world border configurada nesse mundo.
+  # Configuracoes proprias de cada mundo: o que estiver aqui vale no lugar do
+  # raio-minimo/raio-maximo/centro/custo geral la de cima. Para outro mundo,
+  # copie o bloco e troque o nome (nao precisa listar todos).
+  # Exemplo: no "world" o RTP vai de 2500 ate 5000.
+  # "usar-worldborder" impede cair fora da world border desse mundo; ela
+  # precisa ser maior que o raio (para 5000, pelo menos 10000 de tamanho).
   mundos:
     world:
+      raio-minimo: 2500
+      raio-maximo: 5000
       usar-worldborder: true
-      raio-maximo: 1000
-      raio-minimo: 250
       preco: 0
 
 # Custos do /reparar (bypass por permissao: staressentials.repair.hand.free,

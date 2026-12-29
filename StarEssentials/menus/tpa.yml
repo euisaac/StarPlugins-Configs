@@ -10,6 +10,7 @@
 # =========================================================
 
 titulo: '&8Pedir teleporte'
+titulo-solicitacoes: '&8Solicitacoes de teleporte'
 
 # Ordem dos jogadores no menu:
 #   cargo = pelo cargo do LuckPerms, o de maior peso primeiro
@@ -20,6 +21,10 @@ ordenar-por: cargo
 # Texto do {status} de cada jogador.
 texto-aceitando: '&aAceitando pedidos'
 texto-pausado: '&cPedidos pausados'
+
+# Texto do {tipo} de cada solicitacao recebida (/tpa e /tpahere).
+texto-tpa: '&aQuer vir ate voce'
+texto-tpahere: '&eQuer que voce va ate ele'
 
 itens:
   # PLAYER_HEAD mostra a cabeca do jogador.
@@ -57,6 +62,43 @@ itens:
     lore:
       - '&7Jogadores: &f{quantidade}'
       - '&7Pagina: &f{pagina}&7/&f{paginas}'
+  # Botao que abre as solicitacoes recebidas. {quantidade}
+  solicitacoes:
+    material: ENDER_EYE
+    nome: '&aSolicitacoes: &f{quantidade}'
+    lore:
+      - '&7Pedidos esperando a sua resposta.'
+      - ''
+      - '&eClique para ver'
+  solicitacoes-vazio:
+    material: ENDER_PEARL
+    nome: '&bSolicitacoes'
+    lore:
+      - '&7Nenhum pedido no momento.'
+      - ''
+      - '&eClique para ver'
+  # Cada pedido no menu de solicitacoes, que se atualiza sozinho.
+  # Os mesmos textos do jogador, menos {status}, e: {tipo} {tempo} (segundos).
+  solicitacao:
+    material: PLAYER_HEAD
+    nome: '&b{jogador}'
+    nome-com-tag: '{prefixo} &f{jogador}'
+    lore:
+      - '{tipo}'
+      - '&7Mundo: &f{mundo}'
+      - '&7Expira em: &f{tempo}s'
+      - ''
+      - '&aEsquerdo: aceitar'
+      - '&cQ: recusar'
+  sem-solicitacoes:
+    material: BARRIER
+    nome: '&cNenhuma solicitacao'
+    lore:
+      - '&7Quando alguem pedir teleporte,'
+      - '&7aparece aqui na hora.'
+  voltar:
+    material: ARROW
+    nome: '&fVoltar'
   # Botao de pausar: aparece um ou outro, conforme voce esteja recebendo ou nao.
   pausar:
     material: LIME_DYE
