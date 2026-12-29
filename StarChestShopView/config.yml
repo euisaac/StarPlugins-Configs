@@ -1,0 +1,93 @@
+# ==========================================================================
+#  StarChestShopView - configuracao
+#
+#  Addon do StarChestShop. Mostra em menu o que as lojas vendem e compram:
+#    - /plojabuscar funciona so com o StarChestShop;
+#    - com o StarPlayerWarps junto, as player warps mostram os itens dentro.
+#
+#  VENDENDO = a loja vende, o jogador compra.
+#  COMPRANDO = a loja compra, o jogador vende.
+#
+#  Mudou algo aqui? /starchestshopview recarregar
+# ==========================================================================
+
+# Nao mexa: o plugin usa este numero para completar o arquivo numa atualizacao.
+Versao do modelo: 1
+
+Comando:
+  # O que o /plojabuscar sozinho abre:
+  #   MENU       a tela com as opcoes (a venda, comprando, jogadores...)
+  #   ITENS      direto a lista de todos os itens
+  #   JOGADORES  direto a lista de quem tem loja
+  Abrir: MENU
+
+Itens:
+  # Como a lista de todos os itens comeca: VENDENDO, COMPRANDO ou TODOS.
+  # O jogador troca no botao de filtro.
+  Filtro inicial: VENDENDO
+  # Itens iguais viram um so, com o melhor preco; clicar abre as lojas dele.
+  # false = uma casa por loja. O jogador tambem troca no menu.
+  Agrupar iguais: true
+  # Mostra as lojas do servidor (lojaadmin) junto com as dos jogadores.
+  Lojas admin: true
+  # Tira da lista a loja que so vende e esta sem estoque. So vale para bau em
+  # chunk carregado: o plugin nao carrega o mapa para contar item.
+  Esconder sem estoque: false
+  # Com o StarPlayerWarps: a lista geral so mostra loja que esta em uma warp.
+  So lojas com player warp: false
+  # Item que o itens.yml do StarChestShop nao traduz aparece com o nome do
+  # jogo em portugues. A busca aceita portugues e ingles de qualquer jeito.
+  Nomes em portugues: true
+  # Lojas destes mundos nao aparecem em lugar nenhum do addon.
+  Mundos escondidos: [ ]
+  # Milissegundos entre dois cliques do mesmo jogador.
+  Intervalo entre cliques: 150
+
+# Clicando numa loja dentro dos menus do addon:
+#   IR    vai na player warp da loja; sem warp, vai direto na loja
+#   WARP  so a player warp
+#   LOJA  direto para a frente da placa
+#   NADA
+# A visita a warp passa pelo StarPlayerWarps: custo, senha, tranca, espera e
+# contagem de visitas continuam valendo.
+Clique no item:
+  Esquerdo: IR
+  Direito: LOJA
+  # false = ninguem vai direto na loja, so pelas player warps. Mesmo ligado,
+  # vale tambem o 'Busca.Teleporte' do StarChestShop e as permissoes
+  # starchestshop.teleporte e starchestshopview.irnaloja.
+  Permitir ir direto na loja: true
+
+# Dentro dos menus do StarPlayerWarps (/pw). Sem ele, nada aqui e usado.
+Player warps:
+  Ativar: true
+  # O que cada clique numa warp faz:
+  #   ITENS   mostra o que as lojas da warp vendem e compram
+  #   IR      vai ate a warp
+  #   OPCOES  o menu de opcoes do StarPlayerWarps (favoritar, avaliar...)
+  #   PADRAO  o que o StarPlayerWarps ja fazia
+  #   NADA
+  Cliques:
+    Esquerdo: ITENS
+    Direito: IR
+    Shift esquerdo: OPCOES
+    # No StarPlayerWarps: o dono gerencia a warp, os outros veem as opcoes.
+    Shift direito: PADRAO
+  # Clicou em ITENS numa warp sem loja nenhuma:
+  #   PADRAO | IR | MENSAGEM (so avisa) | MENU (abre vazio)
+  Warp sem itens: PADRAO
+  # De quem sao as lojas que contam para a warp:
+  #   DONO      so as do dono da warp
+  #   QUALQUER  as de todo mundo que estiver no raio (warp de shopping, clan)
+  Lojas de: DONO
+  # Distancia da warp ate a loja, em blocos (altura nao conta).
+  # 0 = todas as do mundo da warp. Loja em duas warps fica com a mais perto
+  # na hora de ir.
+  Raio: 150
+
+# Formato: SOM;volume;tom. Vazio desliga.
+Sons:
+  Clique: 'UI_BUTTON_CLICK;0.6;1'
+  Erro: 'ENTITY_VILLAGER_NO;1;1'
+  Pagina: 'ITEM_BOOK_PAGE_TURN;1;1'
+  Teleporte: 'ENTITY_ENDERMAN_TELEPORT;1;1'

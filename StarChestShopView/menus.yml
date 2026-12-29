@@ -1,0 +1,311 @@
+# ==========================================================================
+#  StarChestShopView - as telas
+#
+#  Material: o nome moderno funciona na 1.8 e na 1.21.
+#  Cabeca: Material PLAYER_HEAD + Textura (hash/URL/base64) ou Dono (nick).
+#
+#  Cada tela tem Titulo, Linhas, Enfeite (o vidro do fundo), Slots (onde a
+#  lista aparece) e Itens (os botoes: Slot/Slots, Material, Nome, Lore,
+#  Brilho, Permissao, Esconder sem permissao, Acoes).
+#
+#  Acoes:  itens <VENDENDO|COMPRANDO|TODOS> | jogadores | buscar | warps
+#          voltar | anterior | proxima | fechar
+#          comando: <cmd> | console: <cmd> | mensagem: <texto> | som: <SOM>
+#  Substituicoes em qualquer texto: {jogador} {pagina} {paginas}.
+# ==========================================================================
+
+Versao do modelo: 1
+
+# ---------------------------------------------------------------------------
+#  /plojabuscar. {vendendo} e {comprando} = quantas lojas; {donos} = quantos
+#  jogadores tem loja. O botao 'warps' so aparece com o StarPlayerWarps.
+# ---------------------------------------------------------------------------
+Principal:
+  Titulo: '&8Lojas dos jogadores'
+  Linhas: 3
+  Enfeite:
+    Ativar: true
+    Material: BLACK_STAINED_GLASS_PANE
+    Nome: ' '
+  Itens:
+    vendendo:
+      Slot: 10
+      Material: EMERALD
+      Nome: '&aItens a venda'
+      Lore:
+        - '&7O que voce pode &fcomprar&7 nas lojas.'
+        - ''
+        - '&7Lojas vendendo: &f{vendendo}'
+        - ''
+        - '&eClique para ver'
+      Acoes: [ 'itens VENDENDO' ]
+    comprando:
+      Slot: 12
+      Material: GOLD_INGOT
+      Nome: '&6Itens procurados'
+      Lore:
+        - '&7O que voce pode &fvender&7 para as lojas.'
+        - ''
+        - '&7Lojas comprando: &f{comprando}'
+        - ''
+        - '&eClique para ver'
+      Acoes: [ 'itens COMPRANDO' ]
+    jogadores:
+      Slot: 14
+      Material: PLAYER_HEAD
+      Dono: '{jogador}'
+      Nome: '&bPor jogador'
+      Lore:
+        - '&7As lojas de cada um.'
+        - ''
+        - '&7Donos de loja: &f{donos}'
+        - ''
+        - '&eClique para ver'
+      Acoes: [ 'jogadores' ]
+    buscar:
+      Slot: 16
+      Material: COMPASS
+      Nome: '&dBuscar um item'
+      Lore:
+        - '&7Pelo nome em portugues ou ingles.'
+        - ''
+        - '&eClique para digitar'
+      Acoes: [ 'buscar' ]
+    warps:
+      Slot: 22
+      Material: ENDER_PEARL
+      Nome: '&5Player warps'
+      Lore:
+        - '&7As warps dos jogadores, com o'
+        - '&7que cada uma vende e compra.'
+        - ''
+        - '&eClique para abrir'
+      Acoes: [ 'warps' ]
+
+# ---------------------------------------------------------------------------
+#  Quem tem loja. Cada cabeca: {dono} {quantidade} {vendendo} {comprando}.
+#  Acao propria: procurar-jogador
+# ---------------------------------------------------------------------------
+Jogadores:
+  Titulo: '&8Donos de loja ({pagina}/{paginas})'
+  Linhas: 6
+  Enfeite:
+    Ativar: false
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34 ]
+  Jogador:
+    Nome: '&b{dono}'
+    Lore:
+      - ''
+      - ' &f| &7Lojas: &f{quantidade}'
+      - ' &f| &7Vendendo: &a{vendendo}'
+      - ' &f| &7Comprando: &6{comprando}'
+      - ''
+      - '&eClique para ver os itens'
+  # As lojas admin, juntas numa casa so.
+  Servidor:
+    Material: NETHER_STAR
+    Nome: '&6{dono}'
+    Lore:
+      - ''
+      - ' &f| &7Lojas: &f{quantidade}'
+      - ' &f| &7Vendendo: &a{vendendo}'
+      - ' &f| &7Comprando: &6{comprando}'
+      - ''
+      - '&eClique para ver os itens'
+  Vazio:
+    Mostrar: true
+    Slot: 22
+    Material: BARRIER
+    Nome: '&cNinguem tem loja aberta'
+    Lore: [ '&7Volte mais tarde.' ]
+  Itens:
+    anterior:
+      Slot: 18
+      Material: ARROW
+      Nome: '&aPagina anterior'
+      Acoes: [ 'anterior' ]
+    proxima:
+      Slot: 26
+      Material: ARROW
+      Nome: '&aProxima pagina'
+      Acoes: [ 'proxima' ]
+    procurar:
+      Slot: 48
+      Material: COMPASS
+      Nome: '&dProcurar um jogador'
+      Lore: [ '&eClique para digitar o nick' ]
+      Acoes: [ 'procurar-jogador' ]
+    voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ 'voltar' ]
+
+# ---------------------------------------------------------------------------
+#  Os itens: todos, uma busca, um jogador, uma warp ou as lojas de um item.
+#  Titulo: {lista} {filtro} {ordem} {busca} {total} {dono_lista} {warp}
+#  Acoes proprias: filtro [VENDENDO|COMPRANDO|TODOS] | ordem | agrupar |
+#                  limpar-busca | ir-warp
+#
+#  Loja: as substituicoes do StarChestShop ({dono} {quantidade} {preco_compra}
+#  {preco_venda} {preco_compra_unidade} {preco_venda_unidade} {moeda_nome}
+#  {estoque} {espaco} {mundo} {x} {y} {z} {vendidos} {comprados}...) e {warp}.
+#  Linhas especiais da lore:
+#    {lore_do_item}      a lore do proprio item
+#    {parte vendendo}    as linhas de 'Lore vendendo', se a loja vende
+#    {parte comprando}   as de 'Lore comprando', se a loja compra
+#    {parte sem estoque} as de 'Lore sem estoque'
+#    {parte warp}        as de 'Lore warp', se a loja esta em uma player warp
+#    {parte sem warp}    as de 'Lore sem warp', se nao esta
+#    {dicas}             o que cada clique faz para este jogador
+#
+#  Grupo (itens iguais juntos): {quantidade} lojas, {menor_preco} de quem
+#  vende e {maior_preco} de quem compra, por unidade.
+#
+#  Botoes que se escondem sozinhos: ir-warp (so nas warps), agrupar e
+#  desagrupar, buscar e limpar-busca (so na lista geral).
+# ---------------------------------------------------------------------------
+Itens:
+  Titulo: '&8{lista} ({pagina}/{paginas})'
+  Linhas: 6
+  Enfeite:
+    Ativar: false
+    Material: GRAY_STAINED_GLASS_PANE
+    Nome: ' '
+  Slots: [ 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34 ]
+  Loja:
+    Nome: '&f{item}'
+    Lore:
+      - '{lore_do_item}'
+      - ''
+      - ' &f| &7Loja de &b{dono}'
+      - '{parte vendendo}'
+      - '{parte comprando}'
+      - '{parte sem estoque}'
+      - '{parte warp}'
+      - ''
+      - '{dicas}'
+    Lore vendendo:
+      - ' &f| &aVende &f{quantidade}x &apor &f{preco_compra} &8({preco_compra_unidade} cada)'
+      - ' &f| &7Estoque: &f{estoque}'
+    Lore comprando:
+      - ' &f| &6Compra &f{quantidade}x &6por &f{preco_venda} &8({preco_venda_unidade} cada)'
+    Lore sem estoque:
+      - ' &f| &cSem estoque agora'
+    Lore warp:
+      - ' &f| &7Player warp: &d{warp}'
+    Lore sem warp: [ ]
+  Grupo:
+    Nome: '&f{item}'
+    Lore:
+      - '{lore_do_item}'
+      - ''
+      - ' &f| &7Em &f{quantidade} &7lojas'
+      - '{parte vendendo}'
+      - '{parte comprando}'
+      - ''
+      - '&eClique para ver as lojas'
+    Lore vendendo:
+      - ' &f| &7Compre a partir de &a{menor_preco} &7cada'
+    Lore comprando:
+      - ' &f| &7Venda por ate &6{maior_preco} &7cada'
+  Vazio:
+    Mostrar: true
+    Slot: 22
+    Material: BARRIER
+    Nome: '&cNada por aqui'
+    Lore:
+      - '&7Nenhuma loja aberta combina'
+      - '&7com o filtro &f{filtro}&7.'
+  Itens:
+    anterior:
+      Slot: 18
+      Material: ARROW
+      Nome: '&aPagina anterior'
+      Acoes: [ 'anterior' ]
+    proxima:
+      Slot: 26
+      Material: ARROW
+      Nome: '&aProxima pagina'
+      Acoes: [ 'proxima' ]
+    filtro:
+      Slot: 46
+      Material: HOPPER
+      Nome: '&aFiltro'
+      Lore:
+        - '{opcoes_filtro}'
+        - ''
+        - '&eClique para trocar'
+      Acoes: [ 'filtro' ]
+    ordem:
+      Slot: 47
+      Material: COMPARATOR
+      Nome: '&aOrdem'
+      Lore:
+        - '{opcoes_ordem}'
+        - ''
+        - '&eClique para trocar'
+        - '&eDireito para voltar uma'
+      Acoes: [ 'ordem' ]
+    agrupar:
+      Slot: 48
+      Material: CHEST
+      Nome: '&aUma casa por loja'
+      Lore: [ '&eClique para juntar os itens iguais' ]
+      Acoes: [ 'agrupar' ]
+    desagrupar:
+      Slot: 48
+      Material: ENDER_CHEST
+      Nome: '&aItens iguais juntos'
+      Lore: [ '&eClique para ver loja por loja' ]
+      Acoes: [ 'agrupar' ]
+    voltar:
+      Slot: 49
+      Material: RED_DYE
+      Nome: '&cVoltar'
+      Acoes: [ 'voltar' ]
+    buscar:
+      Slot: 50
+      Material: COMPASS
+      Nome: '&dBuscar um item'
+      Lore: [ '&eClique para digitar o nome' ]
+      Acoes: [ 'buscar' ]
+    limpar-busca:
+      Slot: 50
+      Material: COMPASS
+      Nome: '&dBuscando: &f{busca}'
+      Lore: [ '&eClique para limpar a busca' ]
+      Brilho: true
+      Acoes: [ 'limpar-busca' ]
+    ir-warp:
+      Slot: 51
+      Material: ENDER_PEARL
+      Nome: '&5Ir para a warp &d{warp}'
+      Lore: [ '&eClique para ir' ]
+      Acoes: [ 'ir-warp' ]
+
+# ---------------------------------------------------------------------------
+#  O que o addon escreve no fim da lore de cada warp, dentro do /pw.
+#  {vendendo} {comprando} {warp} {dono}. Trocou os cliques no config.yml?
+#  Ajuste os textos aqui.
+# ---------------------------------------------------------------------------
+Player warps:
+  # Linhas do StarPlayerWarps que somem, por explicarem os cliques antigos.
+  # Basta um trecho da linha; cor e acento nao importam.
+  Esconder linhas:
+    - 'clique esquerdo'
+    - 'clique direito'
+  Lore com itens:
+    - ''
+    - ' &f| &7Itens a venda: &a{vendendo}'
+    - ' &f| &7Itens procurados: &6{comprando}'
+    - ''
+    - '&aESQUERDO &7para ver os itens'
+    - '&eDIREITO &7para ir'
+    - '&8Shift + esquerdo para mais opcoes'
+  Lore sem itens:
+    - ''
+    - '&aCLIQUE &7para ir'
+    - '&8Shift + esquerdo para mais opcoes'
