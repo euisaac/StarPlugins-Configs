@@ -1,0 +1,73 @@
+# =========================================================
+#  StarEssentials - menu do /tpa
+#
+#  Abre com /tpa (sem nome) quando teleporte.tpa-por-menu for
+#  true no config.yml. Clicar num jogador manda o pedido para ele.
+#  Quem esta em /vanish nao aparece (so para quem pode ver vanish).
+#
+#  Cores: & e hex (&#rrggbb). Materiais: nomes novos ou antigos
+#  (LIME_DYE ou INK_SACK etc.), em qualquer versao.
+# =========================================================
+
+titulo: '&8Pedir teleporte'
+
+# Texto do {status} de cada jogador.
+texto-aceitando: '&aAceitando pedidos'
+texto-pausado: '&cPedidos pausados'
+
+itens:
+  # PLAYER_HEAD mostra a cabeca do jogador. {jogador} {mundo} {status}
+  jogador:
+    material: PLAYER_HEAD
+    nome: '&b{jogador}'
+    lore:
+      - '&7Mundo: &f{mundo}'
+      - '{status}'
+      - ''
+      - '&aClique para pedir teleporte'
+  # Quem pausou os pedidos. {jogador} {mundo} {status}
+  jogador-pausado:
+    material: PLAYER_HEAD
+    nome: '&7{jogador}'
+    lore:
+      - '&7Mundo: &f{mundo}'
+      - '{status}'
+  ninguem:
+    material: BARRIER
+    nome: '&cNinguem para pedir teleporte'
+    lore:
+      - '&7Nao tem outro jogador online agora.'
+  # {quantidade} {pagina} {paginas}
+  info:
+    material: BOOK
+    nome: '&bPedir teleporte'
+    lore:
+      - '&7Jogadores: &f{quantidade}'
+      - '&7Pagina: &f{pagina}&7/&f{paginas}'
+  # Botao de pausar: aparece um ou outro, conforme voce esteja recebendo ou nao.
+  pausar:
+    material: LIME_DYE
+    nome: '&aRecebendo pedidos'
+    lore:
+      - '&7Os outros podem pedir teleporte'
+      - '&7ate voce.'
+      - ''
+      - '&eClique para pausar'
+  retomar:
+    material: GRAY_DYE
+    nome: '&cPedidos pausados'
+    lore:
+      - '&7Ninguem consegue pedir teleporte'
+      - '&7para voce agora.'
+      - ''
+      - '&eClique para voltar a receber'
+  pagina-anterior:
+    material: ARROW
+    nome: '&fPagina anterior'
+    lore:
+      - '&7Vai para a pagina &f{pagina}&7.'
+  proxima-pagina:
+    material: ARROW
+    nome: '&fProxima pagina'
+    lore:
+      - '&7Vai para a pagina &f{pagina}&7.'
