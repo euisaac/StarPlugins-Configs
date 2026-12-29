@@ -79,8 +79,11 @@ Niveis:
   Multiplicador global de XP: 1.0
   # A permissao starskills.multiplicador.<n> multiplica o XP de quem tem
   # (n em %: 150 = +50%; qualquer n serve). Aqui vai o maior n aceito. So
-  # vale o no dado de verdade: OP e o * do staff nao ganham bonus sozinhos.
+  # vale o no dado de verdade: o * do staff nao ganha bonus sozinho.
   Multiplicador maximo por permissao: 500
+  # Multiplicador de todo OP, em % (200 = o dobro; 100 = nada a mais). Vale
+  # mesmo sem a permissao acima; se o OP tiver um no maior, vale o maior.
+  Multiplicador do OP: 100
 
   # O que acontece ao subir de nivel, alem das recompensas.
   # Acoes: titulo: <t<nl>sub> | actionbar: <texto> | som: <SOM;vol;tom>
@@ -100,7 +103,19 @@ Niveis:
 
 XP:
   # Fracao do XP que um mob nascido de spawner rende (0 = nada, 1 = tudo).
+  # ATENCAO: o padrao 0.0 e anti-farm. Se os mobs dos seus spawners nao estao
+  # dando XP nenhum, e isto -- ponha 1.0 (tudo) ou 0.5 (metade).
   Mobs de spawner: 0.0
+  # O mesmo, so para os mobs criados por um PLUGIN de spawner/stack
+  # (StarSpawners, SpawnerLegacy, RoseStacker). Esses mobs nem sempre chegam
+  # como "de spawner" para o servidor, por isso a linha propria.
+  # -1 = nao separar: vale a linha de cima.
+  Mobs de spawner de plugin: -1.0
+  # Mob EMPILHADO (uma entidade que vale varias) rende pelo tamanho da pilha:
+  # matar uma pilha de 50 rende 50x. Precisa de um dos plugins acima.
+  Contar o tamanho da pilha: true
+  # Teto de mobs contados numa pilha so. 0 = sem teto.
+  Maximo da pilha contada: 0
   # Bater em jogador rende XP de combate?
   PvP: true
   # Bater em bicho domado (de qualquer um) rende XP?

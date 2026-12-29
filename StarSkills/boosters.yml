@@ -1,0 +1,54 @@
+# ==========================================================================
+#  StarSkills - itens de booster
+#
+#  Cada booster multiplica o XP de UMA skill, so para quem usou, por um tempo.
+#  Clique direito com o item na mao para usar.
+#
+#  Entregar:  /starskills booster dar <jogador> <skill> <tipo> [quantidade]
+#  Exemplo:   /starskills booster dar Notch mineracao 2x 3
+#  (o comando funciona no console: serve para loja, caixa, kit e recompensa)
+#
+#  Placeholders:  %starskills_booster_<skill>%        o multiplicador (1 = nenhum)
+#                 %starskills_booster_tempo_<skill>%  quanto falta
+# ==========================================================================
+
+# false: ninguem consegue usar os itens. Os ja ligados continuam ate acabar.
+Ativar: true
+
+# true: o tempo so corre com o jogador online.
+# false: corre sempre, mesmo com ele fora do servidor.
+Contar so o tempo online: true
+
+# Usar outro booster IGUAL (mesma skill e multiplicador) com um ligado soma o
+# tempo. Com false, ou se o multiplicador for diferente, o item e recusado e
+# nao e gasto.
+Somar tempo: true
+
+Som ao usar: 'ENTITY_PLAYER_LEVELUP;1;1.2'
+
+# Os tipos valem para todas as skills. Crie quantos quiser; o nome e o que vai
+# no comando. O item guarda o multiplicador e a duracao de quando foi criado:
+# mudar aqui so vale para os proximos.
+Tipos:
+  2x:
+    Multiplicador: 2.0
+    Duracao: 1h
+  3x:
+    Multiplicador: 3.0
+    Duracao: 1h
+
+# Substituicoes: {skill} {multiplicador} {duracao}
+Item:
+  # '{icone}' usa o icone de cada skill (picareta na mineracao, arco na
+  # arquearia...). Cuidado: ai o item tambem serve de ferramenta ou armadura.
+  Material: EXPERIENCE_BOTTLE
+  Nome: '&6&lBOOSTER {skill} &f{multiplicador}x'
+  Lore:
+    - ''
+    - '&7Multiplica por &f{multiplicador}x &7o XP que'
+    - '&7você ganha em {skill}&7.'
+    - ''
+    - '&fDuração: &e{duracao}'
+    - ''
+    - '&aCLIQUE DIREITO &7para usar.'
+  Brilho: true
