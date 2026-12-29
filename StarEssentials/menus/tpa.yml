@@ -11,24 +11,37 @@
 
 titulo: '&8Pedir teleporte'
 
+# Ordem dos jogadores no menu:
+#   cargo = pelo cargo do LuckPerms, o de maior peso primeiro
+#           (/lp group <cargo> setweight <numero>). No mesmo cargo, por nome.
+#   nome  = so por ordem alfabetica.
+ordenar-por: cargo
+
 # Texto do {status} de cada jogador.
 texto-aceitando: '&aAceitando pedidos'
 texto-pausado: '&cPedidos pausados'
 
 itens:
-  # PLAYER_HEAD mostra a cabeca do jogador. {jogador} {mundo} {status}
+  # PLAYER_HEAD mostra a cabeca do jogador.
+  # Pode usar no nome e na lore: {jogador} {mundo} {status}
+  # e do LuckPerms: {prefixo} (a tag) {sufixo} {cargo}
+  #
+  # nome-com-tag = o nome de quem tem tag no LuckPerms ('' = nunca mostra a tag).
+  # nome = o de quem nao tem tag, ou de servidor sem LuckPerms.
   jogador:
     material: PLAYER_HEAD
     nome: '&b{jogador}'
+    nome-com-tag: '{prefixo} &f{jogador}'
     lore:
       - '&7Mundo: &f{mundo}'
       - '{status}'
       - ''
       - '&aClique para pedir teleporte'
-  # Quem pausou os pedidos. {jogador} {mundo} {status}
+  # Quem pausou os pedidos. Aceita os mesmos textos de cima.
   jogador-pausado:
     material: PLAYER_HEAD
     nome: '&7{jogador}'
+    nome-com-tag: '{prefixo} &7{jogador}'
     lore:
       - '&7Mundo: &f{mundo}'
       - '{status}'
