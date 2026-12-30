@@ -6,7 +6,7 @@
 #
 #  Marcadores que valem em qualquer tela:
 #    {terreno} {dono} {tipo} {mundo} {area} {largura} {comprimento} {altura}
-#    {membros} {subterrenos} {venda} {preco} {x} {y} {z} {entrada} {herdar}
+#    {membros} {grupos} {subterrenos} {venda} {preco} {x} {y} {z} {entrada} {herdar}
 #    {min_x} {min_z} {max_x} {max_z} {mensagem_entrada} {mensagem_saida}
 #    {visto} {estado} {leilao} {lider} {leilao_termina}
 #    {jogador} {blocos_totais} {blocos_usados} {blocos_restantes}
@@ -38,189 +38,65 @@
 # ---------------------------------------------------------------------------
 
 # Nao mexa: e por este numero que o plugin sabe atualizar o arquivo.
-Versao do modelo: 1
+Versao do modelo: 3
 
 #
 # ═══════════════════════════  MENU DO TERRENO  ══════════════════════════════
 #
+# Em cima, o terreno. No meio, o que so quem cuida dele ve (membros, bandeiras...)
+# e, embaixo, o que serve para qualquer um. Transferir e abandonar ficam nos
+# cantos, longe dos outros, para ninguem clicar sem querer.
 Menu do terreno:
   Titulo: '&8Terreno de {dono}'
-  Linhas: 5
+  Linhas: 6
 
   Enfeite:
     Ativar: true
     Material: 'GRAY_STAINED_GLASS_PANE'
     Nome: ' '
+    # BORDA -> vidro so em volta; TUDO -> em todo slot vazio.
+    Onde: 'BORDA'
 
   Botoes:
+    # Com "Dono" o item e a cabeca do dono; o Material fica para as areas do
+    # servidor, que nao tem dono.
     Informacoes:
-      Slot: 10
+      Slot: 4
       Material: 'PAPER'
+      Dono: '{dono}'
       Nome: '&a&lINFORMACOES'
       Lore:
-        - '&7Tudo sobre este terreno.'
-        - ''
         - '&7 ⤷ Nome: &f{terreno}'
         - '&7 ⤷ Dono: &f{dono} &8({visto}&8)'
         - '&7 ⤷ Tipo: &f{tipo} &8| {estado}'
-        - '&7 ⤷ Mundo: &f{mundo}'
-        - '&7 ⤷ Tamanho: &f{largura}x{comprimento}'
-        - '&7 ⤷ Area: &f{area} &7blocos'
-        - ''
-        - '&aCLIQUE &fpara mudar o nome'
-
-    Membros:
-      Slot: 12
-      Material: 'BOOK'
-      Nome: '&a&lMEMBROS'
-      Lore:
-        - '&7Quem pode entrar e mexer'
-        - '&7no seu terreno.'
-        - ''
+        - '&7 ⤷ Tamanho: &f{largura}x{comprimento} &8(&f{area} &7blocos&8)'
+        - '&7 ⤷ Local: &f{mundo} &8(&fX:{x} Z:{z}&8)'
         - '&7 ⤷ Membros: &f{membros}'
         - ''
-        - '&aCLIQUE &fpara gerenciar'
-
-    Visualizacao:
-      Slot: 29
-      Material: 'ENDER_EYE'
-      Nome: '&a&lBORDAS'
-      Lore:
-        - '&7As divisas que acendem'
-        - '&7quando voce chega perto.'
-        - ''
-        - '&aCLIQUE &fpara escolher'
+        - '&aCLIQUE &fpara mudar o nome'
+      # O que ve quem nao cuida do terreno.
+      Lore visitante:
+        - '&7 ⤷ Nome: &f{terreno}'
+        - '&7 ⤷ Dono: &f{dono} &8({visto}&8)'
+        - '&7 ⤷ Tipo: &f{tipo} &8| {estado}'
+        - '&7 ⤷ Tamanho: &f{largura}x{comprimento} &8(&f{area} &7blocos&8)'
+        - '&7 ⤷ Local: &f{mundo} &8(&fX:{x} Z:{z}&8)'
 
     # So aparece em terreno temporario (veja "Protecao de bau" no config.yml).
     Fixar:
-      Slot: 28
+      Slot: 13
       Material: 'CLOCK'
       Nome: '&e&lTORNAR FIXO'
       Lore:
         - '&7 ⤷ Estado: {estado}'
         - '&7 ⤷ Custa: &f{area} &7blocos de terreno'
+        - '&7 ⤷ Voce tem: &a{blocos_restantes}'
         - ''
         - '&aCLIQUE &fpara ficar com ele'
 
-    Bandeiras:
-      Slot: 13
-      Material: 'REDSTONE_TORCH'
-      Nome: '&a&lBANDEIRAS'
-      Lore:
-        - '&7As regras que valem aqui:'
-        - '&7PvP, fogo, explosao, mobs...'
-        - ''
-        - '&aCLIQUE &fpara ver todas'
-
-    Mensagens:
-      Slot: 14
-      Material: 'OAK_SIGN'
-      Nome: '&a&lMENSAGENS'
-      Lore:
-        - '&7O aviso de quem entra e'
-        - '&7de quem sai do terreno.'
-        - ''
-        - '&7 ⤷ Entrada: &f{mensagem_entrada}'
-        - '&7 ⤷ Saida: &f{mensagem_saida}'
-        - ''
-        - '&aCLIQUE &fpara escrever'
-
-    Entrada:
-      Slot: 16
-      Material: 'COMPASS'
-      Nome: '&a&lPONTO DE ENTRADA'
-      Lore:
-        - '&7Onde o teleporte chega.'
-        - ''
-        - '&7 ⤷ Marcado: &f{entrada}'
-        - ''
-        - '&aESQUERDO &fpara ir ate la'
-        - '&aDIREITO &fpara marcar aqui'
-
-    Venda:
-      Slot: 20
-      Material: 'EMERALD'
-      Nome: '&a&lVENDER'
-      Lore:
-        - '&7Anuncie o terreno para'
-        - '&7outros jogadores.'
-        - ''
-        - '&7 ⤷ A venda: &f{venda}'
-        - '&7 ⤷ Preco: &f{preco}'
-        - ''
-        - '&aCLIQUE &fpara abrir'
-
-    Subterrenos:
-      Slot: 21
-      Material: 'ITEM_FRAME'
-      Nome: '&a&lSUBTERRENOS'
-      Lore:
-        - '&7Pedacos dentro do terreno'
-        - '&7com regras proprias.'
-        - ''
-        - '&7 ⤷ Criados: &f{subterrenos}'
-        - ''
-        - '&aCLIQUE &fpara ver'
-
-    Icone:
-      Slot: 22
-      Material: 'PAINTING'
-      Nome: '&a&lICONE'
-      Lore:
-        - '&7O desenho que este terreno'
-        - '&7mostra na sua lista.'
-        - ''
-        - '&aCLIQUE &fpara escolher'
-
-    Blocos:
-      Slot: 23
-      Material: 'GRASS_BLOCK'
-      Nome: '&a&lBLOCOS DE TERRENO'
-      Lore:
-        - '&7O quanto de chao voce'
-        - '&7ainda pode marcar.'
-        - ''
-        - '&7 ⤷ Livres: &a{blocos_restantes}'
-        - '&7 ⤷ Em uso: &f{blocos_usados}'
-        - ''
-        - '&aCLIQUE &fpara abrir'
-
-    Abandonar:
-      Slot: 24
-      Material: 'BARRIER'
-      Nome: '&c&lABANDONAR TERRENO'
-      Lore:
-        - '&7O terreno some e o chao'
-        - '&7volta a ser de todos.'
-        - ''
-        - '&cIsto nao tem volta.'
-        - ''
-        - '&aCLIQUE &fpara abandonar'
-
-    Transferir:
-      Slot: 31
-      Material: 'PLAYER_HEAD'
-      Nome: '&e&lTRANSFERIR TERRENO'
-      Lore:
-        - '&7Entrega o terreno para outro'
-        - '&7jogador, com tudo que tem nele.'
-        - ''
-        - '&cVoce perde o terreno e sai'
-        - '&cda lista de membros.'
-        - ''
-        - '&aCLIQUE &fpara escolher quem recebe'
-
-    Meus terrenos:
-      Slot: 30
-      Material: 'CHEST'
-      Nome: '&a&lMEUS TERRENOS'
-      Lore:
-        - '&7 ⤷ Voce tem: &f{meus_terrenos}&7/&f{limite}'
-        - ''
-        - '&aCLIQUE &fpara ver a lista'
-
+    # So para quem nao e dono, com o terreno anunciado.
     Comprar:
-      Slot: 32
+      Slot: 13
       Material: 'GOLD_INGOT'
       Nome: '&a&lCOMPRAR TERRENO'
       Lore:
@@ -231,8 +107,9 @@ Menu do terreno:
         - ''
         - '&aCLIQUE &fpara comprar'
 
+    # So para quem nao e dono, com o terreno em leilao.
     Lance:
-      Slot: 32
+      Slot: 13
       Material: 'GOLD_INGOT'
       Nome: '&e&lDAR LANCE'
       Lore:
@@ -245,11 +122,158 @@ Menu do terreno:
         - ''
         - '&aCLIQUE &fpara cobrir o lance'
 
+    Membros:
+      Slot: 19
+      Material: 'PLAYER_HEAD'
+      Nome: '&a&lMEMBROS'
+      Lore:
+        - '&7Quem pode entrar e mexer'
+        - '&7no seu terreno.'
+        - ''
+        - '&7 ⤷ Membros: &f{membros}'
+        - '&7 ⤷ Grupos: &f{grupos}'
+        - ''
+        - '&aCLIQUE &fpara gerenciar'
+
+    Bandeiras:
+      Slot: 20
+      Material: 'COMPARATOR'
+      Nome: '&a&lBANDEIRAS'
+      Lore:
+        - '&7As regras que valem aqui:'
+        - '&7PvP, fogo, explosao, mobs...'
+        - ''
+        - '&aCLIQUE &fpara ver todas'
+
+    Mensagens:
+      Slot: 21
+      Material: 'OAK_SIGN'
+      Nome: '&a&lMENSAGENS'
+      Lore:
+        - '&7O aviso de quem entra e'
+        - '&7de quem sai do terreno.'
+        - ''
+        - '&7 ⤷ Entrada: &f{mensagem_entrada}'
+        - '&7 ⤷ Saida: &f{mensagem_saida}'
+        - ''
+        - '&aCLIQUE &fpara escrever'
+
+    Subterrenos:
+      Slot: 23
+      Material: 'ITEM_FRAME'
+      Nome: '&a&lSUBTERRENOS'
+      Lore:
+        - '&7Pedacos dentro do terreno'
+        - '&7com regras proprias.'
+        - ''
+        - '&7 ⤷ Criados: &f{subterrenos}'
+        - ''
+        - '&aCLIQUE &fpara ver'
+
+    # Mostra o icone escolhido; o Material vale enquanto nao ha nenhum.
+    Icone:
+      Slot: 24
+      Material: 'PAINTING'
+      Nome: '&a&lICONE'
+      Lore:
+        - '&7O desenho que este terreno'
+        - '&7mostra na sua lista.'
+        - ''
+        - '&aCLIQUE &fpara escolher'
+
+    Venda:
+      Slot: 25
+      Material: 'EMERALD'
+      Nome: '&a&lVENDER'
+      Lore:
+        - '&7Anuncie o terreno para'
+        - '&7outros jogadores.'
+        - ''
+        - '&7 ⤷ A venda: &f{venda}'
+        - '&7 ⤷ Preco: &f{preco}'
+        - ''
+        - '&aCLIQUE &fpara abrir'
+
+    Entrada:
+      Slot: 29
+      Material: 'COMPASS'
+      Nome: '&a&lPONTO DE ENTRADA'
+      Lore:
+        - '&7Onde o teleporte chega.'
+        - ''
+        - '&7 ⤷ Marcado: &f{entrada}'
+        - ''
+        - '&aESQUERDO &fpara ir ate la'
+        - '&aDIREITO &fpara marcar aqui'
+      Lore visitante:
+        - '&7Onde o teleporte chega.'
+        - ''
+        - '&aCLIQUE &fpara ir ate la'
+
+    Meus terrenos:
+      Slot: 30
+      Material: 'CHEST'
+      Nome: '&a&lMEUS TERRENOS'
+      Lore:
+        - '&7 ⤷ Voce tem: &f{meus_terrenos}&7/&f{limite}'
+        - ''
+        - '&aCLIQUE &fpara ver a lista'
+
+    Blocos:
+      Slot: 32
+      Material: 'GRASS_BLOCK'
+      Nome: '&a&lBLOCOS DE TERRENO'
+      Lore:
+        - '&7O quanto de chao voce'
+        - '&7ainda pode marcar.'
+        - ''
+        - '&7 ⤷ Livres: &a{blocos_restantes}'
+        - '&7 ⤷ Em uso: &f{blocos_usados}'
+        - ''
+        - '&aCLIQUE &fpara abrir'
+
+    Visualizacao:
+      Slot: 33
+      Material: 'GLOWSTONE_DUST'
+      Nome: '&a&lBORDAS'
+      Lore:
+        - '&7As divisas que acendem'
+        - '&7quando voce chega perto.'
+        - ''
+        - '&aCLIQUE &fpara escolher'
+
+    Transferir:
+      Slot: 45
+      Material: 'ENDER_PEARL'
+      Nome: '&e&lTRANSFERIR TERRENO'
+      Lore:
+        - '&7Entrega o terreno para outro'
+        - '&7jogador, com tudo que tem nele.'
+        - ''
+        - '&cVoce perde o terreno e sai'
+        - '&cda lista de membros.'
+        - ''
+        - '&aCLIQUE &fpara escolher quem recebe'
+
     Fechar:
-      Slot: 40
-      Material: 'BARRIER'
+      Slot: 49
+      Material: 'RED_DYE'
       Nome: '&cFechar'
+      # Quando o menu foi aberto a partir de uma lista.
+      Nome voltar: '&cVoltar'
       Lore: []
+
+    Abandonar:
+      Slot: 53
+      Material: 'TNT'
+      Nome: '&c&lABANDONAR TERRENO'
+      Lore:
+        - '&7O terreno some e o chao'
+        - '&7volta a ser de todos.'
+        - ''
+        - '&cIsto nao tem volta.'
+        - ''
+        - '&aCLIQUE &fpara abandonar'
 
 #
 # ══════════════════════════════  MEMBROS  ═══════════════════════════════════
@@ -311,7 +335,7 @@ Menu de membros:
 
     Voltar:
       Slot: 49
-      Material: 'BARRIER'
+      Material: 'RED_DYE'
       Nome: '&cVoltar'
       Lore: []
 
@@ -352,7 +376,7 @@ Menu de bandeiras:
   Botoes:
     Voltar:
       Slot: 49
-      Material: 'BARRIER'
+      Material: 'RED_DYE'
       Nome: '&cVoltar'
       Lore: []
 
@@ -409,7 +433,7 @@ Menu de mensagens:
 
     Voltar:
       Slot: 22
-      Material: 'BARRIER'
+      Material: 'RED_DYE'
       Nome: '&cVoltar'
       Lore: []
 
@@ -467,7 +491,7 @@ Menu de venda:
 
     Voltar:
       Slot: 22
-      Material: 'BARRIER'
+      Material: 'RED_DYE'
       Nome: '&cVoltar'
       Lore: []
 
@@ -510,7 +534,7 @@ Menu de terrenos:
 
     Voltar:
       Slot: 49
-      Material: 'BARRIER'
+      Material: 'RED_DYE'
       Nome: '&cFechar'
       Lore: []
 
@@ -567,7 +591,7 @@ Menu de subterrenos:
 
     Voltar:
       Slot: 49
-      Material: 'BARRIER'
+      Material: 'RED_DYE'
       Nome: '&cVoltar'
       Lore: []
 
@@ -599,7 +623,7 @@ Menu de icones:
   Botoes:
     Voltar:
       Slot: 49
-      Material: 'BARRIER'
+      Material: 'RED_DYE'
       Nome: '&cVoltar'
       Lore: []
 
@@ -666,7 +690,7 @@ Menu de blocos:
 
     Voltar:
       Slot: 22
-      Material: 'BARRIER'
+      Material: 'RED_DYE'
       Nome: '&cVoltar'
       Lore: []
 
@@ -697,6 +721,40 @@ Menu de confirmar:
       Slot: 15
       Material: 'RED_WOOL'
       Nome: '&c&lCANCELAR'
+      Lore:
+        - '&7Volta sem mudar nada.'
+
+#
+# ═══════════════════════════════  ABANDONAR  ════════════════════════════════
+#
+Menu de abandonar:
+  Titulo: '&8Abandonar o terreno?'
+  Linhas: 3
+
+  Enfeite:
+    Ativar: true
+    Material: 'GRAY_STAINED_GLASS_PANE'
+    Nome: ' '
+
+  Botoes:
+    Confirmar:
+      Slot: 11
+      Material: 'TNT'
+      Nome: '&c&lSIM, ABANDONAR'
+      Lore:
+        - '&7 ⤷ Terreno: &f{terreno}'
+        - '&7 ⤷ Tamanho: &f{largura}x{comprimento}'
+        - '&7 ⤷ Subterrenos: &f{subterrenos}'
+        - ''
+        - '&7O que esta construido fica, mas'
+        - '&7qualquer um vai poder mexer.'
+        - ''
+        - '&cIsto nao tem volta.'
+
+    Cancelar:
+      Slot: 15
+      Material: 'LIME_WOOL'
+      Nome: '&a&lNAO, FICAR COM ELE'
       Lore:
         - '&7Volta sem mudar nada.'
 
@@ -789,7 +847,7 @@ Menu de visualizacao:
 
     Voltar:
       Slot: 31
-      Material: 'BARRIER'
+      Material: 'RED_DYE'
       Nome: '&cVoltar'
 
 #
