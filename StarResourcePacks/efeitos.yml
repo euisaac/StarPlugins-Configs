@@ -5,10 +5,14 @@
 #  o codigo em hex (&#RRGGBB, <#RRGGBB>) ou %starresourcepacks_efeito_<id>%.  Lista e codigos: /srp efeito lista
 #  Cor > Tipo: COR, ARCO_IRIS, DEGRADE, BRILHO, PULSAR, PISCAR, CINTILAR,
 #    ENCANTADO (ondas irregulares de brilho, como armadura encantada; numa tag, passa por cima das cores dela),
-#    LIQUIDO (as cores se misturam em ondas irregulares), LISTRAS (diagonais, sem degrade) ou GLITCH (saltos)
-#    Cores: lista #RRGGBB (DEGRADE e PULSAR usam todas; BRILHO e CINTILAR usam base e brilho; COR e PISCAR a 1a)
+#    LIQUIDO (as cores se misturam em ondas irregulares), LISTRAS (diagonais, sem degrade), GLITCH (saltos)
+#    ou NEVE (flocos caindo por dentro das letras; numa tag, caem por cima das cores dela)
+#    Cores: lista #RRGGBB (DEGRADE, PULSAR, LIQUIDO, LISTRAS e GLITCH usam todas; BRILHO, CINTILAR, ENCANTADO
+#      e NEVE usam base e brilho/floco; COR e PISCAR a 1a)
 #    Velocidade: voltas por segundo (negativa = ao contrario).  Tamanho: pixels de uma volta inteira.
 #    Saturacao e Brilho (0 a 1): so ARCO_IRIS.  Largura: pixels do brilho.  Minimo (0 a 1): o quanto PISCAR apaga.
+#    NEVE: Tamanho = espaco entre os flocos (4 a 60; menor = mais neve), Largura = pixels do floco (1 a 4),
+#      Velocidade = da queda (negativa = sobem).
 #  Movimento > Tipo: NENHUM, ONDA, PULAR, FLUTUAR, BALANCAR ou TREMER (so nos textos da tela: chat, menus,
 #    tab, scoreboard, titulos; no mundo - placas, nomes - fica so a cor).  Altura: pixels.  Velocidade e Tamanho.
 #  Sombra: COLORIDA (acompanha o efeito), NORMAL (sombra de sempre) ou NENHUMA (sem sombra).
@@ -203,4 +207,13 @@ Efeitos:
       Tipo: GLITCH
       Cores: ['#FFFFFF', '#FF2E63', '#08D9D6']
       Velocidade: 1.0
+    Codigo: ''
+  neve:
+    Nome: Neve
+    Cor:
+      Tipo: NEVE
+      Cores: ['#5FA8E8', '#FFFFFF']
+      Velocidade: 0.5
+      Tamanho: 14
+      Largura: 1
     Codigo: ''
